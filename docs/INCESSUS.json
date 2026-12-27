@@ -1,0 +1,900 @@
+{
+  "origins": "cb883e46f322d98cae22032efe56c8bae0125f98a9b88cd2bc913855a4dc0015",
+  "variants": {
+    "base": [
+      {
+        "sex": "female",
+        "name": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.86191,
+        "cycleM": 1.1492133675825595,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.004961532121131276,
+            "windows": [
+              {
+                "first": 234,
+                "last": 53,
+                "samples": 60,
+                "peakM": 0.0381691744398457
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.005149432708601468,
+            "windows": [
+              {
+                "first": 114,
+                "last": 142,
+                "samples": 29,
+                "peakM": 0.036158395402522546
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Walk_Formal_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.86208,
+        "cycleM": 1.1494400342559814,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.005183520694316444,
+            "windows": [
+              {
+                "first": 234,
+                "last": 54,
+                "samples": 61,
+                "peakM": 0.04056924422192578
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.005349970243310043,
+            "windows": [
+              {
+                "first": 114,
+                "last": 143,
+                "samples": 30,
+                "peakM": 0.03856510992877908
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Jog_Fwd_Loop",
+        "duration": 0.9333333373069763,
+        "referenceMps": 4.87333,
+        "cycleM": 4.548441352698207,
+        "cyclesPerMinute": 64.28571401201948,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.02290964085037109,
+            "windows": [
+              {
+                "first": 3,
+                "last": 7,
+                "samples": 5,
+                "peakM": 0.041496762879745394
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.01993253565923471,
+            "windows": [
+              {
+                "first": 123,
+                "last": 127,
+                "samples": 5,
+                "peakM": 0.04115897455148354
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "referenceMps": 7.07393,
+        "cycleM": 4.715953473879694,
+        "cyclesPerMinute": 89.99999731779107,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.004368184711832987,
+            "windows": [
+              {
+                "first": 0,
+                "last": 9,
+                "samples": 10,
+                "peakM": 0.1309396295432067
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.022678970709675353,
+            "windows": [
+              {
+                "first": 122,
+                "last": 136,
+                "samples": 15,
+                "peakM": 0.22552704850123823
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.88995,
+        "cycleM": 1.1866000353634358,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.00473882952326707,
+            "windows": [
+              {
+                "first": 234,
+                "last": 57,
+                "samples": 64,
+                "peakM": 0.03956414249818065
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.004563061273710799,
+            "windows": [
+              {
+                "first": 114,
+                "last": 144,
+                "samples": 31,
+                "peakM": 0.03757588066557572
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Walk_Formal_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.88956,
+        "cycleM": 1.1860800353479386,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.004483835301940671,
+            "windows": [
+              {
+                "first": 234,
+                "last": 57,
+                "samples": 64,
+                "peakM": 0.0413672244972843
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.004308539816928473,
+            "windows": [
+              {
+                "first": 114,
+                "last": 145,
+                "samples": 32,
+                "peakM": 0.03938470228880545
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Jog_Fwd_Loop",
+        "duration": 0.9333333373069763,
+        "referenceMps": 5.06356,
+        "cycleM": 4.725989353454112,
+        "cyclesPerMinute": 64.28571401201948,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": 0.012560574468463797,
+            "windows": [
+              {
+                "first": 3,
+                "last": 7,
+                "samples": 5,
+                "peakM": 0.046087525185475896
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": 0.00950292367086991,
+            "windows": [
+              {
+                "first": 124,
+                "last": 127,
+                "samples": 4,
+                "peakM": 0.035886475259787685
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "referenceMps": 7.40743,
+        "cycleM": 4.938286813839078,
+        "cyclesPerMinute": 89.99999731779107,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.00653213866246646,
+            "windows": [
+              {
+                "first": 1,
+                "last": 9,
+                "samples": 9,
+                "peakM": 0.11431879394389577
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": 0.014638753742708809,
+            "windows": [
+              {
+                "first": 123,
+                "last": 137,
+                "samples": 15,
+                "peakM": 0.22841118999096283
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "sex": "female",
+        "name": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.86191,
+        "cycleM": 1.1492133675825595,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": -0.0016421853382188895,
+            "windows": [
+              {
+                "first": 234,
+                "last": 65,
+                "samples": 72,
+                "peakM": 0.03901219234996571
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": -0.0015275309956381579,
+            "windows": [
+              {
+                "first": 114,
+                "last": 141,
+                "samples": 28,
+                "peakM": 0.03683758057669157
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Walk_Formal_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.86208,
+        "cycleM": 1.1494400342559814,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": -0.0025823890582951353,
+            "windows": [
+              {
+                "first": 234,
+                "last": 61,
+                "samples": 68,
+                "peakM": 0.042415715375273375
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": -0.002480781359467686,
+            "windows": [
+              {
+                "first": 114,
+                "last": 144,
+                "samples": 31,
+                "peakM": 0.04028110646374403
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Jog_Fwd_Loop",
+        "duration": 0.9333333373069763,
+        "referenceMps": 4.87333,
+        "cycleM": 4.548441352698207,
+        "cyclesPerMinute": 64.28571401201948,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.029995743230275998,
+            "windows": [
+              {
+                "first": 3,
+                "last": 7,
+                "samples": 5,
+                "peakM": 0.04997184873797961
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.02658334500206366,
+            "windows": [
+              {
+                "first": 123,
+                "last": 127,
+                "samples": 5,
+                "peakM": 0.049467915084994644
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "referenceMps": 7.07393,
+        "cycleM": 4.715953473879694,
+        "cyclesPerMinute": 89.99999731779107,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.021559526263384192,
+            "windows": [
+              {
+                "first": 0,
+                "last": 8,
+                "samples": 9,
+                "peakM": 0.11139531102863885
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.0469980490311977,
+            "windows": [
+              {
+                "first": 121,
+                "last": 136,
+                "samples": 16,
+                "peakM": 0.2354212744274035
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.88995,
+        "cycleM": 1.1866000353634358,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.011894161372245162,
+            "windows": [
+              {
+                "first": 234,
+                "last": 56,
+                "samples": 63,
+                "peakM": 0.043715565522930634
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.011798540368875482,
+            "windows": [
+              {
+                "first": 114,
+                "last": 140,
+                "samples": 27,
+                "peakM": 0.03763253301548259
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Walk_Formal_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.88956,
+        "cycleM": 1.1860800353479386,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.012741693944714621,
+            "windows": [
+              {
+                "first": 234,
+                "last": 55,
+                "samples": 62,
+                "peakM": 0.04269640165161758
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.012665006107747605,
+            "windows": [
+              {
+                "first": 114,
+                "last": 143,
+                "samples": 30,
+                "peakM": 0.039238840859287555
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Jog_Fwd_Loop",
+        "duration": 0.9333333373069763,
+        "referenceMps": 5.06356,
+        "cycleM": 4.725989353454112,
+        "cyclesPerMinute": 64.28571401201948,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": 0.0175964372623015,
+            "windows": [
+              {
+                "first": 3,
+                "last": 7,
+                "samples": 5,
+                "peakM": 0.050658594693355485
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": 0.014015584822370603,
+            "windows": [
+              {
+                "first": 123,
+                "last": 127,
+                "samples": 5,
+                "peakM": 0.05034488918651729
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "referenceMps": 7.40743,
+        "cycleM": 4.938286813839078,
+        "cyclesPerMinute": 89.99999731779107,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": 0.004628025071447921,
+            "windows": [
+              {
+                "first": 0,
+                "last": 8,
+                "samples": 9,
+                "peakM": 0.1171970404904942
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": 0.03305216262398021,
+            "windows": [
+              {
+                "first": 121,
+                "last": 137,
+                "samples": 17,
+                "peakM": 0.26271753744663734
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "legs": [
+      {
+        "sex": "female",
+        "name": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.86191,
+        "cycleM": 1.1492133675825595,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": -0.017870488916225648,
+            "windows": [
+              {
+                "first": 234,
+                "last": 62,
+                "samples": 69,
+                "peakM": 0.03899186550685911
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": -0.01775607129231463,
+            "windows": [
+              {
+                "first": 114,
+                "last": 140,
+                "samples": 27,
+                "peakM": 0.03681901320337167
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Walk_Formal_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.86208,
+        "cycleM": 1.1494400342559814,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": -0.018832064233162134,
+            "windows": [
+              {
+                "first": 234,
+                "last": 59,
+                "samples": 66,
+                "peakM": 0.04234779329183635
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": -0.018732429932410765,
+            "windows": [
+              {
+                "first": 114,
+                "last": 142,
+                "samples": 29,
+                "peakM": 0.040213947258976944
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Jog_Fwd_Loop",
+        "duration": 0.9333333373069763,
+        "referenceMps": 4.87333,
+        "cycleM": 4.548441352698207,
+        "cyclesPerMinute": 64.28571401201948,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.012940094171781946,
+            "windows": [
+              {
+                "first": 3,
+                "last": 7,
+                "samples": 5,
+                "peakM": 0.04976312911744997
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.009525727789657133,
+            "windows": [
+              {
+                "first": 123,
+                "last": 127,
+                "samples": 5,
+                "peakM": 0.04928467411102238
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "female",
+        "name": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "referenceMps": 7.07393,
+        "cycleM": 4.715953473879694,
+        "cyclesPerMinute": 89.99999731779107,
+        "heels": [
+          {
+            "side": "l",
+            "index": 87,
+            "minY": 0.004718342042781619,
+            "windows": [
+              {
+                "first": 0,
+                "last": 8,
+                "samples": 9,
+                "peakM": 0.11163374005198172
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 511,
+            "minY": 0.030074427790959934,
+            "windows": [
+              {
+                "first": 121,
+                "last": 136,
+                "samples": 16,
+                "peakM": 0.23583415245226116
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.88995,
+        "cycleM": 1.1866000353634358,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.036693604248478166,
+            "windows": [
+              {
+                "first": 236,
+                "last": 67,
+                "samples": 72,
+                "peakM": 0.06219534569516086
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.03345245519289831,
+            "windows": [
+              {
+                "first": 114,
+                "last": 149,
+                "samples": 36,
+                "peakM": 0.03770013220803029
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Walk_Formal_Loop",
+        "duration": 1.3333333730697632,
+        "referenceMps": 0.88956,
+        "cycleM": 1.1860800353479386,
+        "cyclesPerMinute": 44.999998658895535,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.03748704270161088,
+            "windows": [
+              {
+                "first": 236,
+                "last": 64,
+                "samples": 69,
+                "peakM": 0.06232675772186916
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.034361076442314724,
+            "windows": [
+              {
+                "first": 114,
+                "last": 153,
+                "samples": 40,
+                "peakM": 0.03950695529445091
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Jog_Fwd_Loop",
+        "duration": 0.9333333373069763,
+        "referenceMps": 5.06356,
+        "cycleM": 4.725989353454112,
+        "cyclesPerMinute": 64.28571401201948,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.0004878580258554418,
+            "windows": [
+              {
+                "first": 3,
+                "last": 7,
+                "samples": 5,
+                "peakM": 0.051528151961900026
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": -0.004068726259980006,
+            "windows": [
+              {
+                "first": 124,
+                "last": 127,
+                "samples": 4,
+                "peakM": 0.040111480984472266
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sex": "male",
+        "name": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "referenceMps": 7.40743,
+        "cycleM": 4.938286813839078,
+        "cyclesPerMinute": 89.99999731779107,
+        "heels": [
+          {
+            "side": "l",
+            "index": 140,
+            "minY": -0.014470818137771096,
+            "windows": [
+              {
+                "first": 0,
+                "last": 8,
+                "samples": 9,
+                "peakM": 0.11625034055830771
+              }
+            ]
+          },
+          {
+            "side": "r",
+            "index": 570,
+            "minY": 0.014772119460620072,
+            "windows": [
+              {
+                "first": 121,
+                "last": 137,
+                "samples": 17,
+                "peakM": 0.26088322252630286
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "animations-ual1-standard",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "bytes": 7618436,
+      "meshes": 1,
+      "clips": 43
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "sha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80",
+      "bytes": 5431540,
+      "meshes": 3,
+      "clips": 0
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "sha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e",
+      "bytes": 4990704,
+      "meshes": 3,
+      "clips": 0
+    }
+  ],
+  "samples": 240,
+  "bandM": 0.01
+}
