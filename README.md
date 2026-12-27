@@ -73,3 +73,7 @@ OFFICINA_ORIGINS=../arkhe-origins npm start
 ```
 
 Ouvrir http://127.0.0.1:8780/speculum.html. [Documentation, registre REALISMUS et qualification](docs/SPECULUM.md).
+
+## PEDILUDIUM · Terrain de football natif
+
+Avec `OFFICINA_ORIGINS` pointant sur l'installation complète d'Origins, ouvrir http://127.0.0.1:8780/football.html. Le banc recharge le quartier, le ballon, un avatar et la bibliothèque d'animations existants. [Documentation et audit](docs/PEDILUDIUM.md).

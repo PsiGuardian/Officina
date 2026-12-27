@@ -1,0 +1,650 @@
+{
+  "version": "0.1.63-dev.130.27",
+  "PITCH": {
+    "hx": 22.5,
+    "hz": 12.5,
+    "lineX": 20.25,
+    "lineZ": 10.75,
+    "goalHalf": 1.55,
+    "goalHeight": 2,
+    "radius": 0.11
+  },
+  "URBAN": {
+    "x": 250,
+    "z": 35,
+    "minX": -46.45,
+    "maxX": 45.42,
+    "minZ": -37.1,
+    "maxZ": 95.44,
+    "originX": 1.35,
+    "originY": -2.84,
+    "originZ": -36.23
+  },
+  "sources": {
+    "football": "d85527cb2a7a45cd5b7dfeaaa478b1fb77b0b52dc89cfdbe5cea8adaa5befd56",
+    "viator": "beea3b27758921edd50aa547f89bb8b8cfe21c0da055bf2953d19a5b78496f56",
+    "urban-layout": "fa08f95b8bb0379a33227bf277070597a2009d56fbf848b6cb74d6cfb48c48a0",
+    "urban-collision": "bd48c46a00b92b835140d5c02ab7f2b8a7ed718a2197f9556f9e8fd9f1a188e6",
+    "football-societas": "596791b8976815d52662aebe27d98756ff489f731e80dba13f5ba1fccba83aa4"
+  },
+  "inventory": [
+    {
+      "id": "football-district",
+      "file": "assets/models/sports/football-district.glb",
+      "role": "sports-district",
+      "license": "CC-BY-4.0",
+      "sha256": "93b445cc2d578a34322e1d9f7111ce26f2a7b6e9d3d3bd7c3468aba5904e2ff4",
+      "bytes": 16156364,
+      "meshes": 12,
+      "bounds": [
+        91.8571706775474,
+        11.484149940228235,
+        132.51879210387415
+      ],
+      "parts": [
+        {
+          "name": "Object_5",
+          "material": "dirt",
+          "min": [
+            -34.55837304659335,
+            -0.4772199808941515,
+            -25.280392649113786
+          ],
+          "max": [
+            33.68889253797706,
+            -0.14723562299164783,
+            83.41478852539555
+          ]
+        },
+        {
+          "name": "Object_6",
+          "material": "Color.001",
+          "min": [
+            -34.74823453408508,
+            -0.32185919366762406,
+            -25.36269915208279
+          ],
+          "max": [
+            33.739028533755025,
+            2.4148246536968507,
+            83.70102741047273
+          ]
+        },
+        {
+          "name": "Object_7",
+          "material": "Fence2",
+          "min": [
+            -34.42851577678639,
+            0.5727435700799468,
+            -25.033636554838743
+          ],
+          "max": [
+            33.40957726683509,
+            1.9524300439159923,
+            83.3700946235517
+          ]
+        },
+        {
+          "name": "Object_8",
+          "material": "ModularRoads",
+          "min": [
+            -46.44281179404479,
+            -0.32185919366762406,
+            -37.08506620465371
+          ],
+          "max": [
+            45.41435888350261,
+            -0.1493983135116288,
+            95.43372589922043
+          ]
+        },
+        {
+          "name": "Object_9",
+          "material": "ColorPalette",
+          "min": [
+            -22.64824347879958,
+            -0.303015160212599,
+            -12.652009483946607
+          ],
+          "max": [
+            22.65110215426275,
+            11.006929959334084,
+            12.647566940668618
+          ]
+        },
+        {
+          "name": "Object_10",
+          "material": "BusStop",
+          "min": [
+            -46.40300931943839,
+            -0.15754861828114386,
+            -4.275693199826058
+          ],
+          "max": [
+            45.3942928527098,
+            2.3042366385705826,
+            68.45175952410906
+          ]
+        },
+        {
+          "name": "Object_11",
+          "material": "Glass",
+          "min": [
+            -46.30940661734403,
+            0.05150692602168405,
+            -3.9600215238129053
+          ],
+          "max": [
+            45.300690150615445,
+            1.8653218176030713,
+            68.13609238739124
+          ]
+        },
+        {
+          "name": "Object_12",
+          "material": "ColorPalette.001",
+          "min": [
+            -36.11867658109086,
+            -0.3636655362680905,
+            -26.717724201789245
+          ],
+          "max": [
+            35.357746513449364,
+            8.125411383207247,
+            85.01407305694417
+          ]
+        },
+        {
+          "name": "Object_13",
+          "material": "Color.003",
+          "min": [
+            -34.496158657400976,
+            -0.303015160212599,
+            -25.40913614333433
+          ],
+          "max": [
+            33.46291219505829,
+            -0.1530149970678032,
+            83.49543364627286
+          ]
+        },
+        {
+          "name": "Object_14",
+          "material": "material",
+          "min": [
+            -22.595606499473526,
+            0.9969851188851315,
+            -12.547015582905736
+          ],
+          "max": [
+            22.604649777664143,
+            10.94723255159246,
+            12.463932017639742
+          ]
+        },
+        {
+          "name": "Object_15",
+          "material": "zemin",
+          "min": [
+            -22.498572215301557,
+            -0.003015117628965669,
+            -12.502221816564564
+          ],
+          "max": [
+            22.50143089076473,
+            -0.003015117628965669,
+            12.497783812581908
+          ]
+        },
+        {
+          "name": "Object_16",
+          "material": "Saha",
+          "min": [
+            -25.517492007476996,
+            -0.303015160212599,
+            -15.62482577227231
+          ],
+          "max": [
+            25.388903640645275,
+            -0.1530149970678032,
+            16.140114387384962
+          ]
+        }
+      ],
+      "surfaceSamples": [
+        {
+          "x": -20.25,
+          "z": -10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": -20.25,
+          "z": 0,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": -20.25,
+          "z": 10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": -10,
+          "z": -10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": -10,
+          "z": 0,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": -10,
+          "z": 10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 0,
+          "z": -10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 0,
+          "z": 10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 10,
+          "z": -10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 10,
+          "z": 0,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 10,
+          "z": 10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 20.25,
+          "z": -10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 20.25,
+          "z": 0,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        },
+        {
+          "x": 20.25,
+          "z": 10.75,
+          "y": -0.003015117628965669,
+          "material": "zemin"
+        }
+      ],
+      "goalProbes": [
+        {
+          "side": -1,
+          "z": -1.55,
+          "y": 0.5,
+          "hits": [
+            {
+              "x": -22.498572215301557,
+              "material": "ColorPalette"
+            },
+            {
+              "x": -22.648232584765214,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": -1,
+          "z": -1.55,
+          "y": 2,
+          "hits": [
+            {
+              "x": -22.595606499473526,
+              "material": "material"
+            }
+          ]
+        },
+        {
+          "side": -1,
+          "z": 0,
+          "y": 0.5,
+          "hits": [
+            {
+              "x": -22.498572215301557,
+              "material": "ColorPalette"
+            },
+            {
+              "x": -22.648233786788367,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": -1,
+          "z": 0,
+          "y": 2,
+          "hits": [
+            {
+              "x": -22.51431484042596,
+              "material": "ColorPalette"
+            },
+            {
+              "x": -22.595606499473526,
+              "material": "material"
+            },
+            {
+              "x": -22.636281410201356,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": -1,
+          "z": 1.55,
+          "y": 0.5,
+          "hits": [
+            {
+              "x": -22.498572215301557,
+              "material": "ColorPalette"
+            },
+            {
+              "x": -22.648234988811524,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": -1,
+          "z": 1.55,
+          "y": 2,
+          "hits": [
+            {
+              "x": -22.595606499473526,
+              "material": "material"
+            }
+          ]
+        },
+        {
+          "side": 1,
+          "z": -1.55,
+          "y": 0.5,
+          "hits": [
+            {
+              "x": 22.50143089076473,
+              "material": "ColorPalette"
+            },
+            {
+              "x": 22.65110215426275,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": 1,
+          "z": -1.55,
+          "y": 2,
+          "hits": [
+            {
+              "x": 22.604649777664143,
+              "material": "material"
+            }
+          ]
+        },
+        {
+          "side": 1,
+          "z": 0,
+          "y": 0.5,
+          "hits": [
+            {
+              "x": 22.50143089076473,
+              "material": "ColorPalette"
+            },
+            {
+              "x": 22.65110215426275,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": 1,
+          "z": 0,
+          "y": 2,
+          "hits": [
+            {
+              "x": 22.51684392890993,
+              "material": "ColorPalette"
+            },
+            {
+              "x": 22.604649777664143,
+              "material": "material"
+            },
+            {
+              "x": 22.638810498685324,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": 1,
+          "z": 1.55,
+          "y": 0.5,
+          "hits": [
+            {
+              "x": 22.50143089076473,
+              "material": "ColorPalette"
+            },
+            {
+              "x": 22.65110215426275,
+              "material": "ColorPalette"
+            }
+          ]
+        },
+        {
+          "side": 1,
+          "z": 1.55,
+          "y": 2,
+          "hits": [
+            {
+              "x": 22.604649777664143,
+              "material": "material"
+            }
+          ]
+        }
+      ],
+      "obstacleSamples": [
+        {
+          "x": 0,
+          "z": 0,
+          "blocked": false
+        },
+        {
+          "x": -22.6,
+          "z": 0,
+          "blocked": true
+        },
+        {
+          "x": 22.6,
+          "z": 0,
+          "blocked": true
+        },
+        {
+          "x": -10,
+          "z": -12.5,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "id": "football-ball",
+      "file": "assets/models/sports/football-ball.glb",
+      "role": "sports-ball",
+      "license": "CC-BY-4.0",
+      "sha256": "39f59736331c2d3dc7d2573b9ed91efecaa0af3fbe9f9cc8aa5a0a3ebecf0ec0",
+      "bytes": 4066040,
+      "meshes": 1,
+      "bounds": [
+        1.3595681190490723,
+        1.3595681190490725,
+        1.3595681190490725
+      ],
+      "parts": [
+        {
+          "name": "Hedra002_01_-_Default_0",
+          "material": "01_-_Default",
+          "min": [
+            0.5764973163604736,
+            -0.6797840595245362,
+            -0.9310403466224672
+          ],
+          "max": [
+            1.936065435409546,
+            0.6797840595245362,
+            0.42852777242660534
+          ]
+        }
+      ]
+    },
+    {
+      "id": "football-stadium",
+      "file": "assets/models/sports/football-stadium.glb",
+      "role": "landmark-preview",
+      "license": "CC-BY-4.0",
+      "sha256": "d80ba5916220b1795327859269ebcdd886761fc5b53c703a635525dc04a5eb79",
+      "bytes": 78329452,
+      "meshes": 159,
+      "nodes": 447,
+      "status": "Catalogue: aperçu de stade, sans contrat PITCH; non chargé dans la scène jouable."
+    }
+  ],
+  "trials": [
+    {
+      "kick": "shot",
+      "initialVelocity": [
+        13.6,
+        1.5,
+        8.327598234202001e-16
+      ],
+      "peakHeight": 0.21850625000000046,
+      "score": {
+        "goals": 1,
+        "shots": 1,
+        "outs": 0,
+        "players": {
+          "officina-player": {
+            "goals": 1,
+            "shots": 1
+          }
+        },
+        "last": "BUT !"
+      },
+      "benchmark": {
+        "sample": "driveStep + footballStep per request, including command",
+        "count": 121,
+        "p50Ms": 0.3423360000001594,
+        "p95Ms": 2.8251020000000153,
+        "p99Ms": 4.157331999999997
+      }
+    },
+    {
+      "kick": "pass",
+      "initialVelocity": [
+        5.95,
+        0.15,
+        3.6433242274633755e-16
+      ],
+      "peakHeight": 0.11000624999999932,
+      "score": {
+        "goals": 0,
+        "shots": 1,
+        "outs": 0,
+        "players": {},
+        "last": "Passe"
+      },
+      "benchmark": {
+        "sample": "driveStep + footballStep per request, including command",
+        "count": 121,
+        "p50Ms": 0.2177590000001146,
+        "p95Ms": 0.8683600000001661,
+        "p99Ms": 1.0309450000002016
+      }
+    },
+    {
+      "kick": "lob",
+      "initialVelocity": [
+        9.35,
+        5,
+        5.725223786013876e-16
+      ],
+      "peakHeight": 1.363312499999998,
+      "score": {
+        "goals": 1,
+        "shots": 1,
+        "outs": 0,
+        "players": {
+          "officina-player": {
+            "goals": 1,
+            "shots": 1
+          }
+        },
+        "last": "BUT !"
+      },
+      "benchmark": {
+        "sample": "driveStep + footballStep per request, including command",
+        "count": 121,
+        "p50Ms": 0.10358599999995022,
+        "p95Ms": 0.4041899999999714,
+        "p99Ms": 0.9164120000000366
+      }
+    }
+  ],
+  "dribble": {
+    "player": {
+      "x": 1.475000000000307,
+      "z": 0,
+      "angle": 1.5707963267948966,
+      "action": "move",
+      "running": false,
+      "y": 0
+    },
+    "ball": {
+      "x": 1.978375000000085,
+      "z": 0,
+      "h": 0.11,
+      "vx": 2.900000000000368,
+      "vz": 0,
+      "vy": 0,
+      "roll": 5.418856658368872,
+      "rest": 0,
+      "lock": 0.095,
+      "last": null,
+      "lastTouch": "officina-player",
+      "y": 0.11000000000000032
+    }
+  }
+}

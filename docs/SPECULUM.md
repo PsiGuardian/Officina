@@ -53,9 +53,9 @@ Références existantes reprises dans le registre d'Origins REALISMUS (OFF, INC,
 | SPE-18 | OFF-014, OFF-020 | Capture manuelle des deux vues (source/coques) ; séquence automatique à développer |
 | SPE-19 | PAR-001, PAR-002, PAR-003 | Soumission CPU et compteurs ; mesures GPU, percentiles et mémoire par modèle à développer |
 | SPE-20 | OFF-018, OFF-020 | Export JSON, version, SHA-256, clip, phase et caméra ; référence commit Origins à ajouter |
-| SPE-21 | OFF-004 | À développer, raccordement des commandes réelles d'Origins |
-| SPE-22 | OFF-002 | À développer, scène football isolée |
-| SPE-23 | OFF-006, OFF-007 | À développer, instrumentation des contacts pied-ballon du solveur réel |
+| SPE-21 | OFF-004 | Commandes natives en fixture, voir [PEDILUDIUM](PEDILUDIUM.md) |
+| SPE-22 | OFF-002 | Terrain GLB existant réutilisé, géométrie et collisions testées, voir PEDILUDIUM |
+| SPE-23 | OFF-006, OFF-007 | Mesure instantanée chaussure-ballon implémentée ; contact continu et impulsion à développer |
 | SPE-24 | OFF-017, OFF-020 | À développer, captures de référence et seuils de comparaison |
 
 ## Reproduction numérique

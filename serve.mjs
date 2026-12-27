@@ -1,4 +1,6 @@
 import {createServer} from 'node:http';
+import {randomUUID} from 'node:crypto';
+import {nativeFootball} from './lib/football-native.mjs';
 import {createReadStream} from 'node:fs';
 import {stat,realpath,readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -9,9 +11,10 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map();
-let manifest=null;
+let manifest=null,footballManifest=null,originsBase=null,nativePromise=null;
+const sessions=new Map();
 if(origins){
-  const base=await realpath(origins);
+  const base=await realpath(origins);originsBase=base;
   const catalog=JSON.parse(await readFile(resolve(base,'assets/catalog.json'),'utf8'));
   const ids=['humans-superhero-female-fullbody','humans-superhero-male-fullbody','animations-ual1-standard'];
   const models=ids.map(id=>{
@@ -22,11 +25,37 @@ if(origins){
   });
   for(const name of ['organism-rig','garment-presentation','humanitas'])routes.set('/speculum-adapters/'+name+'.js',resolve(base,'src',name+'.js'));
   manifest={version:JSON.parse(await readFile(resolve(base,'package.json'),'utf8')).version,models};
+  const sportIds=['football-district','football-ball','football-stadium'];
+  const sports=catalog.models.filter(m=>sportIds.includes(m.id));
+  if(sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
+    for(const m of sports.filter(m=>m.id!=='football-stadium'))routes.set('/football-assets/'+m.id+'.glb',resolve(base,m.file));
+    footballManifest={version:manifest.version,models:[...models,...sports.map(({id,role,file,sha256,license})=>({id,role,file,sha256,license}))]};
+  }
+
 }
 const port=Number(process.argv[2]??8780);
 createServer(async(req,res)=>{
   try {
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
+    if(path==='/football-manifest.json'&&footballManifest&&req.method==='GET')return json(200,footballManifest);
+    if(path==='/football-session'&&footballManifest&&req.method==='POST'){
+      // Local, same-origin JSON only. Requests advance explicit fixed steps.
+      if(!/^127\.0\.0\.1(?::[0-9]+)?$|^localhost(?::[0-9]+)?$/.test(req.headers.host||'') ||
+         req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'});
+      let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return json(413,{error:'Requête trop grande'});}
+      try{
+        const command=JSON.parse(body),native=await(nativePromise??=nativeFootball(originsBase));
+        if(command.op==='create'){
+          const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);
+          const session=native.create();sessions.set(id,session);return json(200,{id,state:native.snapshot(session)});
+        }
+        let session=sessions.get(command.id);if(!session)return json(404,{error:'Session expirée'});
+        if(command.op==='reset'){session=native.create();sessions.set(command.id,session);return json(200,{state:native.snapshot(session)});}
+        if(command.op==='step')return json(200,{state:native.step(session,command),benchmark:native.benchmark(session)});
+        return json(400,{error:'Opération invalide'});
+      }catch(e){return json(400,{error:e.message});}
+    }
     if (!['GET','HEAD'].includes(req.method)) {res.writeHead(405).end();return;}
     if(path==='/speculum-manifest.json'&&manifest){
       res.writeHead(200,{'Content-Type':types['.json'],'Cache-Control':'no-store'});

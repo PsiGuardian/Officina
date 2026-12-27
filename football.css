@@ -1,0 +1,8 @@
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+#football-layout{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;gap:1px;background:var(--line);min-height:77vh}
+#pitch-view{display:flex;flex-direction:column;min-width:0;background:#17242c;position:relative}
+#score{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#1a2934;color:#adbec9}#score strong{font-size:24px;color:#e3f4ea}
+#field{flex:1;min-height:420px;position:relative}#field canvas{position:absolute;inset:0}
+#hud{background:#1b292e;padding:12px;display:grid;gap:8px}#hud>div:first-child{display:flex;gap:12px;align-items:center;justify-content:space-between}#power{width:120px}.actions button{touch-action:none;flex:1;padding:12px 8px}.directions{justify-content:center}.directions button{touch-action:none;min-width:50px;min-height:36px}#state,#metrics,#contact{font-size:12px}#football-layout aside>button{margin:4px 0}
+@media(max-width:900px){#football-layout{grid-template-columns:170px minmax(0,1fr) 220px}}
+@media(max-width:720px){#football-layout{grid-template-columns:1fr 1fr}#pitch-view{grid-column:1/-1;grid-row:1}#field{min-height:330px}}
