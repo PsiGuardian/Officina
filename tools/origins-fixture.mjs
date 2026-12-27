@@ -18,12 +18,13 @@ export async function originsFixture(directory){
  const T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
  const src=name=>import(pathToFileURL(join(root,'src',name+'.js')));
  const loader=new GLTFLoader().register(()=>({name:'OFFICINA_GEOMETRY',loadTexture:async()=>new T.Texture()}));
- const assets=[];
+ const assets=[],documents=new Map();
  async function load(id){
   const m=catalog.find(m=>m.id===id),b=new Uint8Array(read(m.file));
   const doc=readGLB(b);assert.equal(await digest(b),m.sha256);
   if(!assets.some(a=>a.id===id))assets.push({id,sha256:m.sha256,bytes:b.length,meshes:doc.meshes?.length,clips:doc.animations?.length||0});
+  documents.set(id,doc);
   return loader.parseAsync(b.buffer,'');
  }
- return {T,src,catalog,version:pkg.version,assets,load};
+ return {T,src,catalog,version:pkg.version,assets,load,document:id=>documents.get(id)};
 }
