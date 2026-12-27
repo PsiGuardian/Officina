@@ -1,0 +1,83 @@
+// Geometry-only sampled contact audit. Uses the pinned MORPHOS exact
+// triangle predicate; spatial bins and counts serve only the laboratory.
+import assert from 'node:assert/strict';
+import {resolve,dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
+import {originsFixture} from './origins-fixture.mjs';
+
+const root=resolve(process.argv[2]||'../arkhe-origins');
+const output=resolve(process.argv[3]||'inspection-output/draperia.json');
+const selection=process.argv.slice(4);
+const selectedSex=process.env.DRAPERIA_SEX;assert.ok(!selectedSex||['female','male'].includes(selectedSex),'DRAPERIA_SEX');
+const {T,src,catalog,version,assets,load}=await originsFixture(root);
+const lock=JSON.parse(readFileSync(join(root,'vendor/frameworks.lock.json'),'utf8'));
+const pin=lock.frameworks.morphos.commit;
+const {intersectExactTriangles,orient3dFiltered}=await import(pathToFileURL(join(root,'vendor/frameworks/morphos',pin,'src/geometry/exact-surface-complex.js')));
+const {fitGarmentShells}=await src('garment-presentation');
+const {materialSlot}=await src('humanitas');
+const {compatibleClips}=await src('organism-rig');
+const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
+const report={origins:version,garmentAdapterSha256:sha(join(root,'src/garment-presentation.js')),morphosCommit:pin,assets,geometryOnly:true,method:'Exact MORPHOS surface intersections on sampled poses; source partitions are a body proxy; outer faces only; hems excluded; dimension 1 or 2 counted, point contact counted separately. No closed-volume or continuous-time certification.',rows:[]};
+const a=[[0,0,0],[1,0,0],[0,1,0]];
+assert.equal(intersectExactTriangles(a,[[.2,.2,-1],[.2,.2,1],[.7,.2,0]]).dimension,1);
+assert.equal(intersectExactTriangles(a,[[0,0,2],[1,0,2],[0,1,2]]).dimension,-1);
+const mkFace=(points,ids,slot,index)=>{
+ const p=ids.map(i=>points[i]),v=new T.Vector3().fromArray(p[1]).sub(new T.Vector3().fromArray(p[0])),w=new T.Vector3().fromArray(p[2]).sub(new T.Vector3().fromArray(p[0])),normal=v.cross(w);
+ // Explicitly exclude degenerate/near-degenerate faces. Their count is retained.
+ if(normal.lengthSq()<1e-22)return null;
+ const lo=[0,1,2].map(j=>Math.min(...p.map(v=>v[j]))),hi=[0,1,2].map(j=>Math.max(...p.map(v=>v[j])));
+ return {p,lo,hi,slot,index};
+};
+function points(mesh){const g=mesh.geometry;return Array.from({length:g.attributes.position.count},(_,i)=>mesh.localToWorld(mesh.getVertexPosition(i,new T.Vector3())).toArray());}
+function faces(mesh,slot,count){const p=points(mesh),idx=mesh.geometry.index.array,result=[];let degenerate=0;for(let i=0;i<count;i+=3){const f=mkFace(p,[idx[i],idx[i+1],idx[i+2]],slot,i/3);if(f)result.push(f);else degenerate++;}return {result,degenerate};}
+const cellsFor=(f,visit)=>{const a=f.lo.map(v=>Math.floor(v/.055)),b=f.hi.map(v=>Math.floor(v/.055));for(let x=a[0];x<=b[0];x++)for(let y=a[1];y<=b[1];y++)for(let z=a[2];z<=b[2];z++)visit(x+','+y+','+z);};
+const overlaps=(a,b)=>a.lo.every((x,j)=>x<=b.hi[j]&&b.lo[j]<=a.hi[j]);
+function indexFaces(faces){const cells=new Map();for(const f of faces)cellsFor(f,k=>{let list=cells.get(k);if(!list)cells.set(k,list=[]);list.push(f);});return cells;}
+function measure(outer,source){
+ const grid=indexFaces(source);let candidates=0,segments=0,areas=0,pointContacts=0;
+ const affected=new Set(),bySource={},examples=[];
+ for(const a of outer){const seen=new Set();cellsFor(a,k=>{for(const b of grid.get(k)??[]){
+  if(seen.has(b)||!overlaps(a,b))continue;seen.add(b);
+  candidates++;
+  // Exact-sign plane rejection, supplied by the same pinned framework.
+  const separated=(u,v)=>{const first=orient3dFiltered(...u.p,v.p[0]).sign;return first!==0&&v.p.slice(1).every(p=>orient3dFiltered(...u.p,p).sign===first);};
+  if(separated(a,b)||separated(b,a))continue;
+  const result=intersectExactTriangles(a.p,b.p);
+  if(result.dimension<0)continue;
+  if(result.dimension===0){pointContacts++;continue;}
+  if(result.dimension===1)segments++;else areas++;
+  affected.add(a.index);
+  bySource[b.slot]=(bySource[b.slot]||0)+1;
+  if(examples.length<12)examples.push({outerFace:a.index,bodyPartition:b.slot,bodyFace:b.index,dimension:result.dimension});
+ }});}
+ return {candidates,segments,areas,pointContacts,affectedFaces:affected.size,bySource,examples};
+}
+const bank=await load('animations-ual1-standard');
+for(const sex of ['female','male'].filter(s=>!selectedSex||s===selectedSex)){
+ const id='humans-superhero-'+sex+'-fullbody',model=catalog.find(m=>m.id===id);
+ const {scene,animations}=await load(id),clips=[...animations,...compatibleClips(scene,bank.animations)];
+ const meshes=[];scene.traverse(o=>{if(o.isSkinnedMesh&&['skin','top','lower','shoes'].includes(materialSlot(o.material.name)))meshes.push({mesh:o,slot:materialSlot(o.material.name),original:o.geometry});});
+ assert.equal(fitGarmentShells(scene,model).length,3);for(const r of meshes)r.shell=r.mesh.geometry;
+ const names=selection.length?selection:['A_TPose','Walk_Loop','Sitting_Idle_Loop','Sitting_Enter','Crouch_Idle_Loop'];
+ const mixer=new T.AnimationMixer(scene);
+ for(const name of names){
+  const clip=clips.find(c=>c.name===name);assert.ok(clip,name);
+  mixer.stopAllAction();const action=mixer.clipAction(clip).setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();
+  for(const phase of name==='A_TPose'?[0]:[0,.25,.5,.75]){
+   mixer.setTime(phase*clip.duration);scene.updateMatrixWorld(true);
+   const started=performance.now(),source=[];let sourceDegenerate=0;
+   for(const r of meshes){r.mesh.geometry=r.original;const f=faces(r.mesh,r.slot,r.original.index.count);source.push(...f.result);sourceDegenerate+=f.degenerate;r.mesh.geometry=r.shell;}
+   const row={sex,clip:name,phase,sourceFaces:source.length,sourceDegenerate,slots:{}};
+   for(const r of meshes.filter(r=>r.original!==r.shell)){
+    const outer=faces(r.mesh,r.slot,r.original.index.count);
+    row.slots[r.slot]={outerFaces:outer.result.length,outerDegenerate:outer.degenerate,...measure(outer.result,source)};
+   }
+   row.elapsedMs=Math.round(performance.now()-started);report.rows.push(row);
+   console.log(sex,name,phase,Object.fromEntries(Object.entries(row.slots).map(([k,v])=>[k,v.affectedFaces])),row.elapsedMs+'ms');
+  }
+ }
+}
+mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+'\n');
