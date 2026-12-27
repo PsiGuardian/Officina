@@ -1,9 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
-import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {createGLBLoader} from './lib/glb-view.mjs';
 import {rotation, snapshot, pose} from './lib/poses.mjs';
 import {MAX_ASSET,MAX_SCENE,TYPES,MODES,readGLB,digest,validateActus,readBundle} from './lib/actus.mjs';
 import {makeRunner,makeSchedule} from './lib/scenarios.mjs';
@@ -39,9 +36,7 @@ scene.add(overlay);
 
 let assets=new Map(), objects=[], scenarios=[], selected=null, playback=null, loadBusy=false, picking=false, lastReport=[];
 const entries=new Map();
-const draco=new DRACOLoader().setDecoderPath('./three/examples/jsm/libs/draco/gltf/').setWorkerLimit(2);
-const ktx=new KTX2Loader().setTranscoderPath('./three/examples/jsm/libs/basis/').setWorkerLimit(2).detectSupport(renderer);
-const loader=new GLTFLoader().setDRACOLoader(draco).setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
+const loader=createGLBLoader(renderer);
 const current=()=>objects.find(o=>o.id===selected);
 const defaults=(name,primitive='box')=>({id:uid(),name,primitive,asset:null,position:[0,0,0],rotation:[0,0,0],scale:1,massKg:10,friction:.5,collider:primitive,size:[1,1,1],center:[0,.5,0],anchors:[]});
 function clearHelpers(group){

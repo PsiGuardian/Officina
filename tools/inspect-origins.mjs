@@ -1,32 +1,12 @@
-// Node 22.15+ or 24. No world, renderer, population or game clock.
-import {registerHooks} from 'node:module';
 import {resolve,join} from 'node:path';
-import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
-import {pathToFileURL} from 'node:url';
+import {mkdirSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {readGLB,digest} from '../lib/actus.mjs';
-const root=resolve(process.argv[2]||'../arkhe-origins'),out=resolve(process.argv[3]||'inspection-output');
-const read=p=>readFileSync(join(root,p));
-assert.equal(JSON.parse(read('package.json')).name,'arkhe-vivens');
-const catalog=JSON.parse(read('assets/catalog.json')).models;
-registerHooks({resolve(id,ctx,next){
- if(id==='three')return {shortCircuit:true,url:new URL('../three/build/three.module.js',import.meta.url).href};
- if(id.startsWith('three/addons/'))return {shortCircuit:true,url:new URL('../three/examples/jsm/'+id.slice(13),import.meta.url).href};
- if(/\/(world|app|render3d)\.js$/.test(id))throw Error('World dependency: '+id);
- return next(id,ctx);
-}});
-const T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-const src=name=>import(pathToFileURL(join(root,'src',name+'.js')));
+import {originsFixture} from './origins-fixture.mjs';
+const {T,src,catalog,version,assets,load}=await originsFixture(process.argv[2]);
+const out=resolve(process.argv[3]||'inspection-output');
 const {compatibleClips}=await src('organism-rig'),{animationFor}=await src('animation-selection');
 const {fitGarmentShells}=await src('garment-presentation'),{materialSlot}=await src('humanitas');
-const loader=new GLTFLoader().register(()=>({name:'OFFICINA_GEOMETRY',loadTexture:async()=>new T.Texture()}));
-const report={origins:JSON.parse(read('package.json')).version,geometryOnly:true,assets:[],actors:[]};
-async function load(id){
- const m=catalog.find(m=>m.id===id),b=new Uint8Array(read(m.file));
- const doc=readGLB(b);assert.equal(await digest(b),m.sha256);
- report.assets.push({id,sha256:m.sha256,bytes:b.length,meshes:doc.meshes?.length,clips:doc.animations?.length||0});
- return loader.parseAsync(b.buffer,'');
-}
+const report={origins:version,geometryOnly:true,assets,actors:[]};
 const lib=await load('animations-ual1-standard');
 mkdirSync(out,{recursive:true});
 for(const sex of ['female','male']){

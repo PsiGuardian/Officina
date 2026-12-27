@@ -1,0 +1,237 @@
+{
+  "origins": "0.1.63-dev.130.27",
+  "geometryOnly": true,
+  "assets": [
+    {
+      "id": "animations-ual1-standard",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "bytes": 7618436,
+      "meshes": 1,
+      "clips": 43
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "sha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80",
+      "bytes": 5431540,
+      "meshes": 3,
+      "clips": 0
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "sha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e",
+      "bytes": 4990704,
+      "meshes": 3,
+      "clips": 0
+    }
+  ],
+  "report": [
+    {
+      "id": "humans-superhero-female-fullbody",
+      "mode": "source",
+      "phase": 0,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 59
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.07776951139467997,
+          "opposed": 2
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.721862342628815,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "mode": "source",
+      "phase": 0.5,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 59
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.07151595717447048,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.6889985811902705,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "mode": "shell",
+      "phase": 0,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 25
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.0539950306172274,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.7169555269767373,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "mode": "shell",
+      "phase": 0.5,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 27
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.08684681995700606,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.6838616829469101,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "mode": "source",
+      "phase": 0,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 25
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.07173776822209149,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.7252804842392846,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "mode": "source",
+      "phase": 0.5,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 25
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.07334631437112064,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.6986618713673519,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "mode": "shell",
+      "phase": 0,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 14
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.06624810811413907,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.7181542332292621,
+          "opposed": 0
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "mode": "shell",
+      "phase": 0.5,
+      "clip": "Walk_Loop",
+      "layers": [
+        {
+          "slot": "top",
+          "count": 220,
+          "min": 0,
+          "opposed": 12
+        },
+        {
+          "slot": "lower",
+          "count": 220,
+          "min": 0.06363590162952684,
+          "opposed": 0
+        },
+        {
+          "slot": "shoes",
+          "count": 220,
+          "min": 0.6921627483032307,
+          "opposed": 0
+        }
+      ]
+    }
+  ]
+}

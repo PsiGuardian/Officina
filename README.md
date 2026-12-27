@@ -65,3 +65,11 @@ Les collisions expressément testées concernent les boîtes déclarées et les 
 ## INSPECTIO · Personnages d’Origins
 
 [Planche, mesures et reproduction du diagnostic](docs/INSPECTIO.md). Ce banc hors ligne fonctionne sans démarrer le monde et sans importer les GLB dans ce dépôt.
+
+## SPECULUM · Comparateur interactif
+
+```bash
+OFFICINA_ORIGINS=../arkhe-origins npm start
+```
+
+Ouvrir http://127.0.0.1:8780/speculum.html. [Documentation, registre REALISMUS et qualification](docs/SPECULUM.md).
