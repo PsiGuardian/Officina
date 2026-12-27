@@ -29,7 +29,9 @@ function drawPath(){
 function pose(t){
  if(!trial)return;const frames=trial.frames;time=T.MathUtils.clamp(t,0,frames.at(-1).t);
  let j=frames.findIndex(f=>f.t>=time);if(j<0)j=frames.length-1;const a=frames[Math.max(0,j-1)],b=frames[j],f=b.t===a.t?0:(time-a.t)/(b.t-a.t);
- trial.rig.bones.forEach((name,i)=>boneMap.get(name).quaternion.fromArray(a.q[i]).slerp(new T.Quaternion().fromArray(b.q[i]),f));
+ if(a.joints&&b.joints){
+  a.joints.forEach((j,i)=>{const bone=boneMap.get(j.name),next=b.joints[i];bone.position.fromArray(j.p).lerp(new T.Vector3(...next.p),f);bone.quaternion.fromArray(j.q).slerp(new T.Quaternion().fromArray(next.q),f);});
+ }else trial.rig.bones.forEach((name,i)=>boneMap.get(name).quaternion.fromArray(a.q[i]).slerp(new T.Quaternion().fromArray(b.q[i]),f));
  ball.position.fromArray(a.ball).lerp(new T.Vector3(...b.ball),f);
  const q=x=>new T.Quaternion(x[1],x[2],x[3],x[0]);ball.quaternion.copy(q(a.orientation)).slerp(q(b.orientation),f);
  marker.position.fromArray(a.foot).lerp(new T.Vector3(...b.foot),f);marker.visible=$('markers').checked;
@@ -39,12 +41,12 @@ function params(){ $('params').textContent=Math.round(Number($('power').value)*1
 async function run(gesture){
  if(busy||!manifest)return;busy=true;setPlaying(false);status('Calcul des poses et des impacts…');for(const b of document.querySelectorAll('[data-gesture]'))b.disabled=true;
  try{
-  const args={gesture,sex:$('sex').value,side:$('side').value,power:Number($('power').value),aim:Number($('aim').value),distance:Number($('distance').value)};
+  const args={gesture,sex:$('sex').value,side:$('side').value,power:Number($('power').value),aim:Number($('aim').value),distance:Number($('distance').value),dynamic:$('dynamic').checked,wind:Number($('wind').value)};
   const r=await fetch('./technica-trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)});const result=await r.json();if(!r.ok)throw Error(result.error||'Échec du calcul');
   await loadAvatar(args.sex);trial=result;current=gesture;
   for(const p of trial.basePose){const b=boneMap.get(p.name);if(!b)throw Error('Os absent : '+p.name);b.position.fromArray(p.p);b.quaternion.fromArray(p.q);}
   drawPath();pose(0);$('active').textContent=document.querySelector('[data-gesture="'+gesture+'"]').textContent;
-  $('result').textContent=trial.contactAccepted?'Impact accepté':'Aucun impact';$('contact').textContent=JSON.stringify(trial.events[0]??{accepted:false},null,2);$('metrics').textContent=JSON.stringify({supportDriftM:trial.rig.supportDriftM,maxIKResidualM:trial.rig.maxIKResidualM,frames:trial.frames.length,computeMs:Math.round(trial.computeMs)},null,2);
+  $('result').textContent=trial.contactAccepted?'Impact accepté':'Aucun impact';$('contact').textContent=JSON.stringify(trial.events[0]??{accepted:false},null,2);$('metrics').textContent=JSON.stringify({supportDriftM:trial.rig.supportDriftM,maxSupportErrorM:trial.rig.maxSupportErrorM,maxPelvisShiftM:trial.rig.maxPelvisShiftM,maxPelvisYawRad:trial.rig.maxPelvisYawRad,maxIKResidualM:trial.rig.maxIKResidualM,frames:trial.frames.length,computeMs:Math.round(trial.computeMs)},null,2);
   $('export').disabled=false;setPlaying(true);status('Essai calculé sur le rig original et le solveur HYDROS.');
  }catch(e){status(e.message,true);}finally{busy=false;for(const b of document.querySelectorAll('[data-gesture]'))b.disabled=false;}
 }
@@ -57,7 +59,7 @@ async function init(){
 }
 for(const b of document.querySelectorAll('[data-gesture]'))b.onclick=()=>run(b.dataset.gesture);
 for(const id of ['power','aim','distance'])$(id).oninput=params;
-for(const id of ['sex','side'])$(id).onchange=()=>run(current);
+for(const id of ['sex','side','dynamic','wind'])$(id).onchange=()=>run(current);
 $('phase').oninput=()=>{setPlaying(false);if(trial)pose(Number($('phase').value)*trial.frames.at(-1).t);};
 $('play').onclick=()=>{if(!trial)return;if(time>=trial.frames.at(-1).t)pose(0);setPlaying(!playing);};
 $('next').onclick=()=>{setPlaying(false);pose(time+1/60);};$('prev').onclick=()=>{setPlaying(false);pose(time-1/60);};

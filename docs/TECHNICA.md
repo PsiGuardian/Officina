@@ -1,3 +1,5 @@
+> Révision 0.6.0 : voir [DYNAMICA](DYNAMICA.md) pour le transfert du bassin, le vent et les limites actuelles. Les résultats ci-dessous concernent la version 0.5.0.
+
 # OFFICINA 0.5.0 · TECHNICA
 
 Banc de qualification des gestes sur les ressources déjà disponibles dans Origins. Le terrain et le ballon sont les GLB existants. L'atelier conserve le football natif de PEDILUDIUM ; il mène un essai à partir d'une pose de référence stationnaire, puis permet de rejouer le calcul à vitesse variable. Il ne modifie aucun fichier d'Origins ou de ses frameworks.

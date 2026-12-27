@@ -22,3 +22,18 @@ test('TECHNICA : gestes articulés, contact HYDROS, feinte sans frappe, deux rig
  await assert.rejects(engine.trial({gesture:'wrong'}),/invalides/);
  await assert.rejects(engine.trial({power:2}),/invalides/);
 });
+test('DYNAMICA : bassin, appui verrouillé et vent sur les rigs réels',{skip:!root},async()=>{
+ const engine=await nativeTechnica(root);
+ for(const sex of ['male','female'])for(const side of ['r','l']){
+  const r=await engine.trial({gesture:'curve',sex,side,dynamic:true,wind:8});
+  assert.equal(r.contactAccepted,true,sex+' '+side);
+  assert.ok(r.rig.maxPelvisShiftM>.04&&r.rig.maxPelvisYawRad>.15);
+  assert.ok(r.rig.maxSupportErrorM<.002,JSON.stringify(r.rig));
+  assert.ok(r.frames.every(f=>f.joints?.length===7));
+  assert.ok(r.frames.every(f=>f.joints.every(j=>j.p.every(Number.isFinite)&&j.q.every(Number.isFinite))));
+ }
+ const calm=await engine.trial({gesture:'curve',dynamic:true,wind:0});
+ const wind=await engine.trial({gesture:'curve',dynamic:true,wind:8});
+ assert.notDeepEqual(calm.finalBallM,wind.finalBallM);
+ await assert.rejects(engine.trial({dynamic:true,wind:Infinity}),/invalides/);
+});
