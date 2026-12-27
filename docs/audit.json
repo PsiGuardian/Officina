@@ -1,0 +1,191 @@
+{
+  "origins": "0.1.63-dev.130.27",
+  "geometryOnly": true,
+  "assets": [
+    {
+      "id": "animations-ual1-standard",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "bytes": 7618436,
+      "meshes": 1,
+      "clips": 43
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "sha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80",
+      "bytes": 5431540,
+      "meshes": 3,
+      "clips": 0
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "sha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e",
+      "bytes": 4990704,
+      "meshes": 3,
+      "clips": 0
+    }
+  ],
+  "actors": [
+    {
+      "sex": "female",
+      "clip": "Walk_Loop",
+      "duration": 1.3333333730697632,
+      "tracks": 195,
+      "meshes": [
+        {
+          "name": "Eyebrows",
+          "material": "MI_Hair_2",
+          "slot": null,
+          "vertices": 912
+        },
+        {
+          "name": "Eyes",
+          "material": "MI_Eyes",
+          "slot": null,
+          "vertices": 556
+        },
+        {
+          "name": "Superhero_Female_1",
+          "material": "MI_Superhero_Female",
+          "slot": "skin",
+          "vertices": 7376
+        },
+        {
+          "name": "Superhero_Female_2",
+          "material": "Tunique ajustée",
+          "slot": "top",
+          "vertices": 7376
+        },
+        {
+          "name": "Superhero_Female_3",
+          "material": "Pantalon",
+          "slot": "lower",
+          "vertices": 7376
+        },
+        {
+          "name": "Superhero_Female_4",
+          "material": "Chaussures",
+          "slot": "shoes",
+          "vertices": 7376
+        }
+      ],
+      "sharedPositions": [
+        {
+          "slot": "top",
+          "samePositions": true,
+          "sharedIndices": 121
+        },
+        {
+          "slot": "lower",
+          "samePositions": true,
+          "sharedIndices": 0
+        },
+        {
+          "slot": "shoes",
+          "samePositions": true,
+          "sharedIndices": 0
+        }
+      ],
+      "shells": [
+        {
+          "slot": "top",
+          "outerCount": 2281,
+          "hems": 154,
+          "offsetM": 0.024
+        },
+        {
+          "slot": "lower",
+          "outerCount": 1078,
+          "hems": 84,
+          "offsetM": 0.019
+        },
+        {
+          "slot": "shoes",
+          "outerCount": 848,
+          "hems": 46,
+          "offsetM": 0.012
+        }
+      ]
+    },
+    {
+      "sex": "male",
+      "clip": "Walk_Loop",
+      "duration": 1.3333333730697632,
+      "tracks": 195,
+      "meshes": [
+        {
+          "name": "Eyebrows",
+          "material": "MI_Hair_1",
+          "slot": null,
+          "vertices": 646
+        },
+        {
+          "name": "Eyes",
+          "material": "MI_Eyes",
+          "slot": null,
+          "vertices": 556
+        },
+        {
+          "name": "Sphere005_Retopology004",
+          "material": "MI_Superhero_Male",
+          "slot": "skin",
+          "vertices": 7281
+        },
+        {
+          "name": "Sphere005_Retopology004_1",
+          "material": "Tunique ajustée",
+          "slot": "top",
+          "vertices": 7281
+        },
+        {
+          "name": "Sphere005_Retopology004_2",
+          "material": "Pantalon",
+          "slot": "lower",
+          "vertices": 7281
+        },
+        {
+          "name": "Sphere005_Retopology004_3",
+          "material": "Chaussures",
+          "slot": "shoes",
+          "vertices": 7281
+        }
+      ],
+      "sharedPositions": [
+        {
+          "slot": "top",
+          "samePositions": true,
+          "sharedIndices": 100
+        },
+        {
+          "slot": "lower",
+          "samePositions": true,
+          "sharedIndices": 0
+        },
+        {
+          "slot": "shoes",
+          "samePositions": true,
+          "sharedIndices": 0
+        }
+      ],
+      "shells": [
+        {
+          "slot": "top",
+          "outerCount": 1985,
+          "hems": 136,
+          "offsetM": 0.024
+        },
+        {
+          "slot": "lower",
+          "outerCount": 1110,
+          "hems": 86,
+          "offsetM": 0.019
+        },
+        {
+          "slot": "shoes",
+          "outerCount": 862,
+          "hems": 46,
+          "offsetM": 0.012
+        }
+      ]
+    }
+  ]
+}

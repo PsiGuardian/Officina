@@ -61,3 +61,7 @@ Les collisions expressément testées concernent les boîtes déclarées et les 
 - L’atelier exécute ouverture et coulissement, assise et lit, prise et dépose, poussée et traction, franchissement, embarquement et ceinture, commande liée, animation, collecte, dépense d’inventaire et aperçu de déplacement dans l’eau. Les collisions de déplacement utilisent des volumes englobants avec appuis simples. La conduite est un aperçu cinématique et les postures passent par les clips fournis.
 - Le catalogue Origins reprend les 128 entrées de `ACTIONS` dans `dev.124 candidat.1`. Une action native peut être associée à un repère et enregistrée avec le GLB. En jeu, le journal signale **exécution à vérifier dans Origins**. Les échecs, le football, l’artisanat et les actions sociales gardent leur logique dans le moteur du jeu. Les ponts natifs, la pose procédurale du corps, les roues et les contacts détails restent à intégrer.
 - La suite vérifie 11 cas sous Node, dont les collisions du personnage, la porte bloquée et commandée, l’inventaire, la ceinture, le retour à l’état initial et la persistance des actions. Cette suite couvre la logique du mode jeu. La validation graphique et les performances Android restent distinctes.
+
+## INSPECTIO · Personnages d’Origins
+
+[Planche, mesures et reproduction du diagnostic](docs/INSPECTIO.md). Ce banc hors ligne fonctionne sans démarrer le monde et sans importer les GLB dans ce dépôt.
