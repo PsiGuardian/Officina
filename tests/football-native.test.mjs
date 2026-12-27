@@ -32,5 +32,8 @@ test('API locale : ressources exactes, session et refus d’origine tierce',{ski
   assert.equal((await post({op:'step',id:session.id,steps:7})).status,400);
   const reset=await(await post({op:'reset',id:session.id})).json();assert.equal(reset.state.ticks,0);
   assert.equal((await fetch(base+'/football.html')).status,200);
+  const tech=await fetch(base+'/technica-trial',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({gesture:'stepover',sex:'female',side:'l'})});
+  assert.equal(tech.status,200);const trial=await tech.json();assert.equal(trial.contactAccepted,false);assert.ok(trial.frames.length>20);
+  assert.equal((await fetch(base+'/technica.html')).status,200);
  }finally{child.kill();}
 });

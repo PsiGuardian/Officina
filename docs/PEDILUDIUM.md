@@ -53,3 +53,7 @@ node tools/football-inventory.mjs ../arkhe-origins > docs/football-inventory.jso
 ```
 
 [Rapport JSON](football-inventory.json) avec empreintes des trois GLB, sondes géométriques, essais natifs et percentiles CPU. Sur la base dev.130.27, les essais de tir et de lob ont marqué, la passe a roulé et ralenti, et la conduite a déplacé le ballon. Les tests de non-régression couvrent aussi le refus d'une frappe trop éloignée, le verrou de frappe, les sorties et la clôture. Les mesures CPU sont propres à cette machine et ne représentent pas le coût du jeu complet. Chromium n'a pas d'exécutable disponible dans l'environnement de qualification actuel : l'interface graphique est implémentée et reste à tester en WebGL.
+
+## Suite TECHNICA
+
+[Atelier TECHNICA](TECHNICA.md) : gestes articulés indépendants, contrôle géométrique de la chaussure et impacts HYDROS dans le banc isolé. Le mode de football natif reste disponible pour la comparaison. L'intégration des gestes au gameplay en déplacement reste à qualifier.

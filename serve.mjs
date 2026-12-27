@@ -1,5 +1,6 @@
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
+import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
 import {createReadStream} from 'node:fs';
 import {stat,realpath,readFile} from 'node:fs/promises';
@@ -11,7 +12,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map();
-let manifest=null,footballManifest=null,originsBase=null,nativePromise=null;
+let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false;
 const sessions=new Map();
 if(origins){
   const base=await realpath(origins);originsBase=base;
@@ -39,13 +40,20 @@ createServer(async(req,res)=>{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
     if(path==='/football-manifest.json'&&footballManifest&&req.method==='GET')return json(200,footballManifest);
-    if(path==='/football-session'&&footballManifest&&req.method==='POST'){
+    if(['/football-session','/technica-trial'].includes(path)&&footballManifest&&req.method==='POST'){
       // Local, same-origin JSON only. Requests advance explicit fixed steps.
       if(!/^127\.0\.0\.1(?::[0-9]+)?$|^localhost(?::[0-9]+)?$/.test(req.headers.host||'') ||
          req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'});
       let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return json(413,{error:'Requête trop grande'});}
       try{
-        const command=JSON.parse(body),native=await(nativePromise??=nativeFootball(originsBase));
+        const command=JSON.parse(body);
+        if(path==='/technica-trial'){
+          if(technicaBusy)return json(429,{error:'Un essai est en cours'});
+          technicaBusy=true;
+          try{const engine=await(technicaPromise??=nativeTechnica(originsBase));return json(200,await engine.trial(command));}
+          finally{technicaBusy=false;}
+        }
+        const native=await(nativePromise??=nativeFootball(originsBase));
         if(command.op==='create'){
           const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);
           const session=native.create();sessions.set(id,session);return json(200,{id,state:native.snapshot(session)});

@@ -77,3 +77,7 @@ Ouvrir http://127.0.0.1:8780/speculum.html. [Documentation, registre REALISMUS e
 ## PEDILUDIUM · Terrain de football natif
 
 Avec `OFFICINA_ORIGINS` pointant sur l'installation complète d'Origins, ouvrir http://127.0.0.1:8780/football.html. Le banc recharge le quartier, le ballon, un avatar et la bibliothèque d'animations existants. [Documentation et audit](docs/PEDILUDIUM.md).
+
+## TECHNICA · Gestes articulés et impacts
+
+Accessible depuis PEDILUDIUM ou http://127.0.0.1:8780/technica.html. Les essais isolés réutilisent les vrais rigs et le solveur HYDROS installé avec Origins, sans modifier la simulation de football native. [Documentation et registre](docs/TECHNICA.md).
