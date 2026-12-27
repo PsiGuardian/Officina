@@ -11,7 +11,10 @@ import {originsFixture} from './origins-fixture.mjs';
 const root=resolve(process.argv[2]||'../arkhe-origins');
 const output=resolve(process.argv[3]||'inspection-output/draperia.json');
 const selection=process.argv.slice(4);
-const detailed=process.env.DRAPERIA_MAP==='1';
+const quick=process.env.DRAPERIA_QUICK==='1';
+assert.ok(!quick||(!selection.length&&!process.env.DRAPERIA_SEX),'Quick mode uses its own paired sample');
+import {probes} from './articulatio-probes.mjs';
+const detailed=quick||process.env.DRAPERIA_MAP==='1';
 const retarget=process.env.DRAPERIA_RETARGET==='1';
 const scope=process.env.DRAPERIA_RETARGET_SCOPE||'full';
 const selectedSex=process.env.DRAPERIA_SEX;assert.ok(!selectedSex||['female','male'].includes(selectedSex),'DRAPERIA_SEX');
@@ -24,7 +27,7 @@ const {materialSlot}=await src('humanitas');
 const {compatibleClips}=await src('organism-rig');
 const retargetBankClips=retarget?(await src('rig-retarget-presentation')).retargetBankClips:null;
 const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
-const report={origins:version,retarget,scope,retargetAdapterSha256:retarget?sha(join(root,'src/rig-retarget-presentation.js')):null,garmentAdapterSha256:sha(join(root,'src/garment-presentation.js')),morphosCommit:pin,assets,geometryOnly:true,method:'Exact MORPHOS surface intersections on sampled poses; source partitions are a body proxy; outer faces only; hems excluded; dimension 1 or 2 counted, point contact counted separately. No closed-volume or continuous-time certification.',rows:[]};
+const report={origins:version,quick,retarget,scope,retargetAdapterSha256:retarget?sha(join(root,'src/rig-retarget-presentation.js')):null,garmentAdapterSha256:sha(join(root,'src/garment-presentation.js')),morphosCommit:pin,assets,geometryOnly:true,method:'Exact MORPHOS surface intersections on sampled poses; source partitions are a body proxy; outer faces only; hems excluded; dimension 1 or 2 counted, point contact counted separately. No closed-volume or continuous-time certification.',rows:[]};
 const a=[[0,0,0],[1,0,0],[0,1,0]];
 assert.equal(intersectExactTriangles(a,[[.2,.2,-1],[.2,.2,1],[.7,.2,0]]).dimension,1);
 assert.equal(intersectExactTriangles(a,[[0,0,2],[1,0,2],[0,1,2]]).dimension,-1);
@@ -40,8 +43,8 @@ function faces(mesh,slot,count){const p=points(mesh),idx=mesh.geometry.index.arr
 const cellsFor=(f,visit)=>{const a=f.lo.map(v=>Math.floor(v/.055)),b=f.hi.map(v=>Math.floor(v/.055));for(let x=a[0];x<=b[0];x++)for(let y=a[1];y<=b[1];y++)for(let z=a[2];z<=b[2];z++)visit(x+','+y+','+z);};
 const overlaps=(a,b)=>a.lo.every((x,j)=>x<=b.hi[j]&&b.lo[j]<=a.hi[j]);
 function indexFaces(faces){const cells=new Map();for(const f of faces)cellsFor(f,k=>{let list=cells.get(k);if(!list)cells.set(k,list=[]);list.push(f);});return cells;}
-function measure(outer,source,rest,accept=()=>true){
- const grid=indexFaces(source);let candidates=0,segments=0,areas=0,pointContacts=0;
+function measure(outer,grid,rest,accept=()=>true){
+ let candidates=0,segments=0,areas=0,pointContacts=0;
  const affected=new Set(),bySource={},examples=[],contacts=[],perFace=new Map();
  for(const a of outer){const seen=new Set();cellsFor(a,k=>{for(const b of grid.get(k)??[]){
   if(seen.has(b)||!overlaps(a,b)||!accept(a,b))continue;seen.add(b);
@@ -103,29 +106,30 @@ for(const sex of ['female','male'].filter(s=>!selectedSex||s===selectedSex)){
  const meshes=[];scene.traverse(o=>{if(o.isSkinnedMesh&&['skin','top','lower','shoes'].includes(materialSlot(o.material.name)))meshes.push({mesh:o,slot:materialSlot(o.material.name),original:o.geometry});});
  if(detailed){report.restFaceMap??={};report.restFaceMap[sex]=Object.fromEntries(meshes.map(r=>[r.slot,restFaces(r.original,r.slot)]));}
  assert.equal(fitGarmentShells(scene,model).length,3);for(const r of meshes)r.shell=r.mesh.geometry;
- const names=selection.length?selection:['A_TPose','Walk_Loop','Sitting_Idle_Loop','Sitting_Enter','Crouch_Idle_Loop'];
+ const names=quick?probes.map(([name])=>name):selection.length?selection:['A_TPose','Walk_Loop','Sitting_Idle_Loop','Sitting_Enter','Crouch_Idle_Loop'];
  const mixer=new T.AnimationMixer(scene);
  for(const name of names){
   const clip=clips.find(c=>c.name===name);assert.ok(clip||name==='BIND',name);
   mixer.stopAllAction();
   if(clip){const action=mixer.clipAction(clip).setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();}
-  for(const phase of name==='A_TPose'||name==='BIND'?[0]:[0,.25,.5,.75]){
+  for(const phase of quick?[probes.find(([id])=>id===name)[1]]:name==='A_TPose'||name==='BIND'?[0]:[0,.25,.5,.75]){
    if(clip)mixer.setTime(phase*clip.duration);scene.updateMatrixWorld(true);
    const started=performance.now(),source=[];let sourceDegenerate=0;
    for(const r of meshes){r.mesh.geometry=r.original;const f=faces(r.mesh,r.slot,r.original.index.count);source.push(...f.result);sourceDegenerate+=f.degenerate;r.mesh.geometry=r.shell;}
+   const grid=indexFaces(source);
    const bone=name=>scene.getObjectByName(name).getWorldPosition(new T.Vector3());
    const row={sex,clip:name,phase,timeS:clip?phase*clip.duration:0,sourceFaces:source.length,sourceDegenerate,slots:{},
     geometry:{hipWidthM:bone('thigh_l').distanceTo(bone('thigh_r')),thighLengthM:bone('thigh_l').distanceTo(bone('calf_l')),shankLengthM:bone('calf_l').distanceTo(bone('foot_l')),upperArmLengthM:bone('upperarm_l').distanceTo(bone('lowerarm_l')),forearmLengthM:bone('lowerarm_l').distanceTo(bone('hand_l'))}};
    for(const r of meshes.filter(r=>r.original!==r.shell)){
     const outer=faces(r.mesh,r.slot,r.original.index.count);
-    row.slots[r.slot]={outerFaces:outer.result.length,outerDegenerate:outer.degenerate,...measure(outer.result,source,detailed?report.restFaceMap[sex][r.slot]:null)};
+    row.slots[r.slot]={outerFaces:outer.result.length,outerDegenerate:outer.degenerate,...measure(outer.result,grid,detailed?report.restFaceMap[sex][r.slot]:null)};
    }
    // Separate crossings of the two medial source surfaces from cloth
    // crossings. Exclude topologically adjacent triangles and same-side pairs.
    if(detailed){
     const rest=report.restFaceMap[sex].lower;
     const medial=source.filter(f=>f.slot==='lower'&&rest[f.index][3]==='entrejambe');
-    const self=measure(medial,medial,rest,(a,b)=>a.index<b.index&&rest[a.index][0]*rest[b.index][0]<0&&!a.p.some(p=>b.p.some(q=>p.every((v,j)=>v===q[j]))));
+    const self=measure(medial,indexFaces(medial),rest,(a,b)=>a.index<b.index&&rest[a.index][0]*rest[b.index][0]<0&&!a.p.some(p=>b.p.some(q=>p.every((v,j)=>v===q[j]))));
     row.medialSourceCrossings={segments:self.segments,areas:self.areas,pointContacts:self.pointContacts,contacts:self.contacts};
    }
    row.elapsedMs=Math.round(performance.now()-started);report.rows.push(row);
