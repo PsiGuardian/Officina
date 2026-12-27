@@ -12,6 +12,8 @@ const root=resolve(process.argv[2]||'../arkhe-origins');
 const output=resolve(process.argv[3]||'inspection-output/draperia.json');
 const selection=process.argv.slice(4);
 const detailed=process.env.DRAPERIA_MAP==='1';
+const retarget=process.env.DRAPERIA_RETARGET==='1';
+const scope=process.env.DRAPERIA_RETARGET_SCOPE||'full';
 const selectedSex=process.env.DRAPERIA_SEX;assert.ok(!selectedSex||['female','male'].includes(selectedSex),'DRAPERIA_SEX');
 const {T,src,catalog,version,assets,load}=await originsFixture(root);
 const lock=JSON.parse(readFileSync(join(root,'vendor/frameworks.lock.json'),'utf8'));
@@ -20,8 +22,9 @@ const {intersectExactTriangles,orient3dFiltered}=await import(pathToFileURL(join
 const {fitGarmentShells}=await src('garment-presentation');
 const {materialSlot}=await src('humanitas');
 const {compatibleClips}=await src('organism-rig');
+const retargetBankClips=retarget?(await src('rig-retarget-presentation')).retargetBankClips:null;
 const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
-const report={origins:version,garmentAdapterSha256:sha(join(root,'src/garment-presentation.js')),morphosCommit:pin,assets,geometryOnly:true,method:'Exact MORPHOS surface intersections on sampled poses; source partitions are a body proxy; outer faces only; hems excluded; dimension 1 or 2 counted, point contact counted separately. No closed-volume or continuous-time certification.',rows:[]};
+const report={origins:version,retarget,scope,retargetAdapterSha256:retarget?sha(join(root,'src/rig-retarget-presentation.js')):null,garmentAdapterSha256:sha(join(root,'src/garment-presentation.js')),morphosCommit:pin,assets,geometryOnly:true,method:'Exact MORPHOS surface intersections on sampled poses; source partitions are a body proxy; outer faces only; hems excluded; dimension 1 or 2 counted, point contact counted separately. No closed-volume or continuous-time certification.',rows:[]};
 const a=[[0,0,0],[1,0,0],[0,1,0]];
 assert.equal(intersectExactTriangles(a,[[.2,.2,-1],[.2,.2,1],[.7,.2,0]]).dimension,1);
 assert.equal(intersectExactTriangles(a,[[0,0,2],[1,0,2],[0,1,2]]).dimension,-1);
@@ -96,7 +99,7 @@ function restFaces(g,slot){
 const bank=await load('animations-ual1-standard');
 for(const sex of ['female','male'].filter(s=>!selectedSex||s===selectedSex)){
  const id='humans-superhero-'+sex+'-fullbody',model=catalog.find(m=>m.id===id);
- const {scene,animations}=await load(id),clips=[...animations,...compatibleClips(scene,bank.animations)];
+ const {scene,animations}=await load(id),clips=[...animations,...(retarget?retargetBankClips(scene,model,bank,catalog.find(m=>m.id==='animations-ual1-standard'),{scope}):compatibleClips(scene,bank.animations))];
  const meshes=[];scene.traverse(o=>{if(o.isSkinnedMesh&&['skin','top','lower','shoes'].includes(materialSlot(o.material.name)))meshes.push({mesh:o,slot:materialSlot(o.material.name),original:o.geometry});});
  if(detailed){report.restFaceMap??={};report.restFaceMap[sex]=Object.fromEntries(meshes.map(r=>[r.slot,restFaces(r.original,r.slot)]));}
  assert.equal(fitGarmentShells(scene,model).length,3);for(const r of meshes)r.shell=r.mesh.geometry;
@@ -110,7 +113,9 @@ for(const sex of ['female','male'].filter(s=>!selectedSex||s===selectedSex)){
    if(clip)mixer.setTime(phase*clip.duration);scene.updateMatrixWorld(true);
    const started=performance.now(),source=[];let sourceDegenerate=0;
    for(const r of meshes){r.mesh.geometry=r.original;const f=faces(r.mesh,r.slot,r.original.index.count);source.push(...f.result);sourceDegenerate+=f.degenerate;r.mesh.geometry=r.shell;}
-   const row={sex,clip:name,phase,sourceFaces:source.length,sourceDegenerate,slots:{}};
+   const bone=name=>scene.getObjectByName(name).getWorldPosition(new T.Vector3());
+   const row={sex,clip:name,phase,timeS:clip?phase*clip.duration:0,sourceFaces:source.length,sourceDegenerate,slots:{},
+    geometry:{hipWidthM:bone('thigh_l').distanceTo(bone('thigh_r')),thighLengthM:bone('thigh_l').distanceTo(bone('calf_l')),shankLengthM:bone('calf_l').distanceTo(bone('foot_l')),upperArmLengthM:bone('upperarm_l').distanceTo(bone('lowerarm_l')),forearmLengthM:bone('lowerarm_l').distanceTo(bone('hand_l'))}};
    for(const r of meshes.filter(r=>r.original!==r.shell)){
     const outer=faces(r.mesh,r.slot,r.original.index.count);
     row.slots[r.slot]={outerFaces:outer.result.length,outerDegenerate:outer.degenerate,...measure(outer.result,source,detailed?report.restFaceMap[sex][r.slot]:null)};
