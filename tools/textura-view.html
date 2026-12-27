@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFFICINA — TEXTURA</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#111923;color:#e3eaf0}
+*{box-sizing:border-box}body{max-width:1320px;margin:auto;padding:20px}h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}
+p{color:#aab8c5;margin:6px 0 16px;line-height:1.45}label{display:flex;flex-direction:column;gap:6px;color:#b9c9d6;font-size:13px}
+input,select{background:#1b2936;border:1px solid #405362;color:#edf4fa;padding:9px;border-radius:6px;max-width:100%;font:inherit}
+input:focus,select:focus{outline:2px solid #e1ae6e;outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}.controls label{flex:1;min-width:120px}.controls label:first-child{flex:2;min-width:240px}
+.panel{padding:16px;background:#17232e;border:1px solid #334453;border-radius:10px;min-width:0}.layout{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,1fr);gap:14px}.views{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+canvas{width:100%;height:auto;display:block;background:#101820;border-radius:8px;cursor:crosshair;touch-action:manipulation}.legend{display:flex;gap:16px;flex-wrap:wrap;color:#b9c9d6;font-size:12px;margin:12px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.muted{color:#aab8c5;font-size:13px}.score{font-variant-numeric:tabular-nums;font-size:21px;color:#edc58e;font-weight:650}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{border-bottom:1px solid #334453;padding:7px 4px}td:last-child,th:last-child{text-align:right}#pairs{max-height:230px;overflow:auto}#status{min-height:1.2em;color:#edc58e}#face{word-break:break-word}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.views{grid-template-columns:1fr 1fr}body{padding:12px}.panel{padding:10px}}
+</style>
+<h1>OFFICINA · TEXTURA</h1>
+<p>Cartographie des intersections échantillonnées sur les avatars : les points sont les centroïdes des triangles en pose de référence, non la profondeur des pénétrations.</p>
+<div class="controls">
+<label>Rapport JSON<input id="file" type="file" accept=".json,application/json"></label>
+<label>Avatar<select id="sex" disabled></select></label>
+<label>Animation<select id="clip" disabled></select></label>
+<label>Phase<select id="phase" disabled></select></label>
+<label>Analyse<select id="slot" disabled><option value="lower">Pantalon</option><option value="top">Haut</option><option value="shoes">Chaussures</option><option value="source">Corps source · entrejambe</option></select></label>
+</div>
+<div id="status" role="status">Ouvrir un rapport généré avec DRAPERIA_MAP=1.</div>
+<div class="layout">
+<section class="panel">
+<h2>Localisation en pose de référence</h2>
+<div class="views"><canvas id="front" width="420" height="620" aria-label="Vue de face"></canvas><canvas id="side" width="420" height="620" aria-label="Vue de profil"></canvas></div>
+<div class="legend"><span><i class="dot" style="background:#647788"></i>Face non signalée</span><span><i class="dot" style="background:#f08d53"></i>Intersection détectée</span><span><i class="dot" style="background:#fff0a0"></i>Face sélectionnée</span></div>
+<p class="muted">Cliquer sur un point orange pour inspecter les paires associées. Les coordonnées restent fixes entre les phases pour comparer les zones.</p>
+</section>
+<section class="panel">
+<h2>Résultats de la phase</h2>
+<div id="totals" class="score">—</div>
+<p id="source-note" class="muted"></p>
+<table><thead><tr><th>Zone</th><th>Faces</th><th>Paires</th></tr></thead><tbody id="regions"></tbody></table>
+<h2 style="margin-top:20px">Inspection d’une face</h2>
+<label>Face affectée<select id="face" disabled></select></label>
+<p id="detail" class="muted">Aucune face sélectionnée.</p>
+<div id="pairs"><table><thead><tr><th>Partition source</th><th>Face</th><th>Dim.</th></tr></thead><tbody id="contacts"></tbody></table></div>
+</section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),keys=['sex','clip','phase','slot'],canvases=['front','side'].map($);
+let data=null,current=null,selected=null,hitLists=[[],[]],loadSequence=0;
+function options(el,values,label=v=>v){el.replaceChildren(...values.map(v=>{const o=document.createElement('option');o.value=String(v);o.textContent=label(v);return o}));el.disabled=!values.length;}
+function rowCells(target,rows){target.replaceChildren(...rows.map(row=>{const tr=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));}
+function validate(r){
+ if(!r||!Array.isArray(r.rows)||!r.rows.length||!r.restFaceMap)throw Error('Rapport cartographique attendu.');
+ for(const row of r.rows){
+  const map=r.restFaceMap[row.sex];
+  if(!map||!Number.isFinite(row.phase)||typeof row.clip!=='string')throw Error('Pose invalide.');
+  for(const slot of ['lower','top','shoes']){
+   const v=row.slots?.[slot];if(!v)throw Error('Partition manquante.');
+   if(!Array.isArray(map[slot])||!Array.isArray(v.faceCounts)||!Array.isArray(v.contacts)||v.contacts.length!==v.segments+v.areas||v.faceCounts.length!==v.affectedFaces)throw Error('Cartographie incomplète.');
+   for(const [a,s,b,d] of v.contacts)if(!Number.isInteger(a)||!map[slot][a]||!map[s]?.[b]||![1,2].includes(d))throw Error('Référence de face invalide.');
+  }
+  if(!Array.isArray(row.medialSourceCrossings?.contacts))throw Error('Diagnostic du corps source absent.');
+  for(const [a,s,b,d] of row.medialSourceCrossings.contacts)if(s!=='lower'||!map.lower[a]||!map.lower[b]||![1,2].includes(d))throw Error('Référence corporelle invalide.');
+ }
+ return r;
+}
+function reset(){
+ data=current=selected=null;
+ for(const k of ['sex','clip','phase','face'])options($(k),[]);
+ $('slot').disabled=true;$('totals').textContent='—';$('source-note').textContent='';$('detail').textContent='Aucune face sélectionnée.';
+ rowCells($('regions'),[]);rowCells($('contacts'),[]);draw();
+}
+$('file').addEventListener('change',async()=>{
+ const generation=++loadSequence;reset();const f=$('file').files[0];if(!f)return;
+ if(f.size>100*1024*1024){$('status').textContent='Rapport supérieur à 100 Mio.';return;}
+ try{const parsed=validate(JSON.parse(await f.text()));if(generation!==loadSequence)return;data=parsed;options($('sex'),[...new Set(data.rows.map(r=>r.sex))],v=>v==='female'?'Féminin':v==='male'?'Masculin':v);$('slot').disabled=false;$('status').textContent=data.rows.length+' poses chargées';setClips();}
+ catch(e){if(generation!==loadSequence)return;reset();$('status').textContent=e.message;}
+});
+function setClips(){options($('clip'),[...new Set(data.rows.filter(r=>r.sex===$('sex').value).map(r=>r.clip))]);setPhases();}
+function setPhases(){options($('phase'),data.rows.filter(r=>r.sex===$('sex').value&&r.clip===$('clip').value).map(r=>r.phase),v=>Math.round(v*100)+' %');choose();}
+function choose(){
+ selected=null;
+ const row=data.rows.find(r=>r.sex===$('sex').value&&r.clip===$('clip').value&&r.phase===Number($('phase').value));
+ const slot=$('slot').value,source=slot==='source',map=data.restFaceMap[row.sex][source?'lower':slot],v=source?row.medialSourceCrossings:row.slots[slot];
+ const counts=new Map();
+ if(source)for(const [a,,b] of v.contacts){counts.set(a,(counts.get(a)||0)+1);counts.set(b,(counts.get(b)||0)+1);}
+ else for(const [a,n] of v.faceCounts)counts.set(a,n);
+ current={row,slot,map,counts,contacts:v.contacts,source};
+ $('totals').textContent=counts.size+' faces · '+v.contacts.length+' paires';
+ $('source-note').textContent='Corps source : '+row.medialSourceCrossings.segments+' croisements segmentaires aux surfaces médiales opposées.';
+ const regions=new Map();
+ for(const [id,n] of counts){const zone=map[id][3],v=regions.get(zone)||[0,0];v[0]++;v[1]+=n;regions.set(zone,v)}
+ rowCells($('regions'),[...regions].sort((a,b)=>b[1][0]-a[1][0]).map(([k,v])=>[k,...v]));
+ if(source)$('source-note').textContent+=' Les incidences par face comptent les deux extrémités de chaque paire.';
+ options($('face'),[...counts.keys()].sort((a,b)=>a-b),id=>'#'+id+' — '+counts.get(id)+' paire(s)');
+ if(counts.size)selectFace(Number($('face').value));else{rowCells($('contacts'),[]);$('detail').textContent='Aucune intersection signalée.';draw();}
+}
+function selectFace(id){
+ if(!current?.counts.has(id))return;selected=id;$('face').value=String(id);const p=current.map[id];
+ $('detail').textContent='Face #'+id+' · '+p[3]+' · '+p.slice(0,3).map(v=>Math.round(v*1000)).join(' / ')+' mm (x, y, z)';
+ const rows=current.contacts.filter(([a,,b])=>a===id||(current.source&&b===id)).map(([a,s,b,d])=>[s,current.source&&b===id?a:b,d]);
+ rowCells($('contacts'),rows);draw();
+}
+function draw(){
+ for(let i=0;i<canvases.length;i++){
+  const canvas=canvases[i],ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#101820';ctx.fillRect(0,0,w,h);ctx.fillStyle='#b9c9d6';ctx.font='14px system-ui';ctx.fillText(i?'PROFIL (z, y)':'FACE (x, y)',12,23);hitLists[i]=[];
+  if(!current)continue;
+  const axis=i?2:0,scale=Math.min((w-26)/1.6,(h-48)/1.8),project=p=>[w/2+p[axis]*scale,h-18-p[1]*scale];
+  ctx.fillStyle='#647788';for(const p of current.map){const [x,y]=project(p);ctx.fillRect(x-1,y-1,2,2)}
+  for(const [id,n] of current.counts){const [x,y]=project(current.map[id]),r=Math.min(5,2+Math.log2(1+n));ctx.fillStyle=id===selected?'#fff0a0':'#f08d53';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();hitLists[i].push({id,x,y});}
+ }
+}
+canvases.forEach((canvas,i)=>canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;let nearest=null,d=11;for(const p of hitLists[i]){const n=Math.hypot(p.x-x,p.y-y);if(n<d){nearest=p.id;d=n;}}if(nearest!==null)selectFace(nearest);}));
+$('sex').addEventListener('change',setClips);$('clip').addEventListener('change',setPhases);$('phase').addEventListener('change',choose);$('slot').addEventListener('change',choose);$('face').addEventListener('change',()=>selectFace(Number($('face').value)));draw();
+</script>
