@@ -1,5 +1,6 @@
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
+import {nativeContactus} from './lib/contactus-run.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
 import {createReadStream} from 'node:fs';
@@ -12,7 +13,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map();
-let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false;
+let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map();
 if(origins){
   const base=await realpath(origins);originsBase=base;
@@ -40,13 +41,19 @@ createServer(async(req,res)=>{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
     if(path==='/football-manifest.json'&&footballManifest&&req.method==='GET')return json(200,footballManifest);
-    if(['/football-session','/technica-trial'].includes(path)&&footballManifest&&req.method==='POST'){
+    if(['/football-session','/technica-trial','/contactus-trial'].includes(path)&&footballManifest&&req.method==='POST'){
       // Local, same-origin JSON only. Requests advance explicit fixed steps.
       if(!/^127\.0\.0\.1(?::[0-9]+)?$|^localhost(?::[0-9]+)?$/.test(req.headers.host||'') ||
          req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'});
       let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return json(413,{error:'Requête trop grande'});}
       try{
         const command=JSON.parse(body);
+        if(path==='/contactus-trial'){
+          if(contactusBusy)return json(429,{error:'Un essai CONTACTUS est en cours'});
+          contactusBusy=true;
+          try{const engine=await(contactusPromise??=nativeContactus(originsBase));return json(200,await engine.trial(command));}
+          finally{contactusBusy=false;}
+        }
         if(path==='/technica-trial'){
           if(technicaBusy)return json(429,{error:'Un essai est en cours'});
           technicaBusy=true;
