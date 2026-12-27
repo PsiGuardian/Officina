@@ -1,0 +1,63 @@
+# ARKHÉ · OFFICINA 0.2.0
+
+OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucune simulation du jeu.
+
+## Démarrer
+
+Décompresser l’archive et ouvrir un terminal dans le dossier `officina`. Avec Node.js 22 ou plus récent :
+
+```bash
+node serve.mjs
+```
+
+Ouvrir [http://127.0.0.1:8780](http://127.0.0.1:8780). Le port peut être passé en argument, par exemple `node serve.mjs 8781`.
+
+Choisir **Scènes d’exemple** pour disposer de cinq scénarios. Plusieurs GLB autonomes peuvent aussi être déposés dans la vue. L’inspecteur permet de régler leurs transformations, leurs volumes de test, leur masse et leur coefficient de frottement. **Placer un repère** ajoute un point local en cliquant sur un maillage. Sélectionner son rôle dans l’inspecteur. Les objets des scènes exemples sont des primitives créées par l’atelier.
+
+## Qualifier une interaction
+
+| Scénario | Calcul réalisé |
+|---|---|
+| Intersection | MORPHOS calcule l’intersection des deux boîtes orientées. Un contact de frontière est autorisé. Une intersection de volume échoue. |
+| Passage, porte ou fenêtre | MORPHOS contrôle la pose initiale et chaque pose échantillonnée le long d’une translation ou d’une rotation autour d’un repère, sur l’axe vertical mondial. Le nombre d’échantillons est réglable. |
+| Prise, assise et poste de pilotage | L’atelier compare la distance entre deux repères déclarés. Cette mesure peut servir à régler un siège, une poignée, une pédale ou une ceinture. La pose du corps et les mains restent à qualifier. |
+| Impact | HYDROS traite un impact instantané entre deux sphères au contact. Il rapporte impulsion, pertes et résidu énergétique. La vitesse relative doit être dirigée vers la cible. |
+| Appui | HYDROS évalue le cône de frottement d’un appui horizontal prescrit à partir de la masse, de la gravité et des efforts saisis. |
+| Affordances similaires | ZETA compare les dimensions avec des objets annotés. Un candidat requiert deux exemples indépendants et concordants. Le résultat est une hypothèse. |
+
+Le recueil d’exemples comprend un cas de portée volontairement hors limite. **Pas suivant** avance d’une échéance COUPLING et **Réinitialiser** rétablit les poses initiales. L’inspecteur sépare maillage, colliders, squelette et repères. Les flèches d’effort et d’impulsion ont une longueur d’affichage normalisée. Les compteurs de rendu donnent les images par seconde, les appels de dessin, les triangles et les textures.
+
+## Enregistrer, rejouer et importer
+
+**Exporter ACTUS** produit un `scene.actus.json` avec les ressources GLB, les SHA-256, les transformations, les points d’interaction et les scénarios. **Ouvrir ACTUS** contrôle de nouveau les empreintes avant de remplacer la scène.
+
+```bash
+node replay.mjs "/chemin/scene.actus.json" > rapport.json
+node import-origins.mjs "/chemin/scene.actus.json" "/chemin/ARKHE-Origins"
+```
+
+La commande de rejeu retourne un code d’échec quand une assertion du recueil échoue. L’import Origins écrit un catalogue local identifié par l’empreinte du paquet dans `local-assets/officina/`. Les GLB sont nommés d’après leur contenu. Un nouvel import du même paquet vérifie les fichiers déjà en place. Le catalogue est prêt à être consommé par un adaptateur de jeu. L’apparition des objets dans ATLAS et la prise en charge par le worker territorial demandent encore ce branchement.
+
+## Périmètre et vérification
+
+Le contrôle GLB inspecte notamment l’en-tête, les blocs, les vues binaires, les accesseurs et les cycles du graphe. Le chargeur utilise les décodeurs locaux Draco, Meshopt et KTX2. Le validateur officiel Khronos reste à intégrer. La taille maximale est de 48 Mio par GLB et de 72 Mio par scène. Les ressources et décodeurs sont lus localement.
+
+Les collisions expressément testées concernent les boîtes déclarées et les impacts sphériques. Le dégagement échantillonné peut manquer un obstacle fin entre deux poses. La chute libre avec rebonds, l’empilement dynamique, la locomotion et ses appuis, la préhension articulée et l’intégration physique des véhicules restent à relier aux capacités natives. Les animations GLB se lisent à part dans l’inspecteur. Les métriques GPU et mémoire détaillées et la qualification Android restent ouvertes.
+
+`npm test` vérifie le contrat ACTUS et des scénarios exécutés par MORPHOS, HYDROS, COUPLING et ZETA. La campagne WebGL interactive exige une machine avec un navigateur compatible.
+
+## Séparer création et jeu
+
+1. Dans la liste **Scène**, la croix retire l’instance GLB sélectionnée. L’atelier indique les scénarios qu’elle emporte et les commandes qui perdent leur cible. Le fichier GLB d’origine est conservé.
+2. Sélectionnez un GLB de personnage. Dans **Interactions → Rôle**, choisissez **Personnage jouable**. Vous pouvez associer des clips de repos, de marche, de course, de saut ou de nage. En l’absence d’association, l’atelier cherche un clip par son nom.
+3. Sélectionnez un objet. Choisissez un profil rapide ou ajoutez les actions une à une. Réglez la portée et posez les repères utiles. Pour une porte, placez le repère `hinge` au pivot et, si nécessaire, `grasp` à la poignée. Le pivot agit sur l’instance GLB entière. Importez l’ouvrant comme instance séparée du bâtiment.
+4. Cliquez sur **Tester en jeu**. Avancez avec ZQSD, WASD, les flèches ou les boutons tactiles. Maj accélère, E interagit, Espace saute, R dépose l’objet porté, F change la caméra et Échap revient à l’édition. Faites glisser dans la vue pour orienter la caméra. Les actions à portée sont cliquables.
+5. Le journal explique notamment les ouvertures bloquées, les sorties empêchées par la ceinture ou les consommations refusées par l’inventaire. Il peut être exporté. À la sortie, l’atelier restaure les poses et remet à zéro l’inventaire d’essai, les portes et les objets déplacés.
+
+**Parcours jouable** fournit un mannequin et des objets simples avec repères prêts à tester. **Copier la configuration → Appliquer la copie** transfère le rôle, les repères, les actions et les associations de clips vers une autre instance. Repositionnez les repères si les modèles diffèrent et choisissez de nouveau les cibles de commandes. **Dupliquer** garde les réglages et référence les mêmes octets GLB dans le paquet. Les anciens ACTUS restent ouvrables et les nouveaux gardent les actions et les clips associés lors de l’export et de l’import.
+
+### Portée du mode jeu
+
+- L’atelier exécute ouverture et coulissement, assise et lit, prise et dépose, poussée et traction, franchissement, embarquement et ceinture, commande liée, animation, collecte, dépense d’inventaire et aperçu de déplacement dans l’eau. Les collisions de déplacement utilisent des volumes englobants avec appuis simples. La conduite est un aperçu cinématique et les postures passent par les clips fournis.
+- Le catalogue Origins reprend les 128 entrées de `ACTIONS` dans `dev.124 candidat.1`. Une action native peut être associée à un repère et enregistrée avec le GLB. En jeu, le journal signale **exécution à vérifier dans Origins**. Les échecs, le football, l’artisanat et les actions sociales gardent leur logique dans le moteur du jeu. Les ponts natifs, la pose procédurale du corps, les roues et les contacts détails restent à intégrer.
+- La suite vérifie 11 cas sous Node, dont les collisions du personnage, la porte bloquée et commandée, l’inventaire, la ceinture, le retour à l’état initial et la persistance des actions. Cette suite couvre la logique du mode jeu. La validation graphique et les performances Android restent distinctes.

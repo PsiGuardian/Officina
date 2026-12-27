@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OFFICINA · Atelier GLB</title><link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script></head>
+<body>
+<header><h1>OFFICINA <small>Atelier GLB</small></h1><nav><button id="add">Importer des GLB</button><button id="open">Ouvrir ACTUS</button><button id="save">Exporter ACTUS</button><button id="play">▶ Tester en jeu</button></nav></header>
+<input hidden id="files" type="file" accept=".glb" multiple><input hidden id="bundle" type="file" accept=".json">
+<main>
+<aside aria-label="Scène"><h2>Scène <span id="objectsCount"></span></h2><div id="drop">Déposer les fichiers GLB ici</div>
+<div class="row"><button id="box">+ Boîte</button><button id="sphere">+ Sphère</button><button id="demo">Scènes d’exemple</button><button id="playDemo">Parcours jouable</button></div><div id="objects"></div>
+<h2>Affichage</h2><label><input id="meshes" type="checkbox" checked> Maillages</label><label><input id="colliders" type="checkbox" checked> Colliders</label><label><input id="bones" type="checkbox"> Squelettes</label><label><input id="anchors" type="checkbox" checked> Repères</label></aside>
+<section id="view" aria-label="Vue 3D"><div id="viewbar"><button id="frame">Cadrer</button><button id="pick">Placer un repère</button><span id="metrics"></span></div>
+<div id="play-hud" hidden><div id="play-state"></div><div id="play-options"></div><div class="row"><button id="play-action">Interagir · E</button><button id="play-camera">Changer de vue · F</button><button id="play-exit">Quitter · Échap</button></div><div id="play-keys"><button data-move="left" aria-label="Gauche">←</button><button data-move="up" aria-label="Avancer">↑</button><button data-move="down" aria-label="Reculer">↓</button><button data-move="right" aria-label="Droite">→</button></div></div></section>
+<aside aria-label="Inspecteur"><h2>Inspecteur</h2><div id="editor"></div><details open><summary>Interactions</summary><div id="interaction-editor"></div></details><h2>Repères ACTUS</h2><div id="anchorEditor"></div><button id="recognize">Chercher des affordances similaires</button><h2>Ressource</h2><div id="detail"></div></aside>
+<section id="bench"><div><h2>Scénarios</h2><div id="scenarios"></div><div id="recipe"></div><div class="row"><button id="record">Ajouter au recueil</button><button id="run">Exécuter</button><button id="step">Pas suivant</button><button id="reset">Réinitialiser</button></div></div><div><h2>Résultats <button id="all">Rejouer le recueil</button><button id="report">Exporter le rapport</button></h2><pre id="result">Choisissez une scène d’exemple ou importez deux ressources.</pre><h2>Journal en jeu <button id="export-play">Exporter le journal</button></h2><ol id="play-log"></ol></div></section>
+</main><footer id="status" role="status">Prêt.</footer><script type="module" src="./app.mjs"></script>
+</body></html>

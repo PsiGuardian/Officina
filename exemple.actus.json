@@ -1,0 +1,87 @@
+{
+  "schema": "actus/1",
+  "assets": [],
+  "objects": [
+    {
+      "id": "personne",
+      "name": "personne",
+      "primitive": "box",
+      "asset": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "massKg": 10,
+      "friction": 0.5,
+      "collider": "box",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "anchors": []
+    },
+    {
+      "id": "mur",
+      "name": "mur",
+      "primitive": "box",
+      "asset": null,
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "massKg": 10,
+      "friction": 0.5,
+      "collider": "box",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "anchors": []
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "passage",
+      "mode": "clearance",
+      "a": "personne",
+      "b": "mur",
+      "reach": 0.5,
+      "delta": [
+        0,
+        0,
+        1.5
+      ],
+      "angle": 90,
+      "steps": 8,
+      "anchorA": 0,
+      "anchorB": 0,
+      "gravity": 9.81
+    }
+  ]
+}
