@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.8.0
+# ARKHÉ · OFFICINA 0.9.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucune simulation du jeu.
 
@@ -90,3 +90,13 @@ Accessible depuis PEDILUDIUM ou http://127.0.0.1:8780/technica.html. Les essais 
 npm run dev -- ../arkhe-origins --watch
 npm run verify -- ../arkhe-origins football vetements marche faune performances
 ```
+
+## DEXTERITAS — semelle et appuis
+
+Avec la branche Origins DEXTERITAS disponible localement :
+
+```bash
+GESTUS_ORIGINS=/chemin/vers/arkhe-origins DEXTERITAS=1 node --test tests/football-articulatio.test.mjs
+```
+
+Le replay opt-in ajoute 192 poses de semelle aux 960 gestes historiques, sur les mêmes deux GLB, pieds et phases de locomotion. Il utilise les véritables contacts d'Origins, sans ouvrir de monde. Résultat de référence : 179/192 poses admises (64/64 au repos, 60/64 au jogging, 55/64 en sprint) et 960/960 historiques. Les refus anatomiques restent visibles ; ces échantillons de phases ne sont pas un match ou une mesure WebGL. Sans DEXTERITAS, les essais historiques restent compatibles.

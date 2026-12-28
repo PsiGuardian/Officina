@@ -18,3 +18,15 @@ test('ARTICULATIO · appui, chaussure déformée et phase de course',{skip:!root
  if(nativeSport)assert.deepEqual(residual,[],'ANATOMIA · aucune régression des contacts natifs');
  console.log(full.shots,residual);
 });
+
+test('DEXTERITAS · semelle orientée et refus anatomiques explicites',{skip:!root||!process.env.DEXTERITAS},async()=>{
+ const {replay,src}=await footballReplay(root,{sole:true});
+ const full=replay({...await src('football-boots'),...await src('football-presentation')});
+ const soles=full.rows.filter(r=>r.id.includes('/sole/')),old=full.rows.filter(r=>!r.id.includes('/sole/'));
+ checkReplay({rows:old});
+ assert.equal(soles.length,192);
+ assert.ok(soles.filter(r=>r.id.includes('/Idle_Loop/')).every(passes));
+ assert.ok(soles.filter(r=>r.accepted).every(passes));
+ assert.ok(soles.filter(passes).length>=179);
+ console.log('DEXTERITAS:',soles.filter(passes).length,'/192',soles.filter(r=>!passes(r)).map(r=>r.id));
+});

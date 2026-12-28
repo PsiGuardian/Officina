@@ -21,7 +21,7 @@ export function probe(clip,i,{kind,leg}){
  return kind==='rake'&&(leg===1?(i===8||i===9):i===15);
 }
 
-export async function footballReplay(root){
+export async function footballReplay(root,{sole=false}={}){
  const {T,load,catalog,src,assets}=await originsFixture(root);
  const {fitModel,compatibleClips}=await src('organism-rig');
  const {materialSlot}=await src('humanitas');
@@ -29,9 +29,9 @@ export async function footballReplay(root){
  const {rigChains,createBodyProxy}=await src('contact-presentation');
  const {createGaitSupport,gaitTargets}=await src('balance-presentation');
  const collect=fileURLToPath(new URL('./football-contacts.mjs',import.meta.url));
- const samples=JSON.parse(execFileSync(process.execPath,[collect,root],{encoding:'utf8'}));
+ const samples=JSON.parse(execFileSync(process.execPath,[collect,root,...(sole?['--sole']:[])],{encoding:'utf8'}));
  const dribbles=samples.filter(t=>t.kind!=='shot'),shots=samples.filter(t=>t.kind==='shot');
- assert.equal(dribbles.length,10);assert.equal(shots.length,2);
+ assert.equal(dribbles.length,sole?12:10);assert.equal(shots.length,2);
  const bank=await load('animations-ual1-standard');
  // Origins owns clip admission and retargeting. The laboratory must replay
  // the same bank as the live game, not silently revert to the source rig.
@@ -160,7 +160,7 @@ export async function footballReplay(root){
   assert.ok(!(quick&&board),'A board requires the full replay');
   const out={rows:[],shots:[],frames:[]};
   for(const rig of rigs)rig(footballBoots,poseFootballGesture,out,quick,board);
-  assert.equal(out.rows.length,quick?82:960);
+  assert.equal(out.rows.length,(quick?82:960)+(sole?(quick?12:192):0));
   assert.equal(new Set(out.rows.map(r=>r.id)).size,out.rows.length);
   assert.equal(out.shots.length,quick?0:4);
   if(board)writeFootballBoard(board,out.frames);
