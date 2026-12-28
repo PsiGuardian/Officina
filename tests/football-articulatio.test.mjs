@@ -2,6 +2,7 @@ import test from 'node:test';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {sampleBootFrame,writeFootballBoard} from '../tools/football-board.mjs';
 import {originsFixture} from '../tools/origins-fixture.mjs';
 
 const root=process.env.GESTUS_ORIGINS;
@@ -20,6 +21,7 @@ test('ARTICULATIO · appui, chaussure déformée et phase de course',{skip:!root
  const {poseFootballGesture}=await src('football-presentation');
  const bank=await load('animations-ual1-standard');
  const p=b=>b.getWorldPosition(new T.Vector3());
+ const board=process.env.GESTUS_SVG,framesForBoard=[];
  for(const sex of ['female','male']){
   const model=catalog.find(m=>m.id==='humans-superhero-'+sex+'-fullbody');
   const {scene}=await load(model.id);
@@ -89,6 +91,10 @@ test('ARTICULATIO · appui, chaussure déformée et phase de course',{skip:!root
      const frames=[];
      for(const [i,s] of sequence.entries()){
       const res=poseFootballGesture(legs,body,s,0,preserve,boots);holder.updateMatrixWorld(true);
+      if(board&&side===(sex==='female'?1:-1)){
+       const view=sampleBootFrame({i,at,sequence,legs,indices,position:p,vertex,side,sex});
+       if(view)framesForBoard.push(view);
+      }
       const shift=p(pelvis).sub(hip),drift=p(support).distanceTo(before);
       if(s.phase==='windup'&&s.elapsed>=s.duration*.48){
        const j=s.leg>0?0:1;
@@ -116,4 +122,5 @@ test('ARTICULATIO · appui, chaussure déformée et phase de course',{skip:!root
    mixer.stopAllAction();
   }
  }
+ if(board)writeFootballBoard(board,framesForBoard);
 });
