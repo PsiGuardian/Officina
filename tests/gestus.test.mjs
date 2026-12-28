@@ -10,12 +10,12 @@ test('FTB-005 · deux centres à portée comparable, premier rebond mesuré à 6
  const src=name=>import(pathToFileURL(join(base,'src',name+'.js')));
  const {manualFootballStrike}=await src('football'),{footballInput}=await src('football-controls');
  function launch(high){
-  const s=lab.create();let t=0;
+  const s=lab.create();s.a.x+=.45;let t=0;
   const input=footballInput({now:()=>t,context:()=>({actor:s.a,ball:s.r.ball}),show(){},
    execute:(action,power)=>manualFootballStrike(s.w,s.a,s.r,action,power)});
   if(high){input.press(8,'extra');input.release(8)}
   input.press(7,'cross');assert.equal(s.r.ball.vx,0);
-  t=850;assert.equal(input.release(7),true);
+  t=850;assert.equal(input.release(7),true);assert.equal(s.r.ball.vx,0);
   let peak=0,previous=s.r.ball.vy;
   for(let i=0;i<180;i++){
    const b=lab.step(s).ball;peak=Math.max(peak,b.h);

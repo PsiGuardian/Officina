@@ -9,6 +9,7 @@ test('FTB-018 · garde de la chaussure et appui opposé sur deux GLB',{skip:!roo
  const {materialSlot}=await src('humanitas');
  const {fitGarmentShells}=await src('garment-presentation');
  const {rigChains,createBodyProxy}=await src('contact-presentation');
+ const {footballBoots}=await src('football-boots');
  const {createGesture}=await src('football-gestures');
  const {poseFootballGesture}=await src('football-presentation');
  const bank=await load('animations-ual1-standard');
@@ -17,12 +18,14 @@ test('FTB-018 · garde de la chaussure et appui opposé sur deux GLB',{skip:!roo
   const {scene}=await load(model.id);
   const clip=compatibleClips(scene,bank.animations).find(c=>c.name==='Idle_Loop');
   assert.ok(clip);
-  fitModel(scene,sex==='female'?1.66:1.76);
   fitGarmentShells(scene,model);
+  fitModel(scene,sex==='female'?1.66:1.76);
+  const holder=new T.Group();holder.add(scene);holder.updateMatrixWorld(true);
+  const legs=rigChains(holder,['thigh_','calf_','foot_']),body=createBodyProxy(holder);
+  const boots=footballBoots(holder,legs);assert.ok(boots);
   const mixer=new T.AnimationMixer(scene);
   mixer.clipAction(clip).play();mixer.setTime(.1);
   scene.updateMatrixWorld(true);
-  const legs=rigChains(scene,['thigh_','calf_','foot_']),body=createBodyProxy(scene);
   let shoes;scene.traverse(o=>{if(o.isSkinnedMesh&&materialSlot(o.material.name)==='shoes')shoes=o});
   const count=shoes.geometry.userData.garment.outerCount;
   assert.ok(count>0);
@@ -37,7 +40,7 @@ test('FTB-018 · garde de la chaussure et appui opposé sur deux GLB',{skip:!roo
    for(let frame=0;frame<=64;frame++){
     s.elapsed=s.duration*frame/64;
     const saved=new Map();
-    const res=poseFootballGesture(legs,body,s,0,b=>saved.set(b,b.quaternion.clone()));
+    const res=poseFootballGesture(legs,body,s,0,b=>saved.set(b,b.quaternion.clone()),boots);
     if(res)accepted++;
     scene.updateMatrixWorld(true);
     assert.ok(support.getWorldPosition(v).distanceTo(start)<1e-6);
