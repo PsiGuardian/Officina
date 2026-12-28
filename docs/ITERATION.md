@@ -45,6 +45,8 @@ Le banc conserve les 16 phases successives de calcul des appuis, même quand seu
 
 Les deux refus de sprint connus sont suivis par identifiant de modèle, clip, phase, geste et côté. La disparition d’un refus est admise. Tout nouveau refus déclenche l’échec du test de régression. L’essai des phases isolées ne couvre ni les transitions continues en match ni le rendu WebGL.
 
+Depuis NATURALITAS, le replay appelle l'adaptateur de locomotion d'Origins lorsque celui-ci est présent, avant les mesures. Le mode historique de sport est utilisé sur les anciens dépôts qui le distinguent. À partir de DUELLUM XVI ANATOMIA, un seul profil natif est utilisé sur et hors du terrain ; le test exige alors 960/960 poses admises. Aucun changement de GLB ni de moteur de contact dans OFFICINA. Le rechargement à chaud reste limité aux deux modules de présentation de contact ; relancer l'atelier si la banque ou l'adaptateur de locomotion change.
+
 ## Regrouper les vérifications
 
 ```bash

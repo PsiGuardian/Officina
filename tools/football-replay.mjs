@@ -4,6 +4,8 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {existsSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {originsFixture} from './origins-fixture.mjs';
 import {sampleBootFrame,writeFootballBoard} from './football-board.mjs';
 
@@ -31,18 +33,24 @@ export async function footballReplay(root){
  const dribbles=samples.filter(t=>t.kind!=='shot'),shots=samples.filter(t=>t.kind==='shot');
  assert.equal(dribbles.length,10);assert.equal(shots.length,2);
  const bank=await load('animations-ual1-standard');
+ // Origins owns clip admission and retargeting. The laboratory must replay
+ // the same bank as the live game, not silently revert to the source rig.
+ const morphology=existsSync(resolve(root||'../arkhe-origins','src/ual-morphology-presentation.js'))?await src('ual-morphology-presentation'):null;
+ const bankModel=catalog.find(m=>m.id==='animations-ual1-standard');
  const p=b=>b.getWorldPosition(new T.Vector3());
- const rigs=[];
+ const rigs=[];let nativeSport=!!morphology;
  for(const sex of ['female','male']){
   const model=catalog.find(m=>m.id==='humans-superhero-'+sex+'-fullbody');
-  const {scene}=await load(model.id);
+  const avatar=await load(model.id),{scene}=avatar;
+  const adapted=morphology?morphology.morphologyBank(avatar,bank,model,bankModel,'sport'):bank.animations;
   fitGarmentShells(scene,model);
   fitModel(scene,sex==='female'?1.66:1.76);
   const holder=new T.Group();holder.add(scene);holder.updateMatrixWorld(true);
   const legs=rigChains(holder,['thigh_','calf_','foot_']),body=createBodyProxy(holder);
   let shoes;holder.traverse(o=>{if(o.isSkinnedMesh&&materialSlot(o.material.name)==='shoes')shoes=o});
   const count=shoes.geometry.userData.garment.outerCount;
-  const mixer=new T.AnimationMixer(scene),clips=compatibleClips(scene,bank.animations);
+  const mixer=new T.AnimationMixer(scene),clips=compatibleClips(scene,adapted);
+  nativeSport&&=cycles.every(name=>clips.find(c=>(c.naturalitas?.source??c.name)===name)?.naturalitas?.mode==='full');
   const v=new T.Vector3();
   const vertex=i=>shoes.getVertexPosition(i,v).applyMatrix4(shoes.matrixWorld);
   const indices=[[],[]];
@@ -79,7 +87,7 @@ export async function footballReplay(root){
    const boots=footballBoots(holder,legs);
    assert.ok(boots&&boots.every(b=>b.front>.18&&b.back<0&&b.sole>.07));
    for(const name of cycles){
-    const clip=clips.find(c=>c.name===name);mixer.clipAction(clip).play();
+    const clip=clips.find(c=>(c.naturalitas?.source??c.name)===name);mixer.clipAction(clip).play();
     const gait=createGaitSupport(),feet=legs.map(([,,bone],i)=>({bone,rest:boots[i].sole}));
     // Do not skip intermediate stance samples even for a sparse probe.
     for(let i=0;i<16;i++){
@@ -87,7 +95,7 @@ export async function footballReplay(root){
      if(name!=='Idle_Loop'){
       const dt=clip.duration/16;
       holder.position.z=i*dt*4;
-      gaitTargets(gait,holder,{legs},feet,()=>0,1,name,dt);
+      gaitTargets(gait,holder,{legs},feet,()=>0,1,clip.name,dt);
       holder.position.z=0;holder.updateMatrixWorld(true);
      }
      for(const {frames:[s]} of dribbles){
@@ -158,7 +166,7 @@ export async function footballReplay(root){
   if(board)writeFootballBoard(board,out.frames);
   return out;
  }
- return {replay,src,assets};
+ return {replay,src,assets,nativeSport};
 }
 
 export const passes=r=>r.accepted&&r.gap<.005&&r.near<.025;
