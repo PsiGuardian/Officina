@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.2.0
+# ARKHÉ · OFFICINA 0.8.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucune simulation du jeu.
 
@@ -81,3 +81,12 @@ Avec `OFFICINA_ORIGINS` pointant sur l'installation complète d'Origins, ouvrir 
 ## TECHNICA · Gestes articulés et impacts
 
 Accessible depuis PEDILUDIUM ou http://127.0.0.1:8780/technica.html. Les essais isolés réutilisent les vrais rigs et le solveur HYDROS installé avec Origins, sans modifier la simulation de football native. [Documentation et registre](docs/TECHNICA.md).
+
+## Développement rapide avec Origins
+
+[Créer un espace isolé, rejouer les cas difficiles et vérifier le patch](docs/ITERATION.md). Le mode à chaud concerne la présentation des pieds et des chaussures. La commande de vérification accepte cinq groupes cumulables.
+
+```bash
+npm run dev -- ../arkhe-origins --watch
+npm run verify -- ../arkhe-origins football vetements marche faune performances
+```
