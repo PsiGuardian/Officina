@@ -1,3 +1,5 @@
+import {editor} from './lib/corpus-editor.mjs'
+import {monitor} from './lib/corpus-session.mjs'
 import {dependencies,rigId,attach,spawnNear,placeActor} from './lib/autonomia.mjs'
 import {workshop} from './lib/autonomia-ui.mjs'
 import {base as registry} from './glb-index.js'
@@ -185,10 +187,14 @@ function refreshInspector(){
   vectorFields($('editor'),'Centre / masse déclarée · m',o.center,n=>amend(o,'center',n));
   button($('editor'),'Retirer de la scène',()=>removeFromScene(o));
   const anchorUI=$('anchorEditor');
+  button(anchorUI,'Annuler déplacement',()=>gizmo.undo(true))
+  button(anchorUI,'Rétablir',()=>gizmo.undo(false))
   button(anchorUI,'+ Repère',()=>amend(o,'anchors',[...o.anchors,{kind:'grasp',position:[...o.center]}]));
   o.anchors.forEach((a,i)=>{
     const edit=(key,val)=>amend(o,'anchors',o.anchors.map((p,j)=>i===j?{...p,[key]:val}:p));
     field(anchorUI,'Point '+(i+1),a.kind,{choices:TYPES.map(t=>[t,t]),change:n=>edit('kind',n)});
+    button(anchorUI,'Déplacer en 3D · '+(i+1),()=>{picking=false;$('pick').setAttribute('aria-pressed','false');gizmo.choose(o,i)})
+    field(anchorUI,'Orientation °',a.yaw??0,{min:-180,max:180,change:n=>edit('yaw',n)})
     vectorFields(anchorUI,'Coordonnées locales · m',a.position,n=>edit('position',n));
     button(anchorUI,'Retirer le point '+(i+1),()=>amend(o,'anchors',o.anchors.filter((_,j)=>i!==j)));
   });
@@ -292,14 +298,15 @@ $('all').onclick=guard(async()=>{
 $('report').onclick=()=>download('officina-rapport.json',lastReport);
 $('frame').onclick=frame;
 for(const key of ['meshes','colliders','bones','anchors'])$(key).onchange=()=>objects.forEach(o=>helpers(o,entries.get(o.id)));
-$('pick').onclick=()=>{picking=!picking;$('pick').setAttribute('aria-pressed',String(picking));status(picking?'Cliquez sur le maillage de l’objet sélectionné.':'Placement terminé.');};
+$('pick').onclick=()=>{gizmo.close();picking=!picking;$('pick').setAttribute('aria-pressed',String(picking));status(picking?'Cliquez sur le maillage de l’objet sélectionné.':'Placement terminé.');};
 renderer.domElement.addEventListener('click',guard(event=>{
-  const o=current();if(!picking||!o)return;
+  const o=current();if(play.state()||!picking||!o)return;
   reset();
   const entry=entries.get(o.id),bounds=renderer.domElement.getBoundingClientRect(),ray=new T.Raycaster();
   ray.setFromCamera(new T.Vector2((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2),camera);
   const hit=ray.intersectObject(entry.mesh,true)[0];if(!hit)return;
   amend(o,'anchors',[...o.anchors,{kind:'grasp',position:entry.group.worldToLocal(hit.point).toArray()}]);
+  gizmo.choose(o,o.anchors.length-1)
   picking=false;$('pick').setAttribute('aria-pressed','false');
 }));
 function addPrimitive(kind){
@@ -390,7 +397,9 @@ let stageActive=false
 renderer.setAnimationLoop(time=>{
   if(stageActive){prev=time;return}
   const dt=Math.min(.05,(time-(prev||time))/1000);prev=time;
-  if(play.paused())return
+  gizmo.draw()
+  if(play.paused()){renderer.render(scene,camera);return}
+  play.state()?.native?.corpus?.restore()
   const started=performance.now()
   play.tick(dt);
   for(const entry of entries.values())if(entry.mixer){
@@ -401,6 +410,7 @@ renderer.setAnimationLoop(time=>{
   }
   if(play.state()&&perf.frames%30===0)meter.request()
   play.syncHand()
+  recording.sample()
   const submit=performance.now()
   meter.draw(scene,camera,()=>renderer.render(scene,camera));
   if(play.state()){perf.frames++;perf.updateMs+=submit-started;perf.submitMs+=performance.now()-submit}
@@ -544,9 +554,11 @@ function updateClip(o,request,hint=false,loop=false){
 
 let playLog=[],hudSignature='';
 const play=createPlay({
+  beforeStop:()=>recording.end(),
   onSuccess:(o,a)=>meter.event(assetKey(o),a.label||a.kind,'tests'),
   camera,controls,objects:()=>objects,entry:id=>entries.get(id),animate:updateClip,
   onMode(active){
+    if(active)gizmo.close()
     document.body.classList.toggle('playing',active);$('play-hud').hidden=!active;$('play').textContent=active?'■ Quitter le mode jeu':'▶ Tester en jeu';
     for(const id of ['add','open','save','run','step','record','all','reset'])$(id).disabled=active;
     hudSignature='';
@@ -581,6 +593,8 @@ const play=createPlay({
     const last=rows.at(-1);if(last)status(last.message,!last.success);
   }
 });
+const gizmo=editor({scene,camera,canvas:renderer.domElement,controls,current,entry:id=>entries.get(id),commit:(o,anchors)=>amend(o,'anchors',anchors),active:()=>!!play.state()||!!playback||loadBusy,status,reset})
+const recording=monitor({play,objects:()=>objects,entry:id=>entries.get(id),scene,download})
 $('play').onclick=guard(()=>{
   if(play.state()){play.stop();return;}
   if(loadBusy)throw Error('Attendez la fin de l’import.');
@@ -617,7 +631,7 @@ $('playDemo').onclick=guard(()=>{
   fixture('Lit',[-2,0,4],[1.25,.48,2],'bed',[{kind:'lie',position:[0,.48,0]}]);
   fixture('Marche',[.35,0,2.6],[.98,.2,.9],'steps');
   fixture('Plateforme',[.35,0,3.55],[.98,.4,1],'steps');
-  fixture('Caisse',[2,0,-1.7],[.52,.55,.5],'movable');
+  fixture('Caisse',[2,0,-1.7],[.52,.55,.5],'movable',[{kind:'grasp',position:[-.26,.4,0]},{kind:'grasp',position:[.26,.4,0]}]);
   fixture('Jeton',[1.55,0,2.6],[.24,.24,.24],'item');
   fixture('Établi',[2.6,0,3.2],[1,.85,.58],'station');
   fixture('Véhicule proxy',[4,0,-.8],[1.55,1,2.65],'vehicle',[{kind:'driver',position:[.23,.7,.25]}]);
@@ -645,6 +659,11 @@ panel(document.querySelector('header nav'),registry,chooseAsset,true,()=>{
  if(m.id==='animations-ual1-standard')return launch(sex)
  const target=await chooseAsset(m,file)
  await launch(sex,target)
+},sha=>{
+ const matches=objects.filter(o=>assets.get(o.asset)?.sha256===sha)
+ const source=matches.includes(current())?current():matches.length===1?matches[0]:null
+ if(matches.length>1&&!source)throw Error('Sélectionnez une instance du GLB pour transférer ses repères.')
+ return source?.anchors
 })
 
 async function launch(sex,target=null,restore=null){
@@ -691,7 +710,7 @@ async function launch(sex,target=null,restore=null){
  })
 }
 workshop({
- objects:()=>objects,entry:id=>entries.get(id),play,launch,download,exportActus,
+ objects:()=>objects,entry:id=>entries.get(id),play,launch,download,exportActus,beforeOpen:()=>recording.back(),
  activeActor:()=>current()?.actor&&entries.get(current().id)?.native?current():null,
  sample(o){
   const id=assetKey(o),r=id&&meter.row(id)

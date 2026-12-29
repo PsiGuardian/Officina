@@ -1,3 +1,4 @@
+import {applyContacts} from './lib/corpus-session.mjs'
 
 import * as T from './three/build/three.module.js';
 import {ORIGINS_ACTIONS} from './lib/origins-actions.mjs';
@@ -9,7 +10,7 @@ const vector=a=>new T.Vector3(...a);
 const directions={x:[1,0,0],y:[0,1,0],z:[0,0,1]};
 const overlap=(a,b)=>['x','y','z'].every(k=>Math.min(a.max[k],b.max[k])-Math.max(a.min[k],b.min[k])>.008);
 
-export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD,onLog,animate:present}){
+export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,onMode,onHUD,onLog,animate:present}){
   const animate=(...args)=>{if(!rehearsing)present(...args)}
   let session=null,suspended=false,rehearsing=false;
   const keys=new Set();
@@ -74,6 +75,8 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
   function stop(){
     suspended=false;
     if(!session)return;
+    if(!rehearsing)beforeStop?.()
+    session.native?.corpus?.restore()
     for(const o of objects()){
       const old=session.initial.get(o.id);
       if(!old)continue;
@@ -166,7 +169,13 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
   }
   function execute(o,a,linked=false){
     const result=perform(o,a,linked)
-    if(!rehearsing)onSuccess?.(o,a)
+    if(!rehearsing){
+      if(['hinge','slide','toggle','toggleTarget','push','pull'].includes(a.kind)){
+        const handle=o.anchors.find(x=>x.kind===(a.kind==='hinge'?'grasp':a.anchor))
+        if(handle)session.reach={o,a:handle,until:session.time+.7}
+      }
+      onSuccess?.(o,a)
+    }
     return result
   }
   function perform(o,a,linked=false){
@@ -179,16 +188,18 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
       case 'sit':case 'lie':case 'board':{
         if(session.seat?.o===o)return leaveSeat();
         if(session.carry)throw Error('Déposez d’abord l’objet porté.');
-        const feet=anchor(o,a),yaw=g.rotation.y;
+        const offset=T.MathUtils.degToRad(o.anchors.find(x=>x.kind===a.anchor)?.yaw||0)
+        const feet=anchor(o,a),yaw=g.rotation.y+offset;
         if(!fit(feet,boxes([o.id])))throw Error('Poste bloqué par un autre objet.');
-        session.seat={o,kind:a.kind,local:localAnchor(o,a),yaw};
+        session.seat={o,kind:a.kind,local:localAnchor(o,a),yaw,offset};
         moveActor(feet,yaw);
         const clip=a.clip||(session.native&&a.kind!=='lie'&&clips?.find(c=>c.name==='Sitting_Idle_Loop')?.name)
         if(clip){
           animate(session.actor,clip,false,!a.clip)
           session.seat.pelvis=session.native?.pelvis
-        }else animate(session.actor,'')
-        return clip?'Poste occupé · animation lancée':'Poste occupé · repère seul';
+        }else if(session.native?.corpus&&a.kind==='lie')animate(session.actor,'idle',true)
+        else animate(session.actor,'')
+        return clip?'Poste occupé · animation lancée':session.native?.corpus&&a.kind==='lie'?'Couchage procédural':'Poste occupé · repère seul';
       }
       case 'belt':
         if(session.seat?.o!==o||session.seat.kind!=='board')throw Error('Montez d’abord dans le véhicule.');
@@ -260,7 +271,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
     showHUD();
   }
   function keyboard(event,down){
-    if(suspended)return;
+    if(suspended){if(down&&event.code==='Escape'&&!document.querySelector('dialog[open]'))stop();return}
     if(!session)return;
     const field=event.target?.closest?.('input,select,textarea,[contenteditable=true]');
     if(down&&field&&event.code!=='Escape')return;
@@ -292,7 +303,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
     if(!session)return;
     session.time+=dt;
     const prev=session.feet.clone(),f=Number(held('up'))-Number(held('down')),r=Number(held('right'))-Number(held('left'));
-    const obstacles=boxes();
+    const obstacles=boxes();session.obstacles=obstacles
     let motion='idle';
     if(session.seat?.kind==='board'){
       const {o,local}=session.seat,g=entry(o.id).group,prior=clonePose(g);
@@ -302,7 +313,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
         const box=colliderBox(o,g);
         if(obstacles.some(other=>other.id!==o.id&&overlap(box,other.box)))apply(g,prior);
       }
-      moveActor(g.localToWorld(local.clone()),g.rotation.y);
+      moveActor(g.localToWorld(local.clone()),g.rotation.y+session.seat.offset);
     }else if(!session.seat){
       if(session.native&&!session.water){
         const result=session.native.runtime.move(session.feet,session.yaw,dt,{turnAxis:-r,moveAxis:f,run:held('run')},(x,z)=>
@@ -362,6 +373,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
   }
   // The host calls this after AnimationMixer.update, before rendering.
   function syncHand(){
+    if(session?.native?.corpus)return applyContacts(session,entry)
     const seat=session?.seat
     if(seat?.pelvis){
       const target=entry(seat.o.id).group.localToWorld(seat.local.clone())

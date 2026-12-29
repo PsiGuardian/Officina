@@ -19,7 +19,7 @@ export function reportIssues(state){
  if(state.held&&state.view?.hand!==state.held)issues.push('Objet tenu sans montage visible à la main droite')
  return issues
 }
-export function addStage(panel,m,models,pause){
+export function addStage(panel,m,models,pause,profile){
  const box=el(panel,'details')
  el(box,'summary','INCARNATIO · jouer dans Origins en 3D')
  const msg=el(box,'p','Deux serveurs locaux requis. ZQSD / WASD pour marcher, Maj pour courir, E pour le véhicule. Cliquer dans la vue pour reprendre le clavier.')
@@ -42,7 +42,10 @@ export function addStage(panel,m,models,pause){
    const picks=[m,...Array.from(extra.selectedOptions,o=>models.get(o.value))]
    if(picks.length>6)throw Error('Six GLB maximum')
 
-   launch(url,picks.map(({id,sha256},i)=>({id,sha256,variant:i?'':variant.value})),sex.value,pause)
+   launch(url,picks.map(({id,sha256},i)=>{
+    const anchors=profile?.(sha256)
+    return {id,sha256,variant:i?'':variant.value,...(anchors?.length?{anchors}:{})}
+   }),sex.value,pause)
   }catch(e){msg.textContent=e.message}
  })
 }
@@ -79,7 +82,7 @@ function launch(url,items,sex,pause){
   if(s.type!=='state')return
   const issues=reportIssues(s)
   feedback.textContent=[...(plan?.results??[]).filter(x=>x.error).map(x=>x.id+' · '+x.error),...issues].join(' • ')
-  status.textContent=[s.name,s.mode,s.paused?'Pause':'',s.position?.map(x=>x.toFixed(1)).join(' / '),s.task,s.vehicle,s.posture,s.view?.clip,s.held,s.view?.handOffset!=null?'Pivot main '+Math.round(s.view.handOffset*1000)+' mm':''].filter(Boolean).join(' · ')
+  status.textContent=[s.name,s.mode,s.paused?'Pause':'',s.position?.map(x=>x.toFixed(1)).join(' / '),s.task,s.vehicle,s.posture,s.view?.clip,s.held,bounds&&s.view?.markers?'CORPUS · '+s.view.markers+' repères':'',s.view?.handOffset!=null?'Pivot main '+Math.round(s.view.handOffset*1000)+' mm':''].filter(Boolean).join(' · ')
   const key=JSON.stringify([s.actions,s.controls,s.actor])
   if(key!==signature){
    signature=key;commands.replaceChildren();people.replaceChildren()

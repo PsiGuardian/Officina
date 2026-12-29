@@ -48,9 +48,10 @@ test('liaison de la scène • démarrage, action et fermeture',async()=>{
   globalThis.document={body:new Element('body'),createElement:n=>new Element(n)}
   globalThis.Option=class{constructor(label,value){this.value=value}}
   globalThis.location={hostname:'127.0.0.1',port:'8780'}
-  addStage(document.body,m,new Map([[m.id,m]]),v=>active=v)
+  addStage(document.body,m,new Map([[m.id,m]]),v=>active=v,sha=>sha==='abc'?[{kind:'grasp',position:[1,2,3],yaw:30}]:[])
   click('Lancer la scène jouable')
   all.find(n=>n.tag==='iframe').onload()
+  assert.deepEqual(config.items[0].anchors,[{kind:'grasp',position:[1,2,3],yaw:30}])
   assert.equal(config.items[0].id,m.id);assert.equal(active,true)
   const key=JSON.stringify(['resource','catalog_take','catalog-1','Prendre'])
   peer.postMessage({type:'state',actor:'a',mode:'3d',actions:[key],controls:[],view:{body:true}})
