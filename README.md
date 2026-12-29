@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.10.0
+# ARKHÉ · OFFICINA 0.17.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -12,7 +12,9 @@ node serve.mjs
 
 Ouvrir [http://127.0.0.1:8780](http://127.0.0.1:8780). Le port peut être passé en argument, par exemple `node serve.mjs 8781`.
 
-**Nouveau : [SPECULUM II](docs/SPECULUM-II.md)**. Axes du squelette courant, projection masse/appuis explicitement proxy, alignement visuel de pas, cadrage/éclairage restaurables ; TECHNICA distingue l'impulsion N·s des forces N, avec témoin HYDROS synthétique ; PEDILUDIUM propose un banc nu du moteur natif sans chargement GLB/ville.
+**SPECULUM VI · LUMEN :** le comparateur [matériaux et profils PBR](docs/SPECULUM-VI-LUMEN.md) ouvre un banc A/B des ports MATERIA/LUX natifs d'Origins, avec différence d'image, mesures et rejeu JSON. Démarrer avec `OFFICINA_ORIGINS=/chemin/arkhe-origins node serve.mjs`, puis choisir LUMEN dans SPECULUM. Aucun actif GLB nécessaire.
+
+**[SPECULUM II](docs/SPECULUM-II.md)**. Axes du squelette courant, projection masse/appuis explicitement proxy, alignement visuel de pas, cadrage/éclairage restaurables ; TECHNICA distingue l'impulsion N·s des forces N, avec témoin HYDROS synthétique ; PEDILUDIUM propose un banc nu du moteur natif sans chargement GLB/ville.
 
 Choisir **Scènes d’exemple** pour disposer de cinq scénarios. Plusieurs GLB autonomes peuvent aussi être déposés dans la vue. L’inspecteur permet de régler leurs transformations, leurs volumes de test, leur masse et leur coefficient de frottement. **Placer un repère** ajoute un point local en cliquant sur un maillage. Sélectionner son rôle dans l’inspecteur. Les objets des scènes exemples sont des primitives créées par l’atelier.
 

@@ -5,6 +5,7 @@ import {nativeContactWitness} from './lib/contact-witness.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
 import {nativeSensorium} from './lib/sensorium-native.mjs';
+import {prepareLumenSource,serveLumenSource} from './lib/speculum-lumen-source.mjs';
 import {prepareSpeculumSource,serveSpeculumSource} from './lib/speculum-source.mjs';
 import {gameAssetDescriptor,verifiedAsset} from './lib/asset-provenance.mjs';
 import {avatarId,MAX_SESSION_JSON,identity} from './lib/session-replay.mjs';
@@ -17,7 +18,7 @@ const root=await realpath(fileURLToPath(new URL('.',import.meta.url)));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm'};
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const origins=process.env.OFFICINA_ORIGINS;
-const routes=new Map(),assetChecks=new Map();let speculumSource=null,baselineSource=null;
+const routes=new Map(),assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null;
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
 function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
@@ -25,7 +26,7 @@ function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;c
 if(origins){
   speculumSource=await prepareSpeculumSource(origins);originsBase=speculumSource.base;
   const base=originsBase,{catalog,distribution}=speculumSource,models=speculumSource.manifest.models;
-  manifest=speculumSource.manifest;manifest.origin=await identity(base);
+  manifest=speculumSource.manifest;manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);
   if(process.env.OFFICINA_ORIGINS_BASELINE){baselineSource=await prepareSpeculumSource(process.env.OFFICINA_ORIGINS_BASELINE,'speculum-baseline');baselineSource.manifest.origin=await identity(baselineSource.base);}
   const sportIds=['football-district','football-ball','football-stadium'];
   const sports=catalog.models.filter(m=>sportIds.includes(m.id));
@@ -102,6 +103,7 @@ createServer(async(req,res)=>{
       }catch(e){return json(400,{error:e.message});}
     }
     if (!['GET','HEAD'].includes(req.method)) {res.writeHead(405).end();return;}
+    if(await serveLumenSource(lumenSource,path,req,res))return;
     if(await serveSpeculumSource(speculumSource,path,req,res)||await serveSpeculumSource(baselineSource,path,req,res))return;
     const asset=assetChecks.get(path);
     if(asset){try{const bytes=await verifiedAsset(originsBase,asset);res.writeHead(200,{'Content-Type':types['.glb'],'Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).end(req.method==='HEAD'?undefined:bytes);}
