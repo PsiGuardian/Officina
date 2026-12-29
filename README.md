@@ -124,3 +124,9 @@ Voir [EXEMPLARIA I](docs/EXEMPLARIA-I.md) et [mesures réelles](docs/EXEMPLARIA-
 ## STRATA VI (0.13.0)
 
 SPECULUM compare désormais la surcouche réelle générée par Origins, permet d'isoler chaque partition et de restaurer les matériaux source sans changer la phase. Voir [STRATA VI](docs/STRATA-VI.md).
+
+## PENETRATIO IV (0.14.0)
+
+Dans SPECULUM, sélectionner **STRATA · chemise + veste**, le clip et la région, puis **Mesurer intersections**. Un instant ou 5/9 instants explicitement échantillonnés : triangles, segments et aires coplanaires exacts, arêtes communes à la source distinctes. Sélectionner un témoin et zoomer, revenir à un instant mesuré, exporter JSON et relire/recalculer le rapport. Option de comparaison réelle avec deux checkouts : `OFFICINA_ORIGINS=/chemin/candidat OFFICINA_ORIGINS_BASELINE=/chemin/base node serve.mjs`, puis cocher **Gauche · dépôt base** et charger. Les deux sources sont contrôlées indépendamment. Aucun calcul exhaustif à chaque image, ni profondeur de pénétration ni collision continue. Les modèles privés restent dans les checkouts.
+
+Voir [PENETRATIO IV](docs/PENETRATIO-IV.md).

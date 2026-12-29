@@ -8,3 +8,8 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:720px){#layout{grid-template-columns:1fr 1fr}#stage{grid-column:1/-1;grid-row:1;min-height:430px}#canvas{min-height:355px}}
 
 #inspection{max-height:300px;overflow:auto;font-size:11px}#light-values{font-size:11px}#layout aside input[type=range]{width:100%}
+
+#pen-pairs{border:1px solid #526b76;border-radius:8px;margin:.45rem 0;padding:.4rem}#pen-pairs legend{font-size:.8rem;color:#c3d6dc}#pen-overlay-status{display:block;color:#9be0dd;font-size:.81rem;overflow-wrap:anywhere;margin:.4rem 0}#pen-hit{max-width:100%}#pen-scan{background:#285657}#pen-cancel:disabled{opacity:.5}
+
+/* Keep the measured witness in the visible viewport; control panels scroll independently. */
+@media(min-width:721px){#layout{height:calc(100dvh - 52px);min-height:0}#layout>aside{min-height:0;overflow-y:auto}#stage{min-height:0}#canvas{min-height:0}}

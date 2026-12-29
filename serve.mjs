@@ -5,6 +5,7 @@ import {nativeContactWitness} from './lib/contact-witness.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
 import {nativeSensorium} from './lib/sensorium-native.mjs';
+import {prepareSpeculumSource,serveSpeculumSource} from './lib/speculum-source.mjs';
 import {gameAssetDescriptor,verifiedAsset} from './lib/asset-provenance.mjs';
 import {avatarId,MAX_SESSION_JSON,identity} from './lib/session-replay.mjs';
 import {createReadStream} from 'node:fs';
@@ -16,22 +17,16 @@ const root=await realpath(fileURLToPath(new URL('.',import.meta.url)));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm'};
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const origins=process.env.OFFICINA_ORIGINS;
-const routes=new Map(),assetChecks=new Map();
+const routes=new Map(),assetChecks=new Map();let speculumSource=null,baselineSource=null;
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
 function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
 function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);sessions.set(id,session);return id;}
 if(origins){
-  const base=await realpath(origins);originsBase=base;
-  const catalog=JSON.parse(await readFile(resolve(base,'assets/catalog.json'),'utf8'));
-  const distribution=JSON.parse(await readFile(resolve(base,'assets/GLB_MANIFEST.json'),'utf8'));
-  const pkg=JSON.parse(await readFile(resolve(base,'package.json'),'utf8')),calendar=pkg.imports?.['#coupling-calendar'];
-  if(calendar!==undefined){if(typeof calendar!=='string'||!/^\.\/vendor\/frameworks\/coupling\/[a-f0-9]{40,64}\/src\/event-calendar\.mjs$/.test(calendar))throw Error('Port COUPLING calendrier incompatible');routes.set('/speculum-adapters/coupling-calendar.mjs',resolve(base,calendar));}
-  const ids=['humans-superhero-female-fullbody','humans-superhero-male-fullbody','animations-ual1-standard'];
-  const models=ids.map(id=>gameAssetDescriptor(catalog,distribution,id));
-  for(const model of models)assetChecks.set('/speculum-assets/'+model.id+'.glb',model);
-  for(const name of ['organism-rig','garment-presentation','humanitas','garment-dynamics','respiratio-presentation','respiratio','contact-presentation','balance-presentation','human-locomotion','nutrition-condition','vital-contract','quiescentia','eventum','spatium','ual-morphology-presentation','gait-calibration'])routes.set('/speculum-adapters/'+name+'.js',resolve(base,'src',name+'.js'));
-  manifest={version:pkg.version,origin:await identity(base),models};
+  speculumSource=await prepareSpeculumSource(origins);originsBase=speculumSource.base;
+  const base=originsBase,{catalog,distribution}=speculumSource,models=speculumSource.manifest.models;
+  manifest=speculumSource.manifest;manifest.origin=await identity(base);
+  if(process.env.OFFICINA_ORIGINS_BASELINE){baselineSource=await prepareSpeculumSource(process.env.OFFICINA_ORIGINS_BASELINE,'speculum-baseline');baselineSource.manifest.origin=await identity(baselineSource.base);}
   const sportIds=['football-district','football-ball','football-stadium'];
   const sports=catalog.models.filter(m=>sportIds.includes(m.id));
   if(sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
@@ -107,10 +102,7 @@ createServer(async(req,res)=>{
       }catch(e){return json(400,{error:e.message});}
     }
     if (!['GET','HEAD'].includes(req.method)) {res.writeHead(405).end();return;}
-    if(path==='/speculum-manifest.json'&&manifest){
-      res.writeHead(200,{'Content-Type':types['.json'],'Cache-Control':'no-store'});
-      res.end(req.method==='HEAD'?undefined:JSON.stringify(manifest));return;
-    }
+    if(await serveSpeculumSource(speculumSource,path,req,res)||await serveSpeculumSource(baselineSource,path,req,res))return;
     const asset=assetChecks.get(path);
     if(asset){try{const bytes=await verifiedAsset(originsBase,asset);res.writeHead(200,{'Content-Type':types['.glb'],'Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).end(req.method==='HEAD'?undefined:bytes);}
       catch(e){return json(409,{error:e.message});}return;}
