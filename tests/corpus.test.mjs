@@ -88,9 +88,11 @@ import {attach} from '../lib/autonomia.mjs'
 import {readFileSync,existsSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {digest,readGLB} from '../lib/actus.mjs'
-for(const [sex,hz] of [['F',30],['M',60],['F',120]])test('Seau et table UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
+import {suggest} from '../lib/naturalitas.mjs'
+const cases=[['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
+for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
  const models=JSON.parse(readFileSync(resolve(root,'assets/catalog.json'))).models
- const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard','props-bucket-wooden-1','props-table-large']
+ const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1','props-table-large']
  const files=names.map(id=>models.find(m=>m.id===id))
  if(files.some(m=>!existsSync(resolve(root,m.file))))return t.skip('GLB locaux absents')
  globalThis.window=new EventTarget()
@@ -114,18 +116,26 @@ for(const [sex,hz] of [['F',30],['M',60],['F',120]])test('Seau et table UAL '+se
  })
  tool.interactions.push(createAction('grab','take'))
  const handle=contact.toolGrip('Bucket_Wooden_1',bucket.scene)
- tool.anchors.push({kind:'grasp',position:handle.toArray()})
+ if(handle)tool.anchors.push({kind:'grasp',position:handle.toArray()})
  const desk={id:2,collider:'box',name:'table',anchors:[],interactions:[],scale:1}
  const tableBox=new T.Box3().setFromObject(table.scene)
  desk.size=tableBox.getSize(new V()).toArray();desk.center=tableBox.getCenter(new V()).toArray()
  const group=new T.Group();group.add(table.scene);group.position.set(0,-tableBox.min.y,2.4)
  entries[2]={group,mesh:table.scene,clips:[]}
  arrangeBucket(tool,desk)
+ if(other){
+  tool.scale=other==='props-carrot'?.45:1
+  tool.position=[0,(tool.size[1]/2-tool.center[1])*tool.scale,.9]
+ }
  for(const o of [tool,desk]){
   entries[o.id].group.position.fromArray(o.position)
   entries[o.id].group.scale.setScalar(o.scale)
  }
  attach(entries[0],{runtime:port.createLocalHuman(sex),corpus,contact,glb,bank:files[1],rejected:[]})
+ if(other){
+  tool.anchors=suggest(tool,entries[1],entries[0].native.corpus)
+  assert.equal(tool.anchors.length,/pot|crate/.test(other)?2:1)
+ }
  const mixer=new T.AnimationMixer(glb.scene)
  let current=mixer.clipAction(glb.animations.find(c=>c.name==='Idle_Loop')).play()
  function animate(o,motion){
@@ -135,13 +145,23 @@ for(const [sex,hz] of [['F',30],['M',60],['F',120]])test('Seau et table UAL '+se
  const play=createPlay({objects:()=>[actor,tool,desk],entry:id=>entries[id],camera:new T.PerspectiveCamera(),controls:{target:new V(),update(){}},onMode(){},onHUD(){},onLog(){},animate})
  play.start(actor);mixer.update(0);play.trigger('take')
  const dt=1/hz
- const phases=new Set()
+ const phases=new Set(),costs=[]
+ let measured=false,near=0,drift=0,stable=0,locks=0
  let maxSpeed=0,maxError=0,closed=0,maxPalm=0,maxCarry=0
  function frame(){
   const p=entries[0].native.corpus,before=entries[1].group.position.clone()
   const palm=p.palm(1);p.restore();play.tick(dt);mixer.update(dt);play.syncHand()
   const {phase,hands,fingers}=play.state().contacts
 
+  const {balance,grip,cpuMs}=play.state().contacts
+  costs.push(cpuMs)
+  if(balance?.measured){
+   measured=true
+   if(balance.contacts===2&&balance.margin>=0)stable++
+   if(phase==='portage'&&balance.soles.some(x=>x.locked))locks++
+   if(phase==='prise')for(const sole of balance.soles)drift=Math.max(drift,sole.drift??0)
+  }
+  near=Math.max(near,grip?.[0]?.near??0)
   if(phase==='portage')maxCarry=Math.max(maxCarry,hands[0].error)
   maxPalm=Math.max(maxPalm,palm.distanceTo(p.palm(1)))
   phases.add(phase);closed=Math.max(closed,fingers[0]??0)
@@ -156,6 +176,23 @@ for(const [sex,hz] of [['F',30],['M',60],['F',120]])test('Seau et table UAL '+se
   assert.equal(play.state().flow,null)
   assert.ok(play.state().log.at(-1).success,play.state().log.at(-1).message)
  }
+ if(other){
+  const before=entries[1].group.position.clone()
+  for(let i=0;i<4*hz&&play.state().flow&&play.state().flow.phase!=='levage';i++)frame()
+  assert.equal(play.state().flow?.phase,'levage',other+' '+JSON.stringify(play.state().log.at(-1)))
+  for(let i=0;i<20;i++)frame()
+  play.pauseGesture();assert.ok(play.paused())
+  const elapsed=play.state().flow.elapsed
+  play.tick(dt);assert.equal(play.state().flow.elapsed,elapsed)
+  play.pauseGesture();frame()
+  assert.ok(near>0&&maxError<.025&&play.state().contacts.grip.every(g=>g.source==="mesh"))
+  t.diagnostic(JSON.stringify({other,near,maxError,grip:play.state().contacts.grip?.map(g=>g.source)}))
+  play.undoGesture()
+  for(let i=0;i<3*hz&&play.state().flow;i++)frame()
+  assert.ok(!play.state().carry&&!play.state().flow&&!play.state().log.at(-1).success)
+  assert.ok(entries[1].group.position.distanceTo(before)<1e-6)
+  play.stop();return
+ }
  advance();assert.equal(play.state().carry,tool)
  for(let i=0;i<15;i++){
   frame()
@@ -168,9 +205,10 @@ for(const [sex,hz] of [['F',30],['M',60],['F',120]])test('Seau et table UAL '+se
  play.trigger('take')
  assert.equal(play.state().flow?.goal.support,desk.id)
  advance();assert.equal(play.state().carry,null)
- t.diagnostic(JSON.stringify({sex,hz,maxSpeed,maxError,closed,maxPalm,maxCarry}))
+ t.diagnostic(JSON.stringify({sex,hz,maxSpeed,maxError,closed,maxPalm,maxCarry,measured,near,drift,stable,locks,p95:costs.sort((a,b)=>a-b)[Math.floor(.95*costs.length)]}))
+ assert.ok(locks>0&&measured&&stable>0&&near>0&&drift<.005)
  assert.ok(maxSpeed<3.5&&maxError<.025&&maxCarry<.025&&maxPalm*hz<5&&closed>0)
- for(const stage of ['approche','contact','prise','levage','portage','dépose','relâchement'])assert.ok(phases.has(stage))
+ for(const stage of ['approche','appuis','contact','prise','levage','portage','dépose','relâchement'])assert.ok(phases.has(stage))
  const after=new T.Box3().setFromObject(entries[1].group)
  assert.ok(Math.abs(after.min.y-desk.size[1])<.006)
  play.stop()

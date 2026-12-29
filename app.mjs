@@ -1,3 +1,4 @@
+import {suggest} from './lib/naturalitas.mjs'
 import {arrangeBucket} from './lib/contactus-motion.mjs'
 import {editor} from './lib/corpus-editor.mjs'
 import {monitor} from './lib/corpus-session.mjs'
@@ -190,6 +191,12 @@ function refreshInspector(){
   const anchorUI=$('anchorEditor');
   button(anchorUI,'Annuler déplacement',()=>gizmo.undo(true))
   button(anchorUI,'Rétablir',()=>gizmo.undo(false))
+  if(o.asset&&!o.actor)button(anchorUI,'Proposer les prises',()=>{
+    if(o.anchors.some(a=>a.kind==='grasp'))return status('Retirer les prises existantes pour en proposer de nouvelles.')
+    const set=suggest(o,entries.get(o.id),entries.get(objects.find(x=>x.actor)?.id)?.native?.corpus)
+    if(!set.length||set.length+o.anchors.length>32)return status('Placer les repères manuellement.')
+    amend(o,'anchors',[...o.anchors,...set])
+  })
   button(anchorUI,'+ Repère',()=>amend(o,'anchors',[...o.anchors,{kind:'grasp',position:[...o.center]}]));
   o.anchors.forEach((a,i)=>{
     const edit=(key,val)=>amend(o,'anchors',o.anchors.map((p,j)=>i===j?{...p,[key]:val}:p));
@@ -716,6 +723,10 @@ async function launch(sex,target=null,restore=null){
    if(assetKey(target)==='props-bucket-wooden-1'&&!target.anchors.some(a=>a.kind==='grasp')&&target.anchors.length<32){
     const grip=e.native.toolGrip('Bucket_Wooden_1',entries.get(target.id).mesh)
     if(grip)target.anchors.push({kind:'grasp',position:grip.toArray()})
+   }
+   if(target?.interactions?.some(a=>a.kind==='grab')&&!target.anchors.some(a=>a.kind==='grasp')){
+    const points=suggest(target,entries.get(target.id),e.native.corpus)
+    if(points.length+target.anchors.length<=32)target.anchors.push(...points)
    }
    select(o.id)
    Object.assign(perf,{frames:0,updateMs:0,submitMs:0})

@@ -1,4 +1,5 @@
-import {beginFlow,advanceFlow,progressFlow} from './lib/contactus-motion.mjs'
+import {carryAdmission} from './lib/naturalitas.mjs'
+import {reverseFlow,beginFlow,advanceFlow,progressFlow} from './lib/contactus-motion.mjs'
 import {applyContacts} from './lib/corpus-session.mjs'
 
 import * as T from './three/build/three.module.js';
@@ -128,7 +129,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     const axis=vector(directions[a.axis]).applyQuaternion(closed.quaternion);
     const pivot=localAnchor(o,a).multiplyScalar(g.scale.x).applyQuaternion(closed.quaternion).add(closed.position);
     const start=active?1:0,end=1-start;
-    const samples=Math.max(1,Math.ceil((f?f.progress-f.last:1)*Math.abs(a.amount)/(a.kind==='hinge'?5:.06)));
+    const samples=Math.max(1,Math.ceil((f?Math.abs(f.progress-f.last):1)*Math.abs(a.amount)/(a.kind==='hinge'?5:.06)));
     if(samples>180)throw Error('Course trop grande pour l’atelier.');
     const obstacles=boxes([o.id]);
     for(let i=1;i<=samples;i++){
@@ -281,7 +282,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
           if(!ok)throw Error('Dépose obstruée.')
         }
         session.native.runtime.reset()
-        session.flow=flow;flow.last=0;showHUD();return
+        session.blockedBy=null;session.grip=null;session.flow=flow;flow.last=0;showHUD();return
       }
       log(true,picked.o.name+' · '+execute(picked.o,picked.a));
     }catch(error){log(false,error.message);}
@@ -300,6 +301,8 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(!down||event.repeat)return;
     switch(event.code){
       case 'Escape':stop();break;
+      case 'KeyP':pauseGesture();break;
+      case 'KeyX':undoGesture();break;
       case 'KeyE':trigger();break;
       case 'KeyF':session.firstPerson=!session.firstPerson;showHUD();break;
       case 'KeyR':
@@ -315,8 +318,14 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
   window.addEventListener('keydown',e=>keyboard(e,true));
   window.addEventListener('keyup',e=>keyboard(e,false));
   window.addEventListener('blur',()=>{keys.clear();touch.clear();});
+  function pauseGesture(){
+    if(!suspended&&session?.flow)session.flow.frozen=!session.flow.frozen
+  }
+  function undoGesture(){
+    if(!suspended&&reverseFlow(session)&&!session.flow)log(false,'Approche annulée')
+  }
   function tick(dt){
-    if(suspended)return;
+    if(suspended||session?.flow?.frozen)return;
     if(!session)return;
     session.time+=dt;session.dt=dt;
     const prev=session.feet.clone(),f=Number(held('up'))-Number(held('down')),r=Number(held('right'))-Number(held('left'));
@@ -325,6 +334,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(session.flow){
       const yaw=session.yaw
       try{
+        if(!session.velocityY)session.grounded=true
         const speed=advanceFlow(session,dt,moveActor,f=>articulated(f.o,f.a,f))
         camera.position.sub(controls.target).applyAxisAngle(new T.Vector3(0,1,0),session.yaw-yaw).add(controls.target)
         session.native.motion={speed,backward:false}
@@ -343,6 +353,10 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       if(session.native&&!session.water){
         const result=session.native.runtime.move(session.feet,session.yaw,dt,{turnAxis:-r,moveAxis:f,run:held('run')},(x,z)=>
          walkStep(session.feet,new T.Vector3(x,0,z),session.radius,session.height,obstacles,session.grounded?.24:.01))
+        if(!carryAdmission(session,entry,result.next,result.heading)){
+          session.native.runtime.reset()
+          Object.assign(result,{next:session.feet.clone(),heading:session.yaw,speed:0,motion:'idle'})
+        }
         camera.position.sub(controls.target).applyAxisAngle(new T.Vector3(0,1,0),result.heading-session.yaw).add(controls.target)
         moveActor(result.next,result.heading)
         motion=result.motion
@@ -403,6 +417,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     log(false,error.message);showHUD()
   }
   function syncHand(){
+    if(suspended||session?.flow?.frozen)return
     if(session?.native?.corpus){
       try{
         applyContacts(session,entry)
@@ -461,7 +476,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     }finally{rehearsing=false;stop()}
     return rows
   }
-  return {state,start,stop,tick,trigger,syncHand,context,suspend,edit,rehearse,paused:()=>suspended, touch:(key,on)=>on?touch.add(key):touch.delete(key),firstPerson:()=>{
+  return {state,start,stop,tick,trigger,syncHand,context,suspend,edit,rehearse,pauseGesture,undoGesture,paused:()=>suspended||!!session?.flow?.frozen, touch:(key,on)=>on?touch.add(key):touch.delete(key),firstPerson:()=>{
     if(session){session.firstPerson=!session.firstPerson;showHUD();}
   }};
 }
