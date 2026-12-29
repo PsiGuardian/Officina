@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {nativeContactus} from './lib/contactus-run.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
+import {avatarId,MAX_SESSION_JSON} from './lib/session-replay.mjs';
 import {createReadStream} from 'node:fs';
 import {stat,realpath,readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -15,6 +16,7 @@ const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map();
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map();
+function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);sessions.set(id,session);return id;}
 if(origins){
   const base=await realpath(origins);originsBase=base;
   const catalog=JSON.parse(await readFile(resolve(base,'assets/catalog.json'),'utf8'));
@@ -45,7 +47,7 @@ createServer(async(req,res)=>{
       // Local, same-origin JSON only. Requests advance explicit fixed steps.
       if(!/^127\.0\.0\.1(?::[0-9]+)?$|^localhost(?::[0-9]+)?$/.test(req.headers.host||'') ||
          req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'});
-      let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return json(413,{error:'Requête trop grande'});}
+      let body='';for await(const chunk of req){body+=chunk;if(body.length>(path==='/football-session'?MAX_SESSION_JSON:4096))return json(413,{error:'Requête trop grande'});}
       try{
         const command=JSON.parse(body);
         if(path==='/contactus-trial'){
@@ -62,11 +64,17 @@ createServer(async(req,res)=>{
         }
         const native=await(nativePromise??=nativeFootball(originsBase));
         if(command.op==='create'){
-          const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);
-          const session=native.create();sessions.set(id,session);return json(200,{id,state:native.snapshot(session)});
+          const avatar=command.avatar??'male';avatarId(avatar);const session=native.create();const id=installSession(session,avatar);return json(200,{id,state:native.snapshot(session)});
+        }
+        if(command.op==='import'){
+          const avatar=command.avatar??'male';avatarId(avatar);
+          const session=await native.importRun(command.artifact,footballManifest.models,avatar);
+          const id=installSession(session,avatar);return json(200,{id,state:native.snapshot(session),benchmark:native.benchmark(session)});
         }
         let session=sessions.get(command.id);if(!session)return json(404,{error:'Session expirée'});
-        if(command.op==='reset'){session=native.create();sessions.set(command.id,session);return json(200,{state:native.snapshot(session)});}
+        if(command.op==='reset'){const avatar=session.avatar;session=native.create();session.avatar=avatar;sessions.set(command.id,session);return json(200,{state:native.snapshot(session)});}
+        if(command.op==='state')return json(200,{state:native.snapshot(session),benchmark:native.benchmark(session)});
+        if(command.op==='export')return json(200,{artifact:await native.exportRun(session,footballManifest.models,session.avatar)});
         if(command.op==='step')return json(200,{state:native.step(session,command),benchmark:native.benchmark(session)});
         return json(400,{error:'Opération invalide'});
       }catch(e){return json(400,{error:e.message});}

@@ -13,7 +13,7 @@ const sun=new T.DirectionalLight(0xffeed9,2.4);sun.position.set(12,25,7);scene.a
 const camera=new T.PerspectiveCamera(54,1,.05,280);camera.position.set(-6,4,5);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.update();
 const loader=createGLBLoader(renderer),cache=new Map();
-let manifest,session,state,benchmark,field,ball,avatar,mixer,clips,activeClip,actions={},feet=[],shoes=[],paused=false,busy=false,ready=false,queuedKick=null,last=performance.now(),acc=0,lastContact=null,contactLog=[],pending=true,library,adapters;
+let manifest,session,state,benchmark,field,ball,avatar,activeAvatar=null,mixer,clips,activeClip,actions={},feet=[],shoes=[],paused=false,busy=false,ready=false,queuedKick=null,last=performance.now(),acc=0,lastContact=null,contactLog=[],pending=true,library,adapters;
 const held=new Set(),touch=new Set(),keys={KeyW:'forward',KeyZ:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyQ:'left',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ShiftLeft:'run',ShiftRight:'run'};
 const getInput=()=>Object.fromEntries(['forward','back','left','right','run'].map(k=>[k,[...held].some(code=>keys[code]===k)||touch.has(k)]));
 async function api(command){
@@ -42,14 +42,14 @@ function setupLines(){
 }
 function dispose(root){const gs=new Set(),ms=new Set(),ts=new Set(),sk=new Set();root.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.skeleton)sk.add(o.skeleton);for(const m of [o.material].flat().filter(Boolean)){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v);}});for(const g of gs)g.dispose();for(const m of ms)m.dispose();for(const t of ts){t.dispose();t.source?.data?.close?.();}for(const s of sk)s.dispose();}
 async function loadAvatar(){
- const root=(await glb('humans-superhero-'+$('sex').value+'-fullbody')).scene;
- adapters.fitGarmentShells(root,manifest.models.find(m=>m.id==='humans-superhero-'+$('sex').value+'-fullbody'));
+ const sex=$('sex').value,root=(await glb('humans-superhero-'+sex+'-fullbody')).scene;
+ adapters.fitGarmentShells(root,manifest.models.find(m=>m.id==='humans-superhero-'+sex+'-fullbody'));
  adapters.fitModel(root,1.75);
  const next=new T.Group();next.add(root);
  const nextClips=adapters.compatibleClips(root,library.animations);
  if(!nextClips.some(c=>c.name==='Idle_Loop')){dispose(next);throw Error('Squelette incompatible');}
  if(avatar){mixer.stopAllAction();mixer.uncacheRoot(avatar.children[0]);avatar.removeFromParent();dispose(avatar);}
- avatar=next;scene.add(avatar);clips=nextClips;mixer=new T.AnimationMixer(root);actions={};activeClip=null;
+ avatar=next;activeAvatar=sex;scene.add(avatar);clips=nextClips;mixer=new T.AnimationMixer(root);actions={};activeClip=null;
  feet=[];shoes=[];root.traverse(o=>{if(o.isSkinnedMesh&&adapters.materialSlot(o.material.name)==='shoes')shoes.push(o);if(o.isBone&&/foot|toe/i.test(o.name))feet.push(o);if(o.isSkinnedMesh)o.frustumCulled=false;});
  footMarks.clear();for(const b of feet){const m=new T.Mesh(footGeometry,footMaterial);footMarks.add(m);}
  sync(0);
@@ -77,7 +77,7 @@ function sync(dt){
  const axis=new T.Vector3(state.ball.vz,0,-state.ball.vx);if(axis.lengthSq()>1e-8)ball.quaternion.setFromAxisAngle(axis.normalize(),state.ball.roll);
  avatar.updateMatrixWorld(true);footMarks.children.forEach((m,i)=>feet[i].getWorldPosition(m.position));footMarks.visible=$('feet').checked;
  $('goals').textContent=state.score.goals;$('outs').textContent=state.score.outs;$('shots').textContent=state.score.shots;$('ready').textContent=state.canKick?'Ballon à portée':'Approcher le ballon';
- $('state').textContent=JSON.stringify({t:+state.seconds.toFixed(2),player:state.player,ball:{x:+state.ball.x.toFixed(2),z:+state.ball.z.toFixed(2),height:+state.ball.h.toFixed(2),speed:+Math.hypot(state.ball.vx,state.ball.vy,state.ball.vz).toFixed(2)},last:state.score.last},null,2);
+ $('state').textContent=JSON.stringify({t:+state.seconds.toFixed(2),pas:state.ticks,entrées:state.sequence,erreur:state.fault??null,player:state.player,ball:{x:+state.ball.x.toFixed(2),z:+state.ball.z.toFixed(2),height:+state.ball.h.toFixed(2),speed:+Math.hypot(state.ball.vx,state.ball.vy,state.ball.vz).toFixed(2)},last:state.score.last},null,2);
  for(const e of document.querySelectorAll('[data-kick]'))e.disabled=!state.canKick;
  pending=true;
 }
@@ -85,14 +85,14 @@ async function advance(steps,kick=null){
  if(busy||!ready)return;busy=true;
  try{
   const probe=kick?footProbe():null,prior=state.seconds;
-  const r=await api({op:'step',id:session,steps,input:getInput(),kick,power:Number($('power').value)});state=r.state;benchmark=r.benchmark;
+  const r=await api({op:'step',id:session,expectedSequence:state.sequence,steps,input:getInput(),kick,power:Number($('power').value)});state=r.state;benchmark=r.benchmark;
   if(kick){lastContact={...state.commands.at(-1),poseBeforeCommand:probe,ballRadiusM:state.pitch.radius,interpretation:'Distance instantanée chaussure-ballon ; ni contact continu ni impulsion physique'};contactLog.push(lastContact);if(contactLog.length>100)contactLog.shift();$('contact').textContent=JSON.stringify(lastContact,null,2);}
   sync(state.seconds-prior);
  }finally{busy=false;}
 }
 async function init(){
  const r=await fetch('./football-manifest.json');if(!r.ok)throw Error('Démarrer OFFICINA avec OFFICINA_ORIGINS et le catalogue complet.');
- manifest=await r.json();const data=await api({op:'create'});session=data.id;state=data.state;
+ manifest=await r.json();const data=await api({op:'create',avatar:$('sex').value});session=data.id;state=data.state;
  adapters=Object.assign({},...(await Promise.all(['organism-rig','garment-presentation','humanitas'].map(n=>import('./speculum-adapters/'+n+'.js')))));
  field=(await glb('football-district')).scene;field.position.sub(new T.Vector3(state.origin.originX,state.origin.originY,state.origin.originZ));scene.add(field);
  const object=(await glb('football-ball')).scene;const box=new T.Box3().setFromObject(object),center=box.getCenter(new T.Vector3()),d=box.getSize(new T.Vector3()),f=2*state.pitch.radius/Math.max(d.x,d.y,d.z);object.scale.multiplyScalar(f);object.position.multiplyScalar(f).addScaledVector(center,-f);ball=new T.Group();ball.add(object);scene.add(ball);
@@ -101,7 +101,8 @@ async function init(){
  status('Origins '+manifest.version+' · commandes et simulation natives · terrain GLB original.');
 }
 function kick(type){if(!ready||busy||queuedKick)return;queuedKick=type;if(paused){queuedKick=null;guard(()=>advance(0,type))();}}
-function setPause(){paused=!paused;$('pause').textContent=paused?'Reprendre':'Pause';acc=0;}
+function pauseSession(){paused=true;$('pause').textContent='Reprendre';acc=0;queuedKick=null;}
+function setPause(){if(paused){if(state?.fault)return status('Session en erreur : réinitialiser ou exporter.',true);paused=false;$('pause').textContent='Pause';acc=0;}else pauseSession();}
 window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName))return;if(keys[e.code]){e.preventDefault();held.add(e.code);}if(!e.repeat&&['Digit1','Digit2','Digit3'].includes(e.code))kick(({Digit1:'shot',Digit2:'pass',Digit3:'lob'})[e.code]);});
 window.addEventListener('keyup',e=>held.delete(e.code));window.addEventListener('blur',()=>{held.clear();touch.clear();});document.addEventListener('visibilitychange',()=>{if(document.hidden){held.clear();touch.clear();paused=true;$('pause').textContent='Reprendre';}});
 for(const b of document.querySelectorAll('[data-key]')){const k=b.dataset.key;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);touch.add(k);};for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>touch.delete(k));}
@@ -110,11 +111,19 @@ const dribble=$('dribble');dribble.onpointerdown=e=>{dribble.setPointerCapture(e
 for(const event of ['pointerup','pointercancel','lostpointercapture'])dribble.addEventListener(event,()=>touch.delete('forward'));
 dribble.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();touch.add('forward');}};
 dribble.onkeyup=e=>{if(e.code==='Space'||e.code==='Enter')touch.delete('forward');};dribble.onblur=()=>touch.delete('forward');
-$('pause').onclick=setPause;$('step').onclick=guard(async()=>{paused=true;$('pause').textContent='Reprendre';await advance(1);});
-$('reset').onclick=guard(async()=>{if(!ready||busy)return;busy=true;try{state=(await api({op:'reset',id:session})).state;benchmark=null;lastContact=null;contactLog=[];queuedKick=null;$('contact').textContent='Aucune frappe.';sync(0);}finally{busy=false;}});
-$('switch').onclick=guard(async()=>{if(!ready||busy)return;busy=true;try{await loadAvatar();}finally{busy=false;}});
+$('pause').onclick=setPause;$('step').onclick=guard(async()=>{pauseSession();if(busy)return status('Attendre la réponse native en cours.');await advance(1);});
+$('reset').onclick=guard(async()=>{if(!ready||busy)return;pauseSession();busy=true;try{state=(await api({op:'reset',id:session})).state;benchmark=null;lastContact=null;contactLog=[];queuedKick=null;$('contact').textContent='Aucune frappe.';sync(0);}finally{busy=false;}});
+$('switch').onclick=guard(async()=>{if(!ready||busy)return;pauseSession();busy=true;try{const next=await api({op:'create',avatar:$('sex').value});await loadAvatar();session=next.id;state=next.state;benchmark=null;contactLog=[];lastContact=null;$('contact').textContent='Aucune frappe.';sync(0);status('Nouvel essai : '+activeAvatar);}finally{busy=false;}});
 $('overview').onclick=()=>{$('follow').checked=false;camera.position.set(0,40,25);controls.target.set(0,0,0);controls.update();pending=true;};
 $('lines').onchange=()=>{overlay.visible=$('lines').checked;pending=true;};$('feet').onchange=()=>{footMarks.visible=$('feet').checked;pending=true;};
+function saveJSON(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function viewState(){return {camera:camera.position.toArray(),target:controls.target.toArray(),power:Number($('power').value),follow:$('follow').checked,lines:$('lines').checked,feet:$('feet').checked};}
+function validateView(v){if(v===undefined)return null;const p=a=>Array.isArray(a)&&a.length===3&&a.every(x=>Number.isFinite(x)&&Math.abs(x)<=10000);if(!v||!p(v.camera)||!p(v.target)||!Number.isFinite(v.power)||v.power<.3||v.power>1||!['follow','lines','feet'].every(k=>typeof v[k]==='boolean'))throw Error('Paramètres de vue incompatibles');return v;}
+function restoreView(v){if(!v)return;camera.position.fromArray(v.camera);controls.target.fromArray(v.target);$('power').value=v.power;for(const k of ['follow','lines','feet'])$(k).checked=v[k];overlay.visible=v.lines;controls.update();}
+$('sync-session').onclick=guard(async()=>{if(!ready||busy)return;pauseSession();busy=true;try{const r=await api({op:'state',id:session});state=r.state;benchmark=r.benchmark;sync(0);status('État natif synchronisé · '+state.ticks+' pas');}finally{busy=false;}});
+$('export-session').onclick=guard(async()=>{if(!ready||busy)return status('Attendre la réponse native en cours.');pauseSession();busy=true;try{const {artifact}=await api({op:'export',id:session});artifact.view=viewState();saveJSON('officina-pediludium-session.json',artifact);$('replay-status').textContent=artifact.inputs.length+' entrées · '+artifact.final.ticks+' pas · SHA '+String(artifact.final.sha256).slice(0,12);status('Session exportée.');}finally{busy=false;}});
+$('import-session').onclick=()=>{if(ready&&!busy){pauseSession();$('session-file').click();}};
+$('session-file').onchange=guard(async()=>{const file=$('session-file').files?.[0];$('session-file').value='';if(!file||!ready||busy)return;if(file.size>1024*1024)throw Error('Session trop volumineuse');pauseSession();busy=true;try{const artifact=JSON.parse(await file.text()),view=validateView(artifact.view);const r=await api({op:'import',avatar:activeAvatar,artifact});session=r.id;state=r.state;benchmark=r.benchmark;held.clear();touch.clear();contactLog=[];lastContact=null;$('contact').textContent='Journal physique repris ; mesures graphiques de frappe à rééchantillonner.';mixer.stopAllAction();activeClip=null;sync(0);restoreView(view);pending=true;$('replay-status').textContent=state.sequence+' entrées rejouées · '+state.ticks+' pas · état final identique';status('Session reprise et vérifiée · pause.');}finally{busy=false;}});
 $('report').onclick=()=>{if(!state)return;const url=URL.createObjectURL(new Blob([JSON.stringify({origins:manifest.version,assets:manifest.models,state,benchmark,contacts:contactLog},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='officina-football.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 controls.addEventListener('change',()=>pending=true);new ResizeObserver(()=>pending=true).observe($('field'));
 function tick(now){

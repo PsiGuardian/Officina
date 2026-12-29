@@ -57,3 +57,7 @@ node tools/football-inventory.mjs ../arkhe-origins > docs/football-inventory.jso
 ## Suite TECHNICA
 
 [Atelier TECHNICA](TECHNICA.md) : gestes articulés indépendants, contrôle géométrique de la chaussure et impacts HYDROS dans le banc isolé. Le mode de football natif reste disponible pour la comparaison. L'intégration des gestes au gameplay en déplacement reste à qualifier.
+
+## ITERATIO · Reprise reproductible
+
+Le journal du banc native conserve chaque commande effectivement remise au serveur et son index causal, y compris les frappes à pas nul, séparées des mesures CPU et des distances instantanées de chaussure. **Ouvrir session** ne remplace la session active qu'après relecture native et vérification de l'état final ; **Synchroniser** permet de vérifier la position du serveur après un incident de transport. Les contrôles existants restent la seule autorité. Voir [SESSION-REPLAY](SESSION-REPLAY.md).

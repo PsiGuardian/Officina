@@ -100,3 +100,9 @@ GESTUS_ORIGINS=/chemin/vers/arkhe-origins DEXTERITAS=1 node --test tests/footbal
 ```
 
 Le replay opt-in ajoute 192 poses de semelle aux 960 gestes historiques, sur les mêmes deux GLB, pieds et phases de locomotion. Il utilise les véritables contacts d'Origins, sans ouvrir de monde. Résultat de référence : 179/192 poses admises (64/64 au repos, 60/64 au jogging, 55/64 en sprint) et 960/960 historiques. Les refus anatomiques restent visibles ; ces échantillons de phases ne sont pas un match ou une mesure WebGL. Sans DEXTERITAS, les essais historiques restent compatibles.
+
+## ITERATIO · Session native reproductible
+
+Dans PEDILUDIUM, **Pause**, **+1/60 s**, **Exporter session**, **Ouvrir session** et **Synchroniser** permettent de conserver un essai du moteur Origins. Une session associe un avatar et les ressources actives, les versions Origins/Officina et les empreintes des sources, puis la suite ordonnée de commandes et de pas. L'import rejoue le journal avec les fonctions natives avant de vérifier l'empreinte de l'état final ; une modification de la scène, des sources, d'un modèle ou du résultat est refusée. La reprise reste en pause. Un changement d'avatar démarre un nouvel essai. La limite est 4 096 lots ou 21 600 pas ; exporter avant de réinitialiser. Les mesures de pose restent dans **Exporter les mesures** et nécessitent le GLB réel.
+
+[Contrat, périmètre et qualification ITERATIO](docs/SESSION-REPLAY.md).
