@@ -35,6 +35,7 @@ function dispose(a){
  a.mixer.stopAllAction();a.mixer.uncacheRoot(a.root);
  const geoms=new Set(),mats=new Set(),tex=new Set(),skins=new Set();
  a.scene.traverse(o=>{if(o.geometry)geoms.add(o.geometry);if(o.skeleton)skins.add(o.skeleton);for(const m of [o.material].flat().filter(Boolean)){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v);}});
+ for(const m of a.materials??[]){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v);}
  for(const g of geoms)g.dispose();for(const m of mats)m.dispose();for(const t of tex){t.dispose();t.source?.data?.close?.();}for(const s of skins)s.dispose();for(const g of a.replaced)g.dispose();
 }
 const clipKey=c=>c.naturalitas?.source??c.name;
@@ -42,17 +43,18 @@ async function actor(sex,mode,library,bankMode){
  const id='humans-superhero-'+sex+'-fullbody',model=manifest.models.find(m=>m.id===id);
  const glb=await resource(id),root=glb.scene,scene=createScene(),before=new Set(),bankModel=manifest.models.find(m=>m.id==='animations-ual1-standard');
  const bank=bankMode==='native'?adapters.morphologyBank(glb,library,model,bankModel):library.animations;const authoredHeight=new T.Box3().setFromObject(root).getSize(new T.Vector3()).y;if(!Number.isFinite(authoredHeight)||authoredHeight<=0)throw Error('Échelle GLB non mesurable : '+id);
- root.traverse(o=>{if(o.geometry)before.add(o.geometry);});
- if(mode==='shell'&&!adapters.fitGarmentShells(root,model).length)throw Error('Coques incompatibles avec '+id);
+ const originalMaterials=new Map(),materials=new Set();root.traverse(o=>{if(o.geometry)before.add(o.geometry);if(o.isSkinnedMesh&&!Array.isArray(o.material)){const original=o.material.clone();originalMaterials.set(o,original);materials.add(original);}});
+ if(mode!=='source'&&!adapters.fitGarmentShells(root,model).length)throw Error('Coques incompatibles avec '+id);
+ if(mode==='layers'&&!adapters.prepareGarmentLayer(root,model))throw Error('Surcouche incompatible avec '+id);
  const after=new Set();root.traverse(o=>{if(o.geometry)after.add(o.geometry);});
  const replaced=[...before].filter(g=>!after.has(g));
  scene.add(root);const nominal={species:'human',sex:sex==='female'?'F':'M',age:18,id:'speculum-neutral'},nominalHeight=adapters.humanHeight(nominal)/adapters.statureFactor(nominal);
  const normalized=$('game-scale').checked;if(normalized)adapters.fitModel(root,nominalHeight);else root.position.y-=new T.Box3().setFromObject(root).min.y;
  root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root);const displayHeight=box.getSize(new T.Vector3()).y;if(normalized&&Math.abs(displayHeight-nominalHeight)>1e-5||Math.abs(box.min.y)>1e-5)throw Error('Échelle/sol incompatible : '+id);
- const meshes=[],bones=[];root.traverse(o=>{if(o.isSkinnedMesh){meshes.push({mesh:o,slot:adapters.materialSlot(o.material.name)||'other'});o.frustumCulled=false;}if(o.isBone)bones.push(o);});
+ const meshes=[],bones=[];root.traverse(o=>{if(o.isSkinnedMesh){const adapted=o.material;materials.add(adapted);meshes.push({mesh:o,slot:adapters.materialSlot(adapted.name)||'other',adapted,original:originalMaterials.get(o)??null});o.frustumCulled=false;}if(o.isBone)bones.push(o);});
  const skeleton=new T.SkeletonHelper(root);skeleton.visible=false;scene.add(skeleton);
  const marks=new T.Group();scene.add(marks);
- return completeActor({scene,root,meshes,bones,skeleton,marks,mixer:new T.AnimationMixer(root),clips:adapters.compatibleClips(root,[...glb.animations,...bank]),id,model,mode,bankMode,replaced,fixture:false,neutralAnatomy:readAnatomy(root),skinAudit:auditSkin(root),scale:{verifiedSha256:model.sha256,verifiedBytes:model.bytes,authoredHeightM:authoredHeight,nominalGameHeightM:nominalHeight,displayHeightM:displayHeight,fitMode:normalized?'Origins fitModel · adulte nominal':'GLB source',rootScale:root.scale.toArray(),floorAligned:true,floorY:box.min.y}});
+ return completeActor({scene,root,meshes,bones,skeleton,marks,mixer:new T.AnimationMixer(root),clips:adapters.compatibleClips(root,[...glb.animations,...bank]),id,model,mode,bankMode,replaced,materials,fixture:false,neutralAnatomy:readAnatomy(root),skinAudit:auditSkin(root),scale:{verifiedSha256:model.sha256,verifiedBytes:model.bytes,authoredHeightM:authoredHeight,nominalGameHeightM:nominalHeight,displayHeightM:displayHeight,fitMode:normalized?'Origins fitModel · adulte nominal':'GLB source',rootScale:root.scale.toArray(),floorAligned:true,floorY:box.min.y}});
 }
 function completeActor(a){
  const axes=new T.AxesHelper(.13);axes.visible=false;axes.material.depthTest=false;axes.renderOrder=10;a.scene.add(axes);
@@ -89,7 +91,7 @@ function installPair(next,pair,clips){
  for(const a of actors)dispose(a);actors=next;measurements={};
  options($('clip'),clips);$('clip').value=clips.includes('Walk_Loop')?'Walk_Loop':clips[0];
  options($('bone'),[...new Set(actors.flatMap(a=>a.bones.map(b=>b.name)))]);$('bone').value=actors[0].bones.some(b=>b.name==='foot_l')?'foot_l':$('bone').value;
- actors.forEach((a,i)=>$('head'+i).textContent=(pair[i]==='female'?'Femme':'Homme')+' · '+(a.fixture?'SYNTHÉTIQUE':a.mode==='shell'?'Coques Origins':'Source'));
+ actors.forEach((a,i)=>$('head'+i).textContent=(pair[i]==='female'?'Femme':'Homme')+' · '+(a.fixture?'SYNTHÉTIQUE':a.mode==='layers'?'STRATA · veste':a.mode==='shell'?'Coques Origins':'Source'));
  $('step-align').checked=false;readyControls();selectClip();visibility();frame();applyLighting();updateInspection();
 }
 async function loadFixture(){
@@ -130,6 +132,8 @@ function alignSteps(){
 }
 function writePoints(g,points){const attr=g.attributes.position;points.forEach((p,i)=>attr.setXYZ(i,...p));attr.needsUpdate=true;g.setDrawRange(0,points.length);g.computeBoundingSphere();}
 let inspectionAt=0;
+function materialReading(m){if(!m||Array.isArray(m))return null;const tex=t=>t?{name:t.name||null,width:t.image?.width??null,height:t.image?.height??null}:null;return {name:m.name,color:m.color?.toArray()??null,roughness:Number.isFinite(m.roughness)?m.roughness:null,albedo:tex(m.map),normal:tex(m.normalMap),normalScale:m.normalScale?.toArray()??null};}
+function layerReadings(a){return a.meshes.map(({mesh,slot,original,adapted})=>({slot,visible:mesh.visible,sourceMaterial:!!original&&mesh.material===original,source:materialReading(original),adapted:materialReading(adapted),current:materialReading(mesh.material),vertices:mesh.geometry.attributes.position.count,hems:mesh.geometry.userData.garment?.hems??null,generatedLayer:mesh.geometry.userData.garment?.layer??null,maxDiscardedWeight:mesh.geometry.userData.strata?.maxDiscardedWeight??null}));}
 function updateInspection(){
  const name=$('bone').value,showAxes=$('axes').checked,showBalance=$('balance').checked,rows=[];
  for(const a of actors){
@@ -142,22 +146,23 @@ function updateInspection(){
   }
   d.balance.visible=!!balance;
   if(balance){d.marker.position.fromArray(balance.centerM);writePoints(d.line.geometry,[balance.centerM,balance.projectionM]);d.hull.visible=balance.hullM.length>=3;writePoints(d.hull.geometry,balance.hullM.map(p=>[p[0],.003,p[2]]));}
-  rows.push({id:a.id,fixture:a.fixture,clipPhase:a.phase,timeS:a.phase*a.clip.duration,landmarks:$('step-align').checked?a.landmarks.get(currentClip):null,scale:a.scale,bone:showAxes?reading:null,balance});
+  rows.push({id:a.id,fixture:a.fixture,clipPhase:a.phase,timeS:a.phase*a.clip.duration,landmarks:$('step-align').checked?a.landmarks.get(currentClip):null,scale:a.scale,bone:showAxes?reading:null,balance,layers:layerReadings(a)});
  }
  if(!playing||performance.now()-inspectionAt>=100){inspectionAt=performance.now();$('inspection').textContent=actors.length?JSON.stringify(rows,null,2):'Aucun modèle chargé.';}pending=true;return rows;
 }
 function clear(){for(const a of actors)for(const o of [...a.marks.children]){o.geometry.dispose();o.material.dispose();o.removeFromParent();}pending=true;}
 function seek(p){phase=T.MathUtils.clamp(p,0,1);clear();pose(phase);$('phase').value=phase;$('time').textContent=(phase*100).toFixed(1)+' % · '+actors.map((a,i)=>(i?'D ':'G ')+(a.phase*a.clip.duration).toFixed(3)+' s').join(' / ');updateInspection();pending=true;}
-function visibility(){const slots=new Set([...document.querySelectorAll('#layers input:checked')].map(e=>e.value));for(const a of actors){a.skeleton.visible=$('bones').checked;for(const {mesh,slot} of a.meshes){mesh.visible=slots.has(slot);mesh.material.wireframe=$('wire').checked;}}pending=true;}
+function visibility(){const slots=new Set([...document.querySelectorAll('#layers input:checked')].map(e=>e.value));for(const a of actors){a.skeleton.visible=$('bones').checked;for(const {mesh,slot,original,adapted} of a.meshes){mesh.visible=slots.has(slot);if(adapted)mesh.material=$('source-material').checked&&original?original:adapted;mesh.material.wireframe=$('wire').checked;}}updateInspection();pending=true;}
 function frame(direction='diagonal'){if(!actors.length)return;const box=new T.Box3();for(const a of actors)box.union(new T.Box3().setFromObject(a.root));const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());controls.target.copy(center);const depth=Math.max(size.y,size.x/Math.max(.15,$('canvas').clientWidth/2/Math.max(1,$('canvas').clientHeight)))*1.85;camera.position.copy(center).add(direction==='side'?new T.Vector3(depth,0,0):direction==='front'?new T.Vector3(0,0,depth):new T.Vector3(0,size.y*.15,depth));controls.update();pending=true;}
 function points(a,positions,colors){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));a.marks.add(new T.Points(g,new T.PointsMaterial({size:.012,vertexColors:true,depthTest:false})));pending=true;}
 function display(key,value){measurements[key]={clip:currentClip,phase,value};$('result').textContent=JSON.stringify(value,null,2);}
 function pause(){playing=false;$('play').textContent='Lecture';}
 function distance(){if(!actors.length)throw Error('Charger les personnages.');pause();clear();const values=actors.map(a=>{
  const surface=a.meshes.filter(m=>m.slot==='skin').flatMap(m=>triangles(m.mesh)),positions=[],colors=[];
- const layers=a.meshes.filter(m=>['top','lower','shoes'].includes(m.slot)&&m.mesh.visible).map(({mesh,slot})=>{
-  const vertices=meshPoints(mesh),samples=[];for(const i of sampledIndices(mesh)){const p=vertices[i],hit=nearestSurface(p,surface);if(!hit)continue;samples.push({vertex:i,...hit});positions.push(...p.toArray());colors.push(...new T.Color(hit.signed<-.001?0xf16a7b:hit.distance<.01?0xf3cb5b:0x72d9c0).toArray());}
-  return {slot,count:samples.length,minimum:samples.length?Math.min(...samples.map(s=>s.distance)):null,opposed:samples.filter(s=>s.signed<-.001).length,samples};
+ const shirt=a.meshes.filter(m=>m.slot==='top').flatMap(m=>triangles(m.mesh));
+ const layers=a.meshes.filter(m=>['top','lower','shoes','outer'].includes(m.slot)&&m.mesh.visible).map(({mesh,slot})=>{
+  const reference=slot==='outer'?'top':'skin',target=slot==='outer'?shirt:surface,vertices=meshPoints(mesh),samples=[];for(const i of sampledIndices(mesh)){const p=vertices[i],hit=nearestSurface(p,target);if(!hit)continue;samples.push({vertex:i,...hit});positions.push(...p.toArray());colors.push(...new T.Color(hit.signed<-.001?0xf16a7b:hit.distance<.01?0xf3cb5b:0x72d9c0).toArray());}
+  return {slot,reference,count:samples.length,minimum:samples.length?Math.min(...samples.map(s=>s.distance)):null,opposed:samples.filter(s=>s.signed<-.001).length,samples};
  });points(a,positions,colors);return {id:a.id,mode:a.mode,layers};
  });measurements.distance={clip:currentClip,phase,value:values};$('result').textContent=JSON.stringify(values.map(a=>({...a,layers:a.layers.map(({samples,...l})=>l)})),null,2);}
 function weights(){if(!actors.length)throw Error('Charger les personnages.');pause();clear();const bone=$('bone').value;const values=actors.map(a=>{let count=0,max=0;const pos=[],colors=[];for(const {mesh} of a.meshes){if(!mesh.visible)continue;const i=mesh.skeleton.bones.findIndex(b=>b.name===bone);if(i<0)continue;const p=meshPoints(mesh);for(const v of sampledIndices(mesh,1200)){const w=influence(mesh,v,i);if(w<=0)continue;count++;max=Math.max(max,w);pos.push(...p[v].toArray());colors.push(w,.2,1-w);}}points(a,pos,colors);return {id:a.id,bone,count,max};});display('weights',values);}
@@ -176,7 +181,7 @@ function comparisonView(){return {camera:camera.position.toArray(),target:contro
 function restoreComparisonView(value){
  const v=validateComparisonView(value);camera.position.fromArray(v.camera);controls.target.fromArray(v.target);camera.fov=v.fov;camera.updateProjectionMatrix();for(const k of ['ambient','sun','exposure','tone'])$(k).value=v[k];$('camera-lock').checked=v.locked;controls.update();applyLighting();status('Cadrage et éclairage restaurés ; aucun modèle ou état physique modifié.');
 }
-function snapshot(){return {origins:manifest?.version,origin:manifest?.origin,assets:actors.some(a=>a.fixture)?[]:manifest?.models,fixture:actors.some(a=>a.fixture),clip:currentClip,phase,phaseMode:$('step-align').checked?'repères visuels':'normalisée',actors:actors.map(a=>({id:a.id,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,naturalitas:a.clip.naturalitas??null,duration:a.clip.duration,clipPhase:a.phase,landmarks:a.landmarks.get(currentClip)??null,scale:a.scale})),comparisonView:comparisonView(),inspection:updateInspection(),camera:{position:camera.position.toArray(),target:controls.target.toArray()},layers:[...document.querySelectorAll('#layers input:checked')].map(e=>e.value),skeleton:$('bones').checked,wireframe:$('wire').checked,viewport:{width:renderer.domElement.width,height:renderer.domElement.height},measurements,metrics:latestMetrics};}
+function snapshot(){return {origins:manifest?.version,origin:manifest?.origin,assets:actors.some(a=>a.fixture)?[]:manifest?.models,fixture:actors.some(a=>a.fixture),clip:currentClip,phase,phaseMode:$('step-align').checked?'repères visuels':'normalisée',actors:actors.map(a=>({id:a.id,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,naturalitas:a.clip.naturalitas??null,duration:a.clip.duration,clipPhase:a.phase,landmarks:a.landmarks.get(currentClip)??null,scale:a.scale})),comparisonView:comparisonView(),inspection:updateInspection(),camera:{position:camera.position.toArray(),target:controls.target.toArray()},layers:[...document.querySelectorAll('#layers input:checked')].map(e=>e.value),sourceMaterial:$('source-material').checked,skeleton:$('bones').checked,wireframe:$('wire').checked,viewport:{width:renderer.domElement.width,height:renderer.domElement.height},measurements,metrics:latestMetrics};}
 let latestMetrics=[];
 function render(){const w=$('canvas').clientWidth,h=$('canvas').clientHeight;if(!w||!h)return;if(renderer.domElement.width!==w||renderer.domElement.height!==h)renderer.setSize(w,h,false);camera.aspect=(w/2)/h;camera.updateProjectionMatrix();renderer.setScissorTest(true);
  latestMetrics=actors.map((a,i)=>{const x=Math.floor(w*i/2),width=Math.floor(w*(i+1)/2)-x;renderer.setViewport(x,0,width,h);renderer.setScissor(x,0,width,h);const start=performance.now();renderer.render(a.scene,camera);return {id:a.id,cpuSubmissionMs:+(performance.now()-start).toFixed(2),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls};});renderer.setScissorTest(false);
@@ -184,7 +189,7 @@ function render(){const w=$('canvas').clientWidth,h=$('canvas').clientHeight;if(
 function tick(now){requestAnimationFrame(tick);if(playing&&actors.length){seek((phase+Math.min(.1,(now-last)/1000)*Number($('speed').value)/actors[0].clip.duration)%1);}last=now;if(pending)render();}
 controls.addEventListener('change',()=>pending=true);new ResizeObserver(()=>pending=true).observe($('canvas'));
 $('load').onclick=guard(load);$('fixture').onclick=guard(loadFixture);$('step-align').onchange=alignSteps;for(const id of ['axes','balance','bone'])$(id).onchange=updateInspection;for(const id of ['ambient','sun','exposure','tone','camera-lock'])$(id).oninput=applyLighting;$('front').onclick=()=>frame('front');$('side').onclick=()=>frame('side');$('restore-view').onclick=()=> $('view-file').click();$('view-file').onchange=guard(async()=>{const f=$('view-file').files?.[0];$('view-file').value='';if(!f)return;if(f.size>2e6)throw Error('Rapport trop volumineux');const data=JSON.parse(await f.text());restoreComparisonView(data.comparisonView);});$('clip').onchange=()=>{pause();selectClip();};$('phase').oninput=()=>{pause();seek(Number($('phase').value));};$('play').onclick=()=>{if(actors.length){playing=!playing;$('play').textContent=playing?'Pause':'Lecture';}};for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{pause();if(actors.length)seek(phase+d/(30*actors[0].clip.duration));};
-for(const el of document.querySelectorAll('#layers input,#bones,#wire'))el.onchange=visibility;
+for(const el of document.querySelectorAll('#layers input,#bones,#wire,#source-material'))el.onchange=visibility;
 $('frame').onclick=()=>frame();$('distance').onclick=guard(distance);$('weights').onclick=guard(weights);$('clear').onclick=clear;$('motion').onclick=guard(motion);$('anatomy').onclick=guard(anatomy);
 $('capture').onclick=()=>{pause();render();save('speculum-'+currentClip+'-'+phase.toFixed(3)+'.png',renderer.domElement.toDataURL());};
 $('report').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));save('speculum.json',url);setTimeout(()=>URL.revokeObjectURL(url),1000);};

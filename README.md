@@ -120,3 +120,7 @@ Voir [qualification SENSORIUM III](docs/SENSORIUM-III.md) et [matrice native](do
 SPECULUM compare désormais les deux vrais rigs UAL à l'échelle nominale du jeu (ou leur hauteur source sur demande), avec une sélection indépendante de la géométrie et de la banque UAL brute / morphologie Origins. Audit d'un cycle exportable : segments, bassin, thorax, direction/tangage des pieds et tous les poids de skin. Les modèles proviennent uniquement du checkout Origins explicitement raccordé : le catalogue et le manifeste de distribution doivent convenir (taille/SHA), puis les octets sont vérifiés avant service et import. Les ressources privées ne sont pas redistribuées.
 
 Voir [EXEMPLARIA I](docs/EXEMPLARIA-I.md) et [mesures réelles](docs/EXEMPLARIA-I-metrics.json).
+
+## STRATA VI (0.13.0)
+
+SPECULUM compare désormais la surcouche réelle générée par Origins, permet d'isoler chaque partition et de restaurer les matériaux source sans changer la phase. Voir [STRATA VI](docs/STRATA-VI.md).
