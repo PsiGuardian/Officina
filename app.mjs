@@ -758,7 +758,7 @@ async function launch(sex,target=null,restore=null){
  })
 }
 workshop({
- async demo(sex,shovel=false,water=false,channel=false){
+ async demo(sex,shovel=false,water=false,channel=false,dam=false){
   if(loadBusy||objects.length)throw Error('Ouvrez une scène vide pour cette démonstration.')
   const added=[]
   try{
@@ -783,6 +783,11 @@ workshop({
      transform(bucket,entries.get(bucket.id).group)
      validateActus(draft())
      await launch(sex,bucket)
+     if(dam){
+      play.state().site.experiment('entaille')
+      status('Quatre litres en amont. Ouvrir EROSIO et lancer le courant ou avancer par pas de 0,1 s.')
+      return
+     }
      play.state().site.domain.channel()
      status('E puis U pour verser. R pour poser le seau. Approcher la pelle pour modifier la rigole.')
      return

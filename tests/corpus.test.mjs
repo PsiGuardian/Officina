@@ -92,8 +92,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {digest,readGLB} from '../lib/actus.mjs'
 import {suggest} from '../lib/naturalitas.mjs'
 import {defaultsFor} from '../lib/operatio.mjs'
-const cases=[['F',60,null,false,false,true],['M',60,null,false,false,true],['M',60,'inventory-shovel',false,true],['F',60,null,true],['M',60,null,true],['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
-for(const [sex,hz,other,water,same,channel] of cases)test((channel?'Rigole':same?'Remblai sur place':water?'Réserve et bac':other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
+const cases=[['F',60,null,false,false,'dam'],['M',60,null,false,false,'dam'],['F',60,null,false,false,true],['M',60,null,false,false,true],['M',60,'inventory-shovel',false,true],['F',60,null,true],['M',60,null,true],['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
+for(const [sex,hz,other,water,same,channel] of cases)test((channel==='dam'?'Barrage':channel?'Rigole':same?'Remblai sur place':water?'Réserve et bac':other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
  const models=JSON.parse(readFileSync(resolve(root,'assets/catalog.json'))).models
  const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1',...(channel?['inventory-shovel']:water?['props-pot-1','props-barrel']:['props-table-large'])]
  const files=names.map(id=>models.find(m=>m.id===id))
@@ -173,12 +173,31 @@ for(const [sex,hz,other,water,same,channel] of cases)test((channel?'Rigole':same
   placeActor(actor,spawnNear(tool,[tool,desk],id=>entries[id],actor.size[1]*actor.scale))
   entries[0].group.position.fromArray(actor.position)
  }
- play.start(actor);if(channel)play.state().site.domain.channel()
- mixer.update(0);play.trigger('take')
+ play.start(actor)
+ if(channel!=='dam'&&channel)play.state().site.domain.channel()
+ mixer.update(0);if(channel!=='dam')play.trigger('take')
  const dt=1/hz
  const phases=new Set(),costs=[]
  let measured=false,near=0,drift=0,stable=0,locks=0
  let maxSpeed=0,maxError=0,closed=0,maxPalm=0,maxCarry=0
+ if(channel==='dam'){
+  const s=play.state()
+  s.site.experiment('entaille')
+  const d=s.site.domain
+  function idle(){
+   entries[0].native.corpus.restore()
+   play.tick(dt);mixer.update(dt);play.syncHand()
+  }
+  for(let i=0;i<12;i++)idle()
+  assert.equal(d.sediment().steps,0)
+  s.site.paused=false
+  for(let i=0;i<hz*5;i++)idle()
+  assert.ok(d.sediment().breachStep>0)
+  assert.ok(s.contacts.site.sediment.suspendedG>0)
+  assert.deepEqual(d.report().deltaG,[0,0])
+  play.stop();return
+ }
+
  function frame(){
   const p=entries[0].native.corpus,before=entries[1].group.position.clone()
   const palm=p.palm(play.state().hand);p.restore();play.tick(dt);mixer.update(dt);play.syncHand()

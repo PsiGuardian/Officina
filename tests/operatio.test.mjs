@@ -55,3 +55,20 @@ test('Course, arrêt, isolation du geste et bilans à 30, 60 et 120 Hz',{skip:!r
  assert.deepEqual(trial(30),trial(60))
  assert.deepEqual(trial(60),trial(120))
 })
+
+test('Sens du courant, turbidité et nettoyage après arrêt',()=>{
+ const scene=new T.Scene(),render=siteRenderer(scene,()=>null)
+ const cells=Array.from({length:9},(_,i)=>({x:Math.floor(i/3)*.25,z:i%3*.25,height:0,wet:0,excessL:0,vx:0,vz:0}))
+ Object.assign(cells[4],{excessL:.2,vx:1,suspendedG:50})
+ const site={cell:.25,cells,vessels:[]}
+ render(site)
+ const [,water,arrows]=scene.children
+ assert.equal(arrows.count,1)
+ const m=new T.Matrix4(),color=new T.Color()
+ arrows.getMatrixAt(0,m);water.getColorAt(0,color)
+ assert.ok(new T.Vector3(0,0,1).transformDirection(m).x>.99)
+ assert.ok(color.r>color.b)
+ render({...site,cells:cells.map(c=>({...c,excessL:0}))})
+ assert.ok(!water.visible&&!arrows.visible)
+ render(null);assert.equal(scene.children.length,0)
+})
