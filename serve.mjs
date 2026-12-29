@@ -1,10 +1,10 @@
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
-import {nativeContactus} from './lib/contactus-run.mjs';
-import {nativeContactWitness} from './lib/contact-witness.mjs';
-import {nativeTechnica} from './lib/technica-native.mjs';
-import {nativeFootball} from './lib/football-native.mjs';
-import {nativeSensorium} from './lib/sensorium-native.mjs';
+const nativeContactus=async base=>(await import('./lib/contactus-run.mjs')).nativeContactus(base);
+const nativeContactWitness=async base=>(await import('./lib/contact-witness.mjs')).nativeContactWitness(base);
+const nativeTechnica=async base=>(await import('./lib/technica-native.mjs')).nativeTechnica(base);
+const nativeFootball=async base=>(await import('./lib/football-native.mjs')).nativeFootball(base);
+const nativeSensorium=async base=>(await import('./lib/sensorium-native.mjs')).nativeSensorium(base);
 import {prepareLumenSource,serveLumenSource} from './lib/speculum-lumen-source.mjs';
 import {prepareSpeculumSource,serveSpeculumSource} from './lib/speculum-source.mjs';
 import {gameAssetDescriptor,verifiedAsset} from './lib/asset-provenance.mjs';
@@ -17,6 +17,7 @@ import {resolve,extname,sep} from 'node:path';
 const root=await realpath(fileURLToPath(new URL('.',import.meta.url)));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm'};
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
+const lite=process.env.OFFICINA_AUTONOMIA==="1";
 const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map(),assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null;
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
@@ -26,8 +27,9 @@ function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;c
 if(origins){
   speculumSource=await prepareSpeculumSource(origins);originsBase=speculumSource.base;
   const base=originsBase,{catalog,distribution}=speculumSource,models=speculumSource.manifest.models;
-  manifest=speculumSource.manifest;manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);
-  if(process.env.OFFICINA_ORIGINS_BASELINE){baselineSource=await prepareSpeculumSource(process.env.OFFICINA_ORIGINS_BASELINE,'speculum-baseline');baselineSource.manifest.origin=await identity(baselineSource.base);}
+  manifest=speculumSource.manifest;
+  if(!lite){manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);}
+  if(!lite&&process.env.OFFICINA_ORIGINS_BASELINE){baselineSource=await prepareSpeculumSource(process.env.OFFICINA_ORIGINS_BASELINE,'speculum-baseline');baselineSource.manifest.origin=await identity(baselineSource.base);}
   for(const m of catalog.models){
     if(!/^[a-zA-Z0-9_-]+$/.test(m.id))continue;
     try{assetChecks.set('/registrum-assets/'+m.id+'.glb',gameAssetDescriptor(catalog,distribution,m.id));}
@@ -35,19 +37,20 @@ if(origins){
   }
   const sportIds=['football-district','football-ball','football-stadium'];
   const sports=catalog.models.filter(m=>sportIds.includes(m.id));
-  if(sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
+  if(!lite&&sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
     for(const m of sports.filter(m=>m.id!=='football-stadium'))assetChecks.set('/football-assets/'+m.id+'.glb',gameAssetDescriptor(catalog,distribution,m.id));
     footballManifest={version:manifest.version,models:[...models,...sports.map(({id,role,file,sha256,license})=>({id,role,file,sha256,license}))]};
   }
 
 }
 import {createPort} from './lib/utilitas-port.mjs'
-const utilitas=originsBase&&createPort(originsBase,speculumSource.catalog)
+const utilitas=!lite&&originsBase&&createPort(originsBase,speculumSource.catalog)
 const port=Number(process.argv[2]??8780);
 createServer(async(req,res)=>{
   try {
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
+    if(lite&&(!['GET','HEAD'].includes(req.method)||path==='/sensorium-manifest.json'))return json(503,{error:'Mode local AUTONOMIA'});
     if(path==='/utilitas'&&req.method==='POST'){
       if(!utilitas)return json(503,{error:'Définir OFFICINA_ORIGINS au démarrage'})
       if(!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host)||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'})

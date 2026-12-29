@@ -1,3 +1,5 @@
+import {dependencies,rigId,attach,spawnNear,placeActor} from './lib/autonomia.mjs'
+import {workshop} from './lib/autonomia-ui.mjs'
 import {base as registry} from './glb-index.js'
 import {panel} from './registrum.js'
 import * as meter from './glb-meter.js'
@@ -356,10 +358,11 @@ window.addEventListener('drop',guard(async e=>{if(e.dataTransfer.files.length)aw
 function encode(bytes){
   const pieces=[];for(let i=0;i<bytes.length;i+=16384)pieces.push(String.fromCharCode(...bytes.subarray(i,i+16384)));return btoa(pieces.join(''));
 }
-$('save').onclick=guard(()=>{
+function exportActus(){
   const doc=validateActus(draft());
   download('scene.actus.json',{...doc,assets:doc.assets.map(a=>({...a,glb:encode(assets.get(a.id).data)}))});
-});
+}
+$('save').onclick=guard(exportActus)
 $('open').onclick=()=>$('bundle').click();
 $('bundle').onchange=guard(async()=>{
   const file=$('bundle').files[0];$('bundle').value='';if(!file)return;
@@ -382,13 +385,25 @@ new ResizeObserver(()=>{
   if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 }).observe($('view'));
 let prev=0, measuredAt=0, frames=0;
+const perf={frames:0,updateMs:0,submitMs:0}
 let stageActive=false
 renderer.setAnimationLoop(time=>{
   if(stageActive){prev=time;return}
   const dt=Math.min(.05,(time-(prev||time))/1000);prev=time;
+  if(play.paused())return
+  const started=performance.now()
   play.tick(dt);
-  for(const entry of entries.values())entry.mixer?.update(dt);
+  for(const entry of entries.values())if(entry.mixer){
+    const sample=play.state()&&perf.frames%30===0
+    const start=sample?performance.now():0
+    entry.mixer.update(dt)
+    if(sample)entry.mixerMs=performance.now()-start
+  }
+  if(play.state()&&perf.frames%30===0)meter.request()
+  play.syncHand()
+  const submit=performance.now()
   meter.draw(scene,camera,()=>renderer.render(scene,camera));
+  if(play.state()){perf.frames++;perf.updateMs+=submit-started;perf.submitMs+=performance.now()-submit}
   frames++;
   if(time-measuredAt>=600){
     const info=renderer.info;
@@ -511,15 +526,17 @@ function updateClip(o,request,hint=false,loop=false){
   const e=entries.get(o.id);if(!e)return;
   const aliases={walk:/walk|marche/i,run:/run|sprint|course/i,idle:/idle|repos/i,jump:/jump|saut/i,swim:/swim|nage/i};
   const binding=o.locomotion?.[request];
-  const clip=hint?(binding?e.clips.find(c=>c.name===binding):e.clips.find(c=>aliases[request]?.test(c.name))):e.clips.find(c=>c.name===request)??e.clips[Number(request)];
+  const native=e.native?.runtime;const clip=hint?(binding?e.clips.find(c=>c.name===binding):native?.clip(e.clips,request)??e.clips.find(c=>aliases[request]?.test(c.name))):e.clips.find(c=>c.name===request)??e.clips[Number(request)];
   const next=request&&clip?clip:null;
-  if(e.playClip===next&&e.playManaged)return;
+  const cadence=next&&native&&hint&&['walk','run'].includes(request)?native.rate(next.name,e.native.motion?.speed,e.native.motion?.backward):1
+  if(e.playClip===next&&e.playManaged){if(next)e.mixer.clipAction(next).timeScale=cadence;return;}
   e.playManaged=true;e.playClip=next;
   e.mixer?.stopAllAction();
   if(next){
     if(assetKey(o))meter.row(assetKey(o)).clip=next.name;
     e.mixer??=new T.AnimationMixer(e.mesh);
     const action=e.mixer.clipAction(next).reset();
+    action.timeScale=cadence;if(cadence<0)action.time=next.duration;
     action.setLoop(hint||loop?T.LoopRepeat:T.LoopOnce,hint||loop?Infinity:1);
     action.clampWhenFinished=!(hint||loop);action.play();
   }
@@ -569,6 +586,8 @@ $('play').onclick=guard(()=>{
   if(loadBusy)throw Error('Attendez la fin de l’import.');
   const actor=current()?.actor?current():objects.find(o=>o.actor);
   if(!actor)throw Error('Dans l’inspecteur, choisissez le rôle « Personnage jouable » ou chargez le parcours jouable.');
+  const model=assetKey(actor)
+  if(!entries.get(actor.id).native&&[rigId('F'),rigId('M')].includes(model))return launch(model===rigId('F')?'F':'M',null,actor)
   reset();play.start(actor);$('play-action').focus();
 });
 $('play-action').onclick=()=>play.trigger();
@@ -608,15 +627,81 @@ $('playDemo').onclick=guard(()=>{
 });
 refresh();
 
-panel(document.querySelector('header nav'),registry,async(m,file)=>{
+async function chooseAsset(m,file){
  const existing=objects.find(o=>assetKey(o)===m.id)
- if(existing){select(existing.id);frame();return}
+ if(existing){select(existing.id);frame();return existing}
  if(!file){const res=await fetch('/registrum-assets/'+encodeURIComponent(m.id)+'.glb');if(!res.ok)throw Error('GLB inaccessible. Vérifiez OFFICINA_ORIGINS ou reliez le dossier contenant '+m.file);file=new File([await res.blob()],m.file.split('/').pop());meter.row(m.id).url=true}
  await importFiles([file],m)
-},true,()=>{
+ return current()
+}
+panel(document.querySelector('header nav'),registry,chooseAsset,true,()=>{
  for(const m of registry){const r=meter.row(m.id);r.load=false;r.collision=null}
  for(const o of objects){
   const id=assetKey(o);if(!id)continue
   const r=meter.row(id);r.load=true;r.collision=o.collider
  }
-},null,active=>{stageActive=active;if(active)play.stop()})
+},null,active=>{stageActive=active;if(active)play.stop()},async(sex,m,file)=>{
+ if(m.id===rigId('F')||m.id===rigId('M'))return launch(m.id===rigId('F')?'F':'M')
+ if(m.id==='animations-ual1-standard')return launch(sex)
+ const target=await chooseAsset(m,file)
+ await launch(sex,target)
+})
+
+async function launch(sex,target=null,restore=null){
+ await withImport(async()=>{
+  reset()
+  const previous=restore??objects.find(o=>o.actor&&assetKey(o)===rigId(sex))
+  const existing=previous&&entries.get(previous.id)
+  const loaded=existing?.native?null:await dependencies(sex,parse,disposeModel)
+  let mounted=false
+  try{
+   if(previous&&!objects.includes(previous)||target&&!objects.includes(target))throw Error('Scène modifiée pendant le chargement.')
+   const o=previous??defaults('Origins · '+(sex==='F'?'Femme':'Homme'))
+   const next=structuredClone(o)
+   let asset
+   if(!previous){
+    const bounds=new T.Box3().setFromObject(loaded.glb.scene)
+    const size=bounds.getSize(new T.Vector3())
+    if(!Number.isFinite(size.y)||size.y<=0)throw Error('Hauteur du corps invalide.')
+    next.size=size.toArray().map(n=>Math.max(n,.001));next.center=bounds.getCenter(new T.Vector3()).toArray()
+    next.scale=loaded.runtime.height/size.y
+    next.actor=true;next.primitive=null
+    const {m,data}=loaded.avatar
+    asset={id:uid(),name:next.name,bytes:data.length,sha256:m.sha256,data}
+    next.asset=asset.id
+   }
+   if(!restore){
+    const spawn=spawnNear(target,objects.filter(x=>x!==previous),id=>entries.get(id),next.size[1]*next.scale)
+    placeActor(next,spawn)
+   }
+   const doc=draft()
+   if(asset){doc.assets.push(asset);doc.objects=[...objects,next]}
+   else doc.objects=objects.map(x=>x===previous?next:x)
+   validateActus(doc)
+   Object.assign(o,next)
+   if(asset){assets.set(asset.id,asset);objects.push(o);mount(o,loaded.glb);mounted=true}
+   const e=entries.get(o.id)
+   if(loaded){attach(e,loaded);e.clip='';e.playManaged=false}
+   select(o.id)
+   Object.assign(perf,{frames:0,updateMs:0,submitMs:0})
+   for(const e of entries.values())delete e.mixerMs
+   play.start(o)
+   $('play-action').focus()
+  }finally{if(loaded&&!mounted)disposeModel(loaded.glb.scene)}
+ })
+}
+workshop({
+ objects:()=>objects,entry:id=>entries.get(id),play,launch,download,exportActus,
+ activeActor:()=>current()?.actor&&entries.get(current().id)?.native?current():null,
+ sample(o){
+  const id=assetKey(o),r=id&&meter.row(id)
+  return {model:id,sha256:assets.get(o.asset)?.sha256,mixerMs:entries.get(o.id).mixerMs,catalogCalls:r?.calls,catalogTriangles:r?.tris}
+ },
+ measure:()=>({...perf,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures}),
+ live(o,patch){
+  const next={...o,...patch}
+  validateActus({...draft(),objects:objects.map(x=>x===o?next:x)})
+  play.edit(o,g=>transform(next,g))
+  Object.assign(o,patch);helpers(o,entries.get(o.id))
+ }
+})

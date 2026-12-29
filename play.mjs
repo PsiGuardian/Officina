@@ -9,8 +9,9 @@ const vector=a=>new T.Vector3(...a);
 const directions={x:[1,0,0],y:[0,1,0],z:[0,0,1]};
 const overlap=(a,b)=>['x','y','z'].every(k=>Math.min(a.max[k],b.max[k])-Math.max(a.min[k],b.min[k])>.008);
 
-export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD,onLog,animate}){
-  let session=null;
+export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD,onLog,animate:present}){
+  const animate=(...args)=>{if(!rehearsing)present(...args)}
+  let session=null,suspended=false,rehearsing=false;
   const keys=new Set();
   const touch=new Set();
   const held=key=>keys.has(key)||touch.has(key);
@@ -23,7 +24,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
   function log(success,message){
     session.log.push({t:Math.round(session.time*100)/100,success,message});
     if(session.log.length>160)session.log.shift();
-    onLog(session.log);
+    if(!rehearsing)onLog(session.log);
   }
   function boxes(skip=[]){
     return objects().filter(o=>o.collider!=='none'&&!skip.includes(o.id))
@@ -54,22 +55,24 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
     const localFeet=vector(actor.center);localFeet.y-=actor.size[1]/2;
     const feet=g.localToWorld(localFeet.clone());
     const height=T.MathUtils.clamp(actor.size[1]*actor.scale,.45,3.8);
-    const radius=T.MathUtils.clamp(Math.min(actor.size[0],actor.size[2])*actor.scale/2,.12,.65);
+    const native=entry(actor.id).native;native?.runtime.reset();
+    const radius=native?.runtime?.height ? .28 : T.MathUtils.clamp(Math.min(actor.size[0],actor.size[2])*actor.scale/2,.12,.65);
     const initial=new Map(objects().map(o=>{
       const e=entry(o.id);return [o.id,{pose:clonePose(e.group),visible:e.group.visible,bones:e.bones?.visible??false,clip:e.clip??''}];
     }));
-    session={actor,localFeet,feet,height,radius,yaw:g.rotation.y,initial,
+    session={actor,meshVisible:entry(actor.id).mesh.visible,native,localFeet,feet,height,radius,yaw:g.rotation.y,initial,
       cameraPos:camera.position.clone(),cameraTarget:controls.target.clone(),
       time:0,velocityY:0,grounded:false,seat:null,carry:null,belt:false,water:false,hidden:new Set(),flags:new Map(),
       inventory:new Map(),log:[],candidate:0,lastHUD:-Infinity,walk:null,firstPerson:false};
     controls.target.copy(feet).add(new T.Vector3(0,height*.72,0));
-    camera.position.copy(controls.target).add(new T.Vector3(2.7,1.55,3.8));
+    camera.position.copy(controls.target).add(native?new T.Vector3(0,1.15,-3.3).applyAxisAngle(new T.Vector3(0,1,0),session.yaw):new T.Vector3(2.7,1.55,3.8));
     controls.update();
-    onMode(true);
+    if(!rehearsing)onMode(true);
     log(true,'Personnage contrôlé : '+actor.name);
     showHUD();
   }
   function stop(){
+    suspended=false;
     if(!session)return;
     for(const o of objects()){
       const old=session.initial.get(o.id);
@@ -77,9 +80,10 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
       const e=entry(o.id);apply(e.group,old.pose);e.group.visible=old.visible;
       if(e.bones)e.bones.visible=old.bones;
     }
+    entry(session.actor.id).mesh.visible=session.meshVisible;
     camera.position.copy(session.cameraPos);
     controls.target.copy(session.cameraTarget);controls.update();
-    keys.clear();touch.clear();session=null;onMode(false);
+    keys.clear();touch.clear();session=null;if(!rehearsing)onMode(false);
   }
   function context(){
     if(!session)return [];
@@ -98,6 +102,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
     return list.sort((a,b)=>a.distance-b.distance||a.a.label.localeCompare(b.a.label));
   }
   function showHUD(){
+    if(rehearsing)return;
     session.lastHUD=session.time;
     const options=context();
     if(session.candidate>=options.length)session.candidate=0;
@@ -161,11 +166,14 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
   }
   function execute(o,a,linked=false){
     const result=perform(o,a,linked)
-    onSuccess?.(o,a)
+    if(!rehearsing)onSuccess?.(o,a)
     return result
   }
   function perform(o,a,linked=false){
     const g=entry(o.id).group;
+    const seat=['sit','lie','board'].includes(a.kind)
+    const clips=entry(seat?session.actor.id:o.id).clips
+    if(a.clip&&clips&&!clips.some(c=>c.name===a.clip)&&!clips[Number(a.clip)])throw Error('Clip absent • '+a.clip)
     switch(a.kind){
       case 'hinge':case 'slide':return articulated(o,a);
       case 'sit':case 'lie':case 'board':{
@@ -175,8 +183,12 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
         if(!fit(feet,boxes([o.id])))throw Error('Poste bloqué par un autre objet.');
         session.seat={o,kind:a.kind,local:localAnchor(o,a),yaw};
         moveActor(feet,yaw);
-        if(a.clip)animate(session.actor,a.clip);
-        return a.clip?'Poste occupé · animation lancée':'Poste occupé · repère seul';
+        const clip=a.clip||(session.native&&a.kind!=='lie'&&clips?.find(c=>c.name==='Sitting_Idle_Loop')?.name)
+        if(clip){
+          animate(session.actor,clip,false,!a.clip)
+          session.seat.pelvis=session.native?.pelvis
+        }else animate(session.actor,'')
+        return clip?'Poste occupé · animation lancée':'Poste occupé · repère seul';
       }
       case 'belt':
         if(session.seat?.o!==o||session.seat.kind!=='board')throw Error('Montez d’abord dans le véhicule.');
@@ -237,6 +249,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
     }
   }
   function trigger(id=null){
+    if(suspended)return;
     if(!session)return;
     const choices=context();
     const picked=id===null?choices[session.candidate]:choices.find(({a})=>a.id===id);
@@ -247,6 +260,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
     showHUD();
   }
   function keyboard(event,down){
+    if(suspended)return;
     if(!session)return;
     const field=event.target?.closest?.('input,select,textarea,[contenteditable=true]');
     if(down&&field&&event.code!=='Escape')return;
@@ -274,6 +288,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
   window.addEventListener('keyup',e=>keyboard(e,false));
   window.addEventListener('blur',()=>{keys.clear();touch.clear();});
   function tick(dt){
+    if(suspended)return;
     if(!session)return;
     session.time+=dt;
     const prev=session.feet.clone(),f=Number(held('up'))-Number(held('down')),r=Number(held('right'))-Number(held('left'));
@@ -289,6 +304,14 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
       }
       moveActor(g.localToWorld(local.clone()),g.rotation.y);
     }else if(!session.seat){
+      if(session.native&&!session.water){
+        const result=session.native.runtime.move(session.feet,session.yaw,dt,{turnAxis:-r,moveAxis:f,run:held('run')},(x,z)=>
+         walkStep(session.feet,new T.Vector3(x,0,z),session.radius,session.height,obstacles,session.grounded?.24:.01))
+        camera.position.sub(controls.target).applyAxisAngle(new T.Vector3(0,1,0),result.heading-session.yaw).add(controls.target)
+        moveActor(result.next,result.heading)
+        motion=result.motion
+        session.native.motion=result
+      }else{
       const forward=new T.Vector3();camera.getWorldDirection(forward);forward.y=0;
       if(forward.lengthSq()<1e-6)forward.set(0,0,-1);
       forward.normalize();
@@ -299,6 +322,7 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
         const next=walkStep(session.feet,delta,session.radius,session.height,obstacles,session.grounded?.24:.01);
         moveActor(next,Math.atan2(direction.x,direction.z));
         if(prev.distanceToSquared(next)>1e-8)motion=session.water?'swim':held('run')?'run':'walk';
+      }
       }
       const ground=supportTop(session.feet,session.radius,obstacles,session.feet.y+.012);
       session.velocityY=Math.max(-18,session.velocityY-dt*(session.water?2:9.81));
@@ -314,12 +338,12 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
         moveActor(sample);
       }
       if(session.grounded)session.velocityY=0;
-      if(!session.grounded&&motion==='idle')motion='jump';
-      if(session.walk!==motion){session.walk=motion;animate(session.actor,motion,true);}
+      if(!session.grounded&&(session.native||motion==='idle'))motion='jump';
+      if(session.walk!==motion||session.native){session.walk=motion;animate(session.actor,motion,true);}
     }
     if(session.carry){
       const g=entry(session.carry.id).group;
-      g.position.copy(session.feet).add(new T.Vector3(.26,session.height*.57,session.radius+.32).applyAxisAngle(new T.Vector3(0,1,0),session.yaw));
+      if(!session.native?.hand)g.position.copy(session.feet).add(new T.Vector3(.26,session.height*.57,session.radius+.32).applyAxisAngle(new T.Vector3(0,1,0),session.yaw));
       g.updateMatrixWorld(true);
     }
     const target=session.feet.clone().add(new T.Vector3(0,session.height*(session.firstPerson?.91:.72),0));
@@ -329,14 +353,62 @@ export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD
       entry(session.actor.id).mesh.visible=false;
     }else{
       const offset=camera.position.clone().sub(controls.target);
-      if(offset.length()<.75)offset.set(1.7,1.05,3);
+      if(offset.length()<.75){if(session.native)offset.set(0,1.15,-3.3).applyAxisAngle(new T.Vector3(0,1,0),session.yaw);else offset.set(1.7,1.05,3);}
       camera.position.copy(target).add(offset);
       entry(session.actor.id).mesh.visible=true;
     }
     controls.target.copy(target);controls.update();
     if(session.time-session.lastHUD>.12)showHUD();
   }
-  return {state,start,stop,tick,trigger, touch:(key,on)=>on?touch.add(key):touch.delete(key),firstPerson:()=>{
+  // The host calls this after AnimationMixer.update, before rendering.
+  function syncHand(){
+    const seat=session?.seat
+    if(seat?.pelvis){
+      const target=entry(seat.o.id).group.localToWorld(seat.local.clone())
+      const g=entry(session.actor.id).group
+      g.position.add(target.sub(seat.pelvis.getWorldPosition(new T.Vector3())))
+      g.updateMatrixWorld(true)
+    }
+    if(!session?.carry||!session.native?.hand)return
+    const o=session.carry,g=entry(o.id).group
+    const anchor=localAnchor(o,{anchor:'grasp'}).multiplyScalar(g.scale.x).applyQuaternion(g.quaternion)
+    const {hand,palm}=session.native
+    if(palm)hand.localToWorld(g.position.copy(palm))
+    else hand.getWorldPosition(g.position)
+    g.position.sub(anchor)
+    g.updateMatrixWorld(true)
+  }
+  function suspend(value){
+    suspended=value;keys.clear();touch.clear()
+  }
+  function edit(o,transform){
+    if(!session||!suspended||o.actor||session.seat||session.carry||session.hidden.has(o.id)||session.flags.size)throw Error('Libérer le poste et les objets, puis réinitialiser les articulations.')
+    const g=entry(o.id).group,previous=clonePose(g),scale=g.scale.clone()
+    try{
+      transform(g)
+      if(!canShift(o,clonePose(g)))throw Error('Volume occupé par le personnage ou un autre objet.')
+      session.initial.get(o.id).pose=clonePose(g)
+    }catch(error){g.scale.copy(scale);apply(g,previous);throw error}
+  }
+  function rehearse(actor){
+    if(session)throw Error('Quitter la session active.')
+    const rows=[]
+    rehearsing=true
+    try{
+      for(const o of objects())for(const a of o.interactions??[]){
+        if(o===actor)continue
+        start(actor)
+        try{
+          const reachable=context().some(x=>x.a===a)
+          if(reachable)trigger(a.id)
+          const result=session.log.at(-1)
+          rows.push({object:o.id,action:a.id,label:o.name+' • '+a.label,reachable,success:reachable&&result.success,message:reachable?result.message:'Hors portée ou prérequis absent'})
+        }finally{stop()}
+      }
+    }finally{rehearsing=false;stop()}
+    return rows
+  }
+  return {state,start,stop,tick,trigger,syncHand,context,suspend,edit,rehearse,paused:()=>suspended, touch:(key,on)=>on?touch.add(key):touch.delete(key),firstPerson:()=>{
     if(session){session.firstPerson=!session.firstPerson;showHUD();}
   }};
 }

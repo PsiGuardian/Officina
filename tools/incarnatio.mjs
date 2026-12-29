@@ -5,7 +5,7 @@ import {resolve} from 'node:path'
 if(!process.env.OFFICINA_ORIGINS)throw Error('Définir OFFICINA_ORIGINS')
 const origins=resolve(process.env.OFFICINA_ORIGINS)
 const lab=fileURLToPath(new URL('../',import.meta.url))
-for(const [cwd,files] of [[origins,['incarnatio','registrum','utilitas']],[lab,['incarnatio','registrum','utilitas','play','officina']]]){
+for(const [cwd,files] of [[origins,['autonomia','incarnatio','registrum','utilitas']],[lab,['autonomia','incarnatio','registrum','utilitas','play','officina']]]){
  const run=spawnSync(process.execPath,['--test',...files.map(id=>'tests/'+id+'.test.mjs')],{cwd,env:{...process.env,OFFICINA_ORIGINS:origins},stdio:'inherit'})
  if(run.status!==0)process.exitCode=1
 }
