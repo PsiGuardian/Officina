@@ -13,3 +13,5 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 
 /* Keep the measured witness in the visible viewport; control panels scroll independently. */
 @media(min-width:721px){#layout{height:calc(100dvh - 52px);min-height:0}#layout>aside{min-height:0;overflow-y:auto}#stage{min-height:0}#canvas{min-height:0}}
+
+#aeq-chart{width:100%;height:auto;background:#202932;border-radius:6px}.aeq-legend{font-size:.77rem;color:#c3d6dc}#aeq-summary{max-height:240px;font-size:11px}

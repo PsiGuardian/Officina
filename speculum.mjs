@@ -7,6 +7,7 @@ import {readAnatomy,readCyclePose,summarizeCycle,auditSkin} from './lib/speculum
 import {syntheticComparison} from './lib/speculum-fixture.mjs';
 import {meshPoints,triangles,nearestSurface,sampledIndices,influence,phaseTime,lowFootTravel} from './lib/speculum-measure.mjs';
 import {penetrationIdentity,penetrationMeshes,validatePenetrationParameters,frameComparison,artifactIdentity,createPenetrationArtifact,validatePenetrationImport,PENETRATIO_DETAIL} from './lib/speculum-penetration.mjs';
+import {AEQ_SPEEDS,attachMeasuredRig,measuredSoles,sampleMeasuredLandmarks,poseReference,gaitIdentity,gaitArtifact,readGaitArtifact} from './lib/aequilibrium.mjs';
 const $=id=>document.getElementById(id);
 const status=(msg,err=false)=>{$('status').textContent=msg;$('status').dataset.error=err;};
 const guard=fn=>async()=>{try{await fn();}catch(e){status(e.message,true);console.error(e);}};
@@ -44,20 +45,20 @@ const clipKey=c=>c.naturalitas?.source??c.name;
 async function actor(sex,mode,library,bankMode,source={label:'speculum',manifest,adapters}){
  const {manifest,adapters}=source;
  const id='humans-superhero-'+sex+'-fullbody',model=manifest.models.find(m=>m.id===id);
- const glb=await resource(id,source),root=glb.scene,scene=createScene(),before=new Set(),bankModel=manifest.models.find(m=>m.id==='animations-ual1-standard');
+ const glb=await resource(id,source),scene=createScene(),before=new Set();let root=glb.scene;const measured=$('measured-feet').checked&&mode!=='source',bankModel=manifest.models.find(m=>m.id==='animations-ual1-standard');
  const bank=bankMode==='native'?adapters.morphologyBank(glb,library,model,bankModel):library.animations;const authoredHeight=new T.Box3().setFromObject(root).getSize(new T.Vector3()).y;if(!Number.isFinite(authoredHeight)||authoredHeight<=0)throw Error('Échelle GLB non mesurable : '+id);
  const originalMaterials=new Map(),materials=new Set();root.traverse(o=>{if(o.geometry)before.add(o.geometry);if(o.isSkinnedMesh&&!Array.isArray(o.material)){const original=o.material.clone();originalMaterials.set(o,original);materials.add(original);}});
- if(mode!=='source'&&!adapters.fitGarmentShells(root,model).length)throw Error('Coques incompatibles avec '+id);
+ if(mode!=='source'&&!adapters.fitGarmentShells(root,model,{footwear:measured}).length)throw Error('Coques incompatibles avec '+id);
  if(mode==='layers'&&!adapters.prepareGarmentLayer(root,model))throw Error('Surcouche incompatible avec '+id);
  const after=new Set();root.traverse(o=>{if(o.geometry)after.add(o.geometry);});
  const replaced=[...before].filter(g=>!after.has(g));
  scene.add(root);const nominal={species:'human',sex:sex==='female'?'F':'M',age:18,id:'speculum-neutral'},nominalHeight=adapters.humanHeight(nominal)/adapters.statureFactor(nominal);
  const normalized=$('game-scale').checked;if(normalized)adapters.fitModel(root,nominalHeight);else root.position.y-=new T.Box3().setFromObject(root).min.y;
- root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root);const displayHeight=box.getSize(new T.Vector3()).y;if(normalized&&Math.abs(displayHeight-nominalHeight)>1e-5||Math.abs(box.min.y)>1e-5)throw Error('Échelle/sol incompatible : '+id);
- const meshes=[],bones=[];root.traverse(o=>{if(o.isSkinnedMesh){const adapted=o.material;materials.add(adapted);meshes.push({mesh:o,slot:adapters.materialSlot(adapted.name)||'other',adapted,original:originalMaterials.get(o)??null});o.frustumCulled=false;}if(o.isBone)bones.push(o);});
+ if(measured){const group=new T.Group();scene.add(group);group.add(root);root=group;}root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root);const displayHeight=box.getSize(new T.Vector3()).y;if(normalized&&Math.abs(displayHeight-nominalHeight)>1e-5||Math.abs(box.min.y)>1e-5)throw Error('Échelle/sol incompatible : '+id);
+ const meshes=[],bones=[];root.traverse(o=>{if(o.isSkinnedMesh){const adapted=o.material;materials.add(adapted);meshes.push({mesh:o,slot:o.userData.barefootProxy?'barefoot':adapters.materialSlot(adapted.name)||'other',adapted,original:originalMaterials.get(o)??null});o.frustumCulled=false;}if(o.isBone)bones.push(o);});
  const skeleton=new T.SkeletonHelper(root);skeleton.visible=false;scene.add(skeleton);
  const marks=new T.Group();scene.add(marks);
- const actor=completeActor({scene,root,meshes,bones,skeleton,marks,adapters,source:{label:source.label,version:manifest.version,origin:manifest.origin,renderIdentity:manifest.renderIdentity},bankSha256:bankModel.sha256,mixer:new T.AnimationMixer(root),clips:adapters.compatibleClips(root,[...glb.animations,...bank]),id,model,mode,bankMode,replaced,materials,fixture:false,neutralAnatomy:readAnatomy(root),skinAudit:auditSkin(root),scale:{verifiedSha256:model.sha256,verifiedBytes:model.bytes,authoredHeightM:authoredHeight,nominalGameHeightM:nominalHeight,displayHeightM:displayHeight,fitMode:normalized?'Origins fitModel · adulte nominal':'GLB source',rootScale:root.scale.toArray(),floorAligned:true,floorY:box.min.y}});actor.penetration=await penetrationIdentity(actor);return actor;
+ const actor=completeActor({scene,root,meshes,bones,skeleton,marks,adapters,source:{label:source.label,version:manifest.version,origin:manifest.origin,renderIdentity:manifest.renderIdentity},bankSha256:bankModel.sha256,mixer:new T.AnimationMixer(root),clips:adapters.compatibleClips(root,[...glb.animations,...bank]),id,model,mode,bankMode,replaced,materials,fixture:false,referenceClips:adapters.compatibleClips(root,[...glb.animations,...library.animations]),gaitProfile:adapters.gaitProfile?.(model,manifest.models),measureFeet:measured,neutralAnatomy:readAnatomy(root),skinAudit:auditSkin(root),scale:{verifiedSha256:model.sha256,verifiedBytes:model.bytes,authoredHeightM:authoredHeight,nominalGameHeightM:nominalHeight,displayHeightM:displayHeight,fitMode:normalized?'Origins fitModel · adulte nominal':'GLB source',rootScale:root.scale.toArray(),floorAligned:true,floorY:box.min.y}});if(measured)actor.measuredRig=attachMeasuredRig(actor);actor.penetration=await penetrationIdentity(actor);return actor;
 }
 function completeActor(a){
  const axes=new T.AxesHelper(.13);axes.visible=false;axes.material.depthTest=false;axes.renderOrder=10;a.scene.add(axes);
@@ -74,7 +75,7 @@ function completeActor(a){
  }
  return a;
 }
-async function importAdapters(label){return Object.assign({},...(await Promise.all(['organism-rig','garment-presentation','humanitas','contact-presentation','balance-presentation','ual-morphology-presentation'].map(n=>import('./'+label+'-adapters/'+n+'.js')))));}
+async function importAdapters(label){return Object.assign({},...(await Promise.all(['organism-rig','garment-presentation','humanitas','contact-presentation','balance-presentation','ual-morphology-presentation','calceus-presentation','gressus-presentation','human-locomotion'].map(n=>import('./'+label+'-adapters/'+n+'.js')))));}
 async function ensureBaseline(){if(!baselineSource){const r=await fetch('./speculum-baseline-manifest.json');if(!r.ok)throw Error('Base non raccordée : OFFICINA_ORIGINS_BASELINE=/chemin/base');baselineSource={label:'speculum-baseline',manifest:await r.json(),adapters:await importAdapters('speculum-baseline')};}return baselineSource;}
 async function ensureAdapters(required=true){
  try{
@@ -89,13 +90,13 @@ function makeFixture(sex){
  return completeActor({scene,root,meshes:[],bones,skeleton,marks,mixer:new T.AnimationMixer(root),clips,id,mode:'fixture',replaced:[],fixture:true,scale:{verifiedSha256:null,authoredHeightM:null,rootScale:root.scale.toArray(),floorAligned:true}});
 }
 function readyControls(){
- const ready=actors.length===2;
+ const ready=actors.length===2,measured=ready&&actors.every(a=>a.measuredRig&&a.gaitProfile);$('aeq-run').disabled=!measured||penBusy;$('aeq-import').disabled=!measured||penBusy;$('aeq-reference').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('aeq-trial').disabled=!measurements.aequilibrium||penBusy;$('aeq-side').disabled=!measurements.aequilibrium||penBusy;
  $('pen-scan').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('pen-import').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('pen-frame').disabled=!measurements.penetration||penBusy;$('pen-hit').disabled=penFrame===null||penBusy;$('pen-focus').disabled=penFrame===null||penBusy;
- for(const id of ['clip','play','prev','next','phase','bone','axes','balance','step-align','weights','distance','motion','anatomy','frame','capture','report'])$(id).disabled=!ready;
+ for(const id of ['clip','aeq-native-select','play','prev','next','phase','bone','axes','balance','step-align','weights','distance','motion','anatomy','frame','capture','report'])$(id).disabled=!ready;
  if(ready){$('weights').disabled=actors.some(a=>a.fixture);$('anatomy').disabled=actors.some(a=>a.fixture);$('distance').disabled=actors.some(a=>a.fixture);$('balance').disabled=!actors.some(a=>a.balanceRig);}
 }
 function installPair(next,pair,clips){
- invalidatePenetration();for(const a of actors)dispose(a);actors=next;measurements={};
+ invalidatePenetration();for(const a of actors)dispose(a);actors=next;measurements={};$('aeq-summary').textContent='';drawGaitChart(null);
  options($('clip'),clips);$('clip').value=clips.includes('Walk_Loop')?'Walk_Loop':clips[0];
  options($('bone'),[...new Set(actors.flatMap(a=>a.bones.map(b=>b.name)))]);$('bone').value=actors[0].bones.some(b=>b.name==='foot_l')?'foot_l':$('bone').value;
  actors.forEach((a,i)=>$('head'+i).textContent=(a.source?.label==='speculum-baseline'?'BASE · ':'')+(pair[i]==='female'?'Femme':'Homme')+' · '+(a.fixture?'SYNTHÉTIQUE':a.mode==='layers'?'STRATA · veste':a.mode==='shell'?'Coques Origins':'Source'));
@@ -121,7 +122,7 @@ async function load(){
  installPair(next,pair,clips);status('Origins '+manifest.version+' · trois GLB vérifiés (taille/SHA) · '+($('game-scale').checked?'échelle nominale du jeu':'échelle source')+' · aucune simulation du monde.');
  }catch(e){for(const a of next)if(!actors.includes(a))dispose(a);throw e;}finally{busy=false;$('load').disabled=false;$('fixture').disabled=false;readyControls();}
 }
-function selectClip(){if(!actors.length)return;invalidatePenetration();$('step-align').checked=false;currentClip=$('clip').value;for(const a of actors){a.mixer.stopAllAction();a.clip=a.clips.find(c=>clipKey(c)===currentClip);a.action=a.mixer.clipAction(a.clip);a.action.setLoop(T.LoopOnce,1);a.action.clampWhenFinished=true;a.action.play();}seek(0);}
+function selectClip(){if(!actors.length)return;invalidatePenetration();$('step-align').checked=false;currentClip=$('clip').value;for(const a of actors){a.mixer.stopAllAction();a.clip=a.clips.find(c=>clipKey(c)===currentClip);const family=a.adapters?.humanGaitFamily?.(currentClip);if($('aeq-native-select').checked&&a.gaitProfile&&['walk','jog','sprint'].includes(family))a.clip=a.adapters.humanLocomotionClip(a.clips,{species:'human',sex:a.model.role==='human_f'?'F':'M',sharedGaitBank:true},family)??a.clip;a.action=a.mixer.clipAction(a.clip);a.action.setLoop(T.LoopOnce,1);a.action.clampWhenFinished=true;a.action.play();}seek(0);}
 function rawPose(a,p){a.action.reset().play();a.mixer.setTime(phaseTime(p,a.clip.duration));a.root.updateMatrixWorld(true);}
 function actorPhase(a,p){return $('step-align').checked?stepPhase(p,a.landmarks.get(currentClip)):p;}
 function pose(p){for(const a of actors){a.phase=actorPhase(a,p);rawPose(a,a.phase);}}
@@ -130,12 +131,12 @@ function alignSteps(){
  for(const a of actors){
   if(!a.landmarks.has(currentClip)){
    const left=a.bones.find(b=>b.name==='foot_l'),right=a.bones.find(b=>b.name==='foot_r'),samples=[];
-   if(left&&right)for(let i=0;i<60;i++){rawPose(a,i/60);samples.push({phase:i/60,left:left.getWorldPosition(new T.Vector3()).toArray(),right:right.getWorldPosition(new T.Vector3()).toArray()});}
-   a.landmarks.set(currentClip,stepLandmarks(samples));
+   if(!a.measuredRig&&left&&right)for(let i=0;i<60;i++){rawPose(a,i/60);samples.push({phase:i/60,left:left.getWorldPosition(new T.Vector3()).toArray(),right:right.getWorldPosition(new T.Vector3()).toArray()});}
+   a.landmarks.set(currentClip,a.measuredRig?sampleMeasuredLandmarks(a,rawPose):stepLandmarks(samples));
   }
  }
  if(actors.some(a=>!a.landmarks.get(currentClip))){$('step-align').checked=false;seek(phase);status('Repères de pas fiables absents de ce clip : phase normalisée conservée.',true);return;}
- seek(phase);status('Repères de pas visuels synchronisés · aucune mesure de contact physique.');
+ seek(phase);status(actors.every(a=>a.measuredRig)?'CALCEUS : début d’appui visuel par semelle et recul osseux synchronisé, pas contact mécanique.':'Repères de pas osseux synchronisés · aucune mesure de contact physique.');
 }
 function writePoints(g,points){const attr=g.attributes.position;points.forEach((p,i)=>attr.setXYZ(i,...p));attr.needsUpdate=true;g.setDrawRange(0,points.length);g.computeBoundingSphere();}
 let inspectionAt=0;
@@ -188,7 +189,7 @@ function workerScan(input,transfer){
 function penActors(){return actors.map(a=>({id:a.id,assetSha256:a.model?.sha256,bankSha256:a.bankSha256,source:a.source,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,duration:a.clip.duration,scale:a.scale,topologySha256:a.penetration?.topologySha256,geometrySha256:a.penetration?.geometrySha256}));}
 function penIdentity(){return artifactIdentity(penActors(),currentClip,$('step-align').checked?'repères visuels':'normalisée');}
 function penParameters(){const n=Number($('pen-cadence').value);return validatePenetrationParameters({pairs:[...document.querySelectorAll('#pen-pairs input:checked')].map(e=>e.value),region:$('pen-region').value,phases:n===1?[phase]:Array.from({length:n},(_,i)=>i/(n-1))});}
-function penLock(value){penBusy=value;for(const id of ['load','fixture','clip','play','prev','next','phase','step-align','weights','distance','motion','anatomy','report','capture','pen-cadence','pen-region','pen-scan','pen-import','pen-frame','pen-hit','pen-focus'])$(id).disabled=value;for(const el of document.querySelectorAll('#pen-pairs input'))el.disabled=value;$('pen-cancel').disabled=!value;if(!value)readyControls();}
+function penLock(value){penBusy=value;for(const id of ['load','fixture','clip','aeq-native-select','play','prev','next','phase','step-align','weights','distance','motion','anatomy','report','capture','pen-cadence','pen-region','pen-scan','pen-import','pen-frame','pen-hit','pen-focus','aeq-run','aeq-import','aeq-reference','aeq-trial','aeq-side'])$(id).disabled=value;for(const el of document.querySelectorAll('#pen-pairs input'))el.disabled=value;$('pen-cancel').disabled=!value;if(!value)readyControls();}
 async function penScan(params=penParameters(),expected=null){
  if(penBusy||busy)return;if(actors.length!==2||actors.some(a=>a.fixture||!a.penetration))throw Error('Deux modèles GLB réels vérifiés requis, fixture sans signal.');
  pause();clear();penLock(true);const saved=phase,identity=penIdentity(),frames=[];
@@ -228,6 +229,28 @@ function selectPenHit(focus=false){
  const frame=measurements.penetration?.frames[penFrame];if(!frame)return;const [k,i]=$('pen-hit').value.split(':').map(Number);if(!$('pen-hit').value){clear();frame.actors.forEach((a,j)=>penOverlay(actors[j],a.result.hits));return;}const h=frame.actors[k]?.result.hits[i];if(!h)return;clear();frame.actors.forEach((a,j)=>penOverlay(actors[j],a.result.hits,j===k?h:null));$('result').textContent=JSON.stringify({phase:frame.phase,actor:k?'droite':'gauche',clipPhase:frame.actors[k].clipPhase,timeS:frame.actors[k].timeS,...h},null,2);
  if(focus){const center=h.vertices.reduce((v,p)=>v.add(new T.Vector3(...p)),new T.Vector3()).multiplyScalar(1/h.vertices.length),dir=camera.position.clone().sub(controls.target).normalize();if(dir.lengthSq()<.5)dir.set(0,0,1);controls.target.copy(center);camera.position.copy(center).addScaledVector(dir,.18);controls.update();pending=true;}
 }
+function showReference(){
+ if(!actors.length||actors.some(a=>a.fixture))return;pause();clear();
+ const rows=actors.map(a=>{const r=poseReference(a,rawPose,a.phase);if(!r)return null;const p=new Map(r.source.map(q=>[q.name,q.position])),coords=[];for(const q of r.source){const parent=p.get(q.parent);if(parent)coords.push(...parent,...q.position);}const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(coords,3));a.marks.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0xf4ca70,depthTest:false,transparent:true,opacity:.8})));return {id:a.id,...r};});
+ display('reference',rows);status('Référence UAL réelle, jaune ; pose sélectionnée conservée.');pending=true;
+}
+function drawGaitChart(trial){
+ const canvas=$('aeq-chart'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);if(!trial)return;
+ const frames=trial.frames,colors=['#73ddb6','#ffd272','#f194a1','#7aaafa'];c.font='11px sans-serif';c.fillStyle='#c2d3d9';c.fillText('vitesse / poids / glissement talon',5,13);
+ const plots=[f=>f.speedMps/trial.requestedMps,f=>f.weights[0].weight,f=>f.feet[0].slipM==null?null:Math.min(1,f.feet[0].slipM*30),f=>f.feet[1].slipM==null?null:Math.min(1,f.feet[1].slipM*30)];
+ plots.forEach((value,i)=>{c.strokeStyle=colors[i];c.beginPath();let open=false;frames.forEach((f,j)=>{const v=value(f);if(v==null){open=false;return;}const x=8+(w-16)*j/(frames.length-1),y=h-20-v*(h-43);open?c.lineTo(x,y):c.moveTo(x,y);open=true;});c.stroke();});
+ c.fillStyle='#c2d3d9';c.fillText('0 s',8,h-4);c.fillText(frames.at(-1).timeS.toFixed(2)+' s',w-46,h-4);
+}
+function showGaitChart(){
+ const artifact=measurements.aequilibrium;if(!artifact)return;const actor=artifact.rows[Number($('aeq-side').value)],trial=actor?.trials[Number($('aeq-trial').value)];if(!trial)return;drawGaitChart(trial);
+ $('aeq-summary').textContent=JSON.stringify({id:actor.id,clip:trial.clip,requestedFamily:trial.family,selectedFamily:trial.selectedFamily,clipSource:trial.clipSource,cyclesPerS:trial.cyclesPerS,rate:trial.rate,rateSource:trial.rateSource,...trial.summary},null,2);
+}
+async function scanGait(imported=null){
+ if(penBusy||actors.some(a=>!a.measuredRig||!a.gaitProfile))return;pause();clear();penLock(true);$('pen-cancel').disabled=true;status('AEQUILIBRIUM · banc de présentation, mesure explicite…');
+ try{const params=imported?.params??{speeds:[...AEQ_SPEEDS],sprint:$('aeq-sprint').checked,dt:1/30};const a=await gaitArtifact(actors,params);if(imported&&a.evidenceSha256!==imported.evidenceSha256)throw Error('Empreinte AEQUILIBRIUM différente après recalcul');
+ measurements.aequilibrium=a;const select=$('aeq-trial');select.replaceChildren(...a.rows[0].trials.map((t,i)=>new Option(t.requestedMps+' m/s · '+t.family,String(i))));showGaitChart();status(imported?'AEQUILIBRIUM · empreinte confirmée':'AEQUILIBRIUM · parcours mesurés');}
+ finally{penLock(false);seek(phase);}
+}
 function save(name,url){const a=document.createElement('a');a.href=url;a.download=name;a.click();}
 const tones={none:T.NoToneMapping,linear:T.LinearToneMapping,aces:T.ACESFilmicToneMapping};
 function applyLighting(){
@@ -246,9 +269,10 @@ function render(){const w=$('canvas').clientWidth,h=$('canvas').clientHeight;if(
  $('metrics').textContent=JSON.stringify({views:latestMetrics,sharedRenderer:renderer.info.memory,gpuTimeMs:null,vramBytes:null},null,2);pending=false;}
 function tick(now){requestAnimationFrame(tick);if(playing&&actors.length){seek((phase+Math.min(.1,(now-last)/1000)*Number($('speed').value)/actors[0].clip.duration)%1);}last=now;if(pending)render();}
 controls.addEventListener('change',()=>pending=true);new ResizeObserver(()=>pending=true).observe($('canvas'));
-$('load').onclick=guard(load);$('fixture').onclick=guard(loadFixture);$('step-align').onchange=alignSteps;for(const id of ['axes','balance','bone'])$(id).onchange=updateInspection;for(const id of ['ambient','sun','exposure','tone','camera-lock'])$(id).oninput=applyLighting;$('front').onclick=()=>frame('front');$('side').onclick=()=>frame('side');$('restore-view').onclick=()=> $('view-file').click();$('view-file').onchange=guard(async()=>{const f=$('view-file').files?.[0];$('view-file').value='';if(!f)return;if(f.size>2e6)throw Error('Rapport trop volumineux');const data=JSON.parse(await f.text());restoreComparisonView(data.comparisonView);});$('clip').onchange=()=>{pause();selectClip();};$('phase').oninput=()=>{pause();seek(Number($('phase').value));};$('play').onclick=()=>{if(actors.length){playing=!playing;$('play').textContent=playing?'Pause':'Lecture';}};for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{pause();if(actors.length)seek(phase+d/(30*actors[0].clip.duration));};
+$('load').onclick=guard(load);$('fixture').onclick=guard(loadFixture);$('step-align').onchange=alignSteps;for(const id of ['axes','balance','bone'])$(id).onchange=updateInspection;for(const id of ['ambient','sun','exposure','tone','camera-lock'])$(id).oninput=applyLighting;$('front').onclick=()=>frame('front');$('side').onclick=()=>frame('side');$('restore-view').onclick=()=> $('view-file').click();$('view-file').onchange=guard(async()=>{const f=$('view-file').files?.[0];$('view-file').value='';if(!f)return;if(f.size>2e6)throw Error('Rapport trop volumineux');const data=JSON.parse(await f.text());restoreComparisonView(data.comparisonView);});$('aeq-native-select').onchange=()=>{pause();for(const a of actors)a.landmarks.clear();selectClip();};$('clip').onchange=()=>{pause();selectClip();};$('phase').oninput=()=>{pause();seek(Number($('phase').value));};$('play').onclick=()=>{if(actors.length){playing=!playing;$('play').textContent=playing?'Pause':'Lecture';}};for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{pause();if(actors.length)seek(phase+d/(30*actors[0].clip.duration));};
 for(const el of document.querySelectorAll('#layers input,#bones,#wire,#source-material'))el.onchange=visibility;
 $('frame').onclick=()=>frame();$('distance').onclick=guard(distance);$('weights').onclick=guard(weights);$('clear').onclick=clear;$('motion').onclick=guard(motion);$('anatomy').onclick=guard(anatomy);
+$('aeq-reference').onclick=showReference;$('aeq-run').onclick=guard(()=>scanGait());$('aeq-side').onchange=showGaitChart;$('aeq-trial').onchange=showGaitChart;$('aeq-import').onclick=()=>$('aeq-file').click();$('aeq-file').onchange=guard(async()=>{const f=$('aeq-file').files?.[0];$('aeq-file').value='';if(!f)return;if(f.size>8e6)throw Error('Rapport trop volumineux');const data=JSON.parse(await f.text());await scanGait(readGaitArtifact(data,gaitIdentity(actors)));});
 $('pen-scan').onclick=guard(()=>penScan());$('pen-cancel').onclick=cancelPenetration;$('pen-frame').onchange=()=>showPenFrame(Number($('pen-frame').value));$('pen-hit').onchange=()=>selectPenHit(false);$('pen-focus').onclick=()=>selectPenHit(true);$('pen-contacts').onchange=()=>{if(penFrame!==null)showPenFrame(penFrame);};
 $('pen-import').onclick=()=>$('pen-file').click();$('pen-file').onchange=guard(async()=>{const f=$('pen-file').files?.[0];$('pen-file').value='';if(!f)return;if(f.size>24*1024*1024)throw Error('Rapport PENETRATIO trop volumineux');const {parameters,evidenceSha256}=validatePenetrationImport(JSON.parse(await f.text()),penIdentity());penCache.clear();await penScan(parameters,evidenceSha256);});
 $('capture').onclick=()=>{pause();render();save('speculum-'+currentClip+'-'+phase.toFixed(3)+'.png',renderer.domElement.toDataURL());};
