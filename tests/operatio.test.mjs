@@ -18,12 +18,40 @@ test('Support négatif sous les pieds et priorité au plateau solide',()=>{
  rows.push({box:new T.Box3(new T.Vector3(-1,0,-1),new T.Vector3(1,.4,1))})
  assert.equal(supportTop(p,.1,rows,1),.4)
 })
-test('Relief instancié, relecture et libération des ressources',()=>{
+test('Relief continu, relecture et libération des ressources',()=>{
  const scene=new T.Scene(),render=siteRenderer(scene,()=>({group:new T.Group()}))
- const site={cell:.25,cells:[{x:0,z:0,height:-.01,wet:.2}],vessels:[{id:1,role:'shovel',soilG:1200,massG:1200}]}
+ const site={cell:.25,cells:[{x:0,z:0,height:-.01,wet:.2,excessL:.625}],vessels:[{id:1,role:'shovel',soilG:1200,massG:1200}]}
  render(site);render(site)
- assert.equal(scene.children.length,2)
- const m=new T.Matrix4();scene.children[0].getMatrixAt(0,m)
- assert.ok(Math.abs(m.elements[13]+m.elements[5]/2+.01)<1e-6)
+ assert.equal(scene.children.length,3)
+ assert.ok(Math.abs(scene.children[0].geometry.attributes.position.getY(4)+.01)<1e-6)
+ const m=new T.Matrix4();scene.children[1].getMatrixAt(0,m)
+ assert.ok(Math.abs(m.elements[13]-.0002)<1e-6)
  render(null);assert.equal(scene.children.length,0)
+})
+
+import {tickSite} from '../lib/operatio.mjs'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+const root=process.env.OFFICINA_ORIGINS
+test('Course, arrêt, isolation du geste et bilans à 30, 60 et 120 Hz',{skip:!root},async()=>{
+ const {createOperatio}=await import(pathToFileURL(resolve(root,'src/operatio.js')))
+ function trial(hz){
+  const domain=createOperatio([0,0,0],[{key:'a',position:[0,0,0],area:.05,role:'bucket',capacityL:4,waterG:4000}])
+  const o={id:1}
+  const bucket={o,role:'bucket',key:'a',point:new T.Vector3(0,1,0),group:new T.Group(),capacityL:4}
+  const s={carry:o,walk:'run',feet:new T.Vector3(),obstacles:[],site:{items:new Map([[1,bucket]]),domain}}
+  for(let i=0;i<hz/2;i++)tickSite(s,1/hz)
+  assert.ok(domain.content('a').waterG<4000)
+  const before=domain.save()
+  s.flow={tx:{}}
+  tickSite(s,.2)
+  assert.deepEqual(domain.save(),before)
+  s.flow=null;s.walk='idle'
+  for(let i=0;i<hz;i++)tickSite(s,1/hz)
+  assert.deepEqual(domain.report().deltaG,[0,0])
+  assert.equal(domain.content('a').waterG,before.stocks[81][1])
+  return domain.save()
+ }
+ assert.deepEqual(trial(30),trial(60))
+ assert.deepEqual(trial(60),trial(120))
 })

@@ -1,4 +1,4 @@
-import {attachSite} from './lib/operatio.mjs'
+import {attachSite,tickSite} from './lib/operatio.mjs'
 import {startTool,skirt} from './lib/dexteritas.mjs'
 import {carryAdmission} from './lib/naturalitas.mjs'
 import {reverseFlow,beginFlow,advanceFlow,progressFlow} from './lib/contactus-motion.mjs'
@@ -35,7 +35,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     const rows=objects().filter(o=>o.collider!=='none'&&!skip.includes(o.id))
       .filter(o=>o.id!==session.actor.id&&o.id!==session.carry?.id&&!session.hidden.has(o.id))
       .map(o=>({id:o.id,box:colliderBox(o,entry(o.id).group)}));
-    if(session.site)rows.level=session.site.domain.level
+    if(session.site)rows.level=session.site.domain.support
     return rows
   }
   function fit(feet,obstacles){return !obstacles.some(({box})=>capsuleHits(feet,session.radius,session.height,box));}
@@ -343,6 +343,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
   function tick(dt){
     if(suspended||session?.flow?.frozen)return;
     if(!session)return;
+    tickSite(session,dt)
     session.time+=dt;session.dt=dt;
     const prev=session.feet.clone(),f=Number(held('up'))-Number(held('down')),r=Number(held('right'))-Number(held('left'));
     const obstacles=boxes();session.obstacles=obstacles

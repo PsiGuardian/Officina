@@ -758,11 +758,11 @@ async function launch(sex,target=null,restore=null){
  })
 }
 workshop({
- async demo(sex,shovel=false,water=false){
+ async demo(sex,shovel=false,water=false,channel=false){
   if(loadBusy||objects.length)throw Error('Ouvrez une scène vide pour cette démonstration.')
   const added=[]
   try{
-   if(shovel){
+   if(shovel||channel){
     const tool=await chooseAsset(registry.find(m=>m.id==='inventory-shovel'))
     added.push(tool)
     tool.scale=1;tool.position=[0,tool.size[1]/2-tool.center[1],.9]
@@ -770,6 +770,23 @@ workshop({
     tool.anchors=[{kind:'grasp',position:[0,.763,-.018]}]
     tool.interactions=[createAction('grab',uid())]
     transform(tool,entries.get(tool.id).group)
+    if(channel){
+     tool.position[0]=-.91
+     tool.position[2]=1.31
+     transform(tool,entries.get(tool.id).group)
+     const bucket=await chooseAsset(registry.find(m=>m.id==='props-bucket-wooden-1'))
+     added.push(bucket)
+     bucket.scale=.32/bucket.size[1]
+     bucket.position=[0,(bucket.size[1]/2-bucket.center[1])*bucket.scale,.9]
+     bucket.massKg=1;bucket.collider='box';bucket.operation={...defaultsFor('bucket'),radius:.16}
+     bucket.interactions=[createAction('grab',uid())]
+     transform(bucket,entries.get(bucket.id).group)
+     validateActus(draft())
+     await launch(sex,bucket)
+     play.state().site.domain.channel()
+     status('E puis U pour verser. R pour poser le seau. Approcher la pelle pour modifier la rigole.')
+     return
+    }
     validateActus(draft())
     await launch(sex,tool)
     status('E pour saisir la pelle, U pour creuser, avancer puis U pour décharger.')

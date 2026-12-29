@@ -92,10 +92,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {digest,readGLB} from '../lib/actus.mjs'
 import {suggest} from '../lib/naturalitas.mjs'
 import {defaultsFor} from '../lib/operatio.mjs'
-const cases=[['M',60,'inventory-shovel',false,true],['F',60,null,true],['M',60,null,true],['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
-for(const [sex,hz,other,water,same] of cases)test((same?'Remblai sur place':water?'Réserve et bac':other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
+const cases=[['F',60,null,false,false,true],['M',60,null,false,false,true],['M',60,'inventory-shovel',false,true],['F',60,null,true],['M',60,null,true],['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
+for(const [sex,hz,other,water,same,channel] of cases)test((channel?'Rigole':same?'Remblai sur place':water?'Réserve et bac':other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
  const models=JSON.parse(readFileSync(resolve(root,'assets/catalog.json'))).models
- const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1',...(water?['props-pot-1','props-barrel']:['props-table-large'])]
+ const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1',...(channel?['inventory-shovel']:water?['props-pot-1','props-barrel']:['props-table-large'])]
  const files=names.map(id=>models.find(m=>m.id===id))
  if(files.some(m=>!existsSync(resolve(root,m.file))))return t.skip('GLB locaux absents')
  globalThis.window=new EventTarget()
@@ -134,6 +134,12 @@ for(const [sex,hz,other,water,same] of cases)test((same?'Remblai sur place':wate
   tool.position=[0,(tool.size[1]/2-tool.center[1])*tool.scale,demo?.65+tool.size[2]/2:.9]
  }
  const scenario=[actor,tool,desk]
+ if(channel){
+  desk.position=[-.91,desk.size[1]/2-desk.center[1],1.31]
+  desk.anchors=[{kind:'grasp',position:[0,.763,-.018]}]
+  desk.interactions=[createAction('grab','spade')]
+  tool.operation={...defaultsFor('bucket'),radius:.16};tool.massKg=1
+ }
  if(water){
   const box=new T.Box3().setFromObject(barrel.scene),group=new T.Group()
   group.add(barrel.scene)
@@ -162,7 +168,13 @@ for(const [sex,hz,other,water,same] of cases)test((same?'Remblai sur place':wate
   if(next!==current){next.reset().play().crossFadeFrom(current,.17,false);current=next}
  }
  const play=createPlay({objects:()=>scenario,entry:id=>entries[id],camera:new T.PerspectiveCamera(),controls:{target:new V(),update(){}},onMode(){},onHUD(){},onLog(){},animate})
- play.start(actor);mixer.update(0);play.trigger('take')
+ if(channel){
+  const {spawnNear,placeActor}=await import('../lib/autonomia.mjs')
+  placeActor(actor,spawnNear(tool,[tool,desk],id=>entries[id],actor.size[1]*actor.scale))
+  entries[0].group.position.fromArray(actor.position)
+ }
+ play.start(actor);if(channel)play.state().site.domain.channel()
+ mixer.update(0);play.trigger('take')
  const dt=1/hz
  const phases=new Set(),costs=[]
  let measured=false,near=0,drift=0,stable=0,locks=0
@@ -255,6 +267,19 @@ for(const [sex,hz,other,water,same] of cases)test((same?'Remblai sur place':wate
   frame()
   assert.ok(play.state().contacts.hands[0]?.accepted)
   assert.ok(entries[1].group.localToWorld(handle.clone()).distanceTo(entries[0].native.corpus.palm(play.state().hand))<1e-6)
+ }
+ if(channel){
+  play.useTool();advance()
+  const d=play.state().site.domain
+  const {movedG}=play.state().lastTool
+  assert.ok(movedG>0)
+  for(let i=0;i<hz*2;i++)frame()
+  const {free,bound,cells}=play.state().contacts.site
+  assert.equal(free+bound,movedG)
+  assert.ok(free>0&&bound>0&&cells.filter(c=>c.waterG).length>2)
+  assert.deepEqual(d.report().deltaG,[0,0])
+  t.diagnostic(JSON.stringify({sex,free,bound,movedG,wetCells:cells.filter(c=>c.waterG).length}))
+  play.stop();return
  }
  if(water){
   const site=play.state().site
