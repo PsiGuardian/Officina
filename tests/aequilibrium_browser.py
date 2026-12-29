@@ -32,11 +32,11 @@ try:
   page.locator('#phase').evaluate("(el)=>{el.value='.32';el.dispatchEvent(new Event('input',{bubbles:true}))}");before=json.loads(page.locator('#inspection').inner_text());page.locator('#aeq-reference').click();ref=json.loads(page.locator('#result').inner_text());assert len(ref)==2 and all(r['source'] and r['weight']==1 for r in ref);assert ref[0]['clip']=='Walk_Formal_Loop' and ref[1]['clip']=='Walk_Loop'
   if os.environ.get('AEQ_CAPTURE_DIR'):
    out=Path(os.environ['AEQ_CAPTURE_DIR']);out.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(out/'real-reference.png'))
-  page.locator('#aeq-sprint').check();page.locator('#aeq-run').click();page.wait_for_function("document.querySelector('#status').textContent.includes('parcours mesurés') && !document.querySelector('#aeq-run').disabled",timeout=240000)
+  page.locator('#aeq-rate').select_option('rail');page.locator('#aeq-sprint').check();page.locator('#aeq-run').click();page.wait_for_function("document.querySelector('#status').textContent.includes('parcours mesurés') && !document.querySelector('#aeq-run').disabled",timeout=240000)
   page.locator('#aeq-trial').select_option('2');page.locator('#aeq-side').select_option('1');summary=json.loads(page.locator('#aeq-summary').inner_text());assert summary['matchedHeelSteps']>0
   with page.expect_download() as downloaded:page.locator('#report').click()
   report=json.loads(Path(downloaded.value.path()).read_text());assert all(abs(x-y)<1e-6 for a,b in zip(before,report['inspection']) for x,y in zip(a['bone']['positionM'],b['bone']['positionM']));a=report['measurements']['aequilibrium']
-  assert a['schema']=='officina-aequilibrium/1' and len(a['rows'])==2
+  assert a['schema']=='officina-aequilibrium/2' and len(a['rows'])==2
   for x in a['rows']:
    assert len(x['trials'])==4
    for t in x['trials']:

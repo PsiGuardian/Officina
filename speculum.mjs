@@ -7,7 +7,7 @@ import {readAnatomy,readCyclePose,summarizeCycle,auditSkin} from './lib/speculum
 import {syntheticComparison} from './lib/speculum-fixture.mjs';
 import {meshPoints,triangles,nearestSurface,sampledIndices,influence,phaseTime,lowFootTravel} from './lib/speculum-measure.mjs';
 import {penetrationIdentity,penetrationMeshes,validatePenetrationParameters,frameComparison,artifactIdentity,createPenetrationArtifact,validatePenetrationImport,PENETRATIO_DETAIL} from './lib/speculum-penetration.mjs';
-import {AEQ_SPEEDS,attachMeasuredRig,measuredSoles,sampleMeasuredLandmarks,poseReference,gaitIdentity,gaitArtifact,readGaitArtifact} from './lib/aequilibrium.mjs';
+import {AEQ_SPEEDS,HISTORICAL_SPEEDS,attachMeasuredRig,measuredSoles,sampleMeasuredLandmarks,poseReference,gaitIdentity,gaitArtifact,readGaitArtifact} from './lib/aequilibrium.mjs';
 const $=id=>document.getElementById(id);
 const status=(msg,err=false)=>{$('status').textContent=msg;$('status').dataset.error=err;};
 const guard=fn=>async()=>{try{await fn();}catch(e){status(e.message,true);console.error(e);}};
@@ -90,7 +90,7 @@ function makeFixture(sex){
  return completeActor({scene,root,meshes:[],bones,skeleton,marks,mixer:new T.AnimationMixer(root),clips,id,mode:'fixture',replaced:[],fixture:true,scale:{verifiedSha256:null,authoredHeightM:null,rootScale:root.scale.toArray(),floorAligned:true}});
 }
 function readyControls(){
- const ready=actors.length===2,measured=ready&&actors.every(a=>a.measuredRig&&a.gaitProfile);$('aeq-run').disabled=!measured||penBusy;$('aeq-import').disabled=!measured||penBusy;$('aeq-reference').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('aeq-trial').disabled=!measurements.aequilibrium||penBusy;$('aeq-side').disabled=!measurements.aequilibrium||penBusy;
+ const ready=actors.length===2,measured=ready&&actors.every(a=>a.measuredRig&&a.gaitProfile);$('aeq-rate').disabled=!measured||penBusy;$('aeq-run').disabled=!measured||penBusy;$('aeq-import').disabled=!measured||penBusy;$('aeq-reference').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('aeq-trial').disabled=!measurements.aequilibrium||penBusy;$('aeq-side').disabled=!measurements.aequilibrium||penBusy;
  $('pen-scan').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('pen-import').disabled=!ready||actors.some(a=>a.fixture)||penBusy;$('pen-frame').disabled=!measurements.penetration||penBusy;$('pen-hit').disabled=penFrame===null||penBusy;$('pen-focus').disabled=penFrame===null||penBusy;
  for(const id of ['clip','aeq-native-select','play','prev','next','phase','bone','axes','balance','step-align','weights','distance','motion','anatomy','frame','capture','report'])$(id).disabled=!ready;
  if(ready){$('weights').disabled=actors.some(a=>a.fixture);$('anatomy').disabled=actors.some(a=>a.fixture);$('distance').disabled=actors.some(a=>a.fixture);$('balance').disabled=!actors.some(a=>a.balanceRig);}
@@ -189,7 +189,7 @@ function workerScan(input,transfer){
 function penActors(){return actors.map(a=>({id:a.id,assetSha256:a.model?.sha256,bankSha256:a.bankSha256,source:a.source,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,duration:a.clip.duration,scale:a.scale,topologySha256:a.penetration?.topologySha256,geometrySha256:a.penetration?.geometrySha256}));}
 function penIdentity(){return artifactIdentity(penActors(),currentClip,$('step-align').checked?'repères visuels':'normalisée');}
 function penParameters(){const n=Number($('pen-cadence').value);return validatePenetrationParameters({pairs:[...document.querySelectorAll('#pen-pairs input:checked')].map(e=>e.value),region:$('pen-region').value,phases:n===1?[phase]:Array.from({length:n},(_,i)=>i/(n-1))});}
-function penLock(value){penBusy=value;for(const id of ['load','fixture','clip','aeq-native-select','play','prev','next','phase','step-align','weights','distance','motion','anatomy','report','capture','pen-cadence','pen-region','pen-scan','pen-import','pen-frame','pen-hit','pen-focus','aeq-run','aeq-import','aeq-reference','aeq-trial','aeq-side'])$(id).disabled=value;for(const el of document.querySelectorAll('#pen-pairs input'))el.disabled=value;$('pen-cancel').disabled=!value;if(!value)readyControls();}
+function penLock(value){penBusy=value;for(const id of ['load','fixture','clip','aeq-native-select','play','prev','next','phase','step-align','weights','distance','motion','anatomy','report','capture','pen-cadence','pen-region','pen-scan','pen-import','pen-frame','pen-hit','pen-focus','aeq-run','aeq-import','aeq-reference','aeq-trial','aeq-side','aeq-rate'])$(id).disabled=value;for(const el of document.querySelectorAll('#pen-pairs input'))el.disabled=value;$('pen-cancel').disabled=!value;if(!value)readyControls();}
 async function penScan(params=penParameters(),expected=null){
  if(penBusy||busy)return;if(actors.length!==2||actors.some(a=>a.fixture||!a.penetration))throw Error('Deux modèles GLB réels vérifiés requis, fixture sans signal.');
  pause();clear();penLock(true);const saved=phase,identity=penIdentity(),frames=[];
@@ -235,19 +235,19 @@ function showReference(){
  display('reference',rows);status('Référence UAL réelle, jaune ; pose sélectionnée conservée.');pending=true;
 }
 function drawGaitChart(trial){
- const canvas=$('aeq-chart'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);if(!trial)return;
- const frames=trial.frames,colors=['#73ddb6','#ffd272','#f194a1','#7aaafa'];c.font='11px sans-serif';c.fillStyle='#c2d3d9';c.fillText('vitesse / poids / glissement talon',5,13);
- const plots=[f=>f.speedMps/trial.requestedMps,f=>f.weights[0].weight,f=>f.feet[0].slipM==null?null:Math.min(1,f.feet[0].slipM*30),f=>f.feet[1].slipM==null?null:Math.min(1,f.feet[1].slipM*30)];
+ const canvas=$('aeq-chart'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);if(!trial){$('aeq-legend').textContent='Courbe du talon : échelle mesurée après essai.';return;}
+ const frames=trial.frames,maxSlip=Math.max(.001,...frames.flatMap(f=>f.feet.map(q=>q.slipM??0))),colors=['#73ddb6','#ffd272','#f194a1','#7aaafa'];c.font='11px sans-serif';c.fillStyle='#c2d3d9';c.fillText('vitesse / poids / glissement talon',5,13);
+ const plots=[f=>f.speedMps/trial.requestedMps,f=>f.weights[0].weight,f=>f.feet[0].slipM==null?null:f.feet[0].slipM/maxSlip,f=>f.feet[1].slipM==null?null:f.feet[1].slipM/maxSlip];
  plots.forEach((value,i)=>{c.strokeStyle=colors[i];c.beginPath();let open=false;frames.forEach((f,j)=>{const v=value(f);if(v==null){open=false;return;}const x=8+(w-16)*j/(frames.length-1),y=h-20-v*(h-43);open?c.lineTo(x,y):c.moveTo(x,y);open=true;});c.stroke();});
- c.fillStyle='#c2d3d9';c.fillText('0 s',8,h-4);c.fillText(frames.at(-1).timeS.toFixed(2)+' s',w-46,h-4);
+ $('aeq-legend').textContent='Vert vitesse · jaune mélange · rose/bleu talon en appui visuel G/D, 0–'+(maxSlip*1000).toFixed(1)+' mm/échantillon ; absent hors paire comparable.';c.fillStyle='#c2d3d9';c.fillText('0 s',8,h-4);c.fillText(frames.at(-1).timeS.toFixed(2)+' s',w-46,h-4);
 }
 function showGaitChart(){
  const artifact=measurements.aequilibrium;if(!artifact)return;const actor=artifact.rows[Number($('aeq-side').value)],trial=actor?.trials[Number($('aeq-trial').value)];if(!trial)return;drawGaitChart(trial);
- $('aeq-summary').textContent=JSON.stringify({id:actor.id,clip:trial.clip,requestedFamily:trial.family,selectedFamily:trial.selectedFamily,clipSource:trial.clipSource,cyclesPerS:trial.cyclesPerS,rate:trial.rate,rateSource:trial.rateSource,...trial.summary},null,2);
+ $('aeq-summary').textContent=JSON.stringify({id:actor.id,clip:trial.clip,ratePolicy:artifact.params.ratePolicy,requestedFamily:trial.family,selectedFamily:trial.selectedFamily,clipSource:trial.clipSource,cyclesPerS:trial.cyclesPerS,rate:trial.rate,rateSource:trial.rateSource,...trial.summary},null,2);
 }
 async function scanGait(imported=null){
  if(penBusy||actors.some(a=>!a.measuredRig||!a.gaitProfile))return;pause();clear();penLock(true);$('pen-cancel').disabled=true;status('AEQUILIBRIUM · banc de présentation, mesure explicite…');
- try{const params=imported?.params??{speeds:[...AEQ_SPEEDS],sprint:$('aeq-sprint').checked,dt:1/30};const a=await gaitArtifact(actors,params);if(imported&&a.evidenceSha256!==imported.evidenceSha256)throw Error('Empreinte AEQUILIBRIUM différente après recalcul');
+ try{const ratePolicy=$('aeq-rate').value,params=imported?.params??{speeds:[...(ratePolicy==='historical'?HISTORICAL_SPEEDS:AEQ_SPEEDS)],sprint:$('aeq-sprint').checked,dt:1/30,ratePolicy};$('aeq-rate').value=params.ratePolicy;const a=await gaitArtifact(actors,params);if(imported&&a.evidenceSha256!==imported.evidenceSha256)throw Error('Empreinte AEQUILIBRIUM différente après recalcul');
  measurements.aequilibrium=a;const select=$('aeq-trial');select.replaceChildren(...a.rows[0].trials.map((t,i)=>new Option(t.requestedMps+' m/s · '+t.family,String(i))));showGaitChart();status(imported?'AEQUILIBRIUM · empreinte confirmée':'AEQUILIBRIUM · parcours mesurés');}
  finally{penLock(false);seek(phase);}
 }

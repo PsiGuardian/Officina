@@ -15,7 +15,7 @@ test('Measured local axes orthogonal, limits are explicitly unknown rather than 
  const limits={min:-.4,max:.5};assert.deepEqual(boneReading(bone,'declared',limits).limits,limits);
 });
 test('Replay refuses invalid speeds, cadence, provenance and digest; never imports claimed trace',()=>{
- const identity={scene:'SPECULUM/aequilibrium',actors:[]},params={speeds:[...AEQ_SPEEDS],sprint:false,dt:1/30},artifact={schema:'officina-aequilibrium/1',identity,params,evidenceSha256:'a'.repeat(64),rows:['untrusted']};
+ const identity={scene:'SPECULUM/aequilibrium',actors:[]},params={speeds:[...AEQ_SPEEDS],sprint:false,dt:1/30,ratePolicy:'rail'},artifact={schema:'officina-aequilibrium/2',identity,params,evidenceSha256:'a'.repeat(64),rows:['untrusted']};
  assert.deepEqual(readGaitArtifact(artifact,identity),{params,evidenceSha256:'a'.repeat(64)});
  assert.throws(()=>validateGaitParams({...params,speeds:[1,2,3]}));assert.throws(()=>validateGaitParams({...params,dt:.1}));assert.throws(()=>readGaitArtifact(artifact,{...identity,scene:'other'}));assert.throws(()=>readGaitArtifact({...artifact,evidenceSha256:'x'},identity));
 });
