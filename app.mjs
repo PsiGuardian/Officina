@@ -382,7 +382,9 @@ new ResizeObserver(()=>{
   if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 }).observe($('view'));
 let prev=0, measuredAt=0, frames=0;
+let stageActive=false
 renderer.setAnimationLoop(time=>{
+  if(stageActive){prev=time;return}
   const dt=Math.min(.05,(time-(prev||time))/1000);prev=time;
   play.tick(dt);
   for(const entry of entries.values())entry.mixer?.update(dt);
@@ -617,4 +619,4 @@ panel(document.querySelector('header nav'),registry,async(m,file)=>{
   const id=assetKey(o);if(!id)continue
   const r=meter.row(id);r.load=true;r.collision=o.collider
  }
-})
+},null,active=>{stageActive=active;if(active)play.stop()})

@@ -1,8 +1,9 @@
+import {addStage} from './incarnatio.mjs'
 import {nativeBox,history,archive,shape} from './utilitas-ui.js'
 const sessionId=globalThis.crypto?.randomUUID?.()??String(Date.now())
 import {row,request} from './glb-meter.js'
 import {base} from './glb-index.js'
-export function panel(parent,models,select,off=false,refresh=()=>{},reviews=null){
+export function panel(parent,models,select,off=false,refresh=()=>{},reviews=null,pause=()=>{}){
  const list=new Map(base.map(m=>[m.id,m]))
  for(const m of models)list.set(m.id,{...list.get(m.id),...m})
  const make=(p,t,s)=>{const e=document.createElement(t);e.textContent=s??'';p.append(e);return e}
@@ -104,6 +105,7 @@ export function panel(parent,models,select,off=false,refresh=()=>{},reviews=null
   ].join('\n')
   const past=history().map(x=>x.rows?.find(y=>y.sha===m.sha256)).filter(Boolean)
   make(detail,'p','Sessions archivées '+past.length+' · usages '+past.reduce((v,x)=>v+x.count,0)+' · estim. ressources GPU '+fmt(r.gpuBytes)+' o · captures visibles '+fmt(r.seen)+' · formes similaires '+(r.similar?.join(', ')||'—'))
+  if(off)addStage(detail,m,list,pause)
   if(off&&['interactive','portable','static'].includes(m.mode))nativeBox(detail,m,r,make,button)
   const decision=make(detail,'select')
   for(const s of ['À revoir','Conserver','Retirer'])decision.add(new Option(s))
