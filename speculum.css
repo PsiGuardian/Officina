@@ -6,3 +6,5 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 #layers{display:grid;grid-template-columns:1fr 1fr}#layout aside>button{margin:4px 0;width:100%}#phase{padding:0}#result{max-height:430px;font-size:12px}.legend{font-size:11px;display:flex;gap:8px;margin-top:8px}.legend span:first-child{color:#f3cb5b}.legend span:last-child{color:#f16a7b}
 @media(max-width:950px){#layout{grid-template-columns:190px minmax(0,1fr) 230px}}
 @media(max-width:720px){#layout{grid-template-columns:1fr 1fr}#stage{grid-column:1/-1;grid-row:1;min-height:430px}#canvas{min-height:355px}}
+
+#inspection{max-height:300px;overflow:auto;font-size:11px}#light-values{font-size:11px}#layout aside input[type=range]{width:100%}

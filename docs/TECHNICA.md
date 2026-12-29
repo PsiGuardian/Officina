@@ -1,3 +1,5 @@
+> Révision 0.10.0 : [SPECULUM II](SPECULUM-II.md) distingue les vecteurs de contact/impulsion et les forces effectivement évaluées à l'intervalle sélectionné, avec témoin HYDROS explicite sans GLB.
+
 > Révision 0.6.0 : voir [DYNAMICA](DYNAMICA.md) pour le transfert du bassin, le vent et les limites actuelles. Les résultats ci-dessous concernent la version 0.5.0.
 
 # OFFICINA 0.5.0 · TECHNICA

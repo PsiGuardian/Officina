@@ -1,9 +1,10 @@
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
 import {nativeContactus} from './lib/contactus-run.mjs';
+import {nativeContactWitness} from './lib/contact-witness.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
-import {avatarId,MAX_SESSION_JSON} from './lib/session-replay.mjs';
+import {avatarId,MAX_SESSION_JSON,identity} from './lib/session-replay.mjs';
 import {createReadStream} from 'node:fs';
 import {stat,realpath,readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -25,10 +26,10 @@ if(origins){
     const model=catalog.models.find(m=>m.id===id);
     if(!model || !/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(model.file) || model.file.split('/').includes('..'))throw Error('Ressource SPECULUM manquante ou invalide : '+id);
     routes.set('/speculum-assets/'+id+'.glb',resolve(base,model.file));
-    return {id,sha256:model.sha256};
+    return {id,sha256:model.sha256,role:model.role??null,name:model.name??id};
   });
-  for(const name of ['organism-rig','garment-presentation','humanitas'])routes.set('/speculum-adapters/'+name+'.js',resolve(base,'src',name+'.js'));
-  manifest={version:JSON.parse(await readFile(resolve(base,'package.json'),'utf8')).version,models};
+  for(const name of ['organism-rig','garment-presentation','humanitas','garment-dynamics','respiratio-presentation','respiratio','contact-presentation','balance-presentation','human-locomotion'])routes.set('/speculum-adapters/'+name+'.js',resolve(base,'src',name+'.js'));
+  manifest={version:JSON.parse(await readFile(resolve(base,'package.json'),'utf8')).version,origin:await identity(base),models};
   const sportIds=['football-district','football-ball','football-stadium'];
   const sports=catalog.models.filter(m=>sportIds.includes(m.id));
   if(sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
@@ -43,13 +44,14 @@ createServer(async(req,res)=>{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
     if(path==='/football-manifest.json'&&footballManifest&&req.method==='GET')return json(200,footballManifest);
-    if(['/football-session','/technica-trial','/contactus-trial'].includes(path)&&footballManifest&&req.method==='POST'){
+    if(['/football-session','/technica-trial','/contactus-trial','/technica-witness'].includes(path)&&footballManifest&&req.method==='POST'){
       // Local, same-origin JSON only. Requests advance explicit fixed steps.
       if(!/^127\.0\.0\.1(?::[0-9]+)?$|^localhost(?::[0-9]+)?$/.test(req.headers.host||'') ||
          req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'});
       let body='';for await(const chunk of req){body+=chunk;if(body.length>(path==='/football-session'?MAX_SESSION_JSON:4096))return json(413,{error:'Requête trop grande'});}
       try{
         const command=JSON.parse(body);
+        if(path==='/technica-witness')return json(200,await nativeContactWitness(originsBase));
         if(path==='/contactus-trial'){
           if(contactusBusy)return json(429,{error:'Un essai CONTACTUS est en cours'});
           contactusBusy=true;

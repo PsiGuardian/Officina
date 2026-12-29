@@ -1,3 +1,5 @@
+> Révision 0.10.0 : [SPECULUM II](SPECULUM-II.md) documente les axes, l'équilibre proxy, les repères visuels et la comparaison restaurable ; les mesures historiques de la page ci-dessous restent historiques.
+
 # OFFICINA 0.3.0 · SPECULUM
 
 Comparateur anatomique indépendant du monde Origins. Il utilise un seul renderer WebGL et deux scènes, une caméra et la même phase normalisée. Les textures natives sont demandées au chargeur GLTF de l'atelier ACTUS. Les modes Source et Coques chargent le même GLB et, pour le second, appellent directement l'adaptateur de production `fitGarmentShells` du dépôt Origins local. Les ressources et leurs licences restent dans Origins.
