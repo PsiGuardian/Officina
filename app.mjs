@@ -1,3 +1,4 @@
+import {defaultsFor} from './lib/operatio.mjs'
 import {suggest} from './lib/naturalitas.mjs'
 import {arrangeBucket} from './lib/contactus-motion.mjs'
 import {editor} from './lib/corpus-editor.mjs'
@@ -187,6 +188,20 @@ function refreshInspector(){
   field($('editor'),'Collider',o.collider,{choices:[['none','Aucun'],['box','Boîte'],['sphere','Sphère inscrite']],change:n=>amend(o,'collider',n)});
   vectorFields($('editor'),'Dimensions du collider · m',o.size,n=>amend(o,'size',n));
   vectorFields($('editor'),'Centre / masse déclarée · m',o.center,n=>amend(o,'center',n));
+  if(!o.actor){
+    field($('editor'),'OPERATIO',o.operation?.role??'auto',{choices:[['auto','Automatique'],['source','Réserve'],['receiver','Récipient'],['bucket','Seau'],['shovel','Pelle']],change:r=>amend(o,'operation',r==='auto'?null:defaultsFor(r))})
+    if(o.operation){
+      const cfg=o.operation
+      for(const [key,label,min,max] of [['capacityL','Capacité · L',.1,100],...(cfg.role==='shovel'?[['scoopG','Prélèvement · g',10,5000]]:[['waterL','Eau initiale · L',0,cfg.capacityL],['radius','Rayon ouverture · m',.025,1]])]){
+        field($('editor'),label,cfg[key],{min,max,change:v=>amend(o,'operation',{...cfg,[key]:v})})
+      }
+      const kind=cfg.role==='shovel'?'edge':'opening'
+      if(!o.anchors.some(a=>a.kind===kind))button($('editor'),'Placer '+(kind==='edge'?'le tranchant':'l’ouverture'),()=>{
+        const position=[...o.center];position[1]+=(kind==='edge'?-.5:.5)*o.size[1]
+        amend(o,'anchors',[...o.anchors,{kind,position}]);gizmo.choose(o,o.anchors.length-1)
+      })
+    }
+  }
   button($('editor'),'Retirer de la scène',()=>removeFromScene(o));
   const anchorUI=$('anchorEditor');
   button(anchorUI,'Annuler déplacement',()=>gizmo.undo(true))
@@ -743,7 +758,7 @@ async function launch(sex,target=null,restore=null){
  })
 }
 workshop({
- async demo(sex,shovel=false){
+ async demo(sex,shovel=false,water=false){
   if(loadBusy||objects.length)throw Error('Ouvrez une scène vide pour cette démonstration.')
   const added=[]
   try{
@@ -757,18 +772,27 @@ workshop({
     transform(tool,entries.get(tool.id).group)
     validateActus(draft())
     await launch(sex,tool)
-    status('E pour saisir la pelle, U pour creuser, H pour changer de main.')
+    status('E pour saisir la pelle, U pour creuser, avancer puis U pour décharger.')
     return
    }
-   for(const id of ['props-bucket-wooden-1','props-table-large']){
+   for(const id of water?['props-bucket-wooden-1','props-pot-1','props-barrel']:['props-bucket-wooden-1','props-table-large']){
     const object=await chooseAsset(registry.find(m=>m.id===id))
     added.push(object)
    }
    const [bucket,table]=added
    arrangeBucket(bucket,table)
+   if(water){
+    bucket.operation={...defaultsFor('bucket'),waterL:0,radius:.16}
+    bucket.massKg=1
+    for(const [o,role,x,z,scale,radius] of [[table,'receiver',0,1.57,1.55,.34],[added[2],'source',-.8,.57,.65,.16]]){
+     o.scale=scale;o.position=[x,(o.size[1]/2-o.center[1])*scale,z]
+     o.collider='box';o.interactions=[];o.operation={...defaultsFor(role),radius}
+    }
+   }
+   for(const o of added)transform(o,entries.get(o.id).group)
    validateActus(draft())
    await launch(sex,bucket)
-   status('E pour saisir, U pour verser, avancer vers la table, R pour déposer.')
+   status(water?'E pour prendre le seau, B pour remplir, avancer jusqu’au bac puis U pour verser.':'E pour saisir, U pour verser, avancer vers la table, R pour déposer.')
   }catch(e){
    for(const item of added)if(objects.includes(item))remove(item)
    select(null);throw e

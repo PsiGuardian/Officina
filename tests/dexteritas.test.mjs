@@ -20,16 +20,12 @@ test('Intersection d’une phalange avec un triangle et qualification prudente',
  assert.equal(score({gaps:[[]],near:3,opposed:true}),'opposition')
  assert.equal(score(null),'non mesuré')
 })
-test('Le transfert de contenu est validé une seule fois après le geste',()=>{
- const carry={id:1,anchors:[{kind:'grasp',position:[0,0,0]}]},group=new T.Group()
- const s={carry,grounded:true,native:{corpus:{stroke(){},toolProfile:()=>({kind:'bucket'})}}}
- const start=()=>startTool(s,()=>({group}))
- const f=start()
- finishTool(s,{...f,contact:true,error:'Annulé'})
- finishTool(s,{...f,contact:false})
- assert.equal(f.state.remaining,4)
- for(let i=0;i<4;i++)finishTool(s,{...start(),contact:true})
- assert.equal(f.state.poured,4);assert.throws(start,/vide/)
+test('Annulation et absence de contact empêchent la validation',()=>{
+ let cancelled=0
+ const tx={cancel(){cancelled++},commit(){throw Error('Ne doit pas valider')}}
+ finishTool({},{tx,phase:'verser',contact:true,error:'Annulé'})
+ finishTool({},{tx,phase:'verser',contact:false})
+ assert.equal(cancelled,2)
 })
 test('Évitement latéral près du bord, arrêt devant une cloison large',()=>{
  const group=new T.Group()
@@ -45,7 +41,7 @@ test('Évitement latéral près du bord, arrêt devant une cloison large',()=>{
 })
 test('Effet de versement retiré à la fin de la session',()=>{
  const scene=new T.Scene(),draw=toolVisuals(scene)
- draw({phase:'verser',impact:[0,1,0],floor:0,poured:1})
+ draw({phase:'verser',spout:[0,1,0],floor:0,poured:1})
  assert.equal(scene.children.length,1)
  draw(null);assert.equal(scene.children.length,0)
 })

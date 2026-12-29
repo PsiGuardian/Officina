@@ -1,3 +1,4 @@
+import {attachSite} from './lib/operatio.mjs'
 import {startTool,skirt} from './lib/dexteritas.mjs'
 import {carryAdmission} from './lib/naturalitas.mjs'
 import {reverseFlow,beginFlow,advanceFlow,progressFlow} from './lib/contactus-motion.mjs'
@@ -31,9 +32,11 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(!rehearsing)onLog(session.log);
   }
   function boxes(skip=[]){
-    return objects().filter(o=>o.collider!=='none'&&!skip.includes(o.id))
+    const rows=objects().filter(o=>o.collider!=='none'&&!skip.includes(o.id))
       .filter(o=>o.id!==session.actor.id&&o.id!==session.carry?.id&&!session.hidden.has(o.id))
       .map(o=>({id:o.id,box:colliderBox(o,entry(o.id).group)}));
+    if(session.site)rows.level=session.site.domain.level
+    return rows
   }
   function fit(feet,obstacles){return !obstacles.some(({box})=>capsuleHits(feet,session.radius,session.height,box));}
   function moveActor(feet,yaw=session.yaw){
@@ -68,6 +71,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       cameraPos:camera.position.clone(),cameraTarget:controls.target.clone(),
       time:0,velocityY:0,grounded:false,seat:null,carry:null,belt:false,water:false,hidden:new Set(),flags:new Map(),
       inventory:new Map(),log:[],candidate:0,lastHUD:-Infinity,walk:null,firstPerson:false};
+    try{attachSite(session,objects(),entry)}catch(error){session=null;throw error}
     controls.target.copy(feet).add(new T.Vector3(0,height*.72,0));
     camera.position.copy(controls.target).add(native?new T.Vector3(0,1.15,-3.3).applyAxisAngle(new T.Vector3(0,1,0),session.yaw):new T.Vector3(2.7,1.55,3.8));
     controls.update();
@@ -266,10 +270,10 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       default:throw Error('Interaction indisponible.');
     }
   }
-  function useTool(transfer=false){
+  function useTool(transfer=false,fill=false){
     if(!session||session.flow||suspended)return
     try{
-      session.flow=startTool(session,entry,transfer)
+      session.flow=startTool(session,entry,transfer,fill)
       session.native.runtime.reset()
       showHUD()
     }catch(error){log(false,error.message);showHUD()}
@@ -310,6 +314,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(!down||event.repeat)return;
     switch(event.code){
       case 'Escape':stop();break;
+      case 'KeyB':useTool(false,true);break;
       case 'KeyU':useTool();break;
       case 'KeyH':useTool(true);break;
       case 'KeyP':pauseGesture();break;
@@ -437,7 +442,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
         if(done){
           if(done.tool){
             session.grip=null;session.loadPose=null
-            session.lastTool={phase:done.phase,error:done.error,floor:done.floor,impact:done.error?null:done.impact,...done.state,id:done.o.id}
+            session.lastTool={phase:done.phase,error:done.error,floor:done.floor,impact:done.error?null:done.impact,...done.receipt,receiver:done.receiver,id:done.o.id}
           }
           if(!done.error)onSuccess?.(done.o,done.tool?{kind:done.phase,label:done.phase}:done.a)
           log(!done.error,done.o.name+' · '+(done.error||(done.drop?'Déposé':done.a.label)))

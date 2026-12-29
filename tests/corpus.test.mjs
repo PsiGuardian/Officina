@@ -91,17 +91,18 @@ import {readFileSync,existsSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {digest,readGLB} from '../lib/actus.mjs'
 import {suggest} from '../lib/naturalitas.mjs'
-const cases=[['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
-for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
+import {defaultsFor} from '../lib/operatio.mjs'
+const cases=[['M',60,'inventory-shovel',false,true],['F',60,null,true],['M',60,null,true],['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
+for(const [sex,hz,other,water,same] of cases)test((same?'Remblai sur place':water?'Réserve et bac':other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
  const models=JSON.parse(readFileSync(resolve(root,'assets/catalog.json'))).models
- const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1','props-table-large']
+ const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1',...(water?['props-pot-1','props-barrel']:['props-table-large'])]
  const files=names.map(id=>models.find(m=>m.id===id))
  if(files.some(m=>!existsSync(resolve(root,m.file))))return t.skip('GLB locaux absents')
  globalThis.window=new EventTarget()
  const old=[globalThis.self,globalThis.createImageBitmap]
  t.after(()=>{[globalThis.self,globalThis.createImageBitmap]=old})
  globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}})
- const [glb,bank,bucket,table]=await Promise.all(files.map(async m=>{
+ const [glb,bank,bucket,table,barrel]=await Promise.all(files.map(async m=>{
   const data=new Uint8Array(readFileSync(resolve(root,m.file)))
   assert.equal(await digest(data),m.sha256);readGLB(data)
   return new GLTFLoader().parseAsync(data.buffer,'')
@@ -125,13 +126,27 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
  const group=new T.Group();group.add(table.scene);group.position.set(0,-tableBox.min.y,2.4)
  entries[2]={group,mesh:table.scene,clips:[]}
  arrangeBucket(tool,desk)
+ if(other==='inventory-shovel')desk.position[2]=3.8
  if(other){
   tool.scale=other==='props-carrot'?.45:1
   const demo=other==='inventory-shovel'&&hz!==60
   if(demo)tool.massKg=2
   tool.position=[0,(tool.size[1]/2-tool.center[1])*tool.scale,demo?.65+tool.size[2]/2:.9]
  }
- for(const o of [tool,desk]){
+ const scenario=[actor,tool,desk]
+ if(water){
+  const box=new T.Box3().setFromObject(barrel.scene),group=new T.Group()
+  group.add(barrel.scene)
+  const reserve={id:3,name:'source',anchors:[],interactions:[],collider:'box',size:box.getSize(new V()).toArray(),center:box.getCenter(new V()).toArray()}
+  entries[3]={group,mesh:barrel.scene,clips:[]}
+  scenario.push(reserve)
+  tool.operation={...defaultsFor('bucket'),waterL:0,radius:.16};tool.massKg=1
+  for(const [o,role,x,z,scale,radius] of [[desk,'receiver',0,1.57,1.55,.34],[reserve,'source',-.8,.57,.65,.16]]){
+   o.scale=scale;o.position=[x,(o.size[1]/2-o.center[1])*scale,z]
+   o.operation={...defaultsFor(role),radius}
+  }
+ }
+ for(const o of scenario.slice(1)){
   entries[o.id].group.position.fromArray(o.position)
   entries[o.id].group.scale.setScalar(o.scale)
  }
@@ -146,7 +161,7 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
   const next=mixer.clipAction(entries[0].native.runtime.clip(glb.animations,motion))
   if(next!==current){next.reset().play().crossFadeFrom(current,.17,false);current=next}
  }
- const play=createPlay({objects:()=>[actor,tool,desk],entry:id=>entries[id],camera:new T.PerspectiveCamera(),controls:{target:new V(),update(){}},onMode(){},onHUD(){},onLog(){},animate})
+ const play=createPlay({objects:()=>scenario,entry:id=>entries[id],camera:new T.PerspectiveCamera(),controls:{target:new V(),update(){}},onMode(){},onHUD(){},onLog(){},animate})
  play.start(actor);mixer.update(0);play.trigger('take')
  const dt=1/hz
  const phases=new Set(),costs=[]
@@ -162,8 +177,10 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
    const head=entries[0].group.getObjectByName('Head').getWorldPosition(new V())
    const shaft=new T.Line3(...[.28,1.1].map(y=>entries[1].group.localToWorld(new V(0,y,0))))
    assert.ok(shaft.closestPointToPoint(head,true,new V()).distanceTo(head)>.135,'Manche trop proche de la tête')
-   if(progress>=.25&&progress<=.75)assert.ok(hands.length===2&&hands.every(h=>h.accepted),'Prise secondaire perdue')
+   if(progress>=.25)assert.ok(hands.length===2&&hands.every(h=>h.accepted),'Prise secondaire perdue')
   }
+  if(phase==="décharger"&&progress<=.75)assert.ok(hands.length===2&&hands.every(h=>h.accepted),"Déchargement sans prise double")
+  if(phase==="portage"&&other==="inventory-shovel"&&play.state().lastTool?.soilG)assert.ok(hands.length===2&&hands.every(h=>h.accepted),JSON.stringify(hands))
   if(phase==='transfert')assert.ok(hands.some(h=>h.accepted),'Transfert sans main en contact')
   costs.push(cpuMs)
   if(balance?.measured){
@@ -211,8 +228,24 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
    advance()
    if(transfer)assert.equal(play.state().hand,1-originalHand)
    else{
-    assert.equal(play.state().lastTool.scoops,1)
+    assert.equal(play.state().lastTool.soilG,1200)
+    assert.equal(play.state().site.domain.report().deltaG.join(','),'0,0')
     assert.ok(Math.abs(play.state().lastTool.impact[1])<.012)
+    const site=play.state().site.domain
+    assert.ok([...site.columns.values()].some(c=>c.height<-.01))
+    if(!same){
+     play.touch('up',true)
+     for(let i=0;i<Math.round(.25*hz);i++)frame()
+     play.touch('up',false)
+     for(let i=0;i<Math.ceil(.4*hz);i++)frame()
+    }
+    play.useTool();assert.equal(play.state().flow?.phase,'décharger');advance()
+    if(!same){
+     assert.ok([...site.columns.values()].some(c=>c.height>.01))
+     assert.ok([...site.columns.values()].some(c=>c.height<-.01))
+    }
+    assert.equal(play.state().lastTool.soilG,0)
+    assert.deepEqual(site.report().deltaG,[0,0])
    }
   }
   play.stop();return
@@ -223,15 +256,36 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
   assert.ok(play.state().contacts.hands[0]?.accepted)
   assert.ok(entries[1].group.localToWorld(handle.clone()).distanceTo(entries[0].native.corpus.palm(play.state().hand))<1e-6)
  }
+ if(water){
+  const site=play.state().site
+  const read=id=>site.domain.content(site.items.get(id).key).waterG
+  assert.equal(read(1),0)
+  play.useTool(false,true);advance()
+  assert.equal(read(1),4000);assert.equal(read(3),8000)
+  play.touch('up',true)
+  for(let i=0;i<Math.round(.37*hz);i++)frame()
+  play.touch('up',false)
+  for(let i=0;i<20;i++)frame()
+  play.useTool();advance()
+  assert.ok(read(2)>0,'Jet hors du bac')
+  assert.equal(read(1)+read(2),4000)
+  assert.deepEqual(site.domain.report().deltaG,[0,0])
+  t.diagnostic(JSON.stringify({sex,bucket:read(1),basin:read(2),source:read(3)}))
+  play.stop();return
+ }
  play.useTool()
  assert.equal(play.state().flow?.phase,'verser')
- for(let i=0;i<hz*.6;i++)frame()
+ for(let i=0;i<hz*1.14;i++)frame()
+ assert.ok(play.state().flow.tx.read().movedG>0)
  play.undoGesture()
  for(let i=0;i<4*hz&&play.state().flow;i++)frame()
- assert.equal(play.state().lastTool.remaining,4)
+ assert.equal(play.state().site.domain.revision,0)
  play.useTool();advance()
- assert.equal(play.state().lastTool.remaining,3)
- assert.equal(play.state().lastTool.poured,1)
+ const {waterG,movedG}=play.state().lastTool
+ assert.ok(waterG<4000&&waterG>0)
+ assert.equal(waterG+movedG,4000)
+ assert.deepEqual(play.state().site.domain.report().deltaG,[0,0])
+ assert.ok([...play.state().site.domain.columns.values()].some(c=>c.wet>0))
  play.touch('up',true)
  for(let i=0;i<hz;i++)frame()
  play.touch('up',false)
