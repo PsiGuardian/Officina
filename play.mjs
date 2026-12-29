@@ -1,3 +1,4 @@
+import {beginFlow,advanceFlow,progressFlow} from './lib/contactus-motion.mjs'
 import {applyContacts} from './lib/corpus-session.mjs'
 
 import * as T from './three/build/three.module.js';
@@ -77,6 +78,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(!session)return;
     if(!rehearsing)beforeStop?.()
     session.native?.corpus?.restore()
+    session.native?.corpus?.motion?.reset()
     for(const o of objects()){
       const old=session.initial.get(o.id);
       if(!old)continue;
@@ -120,23 +122,24 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(blocked)apply(g,previous);
     return !blocked;
   }
-  function articulated(o,a){
+  function articulated(o,a,f=null){
     const g=entry(o.id).group,from=clonePose(g),closed=normalPose(o);
     const active=!!session.flags.get(a.id);
     const axis=vector(directions[a.axis]).applyQuaternion(closed.quaternion);
     const pivot=localAnchor(o,a).multiplyScalar(g.scale.x).applyQuaternion(closed.quaternion).add(closed.position);
     const start=active?1:0,end=1-start;
-    const samples=Math.max(2,Math.ceil(Math.abs(a.amount)/(a.kind==='hinge'?5:.06)));
+    const samples=Math.max(1,Math.ceil((f?f.progress-f.last:1)*Math.abs(a.amount)/(a.kind==='hinge'?5:.06)));
     if(samples>180)throw Error('Course trop grande pour l’atelier.');
     const obstacles=boxes([o.id]);
     for(let i=1;i<=samples;i++){
-      const progress=start+(end-start)*i/samples,p={position:closed.position.clone(),quaternion:closed.quaternion.clone()};
+      const progress=start+(end-start)*(f?f.last+(f.progress-f.last)*i/samples:i/samples),p={position:closed.position.clone(),quaternion:closed.quaternion.clone()};
       if(a.kind==='hinge'){
         const turn=new T.Quaternion().setFromAxisAngle(axis,T.MathUtils.degToRad(a.amount)*progress);
         p.position.sub(pivot).applyQuaternion(turn).add(pivot);p.quaternion.premultiply(turn);
       }else p.position.addScaledVector(axis,a.amount*progress);
       if(!canShift(o,p,obstacles)){apply(g,from);throw Error('Course bloquée par un collider.');}
     }
+    if(f){f.last=f.progress;return}
     session.flags.set(a.id,!active);
     return !active?'Ouvert':'Fermé';
   }
@@ -162,7 +165,8 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       const feet=middle.clone().add(new T.Vector3(x*(extent.x/2+session.radius+.12),0,z*(extent.z/2+session.radius+.12)));
       feet.y=supportTop(feet,session.radius,boxes(),session.feet.y+.24);
       if(fit(feet,boxes())){
-        session.seat=null;moveActor(feet);animate(session.actor,'');return 'Debout';
+        if(!rehearsing)session.native?.corpus?.motion?.posture(false)
+        session.seat=null;moveActor(feet);animate(session.actor,'idle',true);return 'Debout';
       }
     }
     throw Error('Aucune sortie libre.');
@@ -191,6 +195,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
         const offset=T.MathUtils.degToRad(o.anchors.find(x=>x.kind===a.anchor)?.yaw||0)
         const feet=anchor(o,a),yaw=g.rotation.y+offset;
         if(!fit(feet,boxes([o.id])))throw Error('Poste bloqué par un autre objet.');
+        if(!rehearsing)session.native?.corpus?.motion?.posture(true)
         session.seat={o,kind:a.kind,local:localAnchor(o,a),yaw,offset};
         moveActor(feet,yaw);
         const clip=a.clip||(session.native&&a.kind!=='lie'&&clips?.find(c=>c.name==='Sitting_Idle_Loop')?.name)
@@ -262,10 +267,22 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
   function trigger(id=null){
     if(suspended)return;
     if(!session)return;
+    if(session.flow||session.native?.corpus?.motion?.blending)return
     const choices=context();
     const picked=id===null?choices[session.candidate]:choices.find(({a})=>a.id===id);
     try{
       if(!picked)throw Error('Aucune interaction à portée.');
+      const {o,a}=picked
+      if(!rehearsing&&session.native?.corpus?.motion&&['grab','hinge','slide'].includes(a.kind)){
+        const flow=beginFlow(session,o,a,entry,objects())
+        if(flow.drop){
+          const ok=canShift(o,flow.goal)
+          apply(entry(o.id).group,flow.initial)
+          if(!ok)throw Error('Dépose obstruée.')
+        }
+        session.native.runtime.reset()
+        session.flow=flow;flow.last=0;showHUD();return
+      }
       log(true,picked.o.name+' · '+execute(picked.o,picked.a));
     }catch(error){log(false,error.message);}
     showHUD();
@@ -286,9 +303,9 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       case 'KeyE':trigger();break;
       case 'KeyF':session.firstPerson=!session.firstPerson;showHUD();break;
       case 'KeyR':
-        if(session.carry){try{log(true,drop());}catch(e){log(false,e.message);}showHUD();}break;
+        if(session.carry){if(session.native?.corpus?.motion){trigger(session.carry.interactions.find(x=>x.kind==='grab')?.id);break}try{log(true,drop());}catch(e){log(false,e.message);}showHUD();}break;
       case 'Space':
-        event.preventDefault();if(!session.seat&&(session.grounded||session.water)){session.velocityY=session.water?1.8:4.15;session.grounded=false;}break;
+        event.preventDefault();if(!session.flow&&!session.seat&&(session.grounded||session.water)){session.velocityY=session.water?1.8:4.15;session.grounded=false;}break;
       case 'Tab':
         if(field||event.target?.closest?.('button,a'))return;
         event.preventDefault();session.candidate=(session.candidate+1)%Math.max(1,context().length);showHUD();break;
@@ -301,11 +318,19 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
   function tick(dt){
     if(suspended)return;
     if(!session)return;
-    session.time+=dt;
+    session.time+=dt;session.dt=dt;
     const prev=session.feet.clone(),f=Number(held('up'))-Number(held('down')),r=Number(held('right'))-Number(held('left'));
     const obstacles=boxes();session.obstacles=obstacles
     let motion='idle';
-    if(session.seat?.kind==='board'){
+    if(session.flow){
+      const yaw=session.yaw
+      try{
+        const speed=advanceFlow(session,dt,moveActor,f=>articulated(f.o,f.a,f))
+        camera.position.sub(controls.target).applyAxisAngle(new T.Vector3(0,1,0),session.yaw-yaw).add(controls.target)
+        session.native.motion={speed,backward:false}
+        session.walk=speed>.01?'walk':'idle';animate(session.actor,session.walk,true)
+      }catch(e){cancelFlow(e)}
+    }else if(session.seat?.kind==='board'){
       const {o,local}=session.seat,g=entry(o.id).group,prior=clonePose(g);
       if(f){
         g.rotateY(-r*f*dt*1.6);
@@ -372,8 +397,24 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(session.time-session.lastHUD>.12)showHUD();
   }
   // The host calls this after AnimationMixer.update, before rendering.
+  function cancelFlow(error){
+    const f=session.flow
+    if(f){apply(entry(f.o.id).group,f.initial);session.carry=f.drop?f.o:null;session.flow=null}
+    log(false,error.message);showHUD()
+  }
   function syncHand(){
-    if(session?.native?.corpus)return applyContacts(session,entry)
+    if(session?.native?.corpus){
+      try{
+        applyContacts(session,entry)
+        const done=progressFlow(session)
+        if(done){
+          if(!done.error)onSuccess?.(done.o,done.a)
+          log(!done.error,done.o.name+' · '+(done.error||(done.drop?'Déposé':done.a.label)))
+          showHUD()
+        }
+      }catch(e){if(!session.flow)throw e;cancelFlow(e)}
+      return
+    }
     const seat=session?.seat
     if(seat?.pelvis){
       const target=entry(seat.o.id).group.localToWorld(seat.local.clone())
@@ -394,7 +435,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     suspended=value;keys.clear();touch.clear()
   }
   function edit(o,transform){
-    if(!session||!suspended||o.actor||session.seat||session.carry||session.hidden.has(o.id)||session.flags.size)throw Error('Libérer le poste et les objets, puis réinitialiser les articulations.')
+    if(!session||session.flow||!suspended||o.actor||session.seat||session.carry||session.hidden.has(o.id)||session.flags.size)throw Error('Libérer le poste et les objets, puis réinitialiser les articulations.')
     const g=entry(o.id).group,previous=clonePose(g),scale=g.scale.clone()
     try{
       transform(g)

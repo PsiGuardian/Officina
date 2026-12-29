@@ -43,8 +43,8 @@ export function addStage(panel,m,models,pause,profile){
    if(picks.length>6)throw Error('Six GLB maximum')
 
    launch(url,picks.map(({id,sha256},i)=>{
-    const anchors=profile?.(sha256)
-    return {id,sha256,variant:i?'':variant.value,...(anchors?.length?{anchors}:{})}
+    const config=profile?.(sha256),anchors=Array.isArray(config)?config:config?.anchors
+    return {id,sha256,variant:i?'':variant.value,...(config?.contacts?.length?{contacts:config.contacts}:{}),...(anchors?.length?{anchors}:{})}
    }),sex.value,pause)
   }catch(e){msg.textContent=e.message}
  })
@@ -81,7 +81,9 @@ function launch(url,items,sex,pause){
   if(s.type==='plan'){plan=s;status.textContent='Assemblage de la vue 3D…';return}
   if(s.type!=='state')return
   const issues=reportIssues(s)
-  feedback.textContent=[...(plan?.results??[]).filter(x=>x.error).map(x=>x.id+' · '+x.error),...issues].join(' • ')
+  const checks=(plan?.results??[]).flatMap(r=>r.checks??[])
+  const summary=checks.length?['CONTACTUS · '+checks.filter(c=>c.complete).length+'/'+checks.length+' actions avec repères complets']:[]
+  feedback.textContent=[...summary,...(plan?.results??[]).filter(x=>x.error).map(x=>x.id+' · '+x.error),...issues].join(' • ')
   status.textContent=[s.name,s.mode,s.paused?'Pause':'',s.position?.map(x=>x.toFixed(1)).join(' / '),s.task,s.vehicle,s.posture,s.view?.clip,s.held,bounds&&s.view?.markers?'CORPUS · '+s.view.markers+' repères':'',s.view?.handOffset!=null?'Pivot main '+Math.round(s.view.handOffset*1000)+' mm':''].filter(Boolean).join(' · ')
   const key=JSON.stringify([s.actions,s.controls,s.actor])
   if(key!==signature){

@@ -1,3 +1,4 @@
+import {arrangeBucket} from './lib/contactus-motion.mjs'
 import {editor} from './lib/corpus-editor.mjs'
 import {monitor} from './lib/corpus-session.mjs'
 import {dependencies,rigId,attach,spawnNear,placeActor} from './lib/autonomia.mjs'
@@ -540,8 +541,9 @@ function updateClip(o,request,hint=false,loop=false){
   const next=request&&clip?clip:null;
   const cadence=next&&native&&hint&&['walk','run'].includes(request)?native.rate(next.name,e.native.motion?.speed,e.native.motion?.backward):1
   if(e.playClip===next&&e.playManaged){if(next)e.mixer.clipAction(next).timeScale=cadence;return;}
+  const previous=native&&next&&e.playManaged&&e.playClip?e.mixer.clipAction(e.playClip):null
   e.playManaged=true;e.playClip=next;
-  e.mixer?.stopAllAction();
+  if(!previous)e.mixer?.stopAllAction();
   if(next){
     if(assetKey(o))meter.row(assetKey(o)).clip=next.name;
     e.mixer??=new T.AnimationMixer(e.mesh);
@@ -549,6 +551,7 @@ function updateClip(o,request,hint=false,loop=false){
     action.timeScale=cadence;if(cadence<0)action.time=next.duration;
     action.setLoop(hint||loop?T.LoopRepeat:T.LoopOnce,hint||loop?Infinity:1);
     action.clampWhenFinished=!(hint||loop);action.play();
+    if(previous)action.crossFadeFrom(previous,.17,false)
   }
 }
 
@@ -574,7 +577,7 @@ const play=createPlay({
     }
   },
   onHUD(s){
-    $('play-state').textContent=[s.actor.name,s.seat?.o.name,s.belt?'Ceinture attachée':'',s.carry?'Porte '+s.carry.name:'',s.water?'Eau':'',
+    $('play-state').textContent=[s.actor.name,s.flow?.phase,s.seat?.o.name,s.belt?'Ceinture attachée':'',s.carry?'Porte '+s.carry.name:'',s.water?'Eau':'',
       s.inventory.size?[...s.inventory].map(([k,n])=>k+' ×'+n).join(', '):'',s.firstPerson?'Vue subjective':'Vue externe'].filter(Boolean).join(' · ');
     const signature=s.options.map(({a})=>a.id).join()+':'+s.candidate;
     if(signature===hudSignature)return;
@@ -594,7 +597,13 @@ const play=createPlay({
   }
 });
 const gizmo=editor({scene,camera,canvas:renderer.domElement,controls,current,entry:id=>entries.get(id),commit:(o,anchors)=>amend(o,'anchors',anchors),active:()=>!!play.state()||!!playback||loadBusy,status,reset})
-const recording=monitor({play,objects:()=>objects,entry:id=>entries.get(id),scene,download})
+const recording=monitor({play,objects:()=>objects,entry:id=>entries.get(id),scene,download,
+ correct(o,index){
+  play.stop();select(o.id);frame();gizmo.choose(o,index)
+  $('anchorEditor').closest('details')?.setAttribute('open','')
+  status('Repère retrouvé. Déplacez-le puis relancez le contrôle pour vérifier la correction.')
+ }
+})
 $('play').onclick=guard(()=>{
   if(play.state()){play.stop();return;}
   if(loadBusy)throw Error('Attendez la fin de l’import.');
@@ -663,7 +672,10 @@ panel(document.querySelector('header nav'),registry,chooseAsset,true,()=>{
  const matches=objects.filter(o=>assets.get(o.asset)?.sha256===sha)
  const source=matches.includes(current())?current():matches.length===1?matches[0]:null
  if(matches.length>1&&!source)throw Error('Sélectionnez une instance du GLB pour transférer ses repères.')
- return source?.anchors
+ if(!source)return
+ const contacts=(source.interactions??[]).filter(a=>['grab','hinge','slide','sit','lie','board'].includes(a.kind))
+  .map(({kind,anchor,range,amount,axis})=>({kind,anchor,range,amount,axis}))
+ return {anchors:source.anchors,contacts}
 })
 
 async function launch(sex,target=null,restore=null){
@@ -701,6 +713,10 @@ async function launch(sex,target=null,restore=null){
    if(asset){assets.set(asset.id,asset);objects.push(o);mount(o,loaded.glb);mounted=true}
    const e=entries.get(o.id)
    if(loaded){attach(e,loaded);e.clip='';e.playManaged=false}
+   if(assetKey(target)==='props-bucket-wooden-1'&&!target.anchors.some(a=>a.kind==='grasp')&&target.anchors.length<32){
+    const grip=e.native.toolGrip('Bucket_Wooden_1',entries.get(target.id).mesh)
+    if(grip)target.anchors.push({kind:'grasp',position:grip.toArray()})
+   }
    select(o.id)
    Object.assign(perf,{frames:0,updateMs:0,submitMs:0})
    for(const e of entries.values())delete e.mixerMs
@@ -710,6 +726,24 @@ async function launch(sex,target=null,restore=null){
  })
 }
 workshop({
+ async demo(sex){
+  if(loadBusy||objects.length)throw Error('Ouvrez une scène vide pour cette démonstration.')
+  const added=[]
+  try{
+   for(const id of ['props-bucket-wooden-1','props-table-large']){
+    const object=await chooseAsset(registry.find(m=>m.id===id))
+    added.push(object)
+   }
+   const [bucket,table]=added
+   arrangeBucket(bucket,table)
+   validateActus(draft())
+   await launch(sex,bucket)
+   status('E pour saisir, avancer vers la table, R pour déposer.')
+  }catch(e){
+   for(const item of added)if(objects.includes(item))remove(item)
+   select(null);throw e
+  }
+ },
  objects:()=>objects,entry:id=>entries.get(id),play,launch,download,exportActus,beforeOpen:()=>recording.back(),
  activeActor:()=>current()?.actor&&entries.get(current().id)?.native?current():null,
  sample(o){

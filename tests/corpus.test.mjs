@@ -1,3 +1,4 @@
+import {arrangeBucket} from '../lib/contactus-motion.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from '../three/build/three.module.js'
@@ -87,16 +88,16 @@ import {attach} from '../lib/autonomia.mjs'
 import {readFileSync,existsSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {digest,readGLB} from '../lib/actus.mjs'
-test('Lecture de scène, portage du seau et dépose avec UAL',{skip:!root},async t=>{
+for(const [sex,hz] of [['F',30],['M',60],['F',120]])test('Seau et table UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
  const models=JSON.parse(readFileSync(resolve(root,'assets/catalog.json'))).models
- const names=['humans-superhero-female-fullbody','animations-ual1-standard','props-bucket-wooden-1']
+ const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard','props-bucket-wooden-1','props-table-large']
  const files=names.map(id=>models.find(m=>m.id===id))
  if(files.some(m=>!existsSync(resolve(root,m.file))))return t.skip('GLB locaux absents')
  globalThis.window=new EventTarget()
  const old=[globalThis.self,globalThis.createImageBitmap]
  t.after(()=>{[globalThis.self,globalThis.createImageBitmap]=old})
  globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}})
- const [glb,bank,bucket]=await Promise.all(files.map(async m=>{
+ const [glb,bank,bucket,table]=await Promise.all(files.map(async m=>{
   const data=new Uint8Array(readFileSync(resolve(root,m.file)))
   assert.equal(await digest(data),m.sha256);readGLB(data)
   return new GLTFLoader().parseAsync(data.buffer,'')
@@ -106,25 +107,72 @@ test('Lecture de scène, portage du seau et dépose avec UAL',{skip:!root},async
  const entries={}
  const [actor,tool]=[glb,bucket].map(({scene},id)=>{
   const group=new T.Group();group.add(scene)
-  const box=new T.Box3().setFromObject(scene),size=box.getSize(new V()),center=box.getCenter(new V()),scale=(id?.32:1.66)/size.y
+  const box=new T.Box3().setFromObject(scene),size=box.getSize(new V()),center=box.getCenter(new V()),scale=(id?.32:port.createLocalHuman(sex).height)/size.y
   group.scale.setScalar(scale);group.position.set(0,-box.min.y*scale,id*.9)
   entries[id]={group,mesh:scene,clips:[]}
   return {id,name:names[id?2:0],size:size.toArray(),center:center.toArray(),scale,collider:'box',anchors:[],interactions:[]}
  })
  tool.interactions.push(createAction('grab','take'))
- tool.anchors.push({kind:'grasp',position:tool.center})
- attach(entries[0],{runtime:port.createLocalHuman('F'),corpus,contact,glb,bank:files[1],rejected:[]})
- const mixer=new T.AnimationMixer(glb.scene)
- mixer.clipAction(glb.animations.find(c=>c.name==='Idle_Loop')).play()
- const play=createPlay({objects:()=>[actor,tool],entry:id=>entries[id],camera:new T.PerspectiveCamera(),controls:{target:new V(),update(){}},onMode(){},onHUD(){},onLog(){},animate(){}})
- play.start(actor);play.trigger('take')
- for(let i=0;i<15;i++){
-  const p=entries[0].native.corpus
-  p.restore();play.tick(.02);mixer.update(.02);play.syncHand()
-  assert.ok(play.state().contacts.hands[0]?.accepted)
-  assert.ok(entries[1].group.localToWorld(new V(...tool.center)).distanceTo(p.palm(1))<1e-6)
+ const handle=contact.toolGrip('Bucket_Wooden_1',bucket.scene)
+ tool.anchors.push({kind:'grasp',position:handle.toArray()})
+ const desk={id:2,collider:'box',name:'table',anchors:[],interactions:[],scale:1}
+ const tableBox=new T.Box3().setFromObject(table.scene)
+ desk.size=tableBox.getSize(new V()).toArray();desk.center=tableBox.getCenter(new V()).toArray()
+ const group=new T.Group();group.add(table.scene);group.position.set(0,-tableBox.min.y,2.4)
+ entries[2]={group,mesh:table.scene,clips:[]}
+ arrangeBucket(tool,desk)
+ for(const o of [tool,desk]){
+  entries[o.id].group.position.fromArray(o.position)
+  entries[o.id].group.scale.setScalar(o.scale)
  }
- play.trigger('take');assert.equal(play.state().carry,null)
+ attach(entries[0],{runtime:port.createLocalHuman(sex),corpus,contact,glb,bank:files[1],rejected:[]})
+ const mixer=new T.AnimationMixer(glb.scene)
+ let current=mixer.clipAction(glb.animations.find(c=>c.name==='Idle_Loop')).play()
+ function animate(o,motion){
+  const next=mixer.clipAction(entries[0].native.runtime.clip(glb.animations,motion))
+  if(next!==current){next.reset().play().crossFadeFrom(current,.17,false);current=next}
+ }
+ const play=createPlay({objects:()=>[actor,tool,desk],entry:id=>entries[id],camera:new T.PerspectiveCamera(),controls:{target:new V(),update(){}},onMode(){},onHUD(){},onLog(){},animate})
+ play.start(actor);mixer.update(0);play.trigger('take')
+ const dt=1/hz
+ const phases=new Set()
+ let maxSpeed=0,maxError=0,closed=0,maxPalm=0,maxCarry=0
+ function frame(){
+  const p=entries[0].native.corpus,before=entries[1].group.position.clone()
+  const palm=p.palm(1);p.restore();play.tick(dt);mixer.update(dt);play.syncHand()
+  const {phase,hands,fingers}=play.state().contacts
+
+  if(phase==='portage')maxCarry=Math.max(maxCarry,hands[0].error)
+  maxPalm=Math.max(maxPalm,palm.distanceTo(p.palm(1)))
+  phases.add(phase);closed=Math.max(closed,fingers[0]??0)
+  const speed=before.distanceTo(entries[1].group.position)*hz
+  if(['contact','approche','prise'].includes(phase))assert.equal(speed,0)
+  if(['levage','dépose'].includes(phase)){
+   maxSpeed=Math.max(speed,maxSpeed);maxError=Math.max(maxError,hands[0].error)
+  }
+ }
+ function advance(){
+  for(let i=0;i<4*hz&&play.state().flow;i++)frame()
+  assert.equal(play.state().flow,null)
+  assert.ok(play.state().log.at(-1).success,play.state().log.at(-1).message)
+ }
+ advance();assert.equal(play.state().carry,tool)
+ for(let i=0;i<15;i++){
+  frame()
+  assert.ok(play.state().contacts.hands[0]?.accepted)
+  assert.ok(entries[1].group.localToWorld(handle.clone()).distanceTo(entries[0].native.corpus.palm(1))<1e-6)
+ }
+ play.touch('up',true)
+ for(let i=0;i<hz;i++)frame()
+ play.touch('up',false)
+ play.trigger('take')
+ assert.equal(play.state().flow?.goal.support,desk.id)
+ advance();assert.equal(play.state().carry,null)
+ t.diagnostic(JSON.stringify({sex,hz,maxSpeed,maxError,closed,maxPalm,maxCarry}))
+ assert.ok(maxSpeed<3.5&&maxError<.025&&maxCarry<.025&&maxPalm*hz<5&&closed>0)
+ for(const stage of ['approche','contact','prise','levage','portage','dépose','relâchement'])assert.ok(phases.has(stage))
+ const after=new T.Box3().setFromObject(entries[1].group)
+ assert.ok(Math.abs(after.min.y-desk.size[1])<.006)
  play.stop()
 })
 import {monitor} from '../lib/corpus-session.mjs'
