@@ -1,0 +1,244 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {createGLBLoader} from './lib/glb-view.mjs'
+import {dependencies} from './lib/autonomia.mjs'
+import {choices,colors,extras,looks,recipe,dress,keyFor,originAdapter} from './lib/vestiarium.mjs'
+
+const $=id=>document.getElementById(id)
+const say=text=>$('status').textContent=text
+const stage=$('stage'),scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.015,40)
+let renderer
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}
+catch(e){say('WebGL indisponible sur ce navigateur.');throw e}
+renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+stage.append(renderer.domElement)
+const controls=new OrbitControls(camera,renderer.domElement)
+controls.minDistance=.19;controls.maxDistance=8
+scene.add(new T.HemisphereLight(0xfff8ec,0xb7d2ef,1.8))
+for(const [x,y,z,p] of [[3,5,3,2],[-2,3,-4,2.4]]){
+ const light=new T.DirectionalLight(0xfff5e4,p)
+ light.position.set(x,y,z);scene.add(light)
+}
+const base=new T.Mesh(new T.CylinderGeometry(.63,.65,.045,72),new T.MeshStandardMaterial({color:0x30525c}))
+base.position.y=-.045;scene.add(base)
+const loader=createGLBLoader(renderer)
+const parse=data=>loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
+function dispose(root){
+ const resources=new Set()
+ root.traverse(n=>{
+  if(n.geometry)resources.add(n.geometry)
+  if(n.skeleton)resources.add(n.skeleton)
+  for(const m of Array.isArray(n.material)?n.material:[n.material])if(m){
+   resources.add(m)
+   for(const v of Object.values(m))if(v?.isTexture)resources.add(v)
+  }
+ })
+ for(const r of resources){r.dispose();if(r.isTexture)r.image?.close?.()}
+ root.removeFromParent()
+}
+let actor,action,playing=true,cycle=false,comparison,look=looks.Quotidien,angle='front'
+function view(id){
+ angle=id
+ const h=id==='head'?1.61:id==='foot'?.19:.91
+ const d=(id==='head'?.95:id==='foot'?1.25:3.64)*Math.max(1,.92/camera.aspect)
+ controls.target.set(0,h,0)
+ camera.position.set(id==='side'?d:0,h+.075,id==='side'?0:id==='back'?-d:d)
+ controls.update()
+}
+new ResizeObserver(()=>{
+ const w=stage.clientWidth,h=stage.clientHeight
+ if(!w||!h)return
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();view(angle)
+}).observe(stage)
+for(const button of document.querySelectorAll('[data-view]'))button.onclick=()=>view(button.dataset.view)
+const inputs={}
+function input(k,el){
+ inputs[k]=el
+ el.oninput=()=>change({...look,[k]:el.type==='checkbox'?el.checked:el.value})
+ return el
+}
+for(const [k,[label,items]] of Object.entries(choices)){
+ const row=document.createElement('label')
+ row.textContent=label
+ const select=input(k,document.createElement('select'))
+ for(const [id,title] of Object.entries(items))select.add(new Option(title,id))
+ row.append(select);$('clothes').append(row)
+ const key=k==='shoes'?'shoeColor':k==='hat'?'accent':k+'Color'
+ if(colors[key]){
+  const el=input(key,document.createElement('input'))
+  el.type='color';el.title=colors[key];el.setAttribute('aria-label','Couleur · '+colors[key])
+  row.append(el)
+ }
+}
+for(const [k,label] of Object.entries(extras)){
+ const l=document.createElement('label'),box=input(k,document.createElement('input'))
+ box.type='checkbox';l.append(box,label);$('extras').append(l)
+}
+for(const [name,r] of Object.entries(looks)){
+ const b=document.createElement('button');b.textContent=name;b.style.setProperty('--swatch',r.topColor)
+ b.onclick=()=>change(r);$('looks').append(b)
+}
+const trials=new Map()
+function groupKey(){return JSON.stringify([actor?.sex,look])}
+function recordKey(){return groupKey()+'|'+$('clip').value}
+function trialsForLook(){return actor?.clips.map(c=>trials.get(groupKey()+'|'+c.name)).filter(Boolean)??[]}
+function refreshTrials(){
+ const row=trials.get(recordKey())
+ $('note').value=row?.note??''
+ $('revisit').disabled=!row
+ $('count').textContent=trialsForLook().length+' / '+(actor?.clips.length??0)+' clips · '+(row?.result??'non testé')
+}
+for(const [id,result] of [['good','conforme'],['review','à revoir']]){
+ $(id).onclick=()=>{
+  if(!actor||!action)return
+  trials.set(recordKey(),{sex:actor.sex,look:{...look},clip:$('clip').value,timeS:action.time,
+   result,note:$('note').value.trim(),wind:+$('wind').value})
+  refreshTrials()
+  say('Avis mémorisé pour cette session · exporter le bilan avant de quitter.')
+ }
+}
+$('unseen').onclick=()=>{
+ if(!actor)return
+ const clip=actor.clips.find(c=>!trials.has(groupKey()+'|'+c.name))
+ if(clip)selectClip(clip.name)
+ else say('Tous les clips de cette tenue ont été examinés.')
+}
+$('revisit').onclick=()=>{
+ const trial=trials.get(recordKey())
+ if(trial){$('wind').value=trial.wind;seek(trial.timeS)}
+}
+$('report').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'vestiarium/trials/1',trials:[...trials.values()]},null,2)],{type:'application/json'}))
+ download('Essais-vestiarium.json',url);setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function change(value){
+ look=recipe(value)
+ for(const [k,el] of Object.entries(inputs))if(el.type==='checkbox')el.checked=look[k];else el.value=look[k]
+ for(const b of $('looks').children)b.setAttribute('aria-pressed',String(Object.keys(look).every(k=>looks[b.textContent][k]===look[k])))
+ actor?.kit.apply(look)
+ refreshTrials()
+ $('fit').textContent=[look.lower==='pants'&&look.socks!=='none'?'Le pantalon recouvre les chaussettes.':'',
+  look.shoes==='boots'&&look.socks==='ankle'?'Les bottines couvrent les chevilles.':'',
+  'La teinte de la coiffe sert aussi aux motifs et au sac.'].filter(Boolean).join(' ')
+}
+function setPlaying(value){
+ playing=value;$('play').textContent=value?'Pause':'Lecture'
+}
+function selectClip(name){
+ if(!actor)return
+ const clip=actor.clips.find(c=>c.name===name)??actor.clips.find(c=>c.name==='Idle_Loop')
+ $('clip').value=clip.name
+ refreshTrials()
+ actor.mixer.stopAllAction()
+ action=actor.mixer.clipAction(clip).reset().play()
+ actor.mixer.update(0)
+ say(actor.clips.length+' animations · '+clip.name+' · glisser pour tourner, molette pour zoomer')
+}
+function inspect(){
+ if(!actor)return
+ actor.helper.visible=$('bones').checked
+ actor.root.traverse(m=>{if(m.isMesh)m.material.wireframe=$('wire').checked})
+}
+async function load(){
+ const sex=$('sex').value,prior=$('clip').value
+ $('sex').disabled=true;$('equip').disabled=true
+ $('reset').disabled=true
+ say('Préparation des coupes et du squelette…')
+ let root
+ try{
+  const origin=await originAdapter()
+  const {glb,avatar}=await dependencies(sex,parse,dispose)
+  root=glb.scene
+  if(!actor){
+   try{const saved=localStorage.getItem(keyFor(sex));if(saved)change(JSON.parse(saved))}catch{}
+  }
+  const kit=dress(root,avatar.m,origin,look)
+  const helper=new T.SkeletonHelper(root)
+  helper.material.depthTest=false;helper.renderOrder=10
+  if(actor){
+   actor.mixer.stopAllAction();actor.mixer.uncacheRoot(actor.root)
+   actor.helper.removeFromParent();actor.helper.dispose()
+   actor.kit.dispose();dispose(actor.root)
+  }
+  actor={root,sex,kit,helper,mixer:new T.AnimationMixer(root),clips:glb.animations}
+  scene.add(root,helper);root=null
+  $('clip').replaceChildren(...actor.clips.map(c=>new Option(c.name,c.name)))
+  selectClip(prior.replace(/Female|Male/,sex==='F'?'Female':'Male')||'Walk_Loop')
+  inspect();view(angle)
+ }catch(e){
+  if(root)dispose(root)
+  if(actor)$('sex').value=actor.sex
+  say(e.message+' · Vérifier OFFICINA_ORIGINS et les modèles installés.')
+ }finally{$('sex').disabled=false;$('equip').disabled=!actor;$('reset').disabled=false}
+}
+function seek(time){
+ if(!action)return
+ setPlaying(false)
+ const duration=action.getClip().duration
+ action.time=T.MathUtils.clamp(time,0,duration-1e-6)
+ actor.mixer.update(0);actor.kit.tick(.3,0,+$('wind').value)
+}
+$('sex').onchange=load
+$('bones').onchange=$('wire').onchange=inspect
+$('play').onclick=()=>setPlaying(!playing)
+$('time').oninput=()=>{if(action)seek(+$('time').value*action.getClip().duration)}
+$('prev').onclick=()=>seek((action?.time??0)-1/30)
+$('next').onclick=()=>seek((action?.time??0)+1/30)
+$('clip').onchange=()=>selectClip($('clip').value)
+$('cycle').onclick=()=>{
+ cycle=!cycle;$('cycle').setAttribute('aria-pressed',String(cycle))
+ if(cycle)setPlaying(true)
+}
+$('swap').disabled=true
+$('save').onclick=()=>{comparison={...look};$('swap').disabled=false;say('Tenue A mémorisée pour cette session.')}
+$('swap').onclick=()=>{const old=look;change(comparison);comparison=old}
+function download(name,url){
+ const a=document.createElement('a');a.href=url;a.download=name;a.click()
+}
+$('export').onclick=()=>{
+ const json=JSON.stringify({schema:'vestiarium/1',look,clip:$('clip').value},null,2)
+ const url=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+ download('Tenue.json',url);setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+  if(file.size>16384)throw Error('Fichier trop volumineux')
+  const d=JSON.parse(await file.text())
+  if(d.schema!=='vestiarium/1')throw Error('Recette incompatible')
+  change(d.look)
+  if(typeof d.clip==='string')selectClip(d.clip)
+  say('Tenue importée.')
+ }catch(err){say(err.message)}finally{e.target.value=''}
+}
+for(const id of ['equip','reset'])$(id).onclick=()=>{
+ try{
+  const key=keyFor($('sex').value)
+  if(id==='equip')localStorage.setItem(key,JSON.stringify(look))
+  else {localStorage.removeItem(key);change(looks.Quotidien)}
+  say(id==='equip'?'Tenue enregistrée pour la prochaine incarnation.':'Tenue native rétablie pour la prochaine incarnation.')
+ }catch(e){say(e.message)}
+}
+$('shot').onclick=()=>{
+ renderer.render(scene,camera)
+ download('Vestiarium.png',renderer.domElement.toDataURL())
+}
+let last=0
+renderer.setAnimationLoop(now=>{
+ const dt=Math.min(.06,(now-last)/1000)*Number($('speed').value);last=now
+ if(action){
+  if(playing){
+   const old=action.time
+   actor.mixer.update(dt)
+   if(cycle&&action.time<old)selectClip(actor.clips[($('clip').selectedIndex+1)%actor.clips.length].name)
+   const name=action.getClip().name
+   actor.kit.tick(dt,/Sprint/.test(name)?5:/Jog/.test(name)?3:/Walk/.test(name)?1.5:0,+$('wind').value)
+  }
+  $('time').value=action.time/action.getClip().duration
+  $('stamp').textContent=action.time.toFixed(2)+' / '+action.getClip().duration.toFixed(2)+' s'
+ }
+ renderer.render(scene,camera)
+})
+change(look)
+load()

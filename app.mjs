@@ -1,3 +1,4 @@
+import {dress,keyFor,recipe as clothingRecipe,originAdapter} from './lib/vestiarium.mjs'
 import {defaultsFor} from './lib/operatio.mjs'
 import {suggest} from './lib/naturalitas.mjs'
 import {arrangeBucket} from './lib/contactus-motion.mjs'
@@ -123,7 +124,7 @@ function mount(o,glb=null){
 function remove(o){
   const e=entries.get(o.id);
   e.mixer?.stopAllAction();e.mixer?.uncacheRoot(e.mesh);
-  clearHelpers(e.layers);disposeModel(e.mesh);e.bones?.dispose();
+  clearHelpers(e.layers);e.wardrobe?.dispose();disposeModel(e.mesh);e.bones?.dispose();
   e.bones?.removeFromParent();e.group.removeFromParent();entries.delete(o.id);
   objects=objects.filter(x=>x!==o);
   pruneInteractionLinks(objects,o.id);
@@ -439,6 +440,8 @@ renderer.setAnimationLoop(time=>{
   }
   if(play.state()&&perf.frames%30===0)meter.request()
   play.syncHand()
+  for(const entry of entries.values())if(entry.wardrobe&&entry.mixer&&entry.group.visible)
+    entry.wardrobe.tick(dt,entry.native?.motion?.speed??0)
   recording.sample()
   const submit=performance.now()
   meter.draw(scene,camera,()=>renderer.render(scene,camera));
@@ -712,7 +715,7 @@ async function launch(sex,target=null,restore=null){
   const previous=restore??objects.find(o=>o.actor&&assetKey(o)===rigId(sex))
   const existing=previous&&entries.get(previous.id)
   const loaded=existing?.native?null:await dependencies(sex,parse,disposeModel)
-  let mounted=false
+  let mounted=false,wardrobe
   try{
    if(previous&&!objects.includes(previous)||target&&!objects.includes(target))throw Error('Scène modifiée pendant le chargement.')
    const o=previous??defaults('Origins · '+(sex==='F'?'Femme':'Homme'))
@@ -737,10 +740,18 @@ async function launch(sex,target=null,restore=null){
    if(asset){doc.assets.push(asset);doc.objects=[...objects,next]}
    else doc.objects=objects.map(x=>x===previous?next:x)
    validateActus(doc)
+   if(loaded){
+    let look
+    try{
+     const raw=localStorage.getItem(keyFor(sex))
+     if(raw)look=clothingRecipe(JSON.parse(raw))
+    }catch{status('Tenue locale indisponible. Chargement du personnage standard.')}
+    if(look)wardrobe=dress(loaded.glb.scene,loaded.avatar.m,await originAdapter(),look)
+   }
    Object.assign(o,next)
    if(asset){assets.set(asset.id,asset);objects.push(o);mount(o,loaded.glb);mounted=true}
    const e=entries.get(o.id)
-   if(loaded){attach(e,loaded);e.clip='';e.playManaged=false}
+   if(loaded){attach(e,loaded);e.wardrobe=wardrobe;e.clip='';e.playManaged=false}
    if(assetKey(target)==='props-bucket-wooden-1'&&!target.anchors.some(a=>a.kind==='grasp')&&target.anchors.length<32){
     const grip=e.native.toolGrip('Bucket_Wooden_1',entries.get(target.id).mesh)
     if(grip)target.anchors.push({kind:'grasp',position:grip.toArray()})
@@ -754,7 +765,7 @@ async function launch(sex,target=null,restore=null){
    for(const e of entries.values())delete e.mixerMs
    play.start(o)
    $('play-action').focus()
-  }finally{if(loaded&&!mounted)disposeModel(loaded.glb.scene)}
+  }finally{if(loaded&&!mounted){wardrobe?.dispose();disposeModel(loaded.glb.scene)}}
  })
 }
 workshop({

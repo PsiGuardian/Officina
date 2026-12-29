@@ -1,0 +1,89 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {looks,recipe,dress} from '../lib/vestiarium.mjs'
+import {gameAssetDescriptor,verifiedAsset} from '../lib/asset-provenance.mjs'
+import {rigId} from '../lib/autonomia.mjs'
+const base=process.env.OFFICINA_ORIGINS
+test('Recettes portables, validation stricte et filtrage des propriétés',()=>{
+ for(const r of Object.values(looks))assert.deepEqual(recipe({...r,unknown:1}),r)
+ for(const x of [{lower:'constructor'},{socksColor:'#fff'},{hat:null},{pack:'true'}])assert.throws(()=>recipe({...looks.Ville,...x}))
+})
+for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses UAL',{skip:!base},async t=>{
+ const dir=resolve(base)
+ const read=name=>JSON.parse(readFileSync(resolve(dir,'assets/'+name+'.json')))
+ const catalog=read('catalog'),manifest=read('GLB_MANIFEST')
+ const [rig,ual,garments,human,corpus]=await Promise.all(['organism-rig','ual-morphology-presentation','garment-presentation','humanitas','corpus-workshop'].map(n=>import(pathToFileURL(resolve(dir,'src/'+n+'.js')))))
+ const old=[globalThis.self,globalThis.createImageBitmap]
+ globalThis.self=globalThis
+ globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}})
+ t.after(()=>{[globalThis.self,globalThis.createImageBitmap]=old})
+ async function asset(id){
+  const m=gameAssetDescriptor(catalog,manifest,id)
+  const bytes=await verifiedAsset(dir,m)
+  return [await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,''),m]
+ }
+ const [glb,m]=await asset(rigId(sex)),[bank,b]=await asset('animations-ual1-standard')
+ const root=glb.scene,clips=rig.compatibleClips(root,ual.morphologyBank(glb,bank,m,b))
+ const kit=dress(root,m,{...garments,...human},looks.Quotidien)
+ const mixer=new T.AnimationMixer(root)
+ assert.ok(clips.length>=43)
+ const arm=root.getObjectByName('Vestis_tee')
+ assert.ok(arm.skeleton===root.getObjectByName('Vestis_crop').skeleton)
+ const nodes=[]
+ root.traverse(o=>{
+  if(o.isMesh)nodes.push(o)
+  if(!o.isSkinnedMesh)return
+  const g=o.geometry,{skinIndex,skinWeight,position}=g.attributes
+  assert.ok([...position.array].every(Number.isFinite))
+  for(const i of new Set(g.index.array)){
+   let sum=0
+   for(let j=0;j<4;j++){
+    assert.ok(o.skeleton.bones[skinIndex.getComponent(i,j)])
+    sum+=skinWeight.getComponent(i,j)
+   }
+   assert.ok(Math.abs(sum-1)<.001)
+  }
+ })
+ const skeleton=root.getObjectByName('Head')
+ assert.equal(root.getObjectByName('Vestis_cap').parent,skeleton)
+ const body=corpus.createCorpus(root)
+ let frames=0,witnesses=0
+ const v=new T.Vector3()
+ for(const [name,r] of Object.entries(looks)){
+  kit.apply(r)
+  assert.deepEqual(kit.read(),r)
+  assert.equal(arm.visible,r.top==='tee')
+  assert.equal(root.getObjectByName('Vestis_sole').visible,r.shoes!=='none')
+  assert.equal(root.getObjectByName('Vestis_pack').visible,r.pack)
+  for(const clip of clips){
+   mixer.stopAllAction()
+   const action=mixer.clipAction(clip).reset().play()
+   for(const phase of [.05,.48,.9]){
+    action.time=phase*clip.duration
+    mixer.update(0);kit.tick(1/30,2,1);root.updateMatrixWorld(true)
+    root.traverseVisible(o=>{
+     if(!o.isMesh)return
+     if(!o.isSkinnedMesh){assert.ok(o.matrixWorld.elements.every(Number.isFinite));return}
+     const index=o.geometry.index
+     for(let j=0;j<index.count;j+=Math.ceil(index.count/13)){
+      o.localToWorld(o.getVertexPosition(index.getX(j),v))
+      assert.ok(v.length()<12,name+' · '+clip.name+' · '+o.name)
+      witnesses++
+     }
+    })
+    frames++
+   }
+  }
+ }
+ assert.ok(body.hand!==null&&body.palm(1).toArray().every(Number.isFinite))
+ const after=[]
+ root.traverse(o=>{if(o.isMesh)after.push(o)})
+ assert.equal(after.length,nodes.length)
+ t.diagnostic(JSON.stringify({sex,clips:clips.length,looks:Object.keys(looks).length,frames,witnesses}))
+ kit.dispose()
+})

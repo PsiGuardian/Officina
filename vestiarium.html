@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFICINA · Vestiarium</title>
+<link rel="stylesheet" href="./vestiarium.css">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
+</head><body>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM</h1><a href="./speculum.html">SPECULUM ↗</a></header>
+<main>
+<aside>
+<h2>01　Silhouette</h2>
+<select id="sex" aria-label="Personnage"><option value="F">Femme</option><option value="M">Homme</option></select>
+<h2>02　Collection</h2>
+<div id="looks"></div>
+<h2>03　Pièces et couleurs</h2>
+<div id="clothes"></div>
+<p id="fit"></p>
+<div id="extras"></div>
+<h2>04　Ma tenue</h2>
+<div class="row"><button id="save">Mémoriser A</button><button id="swap">Échanger A / B</button></div>
+<div class="row"><button id="export">Exporter JSON</button><button id="import">Importer</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<button class="main" id="equip">Équiper dans AUTONOMIA</button>
+<button id="reset">Rétablir la tenue du jeu</button>
+<p>Le choix est enregistré par silhouette sur ce navigateur. Ouvrez ensuite une nouvelle scène AUTONOMIA avec le même personnage.</p>
+</aside>
+<section>
+<div id="stage">
+<div id="view"><button data-view="front">Face</button><button data-view="side">Profil</button><button data-view="back">Dos</button><button data-view="foot">Pieds</button><button data-view="head">Visage</button></div>
+<output id="status" role="status">Chargement du modèle…</output>
+</div>
+<footer>
+<div class="row"><select id="clip" aria-label="Animation"></select><button id="play">Pause</button><button id="prev">− 1/30 s</button><button id="next">+ 1/30 s</button></div>
+<div class="row"><input type="range" id="time" min="0" max="1" step=".001" value="0" aria-label="Position dans le clip"><output id="stamp"></output></div>
+<div class="row"><label>Vitesse <select id="speed"><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option></select></label>
+<label>Vent <input id="wind" type="range" min="-5" max="5" step=".1" value="0"></label>
+<label><input type="checkbox" id="bones"> Os</label>
+<label><input type="checkbox" id="wire"> Maillage</label>
+<button id="cycle">Défiler les clips</button><button id="shot">Photo</button></div>
+<details id="qa"><summary>Fiche d’essai · <span id="count">0 clip vérifié</span></summary>
+<div class="row"><input id="note" type="text" maxlength="180" placeholder="Ex. manche au coude droit" aria-label="Observation">
+<button id="good">Conforme</button><button id="review">À revoir</button><button id="unseen">Clip non testé</button>
+<button id="revisit">Revoir la pose</button><button id="report">Bilan JSON</button></div></details>
+</footer></section>
+</main><script type="module" src="./vestiarium.mjs"></script></body></html>
