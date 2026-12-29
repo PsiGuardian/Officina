@@ -1,0 +1,4852 @@
+{
+  "scene": "SENSORIUM/native-matrix",
+  "origin": {
+    "version": "0.1.63-dev.130.27",
+    "commit": null,
+    "dirty": null,
+    "officinaVersion": "0.11.0",
+    "officinaCommit": null,
+    "officinaDirty": null,
+    "sourceTreeSha256": "d77a661e0c565ea78028192353ce587ddad5b34515198627abb7315778ec3e47",
+    "sourceFiles": 417,
+    "adapterSha256": "1eabb4762b381091c9a8680f4672e7d21f382278888c2fd015042f32f5ecd7d8",
+    "protocolSha256": "8447b8693579dd0a04a1b7615a09a2e93aa042fc6316ebe0332b05610bc0ee9d",
+    "sensoriumAdapterSha256": "461440c49e1cc623ac39600ee26cab6018dd81f903508bcef1b90464fbedc5f6"
+  },
+  "dt": 0.5,
+  "rows": [
+    {
+      "species": "human",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "cueillir",
+      "initialNeed": 85,
+      "minimumNeed": 31.920000000000055,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "human",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.02,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "human",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-near"
+      },
+      "last": "cueillir",
+      "initialNeed": 85,
+      "minimumNeed": 30.98000000000006,
+      "result": "besoin réduit",
+      "ticks": 22,
+      "config": {
+        "seed": 427,
+        "species": "human",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 2.3000000000000007,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "human",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": "sensor-shelter"
+      },
+      "last": "cueillir",
+      "initialNeed": 85,
+      "minimumNeed": 85.08500000000001,
+      "result": "non terminé dans la fenêtre",
+      "ticks": 80,
+      "config": {
+        "seed": 427,
+        "species": "human",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.112,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "human",
+      "trigger": "pénurie",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-near"
+      },
+      "last": "laver_objet",
+      "initialNeed": 85,
+      "minimumNeed": 85.12,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "human",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 2.1500000000000004,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "horse",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "fauna_watch",
+      "initialNeed": 85,
+      "minimumNeed": 40.93625661708414,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "horse",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "horse",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "fauna_watch",
+      "initialNeed": 85,
+      "minimumNeed": 51.992500000000135,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "horse",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.5249999999999997,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "horse",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "horse",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "horse",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.12937500000001,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "horse",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "bear",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "fauna_watch",
+      "initialNeed": 85,
+      "minimumNeed": 40.933500000000066,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "bear",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.028,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "bear",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 32.01342135623742,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "bear",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.6749999999999996,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "bear",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "bear",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "bear",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.1335,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "bear",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cow",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.99475661708411,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "cow",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cow",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.086421356237445,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "cow",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.5249999999999997,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cow",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "cow",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cow",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.1395,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "cow",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "sheep",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.99700661708414,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "sheep",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "sheep",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.089921356237376,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "sheep",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.5249999999999997,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "sheep",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "sheep",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "sheep",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.14025000000001,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "sheep",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "goat",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 41.00825661708413,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "goat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "goat",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 32.13600000000013,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "goat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.6749999999999996,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "goat",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "goat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "goat",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.144,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "goat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "pig",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.99250661708413,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "pig",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "pig",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.080000000000155,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "pig",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.5249999999999997,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "pig",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "pig",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "pig",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.13875000000002,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "pig",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "boar",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 41.02800000000007,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "boar",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.028,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "boar",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 32.157421356237435,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "boar",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.6749999999999996,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "boar",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "boar",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "boar",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.14699999999999,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "boar",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rabbit",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.99925661708413,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "rabbit",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rabbit",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 32.1040000000001,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "rabbit",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.5999999999999996,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rabbit",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "rabbit",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rabbit",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.14099999999999,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "rabbit",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rat",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.950000000000045,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "rat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.016,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rat",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.910000000000046,
+      "result": "besoin réduit",
+      "ticks": 42,
+      "config": {
+        "seed": 427,
+        "species": "rat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.2249999999999999,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rat",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "rat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "rat",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.1275,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "rat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cat",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.971000000000075,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "cat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cat",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.016000000000076,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "cat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.2249999999999999,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cat",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "cat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "cat",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.13275000000002,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "cat",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "fox",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 41.04600000000005,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "fox",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.028,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "fox",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": null,
+      "initialNeed": 85,
+      "minimumNeed": 51.095421356237395,
+      "result": "besoin réduit",
+      "ticks": 22,
+      "config": {
+        "seed": 427,
+        "species": "fox",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "fox",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "fox",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "fox",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.1515,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "fox",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "wolf",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 41.067506617084106,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "wolf",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "wolf",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 51.12042135623741,
+      "result": "besoin réduit",
+      "ticks": 22,
+      "config": {
+        "seed": 427,
+        "species": "wolf",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.075,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "wolf",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "wolf",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "wolf",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.1575,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "wolf",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "deer",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 41.034000000000056,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "deer",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.028,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "deer",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": null,
+      "initialNeed": 85,
+      "minimumNeed": 51.09400000000011,
+      "result": "besoin réduit",
+      "ticks": 22,
+      "config": {
+        "seed": 427,
+        "species": "deer",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "deer",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "deer",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "deer",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.14850000000001,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "deer",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "lion",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 41.02200000000005,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "lion",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "lion",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 32.14842135623743,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "lion",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.6749999999999996,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "lion",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "lion",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "lion",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.1455,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "lion",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "meat",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "meat"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "elephant",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.97289478591725,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "elephant",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.016,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "elephant",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.08534027549244,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "elephant",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.4499999999999997,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "elephant",
+      "trigger": "sommeil",
+      "first": {
+        "action": "repos",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 73.28500000000008,
+      "result": "besoin réduit",
+      "ticks": 12,
+      "config": {
+        "seed": 427,
+        "species": "elephant",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "elephant",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.12,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "elephant",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "monkey",
+      "trigger": "faim",
+      "first": {
+        "action": "manger",
+        "target": "sensor-food-near"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 40.99025661708413,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "monkey",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 2.024,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "monkey",
+      "trigger": "soif",
+      "first": {
+        "action": "boire",
+        "target": "sensor-water-fallback"
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 52.06742135623743,
+      "result": "besoin réduit",
+      "ticks": 32,
+      "config": {
+        "seed": 427,
+        "species": "monkey",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 85,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 1.4499999999999997,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "monkey",
+      "trigger": "sommeil",
+      "first": {
+        "action": "dormir",
+        "target": null
+      },
+      "last": "dormir",
+      "initialNeed": 85,
+      "minimumNeed": 82.48500000000001,
+      "result": "besoin réduit",
+      "ticks": 2,
+      "config": {
+        "seed": 427,
+        "species": "monkey",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 3,
+        "water": 3,
+        "fallback": 2,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 10,
+          "soif": 10,
+          "sommeil": 85,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 3,
+          "max": 3,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 2,
+          "max": 2,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 2,
+          "max": 2,
+          "foodType": null
+        }
+      ]
+    },
+    {
+      "species": "monkey",
+      "trigger": "pénurie",
+      "first": {
+        "action": "errer",
+        "target": null
+      },
+      "last": "errer",
+      "initialNeed": 85,
+      "minimumNeed": 85.138,
+      "result": "pénurie observée",
+      "ticks": 20,
+      "config": {
+        "seed": 427,
+        "species": "monkey",
+        "scene": "open",
+        "location": "outside",
+        "foodType": "forage",
+        "food": 0,
+        "water": 3,
+        "fallback": 0,
+        "door": "closed",
+        "weather": "unknown",
+        "thermal": "unknown",
+        "source": "none",
+        "needs": {
+          "faim": 85,
+          "soif": 10,
+          "sommeil": 10,
+          "securite": 10
+        }
+      },
+      "stocks": [
+        {
+          "id": "sensor-food-near",
+          "kind": "food",
+          "x": -178,
+          "z": 41,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-near",
+          "kind": "water",
+          "x": -182,
+          "z": 39,
+          "stock": 3,
+          "max": 3,
+          "foodType": null
+        },
+        {
+          "id": "sensor-food-fallback",
+          "kind": "food",
+          "x": -175,
+          "z": 43,
+          "stock": 0,
+          "max": 0,
+          "foodType": "forage"
+        },
+        {
+          "id": "sensor-water-fallback",
+          "kind": "water",
+          "x": -185,
+          "z": 45,
+          "stock": 0,
+          "max": 0,
+          "foodType": null
+        }
+      ]
+    }
+  ],
+  "qualification": {
+    "originsCommit": "c658062a62784cf3be61ed1d61eacfb53f387959bf5a754d9468b3c1135f2482",
+    "sourceFilesVerified": 417,
+    "method": "Tous fichiers source JS/mjs/JSON du jeu et frameworks, plus package.json, vérifiés par rapport à l’arbre Git publié. Copie sans métadonnées Git."
+  }
+}

@@ -108,3 +108,9 @@ Le replay opt-in ajoute 192 poses de semelle aux 960 gestes historiques, sur les
 Dans PEDILUDIUM, **Pause**, **+1/60 s**, **Exporter session**, **Ouvrir session** et **Synchroniser** permettent de conserver un essai du moteur Origins. Une session associe un avatar et les ressources actives, les versions Origins/Officina et les empreintes des sources, puis la suite ordonnée de commandes et de pas. L'import rejoue le journal avec les fonctions natives avant de vérifier l'empreinte de l'état final ; une modification de la scène, des sources, d'un modèle ou du résultat est refusée. La reprise reste en pause. Un changement d'avatar démarre un nouvel essai. La limite est 4 096 lots ou 21 600 pas ; exporter avant de réinitialiser. Les mesures de pose restent dans **Exporter les mesures** et nécessitent le GLB réel.
 
 [Contrat, périmètre et qualification ITERATIO](docs/SESSION-REPLAY.md).
+
+## SENSORIUM III (0.11.0)
+
+Depuis ACTUS, ouvrir **SENSORIUM**. Démarrer avec `OFFICINA_ORIGINS=/chemin/vers/arkhe-origins node serve.mjs`, puis utiliser l'adresse locale annoncée. Le laboratoire appelle le monde natif Origins; aucune ressource GLB n'est nécessaire dans cette scène isolée. Initialiser besoins, stocks, portes et pluie expérimentale ; avancer par pas fixes, inspecter le nez et la grille de traceurs, exporter/rejouer une session ITERATIO et vérifier son empreinte. Les deux sondes de vent sont strictement diagnostiques, pas du vent météorologique natif. Aucun résultat de GLB ou de physiologie réelle n'est revendiqué.
+
+Voir [qualification SENSORIUM III](docs/SENSORIUM-III.md) et [matrice native](docs/SENSORIUM-MATRIX.json).

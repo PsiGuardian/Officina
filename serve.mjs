@@ -4,6 +4,7 @@ import {nativeContactus} from './lib/contactus-run.mjs';
 import {nativeContactWitness} from './lib/contact-witness.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
+import {nativeSensorium} from './lib/sensorium-native.mjs';
 import {avatarId,MAX_SESSION_JSON,identity} from './lib/session-replay.mjs';
 import {createReadStream} from 'node:fs';
 import {stat,realpath,readFile} from 'node:fs/promises';
@@ -16,7 +17,8 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map();
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
-const sessions=new Map();
+const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
+function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
 function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);sessions.set(id,session);return id;}
 if(origins){
   const base=await realpath(origins);originsBase=base;
@@ -43,6 +45,29 @@ createServer(async(req,res)=>{
   try {
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
+    if(path==='/sensorium-manifest.json'&&req.method==='GET'){
+      if(!originsBase)return json(503,{error:'Origins non raccordé : définir OFFICINA_ORIGINS'});
+      try{return json(200,(await(sensoriumPromise??=nativeSensorium(originsBase))).available());}
+      catch(e){return json(503,{error:e.message});}
+    }
+    if(path==='/sensorium-session'&&req.method==='POST'){
+      if(!originsBase)return json(503,{error:'Origins non raccordé : définir OFFICINA_ORIGINS'});
+      if(!/^127\.0\.0\.1(?::[0-9]+)?$|^localhost(?::[0-9]+)?$/.test(req.headers.host||'') ||
+         req.headers.origin!=='http://'+req.headers.host || req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'});
+      let body='';for await(const chunk of req){body+=chunk;if(body.length>MAX_SESSION_JSON)return json(413,{error:'Requête trop grande'});}
+      try{
+        const command=JSON.parse(body),engine=await(sensoriumPromise??=nativeSensorium(originsBase));
+        if(command.op==='matrix')return json(200,{matrix:engine.matrix()});
+        if(command.op==='create'){const session=engine.create(command.config);return json(200,{id:installSensorium(session),state:engine.snapshot(session)});}
+        if(command.op==='import'){const session=await engine.importRun(command.artifact);return json(200,{id:installSensorium(session),state:engine.snapshot(session)});}
+        let session=sensorSessions.get(command.id);if(!session)return json(404,{error:'Session expirée'});
+        if(command.op==='reset'){session=engine.create(session.config);sensorSessions.set(command.id,session);return json(200,{state:engine.snapshot(session)});}
+        if(command.op==='export')return json(200,{artifact:await engine.exportRun(session)});
+        if(command.op==='state')return json(200,{state:engine.snapshot(session)});
+        if(command.op==='step')return json(200,{state:engine.step(session,command)});
+        return json(400,{error:'Opération invalide'});
+      }catch(e){return json(400,{error:e.message});}
+    }
     if(path==='/football-manifest.json'&&footballManifest&&req.method==='GET')return json(200,footballManifest);
     if(['/football-session','/technica-trial','/contactus-trial','/technica-witness'].includes(path)&&footballManifest&&req.method==='POST'){
       // Local, same-origin JSON only. Requests advance explicit fixed steps.
