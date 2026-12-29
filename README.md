@@ -114,3 +114,9 @@ Dans PEDILUDIUM, **Pause**, **+1/60 s**, **Exporter session**, **Ouvrir session*
 Depuis ACTUS, ouvrir **SENSORIUM**. Démarrer avec `OFFICINA_ORIGINS=/chemin/vers/arkhe-origins node serve.mjs`, puis utiliser l'adresse locale annoncée. Le laboratoire appelle le monde natif Origins; aucune ressource GLB n'est nécessaire dans cette scène isolée. Initialiser besoins, stocks, portes et pluie expérimentale ; avancer par pas fixes, inspecter le nez et la grille de traceurs, exporter/rejouer une session ITERATIO et vérifier son empreinte. Les deux sondes de vent sont strictement diagnostiques, pas du vent météorologique natif. Aucun résultat de GLB ou de physiologie réelle n'est revendiqué.
 
 Voir [qualification SENSORIUM III](docs/SENSORIUM-III.md) et [matrice native](docs/SENSORIUM-MATRIX.json).
+
+## EXEMPLARIA I (0.12.0)
+
+SPECULUM compare désormais les deux vrais rigs UAL à l'échelle nominale du jeu (ou leur hauteur source sur demande), avec une sélection indépendante de la géométrie et de la banque UAL brute / morphologie Origins. Audit d'un cycle exportable : segments, bassin, thorax, direction/tangage des pieds et tous les poids de skin. Les modèles proviennent uniquement du checkout Origins explicitement raccordé : le catalogue et le manifeste de distribution doivent convenir (taille/SHA), puis les octets sont vérifiés avant service et import. Les ressources privées ne sont pas redistribuées.
+
+Voir [EXEMPLARIA I](docs/EXEMPLARIA-I.md) et [mesures réelles](docs/EXEMPLARIA-I-metrics.json).

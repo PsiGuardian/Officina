@@ -1,0 +1,1875 @@
+{
+  "originsBase": "aec54b34ae8a1ddfdf047d934b73df06a8c8aa6a3e4ac2a6214e05f69a3adfe4",
+  "verifiedSourceTreeSha256": "99228d56aec61391eb854342155228e641e4c534ba3cd6e409664fe95c9031ef",
+  "archiveRecovery": [
+    {
+      "id": "animations-ual1-standard",
+      "path": "assets/models/animations/animations-ual1-standard.glb",
+      "expectedBytes": 7618436,
+      "expectedSha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-1.zip",
+          "status": "match",
+          "bytes": 7618436,
+          "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+        }
+      ]
+    },
+    {
+      "id": "fauna-axolotl-fitted",
+      "path": "assets/models/fauna/fauna-axolotl-fitted.glb",
+      "expectedBytes": 4142620,
+      "expectedSha256": "dbeec666fa3f1215a0f65f39cd46288fdf810c5bcc9eeae7afc3aae7d1447e77",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-2.zip",
+          "status": "match",
+          "bytes": 4142620,
+          "sha256": "dbeec666fa3f1215a0f65f39cd46288fdf810c5bcc9eeae7afc3aae7d1447e77"
+        }
+      ]
+    },
+    {
+      "id": "fauna-dolphin-fitted",
+      "path": "assets/models/fauna/fauna-dolphin-fitted.glb",
+      "expectedBytes": 6435472,
+      "expectedSha256": "7f668d3fe987229a98fed5b02e4509fc1329119c73a832919adc0b08ddcb736a",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-3.zip",
+          "status": "match",
+          "bytes": 6435472,
+          "sha256": "7f668d3fe987229a98fed5b02e4509fc1329119c73a832919adc0b08ddcb736a"
+        }
+      ]
+    },
+    {
+      "id": "fauna-horse-fitted",
+      "path": "assets/models/fauna/fauna-horse-fitted.glb",
+      "expectedBytes": 5754596,
+      "expectedSha256": "ae654d4f6273a0e6d58ee3fda899f7de31eb23ea2437d67b8bbfba6a3b002b9b",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-1.zip",
+          "status": "match",
+          "bytes": 5754596,
+          "sha256": "ae654d4f6273a0e6d58ee3fda899f7de31eb23ea2437d67b8bbfba6a3b002b9b"
+        }
+      ]
+    },
+    {
+      "id": "fauna-shark-native",
+      "path": "assets/models/fauna/fauna-shark-native.glb",
+      "expectedBytes": 590660,
+      "expectedSha256": "1ad0915b2a914d41f42ad4e2b568fe455995cb7d4f286a02b0bd57340d0fc0af",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-3.zip",
+          "status": "match",
+          "bytes": 590660,
+          "sha256": "1ad0915b2a914d41f42ad4e2b568fe455995cb7d4f286a02b0bd57340d0fc0af"
+        }
+      ]
+    },
+    {
+      "id": "fish-goldfish",
+      "path": "assets/models/fish/fish-goldfish.glb",
+      "expectedBytes": 177416,
+      "expectedSha256": "028b880bf2df64237748d1173d6df1eaa1b23b3c01d35e936c3b76cf032cb35b",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-2.zip",
+          "status": "match",
+          "bytes": 177416,
+          "sha256": "028b880bf2df64237748d1173d6df1eaa1b23b3c01d35e936c3b76cf032cb35b"
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-female-fullbody",
+      "path": "assets/models/humans/humans-superhero-female-fullbody.glb",
+      "expectedBytes": 5431540,
+      "expectedSha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-2.zip",
+          "status": "match",
+          "bytes": 5431540,
+          "sha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80"
+        }
+      ]
+    },
+    {
+      "id": "humans-superhero-male-fullbody",
+      "path": "assets/models/humans/humans-superhero-male-fullbody.glb",
+      "expectedBytes": 4990704,
+      "expectedSha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-3.zip",
+          "status": "match",
+          "bytes": 4990704,
+          "sha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e"
+        }
+      ]
+    },
+    {
+      "id": "football-ball",
+      "path": "assets/models/sports/football-ball.glb",
+      "expectedBytes": 4066040,
+      "expectedSha256": "39f59736331c2d3dc7d2573b9ed91efecaa0af3fbe9f9cc8aa5a0a3ebecf0ec0",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-3.zip",
+          "status": "match",
+          "bytes": 4066040,
+          "sha256": "39f59736331c2d3dc7d2573b9ed91efecaa0af3fbe9f9cc8aa5a0a3ebecf0ec0"
+        }
+      ]
+    },
+    {
+      "id": "football-district",
+      "path": "assets/models/sports/football-district.glb",
+      "expectedBytes": 16156364,
+      "expectedSha256": "93b445cc2d578a34322e1d9f7111ce26f2a7b6e9d3d3bd7c3468aba5904e2ff4",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-3.zip",
+          "status": "match",
+          "bytes": 16156364,
+          "sha256": "93b445cc2d578a34322e1d9f7111ce26f2a7b6e9d3d3bd7c3468aba5904e2ff4"
+        }
+      ]
+    },
+    {
+      "id": "wildmesh-bear",
+      "path": "assets/models/wildmesh/bear.glb",
+      "expectedBytes": 11767812,
+      "expectedSha256": "73ce6b391a194f9f698727269fa54cbf149eb8d4f36905fbde8c7f40de36d557",
+      "matches": [
+        {
+          "archive": "ARKHE-Origins-dev129-ATLAS-15-CONSOLIDATIO-partie-1.zip",
+          "status": "match",
+          "bytes": 11767812,
+          "sha256": "73ce6b391a194f9f698727269fa54cbf149eb8d4f36905fbde8c7f40de36d557"
+        }
+      ]
+    }
+  ],
+  "native": {
+    "rows": [
+      {
+        "id": "humans-superhero-male-fullbody",
+        "sha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e",
+        "bytes": 4990704,
+        "variants": [
+          {
+            "mode": "source",
+            "authoredHeight": 1.8195865149745218,
+            "nominal": 1.76,
+            "displayHeight": 1.76,
+            "neutral": {
+              "pelvisM": [
+                0,
+                0.9272179685975039,
+                -0.04159181737084781
+              ],
+              "segmentsM": {
+                "pelvis→spine_01": 0.12389754590441686,
+                "spine_01→spine_02": 0.10286708166222944,
+                "spine_02→spine_03": 0.12877391700523091,
+                "spine_03→neck_01": 0.20804942552482442,
+                "neck_01→Head": 0.08013916153646097,
+                "upperarm_l→lowerarm_l": 0.2428915997867509,
+                "lowerarm_l→hand_l": 0.23561703843469564,
+                "thigh_l→calf_l": 0.41475806636056883,
+                "calf_l→foot_l": 0.4437644232503973,
+                "foot_l→ball_l": 0.15386474885947993,
+                "upperarm_r→lowerarm_r": 0.24289159968968035,
+                "lowerarm_r→hand_r": 0.23561700948392303,
+                "thigh_r→calf_r": 0.41475806636056883,
+                "calf_r→foot_r": 0.4437644232503973,
+                "foot_r→ball_r": 0.15386474885947993
+              },
+              "missing": []
+            },
+            "skin": {
+              "rows": [
+                {
+                  "mesh": "Eyebrows",
+                  "material": "MI_Hair_1",
+                  "vertices": 646,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Eyes",
+                  "material": "MI_Eyes",
+                  "vertices": 556,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004",
+                  "material": "MI_Superhero_Male",
+                  "vertices": 7281,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004_1",
+                  "material": "Tunique ajustée",
+                  "vertices": 7281,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004_2",
+                  "material": "Pantalon",
+                  "vertices": 7281,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004_3",
+                  "material": "Chaussures",
+                  "vertices": 7281,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                }
+              ],
+              "vertices": 30326,
+              "valid": true,
+              "tolerance": 0.0001
+            },
+            "records": {
+              "Walk_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Loop",
+                "maxSegmentDriftM": 0.04082076854202504,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8460054189134008,
+                    0.896919832802193
+                  ],
+                  "pelvisZRangeM": [
+                    -0.04846163522547299,
+                    -0.04817104399825383
+                  ],
+                  "hipsYawRangeDeg": [
+                    177.99999899455486,
+                    181.99265806556684
+                  ],
+                  "thoraxYawRangeDeg": [
+                    172.37501258134543,
+                    187.37448078227055
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -5.752948548137406,
+                    5.387779113282214
+                  ],
+                  "hipThoraxYawCorrelation": 0.9760085380825402,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.7493398962502757,
+                        0.008166429053579899
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -87.23540794634314,
+                        -4.550829474906828
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.0031095301479661074,
+                        3.0968700423925997
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -89.10831320973953,
+                        -4.5508318474518825
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.17217121233342852,
+                      0.1792991771870146
+                    ],
+                    "horizontalGapRangeM": [
+                      0.17423738134560612,
+                      0.6270974231741688
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Walk_Formal_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Formal_Loop",
+                "maxSegmentDriftM": 0.040820723615434734,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8548160854613202,
+                    0.8881104348022925
+                  ],
+                  "pelvisZRangeM": [
+                    -0.04845938577486237,
+                    -0.048160151111520645
+                  ],
+                  "hipsYawRangeDeg": [
+                    177.99999915611247,
+                    182.00000033541042
+                  ],
+                  "thoraxYawRangeDeg": [
+                    175.31501056205522,
+                    184.58744767973084
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -2.756176299664458,
+                    2.742592491315858
+                  ],
+                  "hipThoraxYawCorrelation": 0.953033440134134,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.7493366243009207,
+                        0.003145982710837422
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -87.23536900394488,
+                        -4.550834498343496
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.000007709542806075607,
+                        3.096870906245482
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -89.10901610280932,
+                        -4.550811335132737
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.1721553104004761,
+                      0.17929896776875975
+                    ],
+                    "horizontalGapRangeM": [
+                      0.17419817894885664,
+                      0.6268860218514084
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Jog_Fwd_Loop": {
+                "duration": 0.9333333373069763,
+                "actualClip": "Jog_Fwd_Loop",
+                "maxSegmentDriftM": 0.04082055505925841,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.691185616577988,
+                    0.9226855220770155
+                  ],
+                  "pelvisZRangeM": [
+                    -0.054788572708551996,
+                    -0.054715483188763375
+                  ],
+                  "hipsYawRangeDeg": [
+                    -180.49736780017827,
+                    -179.44999406555402
+                  ],
+                  "thoraxYawRangeDeg": [
+                    142.41564863650893,
+                    218.74905093968255
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -38.13435729793704,
+                    39.24641873986077
+                  ],
+                  "hipThoraxYawCorrelation": -0.9758490148172801,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -7.847243342467661,
+                        10.802666391069772
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -87.78159351188853,
+                        3.3639215183676754
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -7.8472452496556775,
+                        7.873807596173406
+                      ],
+                      "usable": 29,
+                      "excluded": 32,
+                      "pitchRangeDeg": [
+                        -87.78151806366293,
+                        3.3639395007180948
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.1713622972285378,
+                      0.17255694584548908
+                    ],
+                    "horizontalGapRangeM": [
+                      0.17272989762120639,
+                      1.1408574872775135
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Sprint_Loop": {
+                "duration": 0.6666666865348816,
+                "actualClip": "Sprint_Loop",
+                "maxSegmentDriftM": 0.04082053253909729,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.7781974824233684,
+                    0.9118597950461935
+                  ],
+                  "pelvisZRangeM": [
+                    -0.07212512226622694,
+                    -0.07183899082018054
+                  ],
+                  "hipsYawRangeDeg": [
+                    -181.93517310795565,
+                    -177.86014950523895
+                  ],
+                  "thoraxYawRangeDeg": [
+                    157.58609845030625,
+                    204.89103626221083
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -24.553752044454832,
+                    26.826209370166495
+                  ],
+                  "hipThoraxYawCorrelation": -0.9752649681969946,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -7.846318520938378,
+                        15.640945783045069
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -88.47294696927469,
+                        -3.2463762658102144
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -16.48307432303095,
+                        7.8376661555851435
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -88.9370201760919,
+                        5.206469527502615
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.17178394968448973,
+                      0.17307055936257051
+                    ],
+                    "horizontalGapRangeM": [
+                      0.1734236547191509,
+                      1.076191537575679
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              }
+            }
+          },
+          {
+            "mode": "shell",
+            "authoredHeight": 1.8195865149745218,
+            "nominal": 1.76,
+            "displayHeight": 1.76,
+            "neutral": {
+              "pelvisM": [
+                0,
+                0.9272179685975039,
+                -0.04159181737084781
+              ],
+              "segmentsM": {
+                "pelvis→spine_01": 0.12389754590441686,
+                "spine_01→spine_02": 0.10286708166222944,
+                "spine_02→spine_03": 0.12877391700523091,
+                "spine_03→neck_01": 0.20804942552482442,
+                "neck_01→Head": 0.08013916153646097,
+                "upperarm_l→lowerarm_l": 0.2428915997867509,
+                "lowerarm_l→hand_l": 0.23561703843469564,
+                "thigh_l→calf_l": 0.41475806636056883,
+                "calf_l→foot_l": 0.4437644232503973,
+                "foot_l→ball_l": 0.15386474885947993,
+                "upperarm_r→lowerarm_r": 0.24289159968968035,
+                "lowerarm_r→hand_r": 0.23561700948392303,
+                "thigh_r→calf_r": 0.41475806636056883,
+                "calf_r→foot_r": 0.4437644232503973,
+                "foot_r→ball_r": 0.15386474885947993
+              },
+              "missing": []
+            },
+            "skin": {
+              "rows": [
+                {
+                  "mesh": "Eyebrows",
+                  "material": "MI_Hair_1",
+                  "vertices": 646,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Eyes",
+                  "material": "MI_Eyes",
+                  "vertices": 556,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004",
+                  "material": "MI_Superhero_Male",
+                  "vertices": 7281,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004_1",
+                  "material": "Tunique ajustée",
+                  "vertices": 2529,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004_2",
+                  "material": "Pantalon",
+                  "vertices": 1454,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.470348358154297e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Sphere005_Retopology004_3",
+                  "material": "Chaussures",
+                  "vertices": 1046,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 2.9802322387695312e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                }
+              ],
+              "vertices": 13512,
+              "valid": true,
+              "tolerance": 0.0001
+            },
+            "records": {
+              "Walk_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Loop",
+                "maxSegmentDriftM": 7.487088566349165e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8738704929938059,
+                    0.9283313582856358
+                  ],
+                  "pelvisZRangeM": [
+                    -0.04159425326175518,
+                    -0.041283423618343744
+                  ],
+                  "hipsYawRangeDeg": [
+                    177.92052168238786,
+                    182.0671100585141
+                  ],
+                  "thoraxYawRangeDeg": [
+                    172.8610249284725,
+                    186.8823350692199
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -5.220366202341191,
+                    4.825344962325689
+                  ],
+                  "hipThoraxYawCorrelation": 0.966675289761978,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.543332083401247,
+                        0.1933392401957802
+                      ],
+                      "usable": 47,
+                      "excluded": 14,
+                      "pitchRangeDeg": [
+                        -89.85182165393937,
+                        -0.4807054501346481
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.07422200218590408,
+                        3.0325100375234513
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -88.95015697065251,
+                        -0.4756134116952648
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.22071866871655577,
+                      0.22984423108777788
+                    ],
+                    "horizontalGapRangeM": [
+                      0.22188582424292197,
+                      0.6793299765740478
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Walk_Formal_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Formal_Loop",
+                "maxSegmentDriftM": 7.62724317815433e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8832948730887875,
+                    0.9189083044044865
+                  ],
+                  "pelvisZRangeM": [
+                    -0.04159185008494885,
+                    -0.04127177042759201
+                  ],
+                  "hipsYawRangeDeg": [
+                    177.92052168238786,
+                    182.08264636835753
+                  ],
+                  "thoraxYawRangeDeg": [
+                    175.63997749954717,
+                    184.21332580192896
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -2.392218739931514,
+                    2.333995879088066
+                  ],
+                  "hipThoraxYawCorrelation": 0.944715451858854,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.6064027595042494,
+                        0.18781745068737626
+                      ],
+                      "usable": 47,
+                      "excluded": 14,
+                      "pitchRangeDeg": [
+                        -89.8890624113566,
+                        -0.48026613738202584
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.08941451681260883,
+                        3.0783721785452096
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -88.95607898139777,
+                        -0.4757522037049103
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.22087655611647533,
+                      0.2297934615239446
+                    ],
+                    "horizontalGapRangeM": [
+                      0.2221265122699099,
+                      0.6798556259630913
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Jog_Fwd_Loop": {
+                "duration": 0.9333333373069763,
+                "actualClip": "Jog_Fwd_Male_Loop",
+                "maxSegmentDriftM": 7.679791919623646e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.7082667778841342,
+                    0.9558917009846091
+                  ],
+                  "pelvisZRangeM": [
+                    -0.048361894193745994,
+                    -0.04828371241074992
+                  ],
+                  "hipsYawRangeDeg": [
+                    -180.66361140887741,
+                    -179.2661560561359
+                  ],
+                  "thoraxYawRangeDeg": [
+                    139.2165235288847,
+                    221.51104900637765
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -41.5173204149794,
+                    42.173541672868346
+                  ],
+                  "hipThoraxYawCorrelation": -0.9756123374694807,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -8.09175325271086,
+                        21.299756965173387
+                      ],
+                      "usable": 31,
+                      "excluded": 30,
+                      "pitchRangeDeg": [
+                        -83.70269836816051,
+                        7.405777458857453
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -7.716108125925017,
+                        20.15399622360954
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -83.70251089167668,
+                        7.367299538906405
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.21697498545260646,
+                      0.22147489392933295
+                    ],
+                    "horizontalGapRangeM": [
+                      0.22203835324609325,
+                      1.2147999654981163
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Sprint_Loop": {
+                "duration": 0.6666666865348816,
+                "actualClip": "Sprint_Male_Loop",
+                "maxSegmentDriftM": 7.457629918605768e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8013394125783664,
+                    0.9443119527763029
+                  ],
+                  "pelvisZRangeM": [
+                    -0.06690601224896847,
+                    -0.06659995451214999
+                  ],
+                  "hipsYawRangeDeg": [
+                    -182.08834375558212,
+                    -177.69084969559736
+                  ],
+                  "thoraxYawRangeDeg": [
+                    154.0904450740518,
+                    207.88783189443916
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -28.218705230350864,
+                    29.976175650021304
+                  ],
+                  "hipThoraxYawCorrelation": -0.9755154813814458,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -8.014448057523104,
+                        26.250831552825023
+                      ],
+                      "usable": 32,
+                      "excluded": 29,
+                      "pitchRangeDeg": [
+                        -87.75483962267884,
+                        0.8056639735715411
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -25.988386642046184,
+                        7.921960382931534
+                      ],
+                      "usable": 33,
+                      "excluded": 28,
+                      "pitchRangeDeg": [
+                        -84.86201841180238,
+                        9.277817269791896
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.21774846705039846,
+                      0.22175417056347857
+                    ],
+                    "horizontalGapRangeM": [
+                      0.22256527524432862,
+                      1.1506798444307214
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              }
+            }
+          }
+        ],
+        "comparison": {
+          "Walk_Loop": 0.03224866465739076,
+          "Walk_Formal_Loop": 0.0315752661951089,
+          "Jog_Fwd_Loop": 0.03383658318485244,
+          "Sprint_Loop": 0.03288386376678878
+        }
+      },
+      {
+        "id": "humans-superhero-female-fullbody",
+        "sha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80",
+        "bytes": 5431540,
+        "variants": [
+          {
+            "mode": "source",
+            "authoredHeight": 1.7750509607478897,
+            "nominal": 1.66,
+            "displayHeight": 1.66,
+            "neutral": {
+              "pelvisM": [
+                0,
+                0.8792670171183384,
+                -0.042737909375521896
+              ],
+              "segmentsM": {
+                "pelvis→spine_01": 0.11835235950859352,
+                "spine_01→spine_02": 0.10319280730078767,
+                "spine_02→spine_03": 0.11820864428681684,
+                "spine_03→neck_01": 0.18531222407531292,
+                "neck_01→Head": 0.06657689897623544,
+                "upperarm_l→lowerarm_l": 0.2247642236247781,
+                "lowerarm_l→hand_l": 0.2331452264491102,
+                "thigh_l→calf_l": 0.38329863945172143,
+                "calf_l→foot_l": 0.43588977266698825,
+                "foot_l→ball_l": 0.1395014746067039,
+                "upperarm_r→lowerarm_r": 0.22476422362477871,
+                "lowerarm_r→hand_r": 0.23314522644910904,
+                "thigh_r→calf_r": 0.38329863945172143,
+                "calf_r→foot_r": 0.43588977266698825,
+                "foot_r→ball_r": 0.1395014746067039
+              },
+              "missing": []
+            },
+            "skin": {
+              "rows": [
+                {
+                  "mesh": "Eyebrows",
+                  "material": "MI_Hair_2",
+                  "vertices": 912,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Eyes",
+                  "material": "MI_Eyes",
+                  "vertices": 556,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_1",
+                  "material": "MI_Superhero_Female",
+                  "vertices": 7376,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.6566128730773926e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_2",
+                  "material": "Tunique ajustée",
+                  "vertices": 7376,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.6566128730773926e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_3",
+                  "material": "Pantalon",
+                  "vertices": 7376,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.6566128730773926e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_4",
+                  "material": "Chaussures",
+                  "vertices": 7376,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.6566128730773926e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                }
+              ],
+              "vertices": 30972,
+              "valid": true,
+              "tolerance": 0.0001
+            },
+            "records": {
+              "Walk_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Loop",
+                "maxSegmentDriftM": 0.03424710384921997,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8169256873656496,
+                    0.866152084671321
+                  ],
+                  "pelvisZRangeM": [
+                    -0.04685493807121667,
+                    -0.04657398110614431
+                  ],
+                  "hipsYawRangeDeg": [
+                    177.99999899455486,
+                    181.99265806556684
+                  ],
+                  "thoraxYawRangeDeg": [
+                    172.37501258134546,
+                    187.37448078227055
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -5.752948548137432,
+                    5.387779113282214
+                  ],
+                  "hipThoraxYawCorrelation": 0.9760085380825402,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.7493398962502837,
+                        0.008166429053579172
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -87.23540794634316,
+                        -4.550829474906835
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.003109530147964706,
+                        3.096870042392593
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -89.10831320973956,
+                        -4.550831847451882
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.16646304760448483,
+                      0.1733546918966079
+                    ],
+                    "horizontalGapRangeM": [
+                      0.16846071484496955,
+                      0.6063066339123612
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Walk_Formal_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Formal_Loop",
+                "maxSegmentDriftM": 0.034247112046842554,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8254442450566603,
+                    0.8576347534708857
+                  ],
+                  "pelvisZRangeM": [
+                    -0.04685276319889623,
+                    -0.04656344936220035
+                  ],
+                  "hipsYawRangeDeg": [
+                    177.99999915611247,
+                    182.00000033541042
+                  ],
+                  "thoraxYawRangeDeg": [
+                    175.31501056205522,
+                    184.58744767973087
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -2.756176299664433,
+                    2.742592491315856
+                  ],
+                  "hipThoraxYawCorrelation": 0.9530334401341347,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.7493366243009283,
+                        0.003145982710835014
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -87.23536900394488,
+                        -4.550834498343504
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.000007709542800813428,
+                        3.096870906245482
+                      ],
+                      "usable": 46,
+                      "excluded": 15,
+                      "pitchRangeDeg": [
+                        -89.1090161028093,
+                        -4.550811335132745
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.16644767288425028,
+                      0.17335448942140635
+                    ],
+                    "horizontalGapRangeM": [
+                      0.16842281216456279,
+                      0.6061022413894915
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Jog_Fwd_Loop": {
+                "duration": 0.9333333373069763,
+                "actualClip": "Jog_Fwd_Loop",
+                "maxSegmentDriftM": 0.03424705153854163,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.6672387810763053,
+                    0.8910635382307636
+                  ],
+                  "pelvisZRangeM": [
+                    -0.05297211225592729,
+                    -0.05290144594622855
+                  ],
+                  "hipsYawRangeDeg": [
+                    -180.49736780017827,
+                    -179.44999406555402
+                  ],
+                  "thoraxYawRangeDeg": [
+                    142.41564863650893,
+                    218.74905093968255
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -38.134357297936994,
+                    39.24641873986082
+                  ],
+                  "hipThoraxYawCorrelation": -0.9758490148172803,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -7.847243342467657,
+                        10.802666391069772
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -87.78159351188854,
+                        3.363921518367667
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -7.847245249655679,
+                        7.873807596173402
+                      ],
+                      "usable": 29,
+                      "excluded": 32,
+                      "pitchRangeDeg": [
+                        -87.78151806366292,
+                        3.363939500718079
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.1656809512726506,
+                      0.16683599250689063
+                    ],
+                    "horizontalGapRangeM": [
+                      0.16700321023907888,
+                      1.1030334957903811
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Sprint_Loop": {
+                "duration": 0.6666666865348816,
+                "actualClip": "Sprint_Loop",
+                "maxSegmentDriftM": 0.03424704530436251,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.751365855341916,
+                    0.8805967273762583
+                  ],
+                  "pelvisZRangeM": [
+                    -0.06973388581379654,
+                    -0.06945724077030274
+                  ],
+                  "hipsYawRangeDeg": [
+                    -181.93517310795565,
+                    -177.86014950523895
+                  ],
+                  "thoraxYawRangeDeg": [
+                    157.58609845030617,
+                    204.89103626221086
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -24.55375204445493,
+                    26.826209370166573
+                  ],
+                  "hipThoraxYawCorrelation": -0.9752649681969948,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -7.846318520938374,
+                        15.640945783045067
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -88.4729469692747,
+                        -3.246376265810207
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -16.483074323030955,
+                        7.837666155585144
+                      ],
+                      "usable": 30,
+                      "excluded": 31,
+                      "pitchRangeDeg": [
+                        -88.9370201760919,
+                        5.2064695275026125
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.166088624262208,
+                      0.16733257768036702
+                    ],
+                    "horizontalGapRangeM": [
+                      0.1676739665127667,
+                      1.0405114811183866
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              }
+            }
+          },
+          {
+            "mode": "shell",
+            "authoredHeight": 1.7750509607478897,
+            "nominal": 1.66,
+            "displayHeight": 1.66,
+            "neutral": {
+              "pelvisM": [
+                0,
+                0.8792670171183384,
+                -0.042737909375521896
+              ],
+              "segmentsM": {
+                "pelvis→spine_01": 0.11835235950859352,
+                "spine_01→spine_02": 0.10319280730078767,
+                "spine_02→spine_03": 0.11820864428681684,
+                "spine_03→neck_01": 0.18531222407531292,
+                "neck_01→Head": 0.06657689897623544,
+                "upperarm_l→lowerarm_l": 0.2247642236247781,
+                "lowerarm_l→hand_l": 0.2331452264491102,
+                "thigh_l→calf_l": 0.38329863945172143,
+                "calf_l→foot_l": 0.43588977266698825,
+                "foot_l→ball_l": 0.1395014746067039,
+                "upperarm_r→lowerarm_r": 0.22476422362477871,
+                "lowerarm_r→hand_r": 0.23314522644910904,
+                "thigh_r→calf_r": 0.38329863945172143,
+                "calf_r→foot_r": 0.43588977266698825,
+                "foot_r→ball_r": 0.1395014746067039
+              },
+              "missing": []
+            },
+            "skin": {
+              "rows": [
+                {
+                  "mesh": "Eyebrows",
+                  "material": "MI_Hair_2",
+                  "vertices": 912,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Eyes",
+                  "material": "MI_Eyes",
+                  "vertices": 556,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 0,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_1",
+                  "material": "MI_Superhero_Female",
+                  "vertices": 7376,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.6566128730773926e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_2",
+                  "material": "Tunique ajustée",
+                  "vertices": 2897,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 4.6566128730773926e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_3",
+                  "material": "Pantalon",
+                  "vertices": 1414,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 3.91155481338501e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                },
+                {
+                  "mesh": "Superhero_Female_4",
+                  "material": "Chaussures",
+                  "vertices": 1032,
+                  "bones": 65,
+                  "missingBones": [],
+                  "maxWeightError": 2.9802322387695312e-8,
+                  "invalidWeights": 0,
+                  "invalidIndices": 0,
+                  "valid": true
+                }
+              ],
+              "vertices": 14187,
+              "valid": true,
+              "tolerance": 0.0001
+            },
+            "records": {
+              "Walk_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Loop",
+                "maxSegmentDriftM": 5.915098278963526e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8283636973050954,
+                    0.8803293909285904
+                  ],
+                  "pelvisZRangeM": [
+                    -0.042740234312888106,
+                    -0.042443645466624165
+                  ],
+                  "hipsYawRangeDeg": [
+                    178.01973696910778,
+                    181.97414820018676
+                  ],
+                  "thoraxYawRangeDeg": [
+                    172.84687903018093,
+                    186.89878176910761
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -5.323616382771026,
+                    4.929572864199947
+                  ],
+                  "hipThoraxYawCorrelation": 0.9690914368514121,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.2163531118105424,
+                        0.2516590116450032
+                      ],
+                      "usable": 48,
+                      "excluded": 13,
+                      "pitchRangeDeg": [
+                        -89.49006233630296,
+                        4.138528805708599
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.08291923582020198,
+                        2.8450636893869525
+                      ],
+                      "usable": 48,
+                      "excluded": 13,
+                      "pitchRangeDeg": [
+                        -89.47921161088249,
+                        4.14346914877126
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.2076276472019552,
+                      0.2168917282089689
+                    ],
+                    "horizontalGapRangeM": [
+                      0.20914519087267522,
+                      0.6465743538966191
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Walk_Formal_Loop": {
+                "duration": 1.3333333730697632,
+                "actualClip": "Walk_Formal_Loop",
+                "maxSegmentDriftM": 6.09501565607129e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.8373562792895989,
+                    0.8713380911860865
+                  ],
+                  "pelvisZRangeM": [
+                    -0.042737937517584056,
+                    -0.042432524948403896
+                  ],
+                  "hipsYawRangeDeg": [
+                    178.01973696910778,
+                    181.97948858315436
+                  ],
+                  "thoraxYawRangeDeg": [
+                    175.64094656052268,
+                    184.2156044804982
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -2.4755140650942713,
+                    2.424290634066546
+                  ],
+                  "hipThoraxYawCorrelation": 0.9445664121150968,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -3.301412677686997,
+                        0.2159195910702441
+                      ],
+                      "usable": 48,
+                      "excluded": 13,
+                      "pitchRangeDeg": [
+                        -89.47415123314777,
+                        4.139080675303641
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -0.09031043972702583,
+                        2.9079478344064427
+                      ],
+                      "usable": 48,
+                      "excluded": 13,
+                      "pitchRangeDeg": [
+                        -89.48171299236006,
+                        4.14336901859723
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.2079112632135533,
+                      0.21682092777473436
+                    ],
+                    "horizontalGapRangeM": [
+                      0.20961388377150814,
+                      0.6467832025935667
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Jog_Fwd_Loop": {
+                "duration": 0.9333333373069763,
+                "actualClip": "Jog_Fwd_Female_Loop",
+                "maxSegmentDriftM": 6.013141602423389e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.6703472632791461,
+                    0.9066270757833488
+                  ],
+                  "pelvisZRangeM": [
+                    -0.049197807334470295,
+                    -0.049123210963777204
+                  ],
+                  "hipsYawRangeDeg": [
+                    -180.4567021108259,
+                    -179.494960114383
+                  ],
+                  "thoraxYawRangeDeg": [
+                    139.46933166145905,
+                    221.28430170144833
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -41.03570822415799,
+                    41.74022921431531
+                  ],
+                  "hipThoraxYawCorrelation": -0.9757328847092442,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -8.222556971217031,
+                        18.084773645174266
+                      ],
+                      "usable": 32,
+                      "excluded": 29,
+                      "pitchRangeDeg": [
+                        -88.12359487473348,
+                        11.98743078315786
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -7.8052480827269,
+                        17.176473744842323
+                      ],
+                      "usable": 31,
+                      "excluded": 30,
+                      "pitchRangeDeg": [
+                        -88.1233004867471,
+                        11.935344027496837
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.20480510138727437,
+                      0.20878218297903048
+                    ],
+                    "horizontalGapRangeM": [
+                      0.20885948793852066,
+                      1.16856950178591
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              },
+              "Sprint_Loop": {
+                "duration": 0.6666666865348816,
+                "actualClip": "Sprint_Female_Loop",
+                "maxSegmentDriftM": 6.087511708052773e-7,
+                "summary": {
+                  "samples": 61,
+                  "pelvisYRangeM": [
+                    0.7591557066491832,
+                    0.8955778237052143
+                  ],
+                  "pelvisZRangeM": [
+                    -0.0668923177177956,
+                    -0.06660027408610752
+                  ],
+                  "hipsYawRangeDeg": [
+                    -181.89748148909618,
+                    -177.90185613719768
+                  ],
+                  "thoraxYawRangeDeg": [
+                    154.37719165756513,
+                    207.64512588676808
+                  ],
+                  "thoraxRelativeRangeDeg": [
+                    -27.720952205237197,
+                    29.542607375864378
+                  ],
+                  "hipThoraxYawCorrelation": -0.9756333298721152,
+                  "feet": {
+                    "left": {
+                      "directionRangeDeg": [
+                        -8.063056043500485,
+                        21.92205921002677
+                      ],
+                      "usable": 33,
+                      "excluded": 28,
+                      "pitchRangeDeg": [
+                        -87.62315698201226,
+                        5.390446183440425
+                      ]
+                    },
+                    "right": {
+                      "directionRangeDeg": [
+                        -21.730228836652472,
+                        7.985957531276655
+                      ],
+                      "usable": 34,
+                      "excluded": 27,
+                      "pitchRangeDeg": [
+                        -88.21216925470591,
+                        13.87852111735137
+                      ]
+                    },
+                    "lateralGapRangeM": [
+                      0.20524750411942866,
+                      0.20911893522755648
+                    ],
+                    "horizontalGapRangeM": [
+                      0.20902981839116377,
+                      1.096198280857054
+                    ]
+                  },
+                  "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+                }
+              }
+            }
+          }
+        ],
+        "comparison": {
+          "Walk_Loop": 0.014885692987043545,
+          "Walk_Formal_Loop": 0.014335415104808508,
+          "Jog_Fwd_Loop": 0.01603239109707686,
+          "Sprint_Loop": 0.015266472884202825
+        }
+      }
+    ]
+  },
+  "browser": {
+    "actors": [
+      {
+        "id": "humans-superhero-female-fullbody",
+        "scale": {
+          "verifiedSha256": "11d3acb8a938c3fe07b4452f27b4fdbe26ce24ee1a7aca4b2aa69c015321fa80",
+          "verifiedBytes": 5431540,
+          "authoredHeightM": 1.7750509607478897,
+          "nominalGameHeightM": 1.66,
+          "displayHeightM": 1.66,
+          "fitMode": "Origins fitModel · adulte nominal",
+          "rootScale": [
+            0.9351844181986669,
+            0.9351844181986669,
+            0.9351844181986669
+          ],
+          "floorAligned": true,
+          "floorY": 0
+        },
+        "skinVertices": 30972,
+        "summary": {
+          "samples": 61,
+          "pelvisYRangeM": [
+            0.8169256873656496,
+            0.866152084671321
+          ],
+          "pelvisZRangeM": [
+            -0.04685493807121667,
+            -0.04657398110614431
+          ],
+          "hipsYawRangeDeg": [
+            177.99999899455486,
+            181.99265806556684
+          ],
+          "thoraxYawRangeDeg": [
+            172.37501258134546,
+            187.37448078227055
+          ],
+          "thoraxRelativeRangeDeg": [
+            -5.752948548137432,
+            5.38777911328219
+          ],
+          "hipThoraxYawCorrelation": 0.9760085380825401,
+          "feet": {
+            "left": {
+              "directionRangeDeg": [
+                -3.749339896250284,
+                0.008166429053579172
+              ],
+              "usable": 46,
+              "excluded": 15,
+              "pitchRangeDeg": [
+                -87.23540794634316,
+                -4.550829474906835
+              ]
+            },
+            "right": {
+              "directionRangeDeg": [
+                -0.0031095301479647066,
+                3.096870042392593
+              ],
+              "usable": 46,
+              "excluded": 15,
+              "pitchRangeDeg": [
+                -89.10831320973958,
+                -4.5508318474518825
+              ]
+            },
+            "lateralGapRangeM": [
+              0.16646304760448483,
+              0.1733546918966079
+            ],
+            "horizontalGapRangeM": [
+              0.16846071484496958,
+              0.6063066339123612
+            ]
+          },
+          "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+        },
+        "pelvisM": [
+          0,
+          0.8792670171183384,
+          -0.042737909375521896
+        ]
+      },
+      {
+        "id": "humans-superhero-male-fullbody",
+        "scale": {
+          "verifiedSha256": "f516410ad73bb878c2d4b8dc09dfd0d24b984da30c6e8e2bcc4d0162b536fa2e",
+          "verifiedBytes": 4990704,
+          "authoredHeightM": 1.8195865149745218,
+          "nominalGameHeightM": 1.76,
+          "displayHeightM": 1.76,
+          "fitMode": "Origins fitModel · adulte nominal",
+          "rootScale": [
+            0.9672527167660636,
+            0.9672527167660636,
+            0.9672527167660636
+          ],
+          "floorAligned": true,
+          "floorY": 0
+        },
+        "skinVertices": 13512,
+        "summary": {
+          "samples": 61,
+          "pelvisYRangeM": [
+            0.8738704929938059,
+            0.9283313582856358
+          ],
+          "pelvisZRangeM": [
+            -0.04159425326175518,
+            -0.041283423618343744
+          ],
+          "hipsYawRangeDeg": [
+            177.92052168238786,
+            182.0671100585141
+          ],
+          "thoraxYawRangeDeg": [
+            172.86102492847252,
+            186.88233506921978
+          ],
+          "thoraxRelativeRangeDeg": [
+            -5.220366202341166,
+            4.825344962325664
+          ],
+          "hipThoraxYawCorrelation": 0.9666752897700679,
+          "feet": {
+            "left": {
+              "directionRangeDeg": [
+                -3.5433320834012485,
+                0.1933392401957802
+              ],
+              "usable": 47,
+              "excluded": 14,
+              "pitchRangeDeg": [
+                -89.85182165393935,
+                -0.48070545013464805
+              ]
+            },
+            "right": {
+              "directionRangeDeg": [
+                -0.07422200218590407,
+                3.0325100375234513
+              ],
+              "usable": 46,
+              "excluded": 15,
+              "pitchRangeDeg": [
+                -88.95015697065251,
+                -0.4756134116952648
+              ]
+            },
+            "lateralGapRangeM": [
+              0.22071866871655577,
+              0.22984423108777788
+            ],
+            "horizontalGapRangeM": [
+              0.22188582424292197,
+              0.6793299765740478
+            ]
+          },
+          "source": "GLB · positions des articulations et angles de leurs axes; yaw des pieds seulement projection horizontale suffisante vers l’avant; tangage séparé, signe corrélation hanche-thorax observé sans imposer opposition; aucune force, semelle ni appui physique déduits"
+        },
+        "pelvisM": [
+          0,
+          0.9272179685975039,
+          -0.04159181737084781
+        ]
+      }
+    ],
+    "comparison": {
+      "scope": "Même GLB, deux variantes de géométrie et banque source/morphologie native, même phase brute; avant corrections procédurales de simulation",
+      "maxPelvisDeltaM": 0.014885692987043545
+    },
+    "sourceHeightM": 1.7750509607478897,
+    "pngBytes": 154770,
+    "blockedTamperedAsset": true,
+    "footballRealGLB": true,
+    "footballTick": 16,
+    "pageErrors": []
+  },
+  "stride": {
+    "rows": [
+      {
+        "sex": "male",
+        "family": "jog",
+        "clip": "Jog_Fwd_Male_Loop",
+        "travelMIn1s": 3.8999999999998636,
+        "measuredMps": 5.33444862255571,
+        "lowAnkleSamples": 40,
+        "scale": 1.02,
+        "nominalStrideM": 5.078395110294174,
+        "cyclesIn1s": 0.7679589532195965,
+        "predictedTravelM": 3.8999989929370313,
+        "errorM": 0.000001007062832236727
+      },
+      {
+        "sex": "male",
+        "family": "sprint",
+        "clip": "Sprint_Male_Loop",
+        "travelMIn1s": 6.000000000000085,
+        "measuredMps": 7.695321136430701,
+        "lowAnkleSamples": 50,
+        "scale": 1.02,
+        "nominalStrideM": 5.232818528723017,
+        "cyclesIn1s": 1.1466097769450614,
+        "predictedTravelM": 6.000000886013083,
+        "errorM": 8.860129980803322e-7
+      },
+      {
+        "sex": "female",
+        "family": "jog",
+        "clip": "Jog_Fwd_Female_Loop",
+        "travelMIn1s": 3.8999999999998636,
+        "measuredMps": 5.152624368405177,
+        "lowAnkleSamples": 38,
+        "scale": 1.02,
+        "nominalStrideM": 4.905298419605912,
+        "cyclesIn1s": 0.7950593364157025,
+        "predictedTravelM": 3.9000033064128705,
+        "errorM": 0.0000033064130069426767
+      },
+      {
+        "sex": "female",
+        "family": "sprint",
+        "clip": "Sprint_Female_Loop",
+        "travelMIn1s": 6.000000000000085,
+        "measuredMps": 5.124520917373367,
+        "lowAnkleSamples": 44,
+        "scale": 1.02,
+        "nominalStrideM": 3.484674327665274,
+        "cyclesIn1s": 1.7218254877960997,
+        "predictedTravelM": 6.000001074042806,
+        "errorM": 0.0000010740427205391256
+      }
+    ]
+  },
+  "assetMusicOrAudio": "bear.mp3 absent des trois archives; aucun audio extrait."
+}

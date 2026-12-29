@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createGLBLoader} from './lib/glb-view.mjs';
 import {digest,readGLB} from './lib/actus.mjs';
 import {boneReading,stepLandmarks,stepPhase,balanceReading,validateComparisonView} from './lib/speculum-inspection.mjs';
+import {readAnatomy,readCyclePose,summarizeCycle,auditSkin} from './lib/speculum-anatomy.mjs';
 import {syntheticComparison} from './lib/speculum-fixture.mjs';
 import {meshPoints,triangles,nearestSurface,sampledIndices,influence,phaseTime,lowFootTravel} from './lib/speculum-measure.mjs';
 const $=id=>document.getElementById(id);
@@ -19,8 +20,8 @@ const cache=new Map();
 async function resource(id){
  if(!cache.has(id)){
   const model=manifest.models.find(m=>m.id===id);
-  const r=await fetch('./speculum-assets/'+id+'.glb');if(!r.ok)throw Error('GLB absent : '+id);
-  const buffer=await r.arrayBuffer(),bytes=new Uint8Array(buffer);readGLB(bytes);
+  const r=await fetch('./speculum-assets/'+id+'.glb');if(!r.ok)throw Error('GLB refusé ou absent : '+id+' · '+((await r.json().catch(()=>({}))).error??r.status));
+  const buffer=await r.arrayBuffer(),bytes=new Uint8Array(buffer);if(bytes.length!==model.bytes)throw Error('Taille GLB incorrecte : '+id);readGLB(bytes);
   if(await digest(bytes)!==model.sha256)throw Error('SHA-256 incorrect : '+id);
   cache.set(id,buffer);
  }return loader.parseAsync(cache.get(id).slice(0),'');
@@ -36,18 +37,22 @@ function dispose(a){
  a.scene.traverse(o=>{if(o.geometry)geoms.add(o.geometry);if(o.skeleton)skins.add(o.skeleton);for(const m of [o.material].flat().filter(Boolean)){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v);}});
  for(const g of geoms)g.dispose();for(const m of mats)m.dispose();for(const t of tex){t.dispose();t.source?.data?.close?.();}for(const s of skins)s.dispose();for(const g of a.replaced)g.dispose();
 }
-async function actor(sex,mode,library){
+const clipKey=c=>c.naturalitas?.source??c.name;
+async function actor(sex,mode,library,bankMode){
  const id='humans-superhero-'+sex+'-fullbody',model=manifest.models.find(m=>m.id===id);
- const glb=await resource(id),root=glb.scene,scene=createScene(),before=new Set();const authoredHeight=new T.Box3().setFromObject(root).getSize(new T.Vector3()).y;if(!Number.isFinite(authoredHeight)||authoredHeight<=0)throw Error('Échelle GLB non mesurable : '+id);
+ const glb=await resource(id),root=glb.scene,scene=createScene(),before=new Set(),bankModel=manifest.models.find(m=>m.id==='animations-ual1-standard');
+ const bank=bankMode==='native'?adapters.morphologyBank(glb,library,model,bankModel):library.animations;const authoredHeight=new T.Box3().setFromObject(root).getSize(new T.Vector3()).y;if(!Number.isFinite(authoredHeight)||authoredHeight<=0)throw Error('Échelle GLB non mesurable : '+id);
  root.traverse(o=>{if(o.geometry)before.add(o.geometry);});
  if(mode==='shell'&&!adapters.fitGarmentShells(root,model).length)throw Error('Coques incompatibles avec '+id);
  const after=new Set();root.traverse(o=>{if(o.geometry)after.add(o.geometry);});
  const replaced=[...before].filter(g=>!after.has(g));
- scene.add(root);const box=new T.Box3().setFromObject(root);root.position.y-=box.min.y;root.updateMatrixWorld(true);
+ scene.add(root);const nominal={species:'human',sex:sex==='female'?'F':'M',age:18,id:'speculum-neutral'},nominalHeight=adapters.humanHeight(nominal)/adapters.statureFactor(nominal);
+ const normalized=$('game-scale').checked;if(normalized)adapters.fitModel(root,nominalHeight);else root.position.y-=new T.Box3().setFromObject(root).min.y;
+ root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root);const displayHeight=box.getSize(new T.Vector3()).y;if(normalized&&Math.abs(displayHeight-nominalHeight)>1e-5||Math.abs(box.min.y)>1e-5)throw Error('Échelle/sol incompatible : '+id);
  const meshes=[],bones=[];root.traverse(o=>{if(o.isSkinnedMesh){meshes.push({mesh:o,slot:adapters.materialSlot(o.material.name)||'other'});o.frustumCulled=false;}if(o.isBone)bones.push(o);});
  const skeleton=new T.SkeletonHelper(root);skeleton.visible=false;scene.add(skeleton);
  const marks=new T.Group();scene.add(marks);
- return completeActor({scene,root,meshes,bones,skeleton,marks,mixer:new T.AnimationMixer(root),clips:adapters.compatibleClips(root,[...glb.animations,...library]),id,model,mode,replaced,fixture:false,scale:{verifiedSha256:model.sha256,authoredHeightM:authoredHeight,displayHeightM:box.getSize(new T.Vector3()).y,rootScale:root.scale.toArray(),floorAligned:true}});
+ return completeActor({scene,root,meshes,bones,skeleton,marks,mixer:new T.AnimationMixer(root),clips:adapters.compatibleClips(root,[...glb.animations,...bank]),id,model,mode,bankMode,replaced,fixture:false,neutralAnatomy:readAnatomy(root),skinAudit:auditSkin(root),scale:{verifiedSha256:model.sha256,verifiedBytes:model.bytes,authoredHeightM:authoredHeight,nominalGameHeightM:nominalHeight,displayHeightM:displayHeight,fitMode:normalized?'Origins fitModel · adulte nominal':'GLB source',rootScale:root.scale.toArray(),floorAligned:true,floorY:box.min.y}});
 }
 function completeActor(a){
  const axes=new T.AxesHelper(.13);axes.visible=false;axes.material.depthTest=false;axes.renderOrder=10;a.scene.add(axes);
@@ -66,7 +71,7 @@ function completeActor(a){
 async function ensureAdapters(required=true){
  try{
   if(!manifest){const r=await fetch('./speculum-manifest.json');if(!r.ok)throw Error('Démarrer avec OFFICINA_ORIGINS=/chemin/arkhe-origins npm start');manifest=await r.json();}
-  if(!adapters)adapters=Object.assign({},...(await Promise.all(['organism-rig','garment-presentation','humanitas','contact-presentation','balance-presentation'].map(n=>import('./speculum-adapters/'+n+'.js')))));
+  if(!adapters)adapters=Object.assign({},...(await Promise.all(['organism-rig','garment-presentation','humanitas','contact-presentation','balance-presentation','ual-morphology-presentation'].map(n=>import('./speculum-adapters/'+n+'.js')))));
   return true;
  }catch(e){if(required)throw e;return false;}
 }
@@ -77,8 +82,8 @@ function makeFixture(sex){
 }
 function readyControls(){
  const ready=actors.length===2;
- for(const id of ['clip','play','prev','next','phase','bone','axes','balance','step-align','weights','distance','motion','frame','capture','report'])$(id).disabled=!ready;
- if(ready){$('weights').disabled=actors.some(a=>a.fixture);$('distance').disabled=actors.some(a=>a.fixture);$('balance').disabled=!actors.some(a=>a.balanceRig);}
+ for(const id of ['clip','play','prev','next','phase','bone','axes','balance','step-align','weights','distance','motion','anatomy','frame','capture','report'])$(id).disabled=!ready;
+ if(ready){$('weights').disabled=actors.some(a=>a.fixture);$('anatomy').disabled=actors.some(a=>a.fixture);$('distance').disabled=actors.some(a=>a.fixture);$('balance').disabled=!actors.some(a=>a.balanceRig);}
 }
 function installPair(next,pair,clips){
  for(const a of actors)dispose(a);actors=next;measurements={};
@@ -101,13 +106,13 @@ async function load(){
  const library=await resource('animations-ual1-standard');
  const pair=$('pair').value==='sex'?['female','male']:[$('pair').value,$('pair').value];
  try{
-  for(const [i,mode] of [$('leftMode').value,$('rightMode').value].entries())next.push(await actor(pair[i],mode,library.animations));
+  for(const [i,mode] of [$('leftMode').value,$('rightMode').value].entries())next.push(await actor(pair[i],mode,library,[$('leftBank').value,$('rightBank').value][i]));
  }finally{const gs=new Set(),ms=new Set();library.scene.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);o.skeleton?.dispose();});for(const g of gs)g.dispose();for(const m of ms){for(const v of Object.values(m))if(v?.isTexture){v.dispose();v.source?.data?.close?.();}m.dispose();}}
- const clips=next[0].clips.map(c=>c.name).filter(n=>next[1].clips.some(c=>c.name===n));if(!clips.length)throw Error('Aucun clip commun');
- installPair(next,pair,clips);status('Origins '+manifest.version+' · trois GLB vérifiés · aucune simulation du monde.');
+ const clips=[...new Set(next[0].clips.map(clipKey).filter(n=>next[1].clips.some(c=>clipKey(c)===n)))];if(!clips.length)throw Error('Aucun clip commun');
+ installPair(next,pair,clips);status('Origins '+manifest.version+' · trois GLB vérifiés (taille/SHA) · '+($('game-scale').checked?'échelle nominale du jeu':'échelle source')+' · aucune simulation du monde.');
  }catch(e){for(const a of next)if(!actors.includes(a))dispose(a);throw e;}finally{busy=false;$('load').disabled=false;$('fixture').disabled=false;readyControls();}
 }
-function selectClip(){if(!actors.length)return;$('step-align').checked=false;currentClip=$('clip').value;for(const a of actors){a.mixer.stopAllAction();a.clip=a.clips.find(c=>c.name===currentClip);a.action=a.mixer.clipAction(a.clip);a.action.setLoop(T.LoopOnce,1);a.action.clampWhenFinished=true;a.action.play();}seek(0);}
+function selectClip(){if(!actors.length)return;$('step-align').checked=false;currentClip=$('clip').value;for(const a of actors){a.mixer.stopAllAction();a.clip=a.clips.find(c=>clipKey(c)===currentClip);a.action=a.mixer.clipAction(a.clip);a.action.setLoop(T.LoopOnce,1);a.action.clampWhenFinished=true;a.action.play();}seek(0);}
 function rawPose(a,p){a.action.reset().play();a.mixer.setTime(phaseTime(p,a.clip.duration));a.root.updateMatrixWorld(true);}
 function actorPhase(a,p){return $('step-align').checked?stepPhase(p,a.landmarks.get(currentClip)):p;}
 function pose(p){for(const a of actors){a.phase=actorPhase(a,p);rawPose(a,a.phase);}}
@@ -159,6 +164,7 @@ function weights(){if(!actors.length)throw Error('Charger les personnages.');pau
 function motion(){if(!actors.length)throw Error('Charger les personnages.');pause();clear();const traces=actors.map(a=>({id:a.id,bones:a.bones.filter(b=>/foot|toe|hip|pelvis|shoulder|upperarm/i.test(b.name)).map(b=>({name:b.name,points:[],rotations:[]}))}));
  for(let i=0;i<=30;i++){pose(i/30);actors.forEach((a,k)=>traces[k].bones.forEach(t=>{const b=a.bones.find(b=>b.name===t.name);t.points.push(b.getWorldPosition(new T.Vector3()).toArray());t.rotations.push(b.getWorldQuaternion(new T.Quaternion()).toArray());}));}pose(phase);
  traces.forEach((t,k)=>{for(const b of t.bones.filter(b=>/foot|toe/i.test(b.name))){b.lowFootTravel=lowFootTravel(b.points);const g=new T.BufferGeometry().setFromPoints(b.points.map(p=>new T.Vector3(...p)));actors[k].marks.add(new T.Line(g,new T.LineBasicMaterial({color:0x72d9c0,depthTest:false})));}});pending=true;measurements.motion={clip:currentClip,value:traces};$('result').textContent=JSON.stringify(traces.map(t=>({id:t.id,bones:t.bones.map(b=>({name:b.name,samples:b.points.length,lowFootTravel:b.lowFootTravel}))})),null,2);}
+function anatomy(){if(actors.some(a=>a.fixture)||!actors.length)throw Error('Un GLB réel vérifié est requis.');pause();const old=phase,rows=actors.map(a=>({id:a.id,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,naturalitas:a.clip.naturalitas??null,scale:a.scale,neutral:a.neutralAnatomy,skin:a.skinAudit,cycle:[]}));for(let i=0;i<=60;i++){for(const [k,a] of actors.entries()){rawPose(a,i/60);const reading=readCyclePose(a.root);if(!reading){pose(old);throw Error('Articulations du cycle absentes : '+a.id);}rows[k].cycle.push({phase:i/60,...reading});}}pose(old);updateInspection();for(const r of rows)r.summary=summarizeCycle(r.cycle);const comparison=rows[0].id===rows[1].id?{scope:'Même GLB, deux variantes de géométrie et banque source/morphologie native, même phase brute; avant corrections procédurales de simulation',maxPelvisDeltaM:Math.max(...rows[0].cycle.map((r,i)=>Math.hypot(...r.pelvisM.map((v,j)=>v-rows[1].cycle[i].pelvisM[j]))))}:null;measurements.anatomy={clip:currentClip,phase:old,rows,comparison};$('result').textContent=JSON.stringify({rows:rows.map(({cycle,...r})=>r),comparison},null,2);}
 function save(name,url){const a=document.createElement('a');a.href=url;a.download=name;a.click();}
 const tones={none:T.NoToneMapping,linear:T.LinearToneMapping,aces:T.ACESFilmicToneMapping};
 function applyLighting(){
@@ -170,7 +176,7 @@ function comparisonView(){return {camera:camera.position.toArray(),target:contro
 function restoreComparisonView(value){
  const v=validateComparisonView(value);camera.position.fromArray(v.camera);controls.target.fromArray(v.target);camera.fov=v.fov;camera.updateProjectionMatrix();for(const k of ['ambient','sun','exposure','tone'])$(k).value=v[k];$('camera-lock').checked=v.locked;controls.update();applyLighting();status('Cadrage et éclairage restaurés ; aucun modèle ou état physique modifié.');
 }
-function snapshot(){return {origins:manifest?.version,origin:manifest?.origin,assets:actors.some(a=>a.fixture)?[]:manifest?.models,fixture:actors.some(a=>a.fixture),clip:currentClip,phase,phaseMode:$('step-align').checked?'repères visuels':'normalisée',actors:actors.map(a=>({id:a.id,mode:a.mode,duration:a.clip.duration,clipPhase:a.phase,landmarks:a.landmarks.get(currentClip)??null,scale:a.scale})),comparisonView:comparisonView(),inspection:updateInspection(),camera:{position:camera.position.toArray(),target:controls.target.toArray()},layers:[...document.querySelectorAll('#layers input:checked')].map(e=>e.value),skeleton:$('bones').checked,wireframe:$('wire').checked,viewport:{width:renderer.domElement.width,height:renderer.domElement.height},measurements,metrics:latestMetrics};}
+function snapshot(){return {origins:manifest?.version,origin:manifest?.origin,assets:actors.some(a=>a.fixture)?[]:manifest?.models,fixture:actors.some(a=>a.fixture),clip:currentClip,phase,phaseMode:$('step-align').checked?'repères visuels':'normalisée',actors:actors.map(a=>({id:a.id,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,naturalitas:a.clip.naturalitas??null,duration:a.clip.duration,clipPhase:a.phase,landmarks:a.landmarks.get(currentClip)??null,scale:a.scale})),comparisonView:comparisonView(),inspection:updateInspection(),camera:{position:camera.position.toArray(),target:controls.target.toArray()},layers:[...document.querySelectorAll('#layers input:checked')].map(e=>e.value),skeleton:$('bones').checked,wireframe:$('wire').checked,viewport:{width:renderer.domElement.width,height:renderer.domElement.height},measurements,metrics:latestMetrics};}
 let latestMetrics=[];
 function render(){const w=$('canvas').clientWidth,h=$('canvas').clientHeight;if(!w||!h)return;if(renderer.domElement.width!==w||renderer.domElement.height!==h)renderer.setSize(w,h,false);camera.aspect=(w/2)/h;camera.updateProjectionMatrix();renderer.setScissorTest(true);
  latestMetrics=actors.map((a,i)=>{const x=Math.floor(w*i/2),width=Math.floor(w*(i+1)/2)-x;renderer.setViewport(x,0,width,h);renderer.setScissor(x,0,width,h);const start=performance.now();renderer.render(a.scene,camera);return {id:a.id,cpuSubmissionMs:+(performance.now()-start).toFixed(2),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls};});renderer.setScissorTest(false);
@@ -179,7 +185,7 @@ function tick(now){requestAnimationFrame(tick);if(playing&&actors.length){seek((
 controls.addEventListener('change',()=>pending=true);new ResizeObserver(()=>pending=true).observe($('canvas'));
 $('load').onclick=guard(load);$('fixture').onclick=guard(loadFixture);$('step-align').onchange=alignSteps;for(const id of ['axes','balance','bone'])$(id).onchange=updateInspection;for(const id of ['ambient','sun','exposure','tone','camera-lock'])$(id).oninput=applyLighting;$('front').onclick=()=>frame('front');$('side').onclick=()=>frame('side');$('restore-view').onclick=()=> $('view-file').click();$('view-file').onchange=guard(async()=>{const f=$('view-file').files?.[0];$('view-file').value='';if(!f)return;if(f.size>2e6)throw Error('Rapport trop volumineux');const data=JSON.parse(await f.text());restoreComparisonView(data.comparisonView);});$('clip').onchange=()=>{pause();selectClip();};$('phase').oninput=()=>{pause();seek(Number($('phase').value));};$('play').onclick=()=>{if(actors.length){playing=!playing;$('play').textContent=playing?'Pause':'Lecture';}};for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{pause();if(actors.length)seek(phase+d/(30*actors[0].clip.duration));};
 for(const el of document.querySelectorAll('#layers input,#bones,#wire'))el.onchange=visibility;
-$('frame').onclick=()=>frame();$('distance').onclick=guard(distance);$('weights').onclick=guard(weights);$('clear').onclick=clear;$('motion').onclick=guard(motion);
+$('frame').onclick=()=>frame();$('distance').onclick=guard(distance);$('weights').onclick=guard(weights);$('clear').onclick=clear;$('motion').onclick=guard(motion);$('anatomy').onclick=guard(anatomy);
 $('capture').onclick=()=>{pause();render();save('speculum-'+currentClip+'-'+phase.toFixed(3)+'.png',renderer.domElement.toDataURL());};
 $('report').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));save('speculum.json',url);setTimeout(()=>URL.revokeObjectURL(url),1000);};
 readyControls();applyLighting();requestAnimationFrame(tick);guard(load)();

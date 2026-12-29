@@ -5,6 +5,7 @@ import {nativeContactWitness} from './lib/contact-witness.mjs';
 import {nativeTechnica} from './lib/technica-native.mjs';
 import {nativeFootball} from './lib/football-native.mjs';
 import {nativeSensorium} from './lib/sensorium-native.mjs';
+import {gameAssetDescriptor,verifiedAsset} from './lib/asset-provenance.mjs';
 import {avatarId,MAX_SESSION_JSON,identity} from './lib/session-replay.mjs';
 import {createReadStream} from 'node:fs';
 import {stat,realpath,readFile} from 'node:fs/promises';
@@ -15,7 +16,7 @@ const root=await realpath(fileURLToPath(new URL('.',import.meta.url)));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.glb':'model/gltf-binary','.wasm':'application/wasm'};
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const origins=process.env.OFFICINA_ORIGINS;
-const routes=new Map();
+const routes=new Map(),assetChecks=new Map();
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
 function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
@@ -23,19 +24,18 @@ function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;c
 if(origins){
   const base=await realpath(origins);originsBase=base;
   const catalog=JSON.parse(await readFile(resolve(base,'assets/catalog.json'),'utf8'));
+  const distribution=JSON.parse(await readFile(resolve(base,'assets/GLB_MANIFEST.json'),'utf8'));
+  const pkg=JSON.parse(await readFile(resolve(base,'package.json'),'utf8')),calendar=pkg.imports?.['#coupling-calendar'];
+  if(calendar!==undefined){if(typeof calendar!=='string'||!/^\.\/vendor\/frameworks\/coupling\/[a-f0-9]{40,64}\/src\/event-calendar\.mjs$/.test(calendar))throw Error('Port COUPLING calendrier incompatible');routes.set('/speculum-adapters/coupling-calendar.mjs',resolve(base,calendar));}
   const ids=['humans-superhero-female-fullbody','humans-superhero-male-fullbody','animations-ual1-standard'];
-  const models=ids.map(id=>{
-    const model=catalog.models.find(m=>m.id===id);
-    if(!model || !/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(model.file) || model.file.split('/').includes('..'))throw Error('Ressource SPECULUM manquante ou invalide : '+id);
-    routes.set('/speculum-assets/'+id+'.glb',resolve(base,model.file));
-    return {id,sha256:model.sha256,role:model.role??null,name:model.name??id};
-  });
-  for(const name of ['organism-rig','garment-presentation','humanitas','garment-dynamics','respiratio-presentation','respiratio','contact-presentation','balance-presentation','human-locomotion'])routes.set('/speculum-adapters/'+name+'.js',resolve(base,'src',name+'.js'));
-  manifest={version:JSON.parse(await readFile(resolve(base,'package.json'),'utf8')).version,origin:await identity(base),models};
+  const models=ids.map(id=>gameAssetDescriptor(catalog,distribution,id));
+  for(const model of models)assetChecks.set('/speculum-assets/'+model.id+'.glb',model);
+  for(const name of ['organism-rig','garment-presentation','humanitas','garment-dynamics','respiratio-presentation','respiratio','contact-presentation','balance-presentation','human-locomotion','nutrition-condition','vital-contract','quiescentia','eventum','spatium','ual-morphology-presentation','gait-calibration'])routes.set('/speculum-adapters/'+name+'.js',resolve(base,'src',name+'.js'));
+  manifest={version:pkg.version,origin:await identity(base),models};
   const sportIds=['football-district','football-ball','football-stadium'];
   const sports=catalog.models.filter(m=>sportIds.includes(m.id));
   if(sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
-    for(const m of sports.filter(m=>m.id!=='football-stadium'))routes.set('/football-assets/'+m.id+'.glb',resolve(base,m.file));
+    for(const m of sports.filter(m=>m.id!=='football-stadium'))assetChecks.set('/football-assets/'+m.id+'.glb',gameAssetDescriptor(catalog,distribution,m.id));
     footballManifest={version:manifest.version,models:[...models,...sports.map(({id,role,file,sha256,license})=>({id,role,file,sha256,license}))]};
   }
 
@@ -111,9 +111,12 @@ createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Type':types['.json'],'Cache-Control':'no-store'});
       res.end(req.method==='HEAD'?undefined:JSON.stringify(manifest));return;
     }
+    const asset=assetChecks.get(path);
+    if(asset){try{const bytes=await verifiedAsset(originsBase,asset);res.writeHead(200,{'Content-Type':types['.glb'],'Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).end(req.method==='HEAD'?undefined:bytes);}
+      catch(e){return json(409,{error:e.message});}return;}
     const allowed=routes.get(path);
     const file=await realpath(allowed??resolve(root,'.'+(path==='/'?'/index.html':path)));
-    if ((!allowed&&!file.startsWith(root+sep)) || !(await stat(file)).isFile()) throw Error();
+    if ((!allowed&&!file.startsWith(root+sep)) || (allowed&&!file.startsWith(originsBase+sep)) || !(await stat(file)).isFile()) throw Error();
     res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
     if(req.method==='HEAD')res.end();
     else createReadStream(file).on('error',()=>res.destroy()).pipe(res);
