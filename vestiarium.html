@@ -4,8 +4,8 @@
 <title>OFFICINA · Vestiarium</title>
 <link rel="stylesheet" href="./vestiarium.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
-</head><body>
-<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM</h1><a href="./speculum.html">SPECULUM ↗</a></header>
+</head><body><script type="module" src="./raccord.mjs"></script>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM II · SARTORIA</h1><a href="./speculum.html">SPECULUM ↗</a></header>
 <main>
 <aside>
 <h2>01　Silhouette</h2>
@@ -14,9 +14,17 @@
 <div id="looks"></div>
 <h2>03　Pièces et couleurs</h2>
 <div id="clothes"></div>
+<div id="measures"></div>
 <p id="fit"></p>
 <div id="extras"></div>
-<h2>04　Ma tenue</h2>
+<h2>04　Intersections</h2>
+<div class="row"><select id="zone" aria-label="Surfaces à comparer">
+<option value="upper">Haut et peau</option><option value="waist">Haut et bas</option>
+<option value="legs">Bas et jambes</option><option value="layers">Veste et haut</option>
+<option value="socks">Chaussettes et jambes</option></select>
+<button id="scan">Analyser la pose</button></div>
+<p id="finding" role="status">La lecture s’arrête sur la pose analysée.</p>
+<h2>05　Ma tenue</h2>
 <div class="row"><button id="save">Mémoriser A</button><button id="swap">Échanger A / B</button></div>
 <div class="row"><button id="export">Exporter JSON</button><button id="import">Importer</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>

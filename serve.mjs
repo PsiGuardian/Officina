@@ -19,13 +19,18 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const lite=process.env.OFFICINA_AUTONOMIA==="1";
 const origins=process.env.OFFICINA_ORIGINS;
-const routes=new Map(),assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null;
+const routes=new Map();let assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null;
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
 function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
 function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);sessions.set(id,session);return id;}
-if(origins){
-  speculumSource=await prepareSpeculumSource(origins);originsBase=speculumSource.base;
+let utilitas,connecting=false,problem=''
+async function connect(directory,interactive=false){
+  const source=await prepareSpeculumSource(directory)
+  if(interactive)for(const model of source.manifest.models)await verifiedAsset(source.base,model)
+  const staged={speculumSource:source,originsBase:source.base,assetChecks:new Map()}
+  const {speculumSource,originsBase,assetChecks}=staged
+  let manifest,footballManifest=null,lumenSource=null,baselineSource=null
   const base=originsBase,{catalog,distribution}=speculumSource,models=speculumSource.manifest.models;
   manifest=speculumSource.manifest;
   if(!lite){manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);}
@@ -42,14 +47,40 @@ if(origins){
     footballManifest={version:manifest.version,models:[...models,...sports.map(({id,role,file,sha256,license})=>({id,role,file,sha256,license}))]};
   }
 
+  return {...staged,manifest,footballManifest,lumenSource,baselineSource,utilitas:!lite&&createPort(base,catalog)}
 }
 import {createPort} from './lib/utilitas-port.mjs'
-const utilitas=!lite&&originsBase&&createPort(originsBase,speculumSource.catalog)
+async function mount(path,interactive){
+  connecting=true
+  try{
+    const next=await connect(path,interactive)
+    ;({speculumSource,originsBase,assetChecks,manifest,footballManifest,lumenSource,baselineSource,utilitas}=next)
+    problem=''
+  }catch(e){problem=e.code==='ENOENT'?'Dossier introuvable ou installation incomplète.':e.message}
+  finally{connecting=false}
+}
+if(origins)await mount(origins,false)
 const port=Number(process.argv[2]??8780);
 createServer(async(req,res)=>{
   try {
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
+    if(path==='/raccord'){
+      const host=req.headers.host
+      if(!['127.0.0.1:'+port,'localhost:'+port].includes(host))return json(403,{error:'Accès local requis'})
+      if(req.method==='GET')return json(200,{linked:!!originsBase,error:problem})
+      if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'})
+      if(originsBase||connecting)return json(409,{error:'Raccordement déjà effectué ou en cours.'})
+      let body=''
+      req.setEncoding('utf8')
+      for await(const part of req){body+=part;if(body.length>4096)return json(413,{error:'Chemin trop long'})}
+      let directory
+      try{directory=JSON.parse(body).directory}catch{}
+      if(typeof directory!=='string'||!directory.trim())return json(400,{error:'Chemin du dépôt requis'})
+      if(originsBase||connecting)return json(409,{error:'Raccordement déjà demandé.'})
+      await mount(directory.trim(),true)
+      return json(originsBase?200:422,{linked:!!originsBase,error:problem})
+    }
     if(lite&&(!['GET','HEAD'].includes(req.method)||path==='/sensorium-manifest.json'))return json(503,{error:'Mode local AUTONOMIA'});
     if(path==='/utilitas'&&req.method==='POST'){
       if(!utilitas)return json(503,{error:'Définir OFFICINA_ORIGINS au démarrage'})

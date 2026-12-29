@@ -1,3 +1,5 @@
+import {adjustments} from './lib/sartoria.mjs'
+import {surfacePair} from './lib/sartoria-scan.mjs'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createGLBLoader} from './lib/glb-view.mjs'
@@ -54,7 +56,7 @@ for(const button of document.querySelectorAll('[data-view]'))button.onclick=()=>
 const inputs={}
 function input(k,el){
  inputs[k]=el
- el.oninput=()=>change({...look,[k]:el.type==='checkbox'?el.checked:el.value})
+ el.oninput=()=>change({...look,[k]:el.type==='checkbox'?el.checked:el.type==='range'?el.valueAsNumber:el.value})
  return el
 }
 for(const [k,[label,items]] of Object.entries(choices)){
@@ -69,6 +71,15 @@ for(const [k,[label,items]] of Object.entries(choices)){
   el.type='color';el.title=colors[key];el.setAttribute('aria-label','Couleur · '+colors[key])
   row.append(el)
  }
+}
+for(const [k,[label,min,max]] of Object.entries(adjustments)){
+ const row=document.createElement('label')
+ row.textContent=label
+ const slider=input(k,document.createElement('input'))
+ const value=document.createElement('output')
+ value.id='value-'+k
+ Object.assign(slider,{type:'range',min,max,step:1})
+ row.append(slider,value);$('measures').append(row)
 }
 for(const [k,label] of Object.entries(extras)){
  const l=document.createElement('label'),box=input(k,document.createElement('input'))
@@ -111,20 +122,59 @@ $('report').onclick=()=>{
  const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'vestiarium/trials/1',trials:[...trials.values()]},null,2)],{type:'application/json'}))
  download('Essais-vestiarium.json',url);setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
+let worker,lines
+function clearScan(){
+ worker?.terminate();worker=null
+ if(lines){dispose(lines);lines=null}
+ $('finding').textContent='La lecture s’arrête sur la pose analysée.'
+}
+$('zone').onchange=clearScan
+$('scan').onclick=()=>{
+ if(!actor||!action)return
+ setPlaying(false);clearScan()
+ const note=$('finding')
+ try{
+  const input=surfacePair(actor.root,actor.id,$('zone').value)
+  if(!input){note.textContent='Ces deux surfaces ne sont pas visibles ensemble.';return}
+  note.textContent='Calcul en cours…'
+  worker=new Worker(new URL('./lib/penetratio-worker.mjs',import.meta.url),{type:'module'})
+  worker.onerror=()=>{clearScan();note.textContent='Analyse indisponible.'}
+  worker.onmessage=({data})=>{
+   worker.terminate();worker=null
+   if(data.error){note.textContent=data.error;return}
+   const {summary,hits,detailTruncated}=data.result
+   const {segment,sharedEdge,point,coplanar,lengthM}=summary[0]
+   const positions=hits.filter(h=>h.kind==='segment').flatMap(h=>h.vertices.flat())
+   if(positions.length){
+    const geometry=new T.BufferGeometry()
+    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+    lines=new T.LineSegments(geometry,new T.LineBasicMaterial({color:0xff3162,depthTest:false,depthWrite:false}))
+    lines.renderOrder=20;scene.add(lines)
+   }
+   note.textContent=segment+' segments à examiner · '+(1000*lengthM).toFixed(1)+' mm cumulés · '+coplanar+' coplanaires · '+point+' points · '+sharedEdge+' arêtes communes.'+(detailTruncated?' Affichage limité à 500 contacts.':'')
+  }
+  worker.postMessage({id:1,input})
+ }catch(e){clearScan();note.textContent=e.message}
+}
 function change(value){
+ clearScan()
  look=recipe(value)
  for(const [k,el] of Object.entries(inputs))if(el.type==='checkbox')el.checked=look[k];else el.value=look[k]
  for(const b of $('looks').children)b.setAttribute('aria-pressed',String(Object.keys(look).every(k=>looks[b.textContent][k]===look[k])))
+ for(const k of Object.keys(adjustments))$('value-'+k).value=look[k]
  actor?.kit.apply(look)
  refreshTrials()
- $('fit').textContent=[look.lower==='pants'&&look.socks!=='none'?'Le pantalon recouvre les chaussettes.':'',
+ $('fit').textContent=[['pants','jeans','cargo','jog'].includes(look.lower)&&look.socks!=='none'?'Le pantalon recouvre les chaussettes.':'',
   look.shoes==='boots'&&look.socks==='ankle'?'Les bottines couvrent les chevilles.':'',
+  ['zip','coat'].includes(look.jacket)?'Le vêtement fermé remplace le haut visible.':'',
   'La teinte de la coiffe sert aussi aux motifs et au sac.'].filter(Boolean).join(' ')
 }
 function setPlaying(value){
+ if(value)clearScan()
  playing=value;$('play').textContent=value?'Pause':'Lecture'
 }
 function selectClip(name){
+ clearScan()
  if(!actor)return
  const clip=actor.clips.find(c=>c.name===name)??actor.clips.find(c=>c.name==='Idle_Loop')
  $('clip').value=clip.name
@@ -160,7 +210,7 @@ async function load(){
    actor.helper.removeFromParent();actor.helper.dispose()
    actor.kit.dispose();dispose(actor.root)
   }
-  actor={root,sex,kit,helper,mixer:new T.AnimationMixer(root),clips:glb.animations}
+  actor={id:avatar.m.id,root,sex,kit,helper,mixer:new T.AnimationMixer(root),clips:glb.animations}
   scene.add(root,helper);root=null
   $('clip').replaceChildren(...actor.clips.map(c=>new Option(c.name,c.name)))
   selectClip(prior.replace(/Female|Male/,sex==='F'?'Female':'Male')||'Walk_Loop')
@@ -172,6 +222,7 @@ async function load(){
  }finally{$('sex').disabled=false;$('equip').disabled=!actor;$('reset').disabled=false}
 }
 function seek(time){
+ clearScan()
  if(!action)return
  setPlaying(false)
  const duration=action.getClip().duration

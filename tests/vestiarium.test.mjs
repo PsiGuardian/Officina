@@ -1,3 +1,5 @@
+import {surfacePair} from '../lib/sartoria-scan.mjs'
+import {scanPenetrations} from '../lib/penetratio.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -11,7 +13,9 @@ import {rigId} from '../lib/autonomia.mjs'
 const base=process.env.OFFICINA_ORIGINS
 test('Recettes portables, validation stricte et filtrage des propriétés',()=>{
  for(const r of Object.values(looks))assert.deepEqual(recipe({...r,unknown:1}),r)
- for(const x of [{lower:'constructor'},{socksColor:'#fff'},{hat:null},{pack:'true'}])assert.throws(()=>recipe({...looks.Ville,...x}))
+ const {length,ease,...old}=looks.Ville
+ assert.deepEqual(recipe(old),looks.Ville)
+ for(const x of [{ease:19},{length:1.2},{ease:null},{lower:'constructor'},{socksColor:'#fff'},{hat:null},{pack:'true'}])assert.throws(()=>recipe({...looks.Ville,...x}))
 })
 for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses UAL',{skip:!base},async t=>{
  const dir=resolve(base)
@@ -34,6 +38,17 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  assert.ok(clips.length>=43)
  const arm=root.getObjectByName('Vestis_tee')
  assert.ok(arm.skeleton===root.getObjectByName('Vestis_crop').skeleton)
+ const start=arm.geometry.attributes.position.array.slice()
+ const shoe=root.getObjectByName('Vestis_sole')
+ const street=shoe.geometry.attributes.position.array.slice()
+ kit.apply({...looks.Quotidien,length:9,ease:18})
+ assert.notDeepEqual(arm.geometry.attributes.position.array,start)
+ kit.apply(looks.Ville)
+ assert.ok(surfacePair(root,m.id,'layers'))
+ kit.apply(looks.Quotidien)
+ assert.equal(surfacePair(root,m.id,'layers'),null)
+ assert.deepEqual(arm.geometry.attributes.position.array,start)
+ assert.deepEqual(shoe.geometry.attributes.position.array,street)
  const nodes=[]
  root.traverse(o=>{
   if(o.isMesh)nodes.push(o)
@@ -57,7 +72,15 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  for(const [name,r] of Object.entries(looks)){
   kit.apply(r)
   assert.deepEqual(kit.read(),r)
-  assert.equal(arm.visible,r.top==='tee')
+  assert.equal(arm.visible,r.top==='tee'&&!['zip','coat'].includes(r.jacket))
+  if(r.shoes!=='none'){
+   assert.ok(shoe.geometry.index.count>500)
+   const {skinWeight:w,skinIndex:j}=shoe.geometry.attributes
+   for(let i=0;i<w.count;i++){
+    assert.ok(Math.abs(w.getX(i)+w.getY(i)-1)<1e-5)
+    assert.match(shoe.skeleton.bones[j.getY(i)].name,/^ball_/)
+   }
+  }
   assert.equal(root.getObjectByName('Vestis_sole').visible,r.shoes!=='none')
   assert.equal(root.getObjectByName('Vestis_pack').visible,r.pack)
   for(const clip of clips){
@@ -76,6 +99,22 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
       witnesses++
      }
     })
+    if(process.env.SARTORIA_SCAN==='1'&&phase===.48&&(
+     name==='Athlétisme'&&clip.name==='Walk_Loop'||name==='Ville'&&clip.name==='Sitting_Idle_Loop'||name==='Bord de mer'&&clip.name==='Crouch_Idle_Loop')){
+     for(const zone of ['upper','waist','layers','legs','socks']){
+      const pair=surfacePair(root,m.id,zone)
+      if(!pair)continue
+      const {segment,point,sharedEdge,coplanar,lengthM}=scanPenetrations(pair).summary[0]
+      t.diagnostic(JSON.stringify({sex,name,clip:clip.name,phase,zone,segment,point,sharedEdge,coplanar,lengthM}))
+     }
+    }
+    if(name==='Athlétisme'&&clip.name==='Walk_Loop'&&phase===.48){
+     for(const zone of ['waist','legs','socks']){
+      const result=scanPenetrations(surfacePair(root,m.id,zone)).summary[0]
+      assert.ok(result.available)
+      assert.ok(result.segment<30,zone+' · '+result.segment)
+     }
+    }
     frames++
    }
   }
