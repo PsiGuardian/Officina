@@ -1,3 +1,9 @@
+import {base as registry} from './glb-index.js'
+import {panel} from './registrum.js'
+import * as meter from './glb-meter.js'
+const byHash=new Map(registry.map(m=>[m.sha256,m]))
+const assetKey=o=>byHash.get(assets.get(o?.asset)?.sha256)?.id
+
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createGLBLoader} from './lib/glb-view.mjs';
@@ -104,6 +110,7 @@ function mount(o,glb=null){
   const bones=skeleton?new T.SkeletonHelper(mesh):null;
   if(bones){bones.frustumCulled=false;scene.add(bones);}
   const entry={group,layers,mesh,bones,clips:glb?.animations??[],mixer:null};
+  if(glb&&assetKey(o))meter.loaded(assetKey(o),glb)
   entries.set(o.id,entry);helpers(o,entry);
 }
 function remove(o){
@@ -318,21 +325,27 @@ async function withImport(callback){
   if(loadBusy)throw Error('Un import est déjà en cours.');
   play.stop();loadBusy=true;try{await callback();}finally{loadBusy=false;}
 }
-const importFiles=files=>withImport(async()=>{
+const importFiles=(files,record)=>withImport(async()=>{
   for(const file of files){
     try{
       if(file.size>MAX_ASSET||objects.length>=40||assets.size>=24||
         [...assets.values()].reduce((sum,a)=>sum+a.bytes,0)+file.size>MAX_SCENE)throw Error('Budget d’import dépassé.');
       const data=new Uint8Array(await file.arrayBuffer());readGLB(data);
-      const sha256=await digest(data);const glb=await parse(data);glb.scene.updateMatrixWorld(true);
+      const sha256=await digest(data);if(record&&sha256!==record.sha256)throw Error('Empreinte SHA-256 différente')
+      const glb=await parse(data);const startGLB=performance.now();glb.scene.updateMatrixWorld(true);
       const bounds=new T.Box3().setFromObject(glb.scene);
       if(bounds.isEmpty()){disposeModel(glb.scene);throw Error('Aucun maillage visible.');}
       const o=defaults(file.name.slice(0,240)),asset={id:uid(),name:o.name,bytes:data.length,sha256,data};
       o.asset=asset.id;o.primitive=null;o.size=bounds.getSize(new T.Vector3()).toArray().map(x=>Math.max(.001,x));
       o.center=bounds.getCenter(new T.Vector3()).toArray();o.position=[objects.length*1.1,-bounds.min.y,0];
+      if(record){
+       const profile=record.hand?'movable':record.mode==='vehicle'?'vehicle':/bed-twin/.test(record.id)?'bed':/bench|stool/.test(record.id)?'chair':/door-1|window-wide-flat1/.test(record.id)?'door':'scenery'
+       o.interactions=PROFILES[profile].map(k=>createAction(k,uid()))
+       meter.row(record.id).cpu=+(performance.now()-startGLB).toFixed(3)
+      }
       try{validateActus({...draft(),assets:[...draft().assets,asset],objects:[...objects,o]});}catch(e){disposeModel(glb.scene);throw e;}
       assets.set(asset.id,asset);objects.push(o);mount(o,glb);selected=o.id;status(file.name+' importé.');
-    }catch(e){status(file.name+' · '+e.message,true);}
+    }catch(e){if(record)throw e;status(file.name+' · '+e.message,true);}
   }
   reset();refresh();frame();
 });
@@ -373,7 +386,7 @@ renderer.setAnimationLoop(time=>{
   const dt=Math.min(.05,(time-(prev||time))/1000);prev=time;
   play.tick(dt);
   for(const entry of entries.values())entry.mixer?.update(dt);
-  renderer.render(scene,camera);
+  meter.draw(scene,camera,()=>renderer.render(scene,camera));
   frames++;
   if(time-measuredAt>=600){
     const info=renderer.info;
@@ -502,6 +515,7 @@ function updateClip(o,request,hint=false,loop=false){
   e.playManaged=true;e.playClip=next;
   e.mixer?.stopAllAction();
   if(next){
+    if(assetKey(o))meter.row(assetKey(o)).clip=next.name;
     e.mixer??=new T.AnimationMixer(e.mesh);
     const action=e.mixer.clipAction(next).reset();
     action.setLoop(hint||loop?T.LoopRepeat:T.LoopOnce,hint||loop?Infinity:1);
@@ -511,6 +525,7 @@ function updateClip(o,request,hint=false,loop=false){
 
 let playLog=[],hudSignature='';
 const play=createPlay({
+  onSuccess:(o,a)=>meter.event(assetKey(o),a.label||a.kind,'tests'),
   camera,controls,objects:()=>objects,entry:id=>entries.get(id),animate:updateClip,
   onMode(active){
     document.body.classList.toggle('playing',active);$('play-hud').hidden=!active;$('play').textContent=active?'■ Quitter le mode jeu':'▶ Tester en jeu';
@@ -590,3 +605,16 @@ $('playDemo').onclick=guard(()=>{
   select(actor.id);frame();status('Parcours prêt · sélectionnez « Tester en jeu ».');
 });
 refresh();
+
+panel(document.querySelector('header nav'),registry,async(m,file)=>{
+ const existing=objects.find(o=>assetKey(o)===m.id)
+ if(existing){select(existing.id);frame();return}
+ if(!file){const res=await fetch('/registrum-assets/'+encodeURIComponent(m.id)+'.glb');if(!res.ok)throw Error('GLB inaccessible. Vérifiez OFFICINA_ORIGINS ou reliez le dossier contenant '+m.file);file=new File([await res.blob()],m.file.split('/').pop());meter.row(m.id).url=true}
+ await importFiles([file],m)
+},true,()=>{
+ for(const m of registry){const r=meter.row(m.id);r.load=false;r.collision=null}
+ for(const o of objects){
+  const id=assetKey(o);if(!id)continue
+  const r=meter.row(id);r.load=true;r.collision=o.collider
+ }
+})

@@ -28,6 +28,11 @@ if(origins){
   const base=originsBase,{catalog,distribution}=speculumSource,models=speculumSource.manifest.models;
   manifest=speculumSource.manifest;manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);
   if(process.env.OFFICINA_ORIGINS_BASELINE){baselineSource=await prepareSpeculumSource(process.env.OFFICINA_ORIGINS_BASELINE,'speculum-baseline');baselineSource.manifest.origin=await identity(baselineSource.base);}
+  for(const m of catalog.models){
+    if(!/^[a-zA-Z0-9_-]+$/.test(m.id))continue;
+    try{assetChecks.set('/registrum-assets/'+m.id+'.glb',gameAssetDescriptor(catalog,distribution,m.id));}
+    catch{ /* Non admissible dans ACTUS, conserver les autres fiches. */ }
+  }
   const sportIds=['football-district','football-ball','football-stadium'];
   const sports=catalog.models.filter(m=>sportIds.includes(m.id));
   if(sports.length===3&&sports.every(m=>/^assets\/models\/[a-zA-Z0-9_./ -]+\.glb$/.test(m.file)&&!m.file.split('/').includes('..'))){
@@ -36,11 +41,23 @@ if(origins){
   }
 
 }
+import {createPort} from './lib/utilitas-port.mjs'
+const utilitas=originsBase&&createPort(originsBase,speculumSource.catalog)
 const port=Number(process.argv[2]??8780);
 createServer(async(req,res)=>{
   try {
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const json=(code,value)=>res.writeHead(code,{'Content-Type':types['.json'],'Cache-Control':'no-store'}).end(JSON.stringify(value));
+    if(path==='/utilitas'&&req.method==='POST'){
+      if(!utilitas)return json(503,{error:'Définir OFFICINA_ORIGINS au démarrage'})
+      if(!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host)||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'})
+      try{
+        let body=''
+        for await(const part of req){body+=part;if(body.length>2048)return json(413,{error:'Requête trop grande'})}
+        const result=await utilitas.send(JSON.parse(body))
+        return json(result.error?409:200,result)
+      }catch(e){return json(400,{error:e.message})}
+    }
     if(path==='/sensorium-manifest.json'&&req.method==='GET'){
       if(!originsBase)return json(503,{error:'Origins non raccordé : définir OFFICINA_ORIGINS'});
       try{return json(200,(await(sensoriumPromise??=nativeSensorium(originsBase))).available());}

@@ -1,3 +1,4 @@
+
 import * as T from './three/build/three.module.js';
 import {ORIGINS_ACTIONS} from './lib/origins-actions.mjs';
 import {colliderBox,capsuleHits,supportTop,walkStep,adjustInventory} from './lib/play-space.mjs';
@@ -8,7 +9,7 @@ const vector=a=>new T.Vector3(...a);
 const directions={x:[1,0,0],y:[0,1,0],z:[0,0,1]};
 const overlap=(a,b)=>['x','y','z'].every(k=>Math.min(a.max[k],b.max[k])-Math.max(a.min[k],b.min[k])>.008);
 
-export function createPlay({camera,controls,objects,entry,onMode,onHUD,onLog,animate}){
+export function createPlay({camera,controls,objects,entry,onSuccess,onMode,onHUD,onLog,animate}){
   let session=null;
   const keys=new Set();
   const touch=new Set();
@@ -159,6 +160,11 @@ export function createPlay({camera,controls,objects,entry,onMode,onHUD,onLog,ani
     throw Error('Aucune sortie libre.');
   }
   function execute(o,a,linked=false){
+    const result=perform(o,a,linked)
+    onSuccess?.(o,a)
+    return result
+  }
+  function perform(o,a,linked=false){
     const g=entry(o.id).group;
     switch(a.kind){
       case 'hinge':case 'slide':return articulated(o,a);
