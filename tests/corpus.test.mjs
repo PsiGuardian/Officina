@@ -17,6 +17,8 @@ test('ACTUS conserve les orientations et rejette les angles invalides',()=>{
  const point={kind:'seat',position:[0,0,0],yaw:45}
  const doc={schema:'actus/1',scenarios:[],assets:[],objects:[{id:'a',asset:null,primitive:'box',name:'a',position:[0,0,0],rotation:[0,0,0],scale:1,size:[1,1,1],center:[0,0,0],massKg:1,friction:.5,collider:'box',anchors:[point]}]}
  assert.equal(validateActus(JSON.parse(JSON.stringify(doc))).objects[0].anchors[0].yaw,45)
+ point.roll=76;assert.throws(()=>validateActus(doc));point.roll=70
+ point.curl=[1,1,1,1,-1];assert.throws(()=>validateActus(doc));point.curl=[1,.5,1,1,1];validateActus(doc)
  point.yaw=Infinity;assert.throws(()=>validateActus(doc))
 })
 test('Capture et restitution sans modifier les clips',()=>{
@@ -89,7 +91,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {digest,readGLB} from '../lib/actus.mjs'
 import {suggest} from '../lib/naturalitas.mjs'
-const cases=[['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
+const cases=[['F',30,'inventory-shovel'],['M',120,'inventory-shovel'],['M',60,'inventory-shovel'],['M',60,'props-carrot'],['F',30],['M',60],['F',120],...['props-farmcrate-empty','props-pot-1','inventory-shovel','props-carrot'].map(id=>['F',60,id])]
 for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+hz+' Hz',{skip:!root},async t=>{
  const models=JSON.parse(readFileSync(resolve(root,'assets/catalog.json'))).models
  const names=[sex==='F'?'humans-superhero-female-fullbody':'humans-superhero-male-fullbody','animations-ual1-standard',other??'props-bucket-wooden-1','props-table-large']
@@ -125,7 +127,9 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
  arrangeBucket(tool,desk)
  if(other){
   tool.scale=other==='props-carrot'?.45:1
-  tool.position=[0,(tool.size[1]/2-tool.center[1])*tool.scale,.9]
+  const demo=other==='inventory-shovel'&&hz!==60
+  if(demo)tool.massKg=2
+  tool.position=[0,(tool.size[1]/2-tool.center[1])*tool.scale,demo?.65+tool.size[2]/2:.9]
  }
  for(const o of [tool,desk]){
   entries[o.id].group.position.fromArray(o.position)
@@ -150,10 +154,17 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
  let maxSpeed=0,maxError=0,closed=0,maxPalm=0,maxCarry=0
  function frame(){
   const p=entries[0].native.corpus,before=entries[1].group.position.clone()
-  const palm=p.palm(1);p.restore();play.tick(dt);mixer.update(dt);play.syncHand()
+  const palm=p.palm(play.state().hand);p.restore();play.tick(dt);mixer.update(dt);play.syncHand()
   const {phase,hands,fingers}=play.state().contacts
 
-  const {balance,grip,cpuMs}=play.state().contacts
+  const {balance,grip,cpuMs,progress}=play.state().contacts
+  if(phase==='creuser'){
+   const head=entries[0].group.getObjectByName('Head').getWorldPosition(new V())
+   const shaft=new T.Line3(...[.28,1.1].map(y=>entries[1].group.localToWorld(new V(0,y,0))))
+   assert.ok(shaft.closestPointToPoint(head,true,new V()).distanceTo(head)>.135,'Manche trop proche de la tête')
+   if(progress>=.25&&progress<=.75)assert.ok(hands.length===2&&hands.every(h=>h.accepted),'Prise secondaire perdue')
+  }
+  if(phase==='transfert')assert.ok(hands.some(h=>h.accepted),'Transfert sans main en contact')
   costs.push(cpuMs)
   if(balance?.measured){
    measured=true
@@ -163,7 +174,7 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
   }
   near=Math.max(near,grip?.[0]?.near??0)
   if(phase==='portage')maxCarry=Math.max(maxCarry,hands[0].error)
-  maxPalm=Math.max(maxPalm,palm.distanceTo(p.palm(1)))
+  maxPalm=Math.max(maxPalm,palm.distanceTo(p.palm(play.state().hand)))
   phases.add(phase);closed=Math.max(closed,fingers[0]??0)
   const speed=before.distanceTo(entries[1].group.position)*hz
   if(['contact','approche','prise'].includes(phase))assert.equal(speed,0)
@@ -191,14 +202,36 @@ for(const [sex,hz,other] of cases)test((other??'Seau et table')+' UAL '+sex+' '+
   for(let i=0;i<3*hz&&play.state().flow;i++)frame()
   assert.ok(!play.state().carry&&!play.state().flow&&!play.state().log.at(-1).success)
   assert.ok(entries[1].group.position.distanceTo(before)<1e-6)
+  if(other==='inventory-shovel'||other==='props-carrot'){
+   play.trigger('take');advance()
+   const originalHand=play.state().hand
+   const transfer=other==='props-carrot'
+   play.useTool(transfer)
+   assert.equal(play.state().flow?.phase,transfer?'transfert':'creuser')
+   advance()
+   if(transfer)assert.equal(play.state().hand,1-originalHand)
+   else{
+    assert.equal(play.state().lastTool.scoops,1)
+    assert.ok(Math.abs(play.state().lastTool.impact[1])<.012)
+   }
+  }
   play.stop();return
  }
  advance();assert.equal(play.state().carry,tool)
  for(let i=0;i<15;i++){
   frame()
   assert.ok(play.state().contacts.hands[0]?.accepted)
-  assert.ok(entries[1].group.localToWorld(handle.clone()).distanceTo(entries[0].native.corpus.palm(1))<1e-6)
+  assert.ok(entries[1].group.localToWorld(handle.clone()).distanceTo(entries[0].native.corpus.palm(play.state().hand))<1e-6)
  }
+ play.useTool()
+ assert.equal(play.state().flow?.phase,'verser')
+ for(let i=0;i<hz*.6;i++)frame()
+ play.undoGesture()
+ for(let i=0;i<4*hz&&play.state().flow;i++)frame()
+ assert.equal(play.state().lastTool.remaining,4)
+ play.useTool();advance()
+ assert.equal(play.state().lastTool.remaining,3)
+ assert.equal(play.state().lastTool.poured,1)
  play.touch('up',true)
  for(let i=0;i<hz;i++)frame()
  play.touch('up',false)

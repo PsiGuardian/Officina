@@ -1,3 +1,4 @@
+import {startTool,skirt} from './lib/dexteritas.mjs'
 import {carryAdmission} from './lib/naturalitas.mjs'
 import {reverseFlow,beginFlow,advanceFlow,progressFlow} from './lib/contactus-motion.mjs'
 import {applyContacts} from './lib/corpus-session.mjs'
@@ -265,6 +266,14 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       default:throw Error('Interaction indisponible.');
     }
   }
+  function useTool(transfer=false){
+    if(!session||session.flow||suspended)return
+    try{
+      session.flow=startTool(session,entry,transfer)
+      session.native.runtime.reset()
+      showHUD()
+    }catch(error){log(false,error.message);showHUD()}
+  }
   function trigger(id=null){
     if(suspended)return;
     if(!session)return;
@@ -282,7 +291,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
           if(!ok)throw Error('Dépose obstruée.')
         }
         session.native.runtime.reset()
-        session.blockedBy=null;session.grip=null;session.flow=flow;flow.last=0;showHUD();return
+        session.blockedBy=null;session.grip=null;session.lastTool=null;session.flow=flow;flow.last=0;showHUD();return
       }
       log(true,picked.o.name+' · '+execute(picked.o,picked.a));
     }catch(error){log(false,error.message);}
@@ -301,6 +310,8 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     if(!down||event.repeat)return;
     switch(event.code){
       case 'Escape':stop();break;
+      case 'KeyU':useTool();break;
+      case 'KeyH':useTool(true);break;
       case 'KeyP':pauseGesture();break;
       case 'KeyX':undoGesture();break;
       case 'KeyE':trigger();break;
@@ -353,7 +364,8 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
       if(session.native&&!session.water){
         const result=session.native.runtime.move(session.feet,session.yaw,dt,{turnAxis:-r,moveAxis:f,run:held('run')},(x,z)=>
          walkStep(session.feet,new T.Vector3(x,0,z),session.radius,session.height,obstacles,session.grounded?.24:.01))
-        if(!carryAdmission(session,entry,result.next,result.heading)){
+        session.detour=null
+        if(!skirt(session,entry,result,carryAdmission)){
           session.native.runtime.reset()
           Object.assign(result,{next:session.feet.clone(),heading:session.yaw,speed:0,motion:'idle'})
         }
@@ -413,7 +425,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
   // The host calls this after AnimationMixer.update, before rendering.
   function cancelFlow(error){
     const f=session.flow
-    if(f){apply(entry(f.o.id).group,f.initial);session.carry=f.drop?f.o:null;session.flow=null}
+    if(f){apply(entry(f.o.id).group,f.initial);session.carry=f.drop||f.tool?f.o:null;session.flow=null}
     log(false,error.message);showHUD()
   }
   function syncHand(){
@@ -423,7 +435,11 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
         applyContacts(session,entry)
         const done=progressFlow(session)
         if(done){
-          if(!done.error)onSuccess?.(done.o,done.a)
+          if(done.tool){
+            session.grip=null;session.loadPose=null
+            session.lastTool={phase:done.phase,error:done.error,floor:done.floor,impact:done.error?null:done.impact,...done.state,id:done.o.id}
+          }
+          if(!done.error)onSuccess?.(done.o,done.tool?{kind:done.phase,label:done.phase}:done.a)
           log(!done.error,done.o.name+' · '+(done.error||(done.drop?'Déposé':done.a.label)))
           showHUD()
         }
@@ -476,7 +492,7 @@ export function createPlay({camera,controls,objects,entry,beforeStop,onSuccess,o
     }finally{rehearsing=false;stop()}
     return rows
   }
-  return {state,start,stop,tick,trigger,syncHand,context,suspend,edit,rehearse,pauseGesture,undoGesture,paused:()=>suspended||!!session?.flow?.frozen, touch:(key,on)=>on?touch.add(key):touch.delete(key),firstPerson:()=>{
+  return {state,start,stop,tick,trigger,syncHand,context,suspend,edit,rehearse,useTool,pauseGesture,undoGesture,paused:()=>suspended||!!session?.flow?.frozen, touch:(key,on)=>on?touch.add(key):touch.delete(key),firstPerson:()=>{
     if(session){session.firstPerson=!session.firstPerson;showHUD();}
   }};
 }

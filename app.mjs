@@ -203,6 +203,12 @@ function refreshInspector(){
     field(anchorUI,'Point '+(i+1),a.kind,{choices:TYPES.map(t=>[t,t]),change:n=>edit('kind',n)});
     button(anchorUI,'Déplacer en 3D · '+(i+1),()=>{picking=false;$('pick').setAttribute('aria-pressed','false');gizmo.choose(o,i)})
     field(anchorUI,'Orientation °',a.yaw??0,{min:-180,max:180,change:n=>edit('yaw',n)})
+    if(a.kind==='grasp'||a.kind==='hand'){
+      field(anchorUI,'Rotation de paume °',a.roll??0,{min:-75,max:75,change:n=>edit('roll',n)})
+      const curl=a.curl??[1,1,1,1,1]
+      for(const [j,label] of ['Pouce','Index','Majeur','Annulaire','Auriculaire'].entries())
+        field(anchorUI,label+' %',Math.round(curl[j]*100),{min:0,max:100,change:n=>edit('curl',curl.map((v,k)=>k===j?n/100:v))})
+    }
     vectorFields(anchorUI,'Coordonnées locales · m',a.position,n=>edit('position',n));
     button(anchorUI,'Retirer le point '+(i+1),()=>amend(o,'anchors',o.anchors.filter((_,j)=>i!==j)));
   });
@@ -737,10 +743,23 @@ async function launch(sex,target=null,restore=null){
  })
 }
 workshop({
- async demo(sex){
+ async demo(sex,shovel=false){
   if(loadBusy||objects.length)throw Error('Ouvrez une scène vide pour cette démonstration.')
   const added=[]
   try{
+   if(shovel){
+    const tool=await chooseAsset(registry.find(m=>m.id==='inventory-shovel'))
+    added.push(tool)
+    tool.scale=1;tool.position=[0,tool.size[1]/2-tool.center[1],.9]
+    tool.massKg=2;tool.collider='box'
+    tool.anchors=[{kind:'grasp',position:[0,.763,-.018]}]
+    tool.interactions=[createAction('grab',uid())]
+    transform(tool,entries.get(tool.id).group)
+    validateActus(draft())
+    await launch(sex,tool)
+    status('E pour saisir la pelle, U pour creuser, H pour changer de main.')
+    return
+   }
    for(const id of ['props-bucket-wooden-1','props-table-large']){
     const object=await chooseAsset(registry.find(m=>m.id===id))
     added.push(object)
@@ -749,7 +768,7 @@ workshop({
    arrangeBucket(bucket,table)
    validateActus(draft())
    await launch(sex,bucket)
-   status('E pour saisir, avancer vers la table, R pour déposer.')
+   status('E pour saisir, U pour verser, avancer vers la table, R pour déposer.')
   }catch(e){
    for(const item of added)if(objects.includes(item))remove(item)
    select(null);throw e
