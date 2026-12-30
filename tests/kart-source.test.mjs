@@ -6,6 +6,15 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {kartPorts,prepareKartSource,serveKartSource} from '../lib/kart-source.mjs';
 
+test('IMMERSIO · les patrons et accessoires ne passent que par les ports du banc',()=>{
+ for(const id of ['suit-m','suit-f','gloves','boots','helmet']){
+  const prefix='assets/models/karting/'+id;
+  assert.deepEqual(kartPorts.filter(p=>p.startsWith(prefix)),[prefix+'.glb',prefix+'.lod2.glb']);
+ }
+ for(const module of ['club','apparel'])assert.ok(kartPorts.includes('src/karting/'+module+'.js'));
+ assert.equal(kartPorts.length,new Set(kartPorts).size);
+});
+
 test('VELOCITAS · liste fermée, contrôles au montage et à chaque lecture',async t=>{
  const base=await mkdtemp(join(tmpdir(),'officina-kart-'));
  t.after(()=>rm(base,{force:true,recursive:true}));
@@ -32,7 +41,8 @@ test('VELOCITAS · liste fermée, contrôles au montage et à chaque lecture',as
  assert.equal((await read('/karting-source/src/app.js')).status,404);
  assert.equal((await read('/karting-manifest.json','HEAD')).body,undefined);
  assert.equal((await read('/karting-source/src/app.js','POST')).served,false);
- const {path,url}=source.identity.ports[0];
+ assert.equal((await read('/karting-source/assets/models/karting/helmet.lod1.glb')).status,404);
+ const {path,url}=source.identity.ports.find(p=>p.path.endsWith('/suit-f.lod2.glb'));
  await writeFile(join(base,path),'changed');
  assert.equal((await read(url)).status,409);
  assert.ok((await prepareKartSource(base)).error);

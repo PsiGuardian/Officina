@@ -19,17 +19,30 @@ function measure(config){
 try{
  const response=await fetch('./karting-manifest.json'),identity=await response.json();
  if(!response.ok||identity.schema!=='officina-karting/1')throw Error(identity.error||'Port VELOCITAS incompatible');
- const {mountKarting}=await import('./karting-source/src/karting/chapter.js');
- // Test fixtures only, never create or persist a simulated Origins resident.
- const drivers=Array.from({length:24},(_,i)=>{
-  const humanum='HUM-00'+(i%8+1);
-  return {id:'bench-'+i,name:humanum+' · '+(i+1),sex:i%2?'F':'M',family:{humanum}};
- });
+ const tab=new URLSearchParams(location.search).get('atelier');
+ const page=['club','equipement'].includes(tab)?tab:'piste';
+ document.querySelector('[data-tab='+page+']').setAttribute('aria-current','page');
  host.replaceChildren();
- app=mountKarting({host,close:()=>{stop();location.href='./';},workshop:{identity,drivers,measure}});
- function frame(now){
-  try{app.frame(now);handle=requestAnimationFrame(frame);}catch(error){fail(error);}
+ if(page==='club'){
+  const {mountClub}=await import('./lib/kart-club.mjs');
+  app=mountClub(host,identity);
+ }else{
+  const {ids}=await import('./karting-source/magna/multitudo/incarnatio/naturalitas.mjs');
+  const drivers=Array.from({length:24},(_,i)=>{
+   const humanum=ids[i%ids.length];
+   return {id:'bench-'+i,name:humanum+' · '+(i+1),sex:i%2?'F':'M',family:{humanum}};
+  });
+  if(page==='equipement'){
+   const {mountInspection}=await import('./lib/kart-inspection.mjs');
+   app=mountInspection(host,identity,drivers.slice(0,ids.length));
+  }else{
+   const {mountKarting}=await import('./karting-source/src/karting/chapter.js');
+   app=mountKarting({host,close:()=>{stop();location.href='./';},workshop:{identity,drivers,measure}});
+   function frame(now){
+    try{app.frame(now);handle=requestAnimationFrame(frame);}catch(error){fail(error);}
+   }
+   handle=requestAnimationFrame(frame);
+  }
  }
- handle=requestAnimationFrame(frame);
  window.addEventListener('pagehide',e=>{if(!e.persisted)stop();});
 }catch(error){fail(error);}
