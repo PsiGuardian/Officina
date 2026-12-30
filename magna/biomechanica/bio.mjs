@@ -1,3 +1,4 @@
+import {studio,ids,install,sync,dispose} from './incarnatio.mjs'
 import {detect,grip,obstacle,spring} from './contactus.mjs'
 import {platform,transfer,recovery} from './equilibrium.mjs'
 import * as T from 'three'
@@ -15,6 +16,13 @@ function actor(color){
 }
 const A=actor(0x74ecd0),B=actor(0xffbf65)
 B.root.rotation.y=Math.PI
+for(const actor of [A,B]){
+ const length=(x,y)=>actor.R(x).distanceTo(actor.R(y))
+ actor.base={arm:length('upperarm_r','lowerarm_r')+length('lowerarm_r','hand_r'),leg:length('thigh_r','calf_r')+length('calf_r','foot_r'),width:length('upperarm_l','upperarm_r')}
+ actor.shape={...actor.base,torso:1,limb:1,lower:1}
+}
+const radius=(a,i,r)=>r*(i<2?a.shape.torso:(i-2)%5<2?a.shape.limb:a.shape.lower)
+
 const masses=[['pelvis','spine_05',.49,.145],['spine_05','head',.09,.105]]
 for(let s of ['_l','_r'])for(let [x,y,m,r] of [['upperarm','lowerarm',.03,.044],['lowerarm','hand',.02,.04],['thigh','calf',.10,.073],['calf','foot',.05,.052],['foot','toe2-1',.01,.04]])masses.push([x+s,y+s,m,r])
 function aim(b,child,target){
@@ -89,12 +97,20 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
    target.x+=ctl.tangent
   }
   if(active&&isArm&&ctl.lock){
-   target.lerp(ctl.lock,Math.min(1,p*2))
+   target.lerp(ctl.lock,Math.min(1,p*2)*ctl.weight)
    for(let finger of ['thumb','index','middle','ring','pinky'])for(let k=1;k<=3;k++){
     const bone=a.D[finger+'_0'+k+s]
-    if(bone)bone.rotateX(.63*ctl.curl*p)
+    if(bone)bone.rotateX((finger==="thumb"?.4:-.85)*ctl.curl*p*ctl.weight)
    }
   }
+ }
+ if(isArm&&ctl&&!(active&&ctl.lock)&&$('hold').value==='free'){
+  // Garde fermée. La flexion des phalanges suit les axes locaux HUMANUM.
+  for(const finger of ['index','middle','ring','pinky'])for(let k=1;k<=3;k++)
+   a.D[finger+'_0'+k+s].rotateX(-[0,1.18,1.45,.92][k])
+  const thumb=k=>a.D['thumb_0'+k+s]
+  aim(thumb(1),thumb(2),pos(a.D['index_02'+s]))
+  aim(thumb(2),thumb(3),pos(a.D['middle_02'+s]))
  }
  stats.push(...solve(a,s,isArm,target))
  if(!isArm)a.D[end].quaternion.premultiply(a.D[end].parent.getWorldQuaternion(Q()).invert().multiply(a.root.quaternion).multiply(a.D[end].parent.userData.bind))
@@ -113,8 +129,8 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  }
  a.root.updateMatrixWorld(true)
  let pts=a.bones.map(b=>V().setFromMatrixPosition(b.matrixWorld)),C=V()
- let seg=masses.map(([x,y,m,r])=>{let l=V().setFromMatrixPosition(a.D[x].matrixWorld),h=V().setFromMatrixPosition(a.D[y].matrixWorld);C.addScaledVector(l,m/2).addScaledVector(h,m/2);return [l,h,r]})
- return {pts,C,seg,stats}
+ let seg=masses.map(([x,y,m,r],index)=>{let l=V().setFromMatrixPosition(a.D[x].matrixWorld),h=V().setFromMatrixPosition(a.D[y].matrixWorld);C.addScaledVector(l,m/2).addScaledVector(h,m/2);return [l,h,radius(a,index,r)]})
+ return {pts,C,seg,stats,scale:a.shape.limb}
 }
 for(let a of [A,B])for(let s of ['_l','_r']){
  let b=a.D['foot'+s].parent;b.userData.bind=a===A?b.getWorldQuaternion(Q()):B.root.quaternion.clone().invert().multiply(b.getWorldQuaternion(Q()))
@@ -139,7 +155,7 @@ function support(a){
  }
  return .065-d
 }
-let az=1.07,el=.14,meshMap=[],ref=null
+let az=1.07,el=.14,ref=null
 const hits=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({color:0xff6048,size:.074,depthTest:false}));hits.frustumCulled=false;hits.renderOrder=5;scene.add(hits)
 function line(a,v){
  a.lines.geometry.dispose();a.lines.geometry=new T.BufferGeometry().setFromPoints(v.pts.flatMap((p,j)=>rig[j][1]<0?[]:[v.pts[rig[j][1]],p]))
@@ -171,10 +187,19 @@ function detailed(v){
  let seg=v.seg.slice()
  for(let s of ['_l','_r']){
   const P=n=>v.pts[byName[n+s]]
-  seg.push([P('hand'),P('middle_01'),.036])
-  for(let f of ['thumb','index','middle','ring','pinky'])seg.push([P(f+'_01'),P(f+'_03'),.011])
+  seg.push([P('hand'),P('middle_01'),.036*v.scale])
+  for(let f of ['thumb','index','middle','ring','pinky'])seg.push([P(f+'_01'),P(f+'_03'),.011*v.scale])
  }
+ const head=v.pts[byName.head]
+ seg.push([head,head.clone().addScaledVector(head.clone().sub(v.pts[byName.spine_05]).normalize(),.065*v.scale),.092*v.scale])
  return seg
+}
+function lockPoint(b,side){
+ const under=$('hold').value==='under'
+ const point=b.pts[byName[(under?'lowerarm':'hand')+side]].clone()
+ point.z-=.055*B.shape.limb
+ if(under){point.x*=.7;point.y-=.03*B.shape.limb}
+ return point
 }
 function resolveV(i,state){
  const ctl={back:0,recoil:0,tangent:0,guard:[0,0],lock:null,curl:0}
@@ -182,12 +207,10 @@ function resolveV(i,state){
  const id=arm?(right?8:3):(right?10:5)
  const bSide=right?'_l':'_r',aSide=right?'_r':'_l'
  let b=pose(B,i,true,true,null,ctl)
+ const releasing=$('release').checked&&i>16
  if(duo&&$('hold').value!=='free'&&!state&&arm){
-  const wrist=b.pts[byName['hand'+bSide]],elbow=b.pts[byName['lowerarm'+bSide]]
-  ctl.lock=($('hold').value==='under'?elbow:wrist).clone()
-  ctl.lock.z-=.055
-  if($('hold').value==='under'){ctl.lock.x*=.7;ctl.lock.y-=.03}
-  ctl.curl=.3
+  ctl.lock=lockPoint(b,bSide)
+  ctl.curl=.3;ctl.weight=releasing?Math.max(0,1-(i-16)/6):1
  }
  const prev=i>0&&duo&&!state?detailed(pose(A,i-1,false,true,null,ctl)):null
  let a=pose(A,state?0:i,false,true,state,ctl)
@@ -199,10 +222,11 @@ function resolveV(i,state){
   let hand=a.pts[byName['hand'+aSide]],gap=hand.distanceTo(ctl.lock)
   status=grip($('hold').value,gap,Math.abs(hand.x)<Math.abs(b.pts[byName['lowerarm'+bSide]].x),peak>.065)
   ctl.curl=status==='établi'?1:.2
-  if(status==='contesté'||status==='hors de portée')ctl.lock=null
+  if(releasing)status=ctl.weight?'dégagement':'relâché'
+  if(!ctl.weight||status==='contesté'||status==='hors de portée')ctl.lock=null
   a=pose(A,i,false,true,null,ctl);h=detect(detailed(a),def).hits
  }
- const active=j=>j===id||j===id-1||(!arm&&j===id+1)||(arm&&(right?j>=18:j>=12&&j<18))
+ const active=j=>j===id||j===id-1||(!arm&&j===id+1)||(arm&&(right?j>=18&&j<24:j>=12&&j<18))
  for(let k=0;k<10&&h.length&&!state;k++){
   const depth=Math.max(0,...h.filter(([j])=>active(j)).map(x=>x[2]))
   const step=Math.min(.085,depth*1.22+.002)
@@ -214,10 +238,11 @@ function resolveV(i,state){
   bend=Math.max(bend,wall.bend)
   ctl.recoil=Math.min(.044,Math.max(0,ctl.recoil+.36*d-Math.max(0,wall.depth-wall.bend)))
   for(let j=0;j<2;j++){
-   let amount=Math.max(0,...h.filter(([,y])=>j===0?(y===7||y===8||y>=18):(y===2||y===3||(y>=12&&y<18))).map(x=>x[2]))
+   let amount=Math.max(0,...h.filter(([,y])=>j===0?(y===7||y===8||(y>=18&&y<24)):(y===2||y===3||(y>=12&&y<18))).map(x=>x[2]))
    ctl.guard[j]=Math.min(.085,ctl.guard[j]+.56*amount)
   }
   b=pose(B,i,true,true,null,ctl)
+  if(ctl.lock)ctl.lock=lockPoint(b,bSide)
   a=pose(A,i,false,true,null,ctl)
   h=detect(detailed(a),detailed(b)).hits
   if(h.length&&Math.max(...h.map(x=>x[2]))<.00002)break
@@ -228,7 +253,11 @@ function resolveV(i,state){
   a=pose(A,i,false,true,null,ctl)
   h=duo?detect(detailed(a),detailed(b)).hits:[]
  }
- if(status==='établi'&&ctl.lock&&a.pts[byName['hand'+aSide]].distanceTo(ctl.lock)>.069)status='relâché'
+ if(ctl.lock&&!releasing){
+  const hand=a.pts[byName['hand'+aSide]]
+  const now=grip($('hold').value,hand.distanceTo(ctl.lock),Math.abs(hand.x)<Math.abs(b.pts[byName['lowerarm'+bSide]].x),false)
+  status=status==='établi'&&now!=='établi'?'relâché':now
+ }
  if(duo)bend=Math.max(bend,obstacle(b.seg,mode,+$('gap').value/100+.19).bend)
  return {a,b,h,before,push:0,peak,state,detail:{...ctl,early:probe.early,uncertain:probe.uncertain,soft,status,bend}}
 }
@@ -236,8 +265,8 @@ const polygon=new T.LineLoop(new T.BufferGeometry(),new T.LineBasicMaterial({col
 polygon.frustumCulled=false;scene.add(polygon)
 function draw(){
  let i=+$('t').value,{a,b,h,before,push,state,detail}=sample(i),g=+$('gap').value/100
- line(A,a);line(B,b);B.lines.visible=B.dot.visible=$('duo').checked
- for(let [bone,j] of meshMap)bone.quaternion.copy(A.bones[j].quaternion)
+ line(A,a);line(B,b);sync(A,true,$('bones').checked);sync(B,$('duo').checked,$('bones').checked)
+
  hits.geometry.dispose();hits.geometry=new T.BufferGeometry().setFromPoints(h.map(x=>x[3]))
  $('frame').value=i+' / 32';$('dist').value=g.toFixed(2)+' m'
  let {margin,hull}=platform(a)
@@ -256,7 +285,7 @@ function draw(){
   barrier.geometry.dispose();barrier.geometry=new T.BufferGeometry().setFromPoints(pts)
  }
  if(detail)$('report').textContent+='\nMain · '+detail.status+'   •   balayages traversants '+detail.early+'   •   compression estimée '+Math.round(detail.soft*1000)+' mm   •   flexion barrière '+Math.round(detail.bend*1000)+' mm'
- let c=$('view'),z=B.lines.visible?g/2:.2
+ let c=$('view'),z=B.root.visible?g/2:.2
  renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix()
  let r=Math.max(3.35,3.05/camera.aspect)
  camera.position.set(r*Math.sin(az),.91+el*r,z+r*Math.cos(az));camera.lookAt(0,.91,z);renderer.render(scene,camera)
@@ -268,11 +297,11 @@ function tables(){
   '02_Segments':[['parent','enfant','longueur_m'],...rig.flatMap(([n,p],i)=>p<0?[]:[[rig[p][0],n,A.rest[p].distanceTo(A.rest[i])]])],
   '03_Limites':[['zone','min_deg','max_deg','origine'],['coude',8,145,'hypothèse'],['genou',3,139,'hypothèse']],
   '04_Epaules':[['image','os','qx','qy','qz','qw']],'05_Colonne':[['image','os','qx','qy','qz','qw']],
-  '06_Centre':[['image','x','y','z']],'07_Masses':[['de','vers','fraction','rayon_m'],...masses],
+  '06_Centre':[['image','x','y','z']],'07_Masses':[['de','vers','fraction','rayon_m'],...masses.map(([x,y,m,r],i)=>[x,y,m,radius(A,i,r)])],
   '08_Appuis':[['image','pied','derive_m','hauteur_m']],'09_IK':[['image','chaine','flexion_deg','residu_m']],
   '10_Equilibre':[['image','marge_estimee_m']],'11_Contacts':[['image','capsule_A','capsule_B','profondeur_m']],
   '12_Duo':[['image','acteur','os','x','y','z']],'13_Rotations':[['image','os','qx','qy','qz','qw']],
-  '14_Capture':[['image','os','x','y','z']],'15_Session':[['frappe','cote','distance_cm','compensation','duo'],[F[+$('f').value][0],$('side').value,$('gap').value,$('balance').checked,$('duo').checked]]
+  '14_Capture':[['image','os','x','y','z']],'15_Session':[['frappe','cote','distance_cm','compensation','duo','a','b','lod'],[F[+$('f').value][0],$('side').value,$('gap').value,$('balance').checked,$('duo').checked,A.skin?.id,B.skin?.id,A.skin?.lod]]
  }
  for(let i=0;i<33;i++){
  let {a,b,h}=sample(i)
@@ -314,37 +343,57 @@ $('cap').onchange=async()=>{
  $('err').value='RMS brut '+(1000*Math.sqrt(sum/W.length)).toFixed(2)+' mm • après translation initiale '+(1000*Math.sqrt(fit/W.length)).toFixed(2)+' mm'
  }catch{$('err').value='CSV incomplet ou incompatible'}
 }
-$('mesh').onchange=()=>surface($('mesh').files[0])
-$('resident').onclick=()=>surface()
-async function surface(file){
- if(meshMap?.length)return
- $('resident').disabled=true
- try{
- const source=file??await fetch('../multitudo/models/HUM-005-LOD2.glb')
- if(source.ok===false)throw Error('Modèle absent')
- let buf=await source.arrayBuffer()
- if(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('')!=='13f475b3ab4678e09dc8a26ed02a600a5c5e54b4e3475399d0477c73faf5969f')throw Error('Version IV.7 LOD2 requise')
- let {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
- let loader=new GLTFLoader()
- loader.register(parser=>({name:'Neutral',beforeRoot(){let j=parser.json;j.images=[];j.textures=[];j.extensionsRequired=[];j.materials=j.materials.map(()=>({doubleSided:true}))}}))
- let g=await loader.parseAsync(buf,'')
- meshMap=rig.map(([n],j)=>[g.scene.getObjectByName(n),j]);if(meshMap.some(x=>!x[0]))throw Error('Rig incompatible')
- A.root.add(g.scene);$('mesh').disabled=true;$('msg').textContent='Surface IV.7 vérifiée';draw()
- }catch(e){$('resident').disabled=false;$('msg').textContent=e.message}
+const load=studio(renderer,rig)
+let pending
+for(const id of ids)for(const slot of ['left','right'])$(slot).add(new Option(id,id))
+$('left').value='HUM-005';$('right').value='HUM-002'
+function reach(){
+ const arm=F[+$('f').value][3]==='épaule'
+ const range=arm?A.shape.arm:A.shape.leg
+ const contact=['coude','genou'].includes(F[+$('f').value][2])?.49:.95
+ $('gap').value=Math.round(100*(range*contact+.145*B.shape.torso+A.R(arm?'upperarm_r':'thigh_r').z+B.R('spine_05').z+.06))
+ draw()
 }
+async function choose(file=null,force=false){
+ pending?.abort()
+ const controller=pending=new AbortController(),signal=controller.signal
+ const lod=+$('lod').value,staged=[]
+ $('msg').textContent='Chargement et vérification des deux squelettes…'
+ try{
+  for(const [actor,id,local] of [[A,$('left').value,file],[B,$('right').value,null]]){
+   if(!force&&!local&&actor.skin?.id===id&&actor.skin.lod===lod)continue
+   staged.push([actor,await load(id,lod,signal,local)])
+  }
+  signal.throwIfAborted()
+  for(const [actor,model] of staged)install(actor,model)
+  staged.length=0
+  $('pair').textContent=A.skin.id+' × '+B.skin.id+' · LOD '+lod
+  $('msg').textContent='Portée épaule–poignet · A '+Math.round(100*A.shape.arm)+' cm · B '+Math.round(100*B.shape.arm)+' cm'
+  draw()
+ }catch(e){
+  for(const [,model] of staged)dispose(model.scene)
+  if(signal.aborted)return
+  $('msg').textContent='Sélection refusée · '+e.message
+  if(A.skin){$('left').value=A.skin.id;$('right').value=B.skin.id;$('lod').value=A.skin.lod}
+ }
+}
+for(const id of ['left','right','lod'])$(id).onchange=()=>choose()
+$('mesh').onchange=()=>{const file=$('mesh').files[0];if(file)choose(file);$('mesh').value=''}
+$('resident').onclick=()=>choose(null,true)
+$('reach').onclick=reach
 F.forEach(([id,n],i)=>$('f').add(new Option(id+' · '+n,i)))
-for(let id of ['hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
+for(let id of ['release','bones','hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
 let timer,drag
 $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Lecture'}else{timer=setInterval(()=>{$('t').value=(+$('t').value+1)%33;draw()},90);$('play').textContent='Pause'}}
 $('view').onpointerdown=e=>{drag=e;$('view').setPointerCapture(e.pointerId)}
 $('view').onpointermove=e=>{if(drag){az+=(e.clientX-drag.clientX)*.01;el=T.MathUtils.clamp(el+(e.clientY-drag.clientY)*.008,-1,1);drag=e;draw()}}
 $('view').onpointerup=$('view').onpointercancel=()=>drag=null
-window.onresize=draw;draw();window.lab={detailed,tables,sample,draw,platform,support,recovery}
+window.onresize=draw;draw();window.lab={actors:[A,B],ready:choose(),detailed,tables,sample,draw,platform,support,recovery}
 $('csvIV').onclick=()=>{
- const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m','main','compression_m','cisaillement_m','traversees','indetermines','barriere_m','recul_B_m','retrait_effecteur_m']]
+ const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m','main','compression_m','cisaillement_m','traversees','indetermines','barriere_m','recul_B_m','retrait_effecteur_m','a','b','lod']]
  for(let i=0;i<33;i++){
  let {a,h,before,push,peak,state,detail:d}=sample(i)
- rows.push([F[+$('f').value][0],$('side').value,i,$('version').value,state?.mode||'geste',platform(a).margin,before,h.length,push,peak,Math.max(0,...h.map(x=>x[2])),d?.status,d?.soft,d?.tangent,d?.early,d?.uncertain,d?.bend,d?.recoil,d?.back])
+ rows.push([F[+$('f').value][0],$('side').value,i,$('version').value,state?.mode||'geste',platform(a).margin,before,h.length,push,peak,Math.max(0,...h.map(x=>x[2])),d?.status,d?.soft,d?.tangent,d?.early,d?.uncertain,d?.bend,d?.recoil,d?.back,A.skin?.id,B.skin?.id,A.skin?.lod])
  }
  draw();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(rows)]));a.download='CNT-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
