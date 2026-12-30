@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.17.0
+# ARKHÉ · OFFICINA 0.38.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -11,6 +11,8 @@ node serve.mjs
 ```
 
 Ouvrir [http://127.0.0.1:8780](http://127.0.0.1:8780). Le port peut être passé en argument, par exemple `node serve.mjs 8781`.
+
+**[KARTING MAGNA I · VELOCITAS](docs/KARTING-MAGNA-I.md)** permet de piloter les karts à rapport fixe ou de comparer leurs mesures sur banc. Lancer `OFFICINA_ORIGINS=/chemin/arkhe-origins node serve.mjs`, puis ouvrir [le circuit](http://127.0.0.1:8780/karting.html).
 
 **[LUMINIS MAGNA I · Rendu PBR](docs/LUMINIS-MAGNA-I.md)** prolonge SPECULUM VI. Comparer les profils d’Origins sur un matériau MATERIA ou un GLB local avec ciel simulé ou Radiance HDR, inspection des textures, export et rejeu. Démarrer avec `OFFICINA_ORIGINS=/chemin/arkhe-origins node serve.mjs`, puis choisir **LUMINIS · Rendu PBR** dans l’accueil.
 
