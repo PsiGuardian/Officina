@@ -9,18 +9,55 @@ window.qualify=async (id,other)=>{
  const players=await Promise.all([id,other].map(async (v,i)=>new ArenaAnimator(await runtime.actor(v,2,new AbortController().signal),runtime.bank,i)));
  const fx=i=>({x:0,z:i===0?.34:-.34,yaw:i===0?Math.PI:0,vx:0,vz:0,matY:0,stance:'left',move:'',progress:0,guard:true});
  const s={fighters:[fx(0),fx(1)],phase:'fight',discipline:'mma',ground:null};
- const nx=new NexusPair(players);let rows=[];
+ const checks={};
+ if(id===other){
+  const player=players[0],A=player.a;
+  for(const stance of ['left','right']){
+   const side=stance==='left'?'_r':'_l';Object.assign(s.fighters[0],{move:'lowkick',stance});
+   let max=0;
+   for(let j=0;j<=60;j++){
+    s.fighters[0].progress=j/60;player.pose(s,1/60);
+    max=Math.max(max,A.B['foot'+side].getWorldPosition(new T.Vector3()).y/A.length);
+   }
+   checks[stance]=max;
+   if(!Number.isFinite(max)||max>1.3)throw Error(id+' lowkick '+stance+' trop haut');
+  }
+  Object.assign(s.fighters[0],{move:'',stance:'left'});Object.assign(s,{phase:'count',counted:0,pause:6});
+  for(let j=0;j<20;j++)player.pose(s,.03);
+  checks.countHipM=A.B.pelvis.getWorldPosition(new T.Vector3()).y;
+  if(!(checks.countHipM<.35&&player.current.t>0))throw Error(id+' calibration au décompte');
+  s.phase='fight';player.role='';player.current=player.blend=player.last=null;player.anchor=[null,null];
+ }
+ const nx=new NexusPair(players);let rows=[],transitionRows=[];
  for(const top of [0,1])for(const mode of modes){
   const pos=['open','closed','half','side','mount','back'].includes(mode)?mode:mode==='pass'||mode==='reverse'?'half':mode==='escape'?'open':null;
   s.ground=pos?{top,position:pos}:null;s.clinch=pos||mode==='rise'?null:{owner:top};s.nexusPreview=mode;
   let maxFloor=0,maxLength=0,finite=true,root=0;
   let m;
   for(let k=0;k<8;k++){s.fighters.forEach(f=>f.progress=k/7);players.forEach(p=>p.pose(s,.05));m=nx.step(s,.05);
+   if(m.active)transitionRows.push({id,other,mode,top,frame:k,transition:m.transition,contact:m.contactResidual,reachable:m.reachableContacts,penetration:m.after.penetration,core:m.after.corePenetration,offset:m.after.visualOffset,floor:m.after.floor});
    maxFloor=Math.max(maxFloor,(m.after??measurePair(players)).floor);for(const [i,p] of players.entries()){finite&&=p.capture().every(Number.isFinite);maxLength=Math.max(maxLength,...p.a.bones.map(b=>b.position.distanceTo(p.a.rest[b.name].t)));root=Math.max(root,Math.abs(p.frame.position.z-s.fighters[i].z),Math.abs(p.frame.position.x-s.fighters[i].x),Math.abs(p.frame.position.y-s.fighters[i].matY));}}
-  rows.push({id,other,mode,top,postDummy:0,pre:(m.before??measurePair(players)).penetration,post:(m.after??measurePair(players)).penetration,core:(m.after??measurePair(players)).corePenetration,preCore:(m.before??measurePair(players)).corePenetration,preTotal:(m.before??measurePair(players)).totalPenetration,postTotal:(m.after??measurePair(players)).totalPenetration,contact:m.contactResidual,maxFloor,maxLength,finite,root,offset:(m.after??measurePair(players)).visualOffset});
+  rows.push({id,other,mode,top,line:m.grappleMapLine,wrists:m.contacts.map(c=>c.residual),transition:m.transition,pre:(m.before??measurePair(players)).penetration,post:(m.after??measurePair(players)).penetration,core:(m.after??measurePair(players)).corePenetration,preCore:(m.before??measurePair(players)).corePenetration,preTotal:(m.before??measurePair(players)).totalPenetration,postTotal:(m.after??measurePair(players)).totalPenetration,contact:m.contactResidual,maxFloor,maxLength,finite,root,offset:(m.after??measurePair(players)).visualOffset});
  }
  const p=new PairCapturePlayer(players,refs),marks=[];
  for(const ref of refs.pairs){for(let k=0;k<5;k++){const m=p.sample(ref.id,k*(ref.n-1)*ref.dt/4);marks.push({id:ref.id,frame:m.frame,finite:players.every(p=>p.capture().every(Number.isFinite))});}}
- players.forEach(p=>{p.dispose();dispose(p.a.scene)});return {rows,marks};
-};window.ready=true;
+ players.forEach(p=>{p.dispose();dispose(p.a.scene)});return {rows,marks,checks,transitionRows};
+};
+// Run from the qualification page. Evaluate only settled contacts, exclude
+// transition samples from any successful grip verdict.
+window.qualifyGrappleMap=async onPair=>{
+ const rows=[],transitionRows=[];
+ for(const a of ids)for(const b of ids){
+  const pair=await window.qualify(a,b);transitionRows.push(...pair.transitionRows);
+  for(const row of pair.rows){
+   if(row.mode==='rise')continue;
+   row.passGrip=!row.transition&&row.finite&&row.root===0&&row.maxLength===0&&
+     row.wrists.length===4&&row.wrists.every(d=>Number.isFinite(d)&&d<=.05);
+   rows.push(row);
+  }
+  onPair?.(a,b,pair.rows);
+ }
+ return {rows,transitionRows,transitionMisses:transitionRows.filter(r=>r.transition&&r.contact>.05),failed:rows.filter(r=>!r.passGrip),maxOverlap:Math.max(...rows.map(r=>r.post))};
+};
+window.ready=true;
 </script>

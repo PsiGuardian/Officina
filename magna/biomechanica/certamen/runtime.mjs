@@ -29,6 +29,15 @@ export async function loadCertamen(options={}){
   Promise.all(extra.map(async id=>{const c=await read(new URL('../cinematica/'+id+'.json',import.meta.url));
    c.meta={...c.meta,entry:0,finish:c.meta.duration,entryEnd:0,kind:id==='guard'?'defense':'strike',sourceGroup:'cmu',license:'CMU terms',action:id};return c}))]);
  const clips=[...base.clips,...supp.clips,...xi],byId=new Map(clips.map(c=>[c.meta.id,c]));
+ // CMU recovery tracks begin with a standing calibration sample below the recorded floor.
+ for(const c of supp.clips){
+  const foot=c.posnames.indexOf('LeftFoot')*3+1;
+  if(c.meta.ground && foot>0 && c.points[0][foot]<c.meta.floor-.3){
+   const first=c.points.findIndex(row=>row[foot]>=c.meta.floor-.15);
+   if(first<0)throw Error('Capture sans appui exploitable '+c.meta.id);
+   c.meta.entry=Math.max(c.meta.entry??0,first*c.meta.dt);
+  }
+ }
  return {clips,byId,matcher:new ContinuityMatcher(base.clips)};
 }
 export async function createHumanRuntime(renderer){
@@ -56,6 +65,7 @@ export function intent(s,i,previous=''){
  if(i===0&&['cmu-140-01','cmu-140-03','cmu-140-08','cmu-90-34'].includes(s.preview))return {id:s.preview,mode:'preview'};
  if(down){const back=s.ground?.position==='back';return {id:m==='escape'||m==='reverse'?'cmu-90-34':back?'mat-rest':'cmu-140-08',mode:'ground',role:'bottom',hold:back?.9:0,estimated:true}}
  if(s.ground){const p=s.ground.position;return {id:m==='pass'||m==='submit'||p==='side'||p==='half'?'mat-crawl-forward':'low-squat',mode:'ground',role:'top',hold:p==='mount'?.8:p==='back'?.72:.65,estimated:true}}
+ if(s.phase==='count'&&Math.hypot(f.vx??0,f.vz??0)<.12&&previous!=='bottom'&&previous!=='rise')return {id:'guard',mode:'idle'};
  if(previous==='bottom')return {id:'cmu-140-08',mode:'rise',role:'rise',estimated:true};
  if(previous==='rise')return {id:'cmu-140-08',mode:'rise',role:'rise',estimated:true};
  if(['throw','sweep','sprawl','clinch'].includes(m)||s.clinch)return {id:'crouch',mode:m?'action':'hold',estimated:true};
@@ -73,6 +83,22 @@ function supports(c,t){
  const at=(k,name)=>V().fromArray(c.points[clamp(k,0,c.meta.n-1)],c.posnames.indexOf(name)*3);
  const floor=Math.min(...c.points.map(p=>Math.min(p[c.posnames.indexOf('LeftToeBase')*3+1],p[c.posnames.indexOf('RightToeBase')*3+1])));
  return ['Left','Right'].map(s=>at(i,s+'ToeBase').y-floor<.075&&at(i+1,s+'ToeBase').distanceTo(at(i-1,s+'ToeBase'))/(2*c.meta.dt)<.25);
+}
+// The available leading roundhouse is a head-height source. Redirect the elevated
+// arc around the hip, preserving its horizontal heading, knee bend and bone lengths.
+function lowArc(A,side){
+ const suffix=side==='Left'?'_l':'_r',hip=A.B['thigh'+suffix];
+ const delta=pos(A.B['foot'+suffix]).sub(pos(hip));
+ const radius=delta.length(),horizontal=Math.hypot(delta.x,delta.z);
+ if(horizontal<1e-6||radius<1e-6)return;
+ const ceiling=-.30*A.length,band=.12*A.length;
+ if(delta.y<=ceiling-band)return;
+ const height=ceiling-band*Math.exp(-(delta.y-ceiling+band)/band);
+ const r=Math.sqrt(Math.max(0,radius*radius-height*height));
+ const target=V(delta.x*r/horizontal,height,delta.z*r/horizontal);
+ const rotation=Q().setFromUnitVectors(delta.normalize(),target.normalize());
+ hip.quaternion.copy(hip.parent.getWorldQuaternion(Q()).invert().multiply(rotation).multiply(hip.getWorldQuaternion(Q()))).normalize();
+ hip.updateWorldMatrix(false,true);
 }
 function groundSample(A,c,t){
  const f=clamp(t/c.meta.dt,0,c.meta.n-1),k=c.posnames.indexOf('Hips')*3;
@@ -119,7 +145,9 @@ export class ArenaAnimator{
   let t=mode==='action'||mode==='preview'?phaseTime(m,f.progress):mode==='rise'?phaseTime(m,this.elapsed/.85):
    mode==='ground'?(choice.role==='bottom'?(choice.id==='cmu-90-34'?phaseTime(m,f.progress):m.duration*(choice.hold??0)):f.move?phaseTime(m,f.progress):m.duration*(choice.hold??.65)):
    mode==='hold'?m.duration*.82:mode==='idle'&&choice.id==='guard'?Math.min(m.duration,.4+this.elapsed*.25):this.elapsed%(m.duration||1);
+  t=Math.max(t,m.ground?(m.entry??0):0);
   this.current.t=t;this.sample(c,t);
+  if(mode==='action'&&f.move==='lowkick')lowArc(A,m.side);
   if(this.blend){const b=this.blend;b.time+=dt;const u=smooth(b.time/b.duration);
    A.bones.forEach((v,j)=>v.quaternion.copy(b.q[j].clone().slerp(v.quaternion,u)));
    A.scene.position.lerpVectors(b.root,A.scene.position,u);if(u>=1)this.blend=null;
@@ -139,7 +167,7 @@ export class ArenaAnimator{
    if(this.lock&&dt>0){const target=foot.clone().lerp(a.target,smooth(a.weight));residual=Math.max(residual,solveFoot(A,sides[i],target,1).residual);}
   }
   this.frame.updateWorldMatrix(true,true);
-  const min=Math.min(...floorSamples(A,ground).map(p=>p.y));if(min<y){A.scene.position.y+=y-min;this.frame.updateWorldMatrix(true,true);}
+  const min=Math.min(...floorSamples(A,ground).map(p=>p.y));if(min<y||(!ground&&plant.some(Boolean))){A.scene.position.y+=y-min;this.frame.updateWorldMatrix(true,true);}
   const feet=sides.map(v=>pos(A.B['toe2-1'+v]));let after=0;for(let i=0;i<2;i++)if(this.anchor[i])after=Math.max(after,Math.hypot(feet[i].x-this.anchor[i].target.x,feet[i].z-this.anchor[i].target.z));
   const q=A.bones.map(b=>b.quaternion.clone());
   const angular=dt&&this.last?Math.max(...q.map((v,j)=>v.angleTo(this.last.q[j])/dt)):0;

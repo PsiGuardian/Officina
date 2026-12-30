@@ -11,3 +11,12 @@ test('XIV · calage sans modifier cadence du moteur de jeu',()=>{for(const c of 
 const state=(move,stance='left')=>({fighters:[{move,stance,vx:0,vz:0,yaw:0,guard:true},{move:'',stance:'left',vx:0,vz:0,yaw:Math.PI}],phase:'fight',ground:null});
 test('XIV · actions PUGNA résolues dans les deux gardes',()=>{for(const stance of ['left','right'])for(const m of ['jab','cross','hook','uppercut','body','lowkick','kick','highkick','frontkick','sidekick','knee','elbow','feint','parry','slip','check','clinch','sprawl','catch','throw','sweep','switch'])assert.ok(bank.byId.has(intent(state(m,stance),0).id),m);assert.equal(intent(state('highkick'),0).id,'high-r');assert.equal(intent(state('highkick','right'),0).id,'high-l')});
 test('XIV · rôles du tapis et retour debout explicites',()=>{const s=state('');for(const position of ['closed','half','side','mount','back']){s.ground={top:1,position};assert.equal(intent(s,0).role,'bottom');assert.equal(intent(s,1).role,'top');assert.ok(intent(s,0).estimated);}s.ground=null;assert.equal(intent(s,0,'bottom').id,'cmu-140-08');for(const id of ['cmu-140-01','cmu-140-03','cmu-140-08','cmu-90-34']){s.preview=id;assert.equal(intent(s,0).id,id)}});
+test('XVI · décompte sans échantillon de calibration, puis reprise',()=>{
+ const s=state('');Object.assign(s,{phase:'count',counted:0,pause:6});
+ const down=intent(s,0),c=bank.byId.get(down.id);
+ assert.equal(down.role,'bottom');assert.ok(c.meta.entry>0);
+ const index=Math.round(c.meta.entry/c.meta.dt);
+ assert.ok(c.points[index][c.posnames.indexOf('LeftFoot')*3+1]>=c.meta.floor-.15);
+ assert.equal(intent(s,1).id,'guard');s.pause=1;
+ assert.equal(intent(s,0,'bottom').mode,'rise');
+});
