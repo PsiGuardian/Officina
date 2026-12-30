@@ -1,0 +1,127 @@
+[
+  {
+    "n": 10,
+    "base": {
+      "ms": 251.5,
+      "update": 2.700000001117587,
+      "calls": 128,
+      "triangles": 30804,
+      "solves": 10,
+      "submitted": 10,
+      "occluded": 0
+    },
+    "gpu": {
+      "ms": 183.89999999850988,
+      "update": 2,
+      "calls": 29,
+      "triangles": 30804,
+      "solves": 8,
+      "submitted": 10,
+      "occluded": 0
+    },
+    "timeSaved": 26.878727634787325,
+    "pixels": 40,
+    "peak": 41,
+    "meanRGB": 0.0014583333333333334
+  },
+  {
+    "n": 25,
+    "base": {
+      "ms": 554.7999999988824,
+      "update": 19.200000001117587,
+      "calls": 293,
+      "triangles": 76704,
+      "solves": 25,
+      "submitted": 25,
+      "occluded": 0
+    },
+    "gpu": {
+      "ms": 376.30000000074506,
+      "update": 6.400000000372529,
+      "calls": 29,
+      "triangles": 55284,
+      "solves": 8,
+      "submitted": 18,
+      "occluded": 7
+    },
+    "timeSaved": 32.17375630830874,
+    "pixels": 57,
+    "peak": 42,
+    "meanRGB": 0.002093460648148148
+  },
+  {
+    "n": 50,
+    "base": {
+      "ms": 810.6999999992549,
+      "update": 8.599999999627471,
+      "calls": 568,
+      "triangles": 153204,
+      "solves": 50,
+      "submitted": 50,
+      "occluded": 0
+    },
+    "gpu": {
+      "ms": 669.5999999996275,
+      "update": 4.900000000372529,
+      "calls": 29,
+      "triangles": 113424,
+      "solves": 8,
+      "submitted": 37,
+      "occluded": 13
+    },
+    "timeSaved": 17.404711977273614,
+    "pixels": 120,
+    "peak": 42,
+    "meanRGB": 0.00419994212962963
+  },
+  {
+    "n": 100,
+    "base": {
+      "ms": 1772,
+      "update": 27.59999999962747,
+      "calls": 1118,
+      "triangles": 306204,
+      "solves": 100,
+      "submitted": 100,
+      "occluded": 0
+    },
+    "gpu": {
+      "ms": 1190.5,
+      "update": 1.700000001117587,
+      "calls": 29,
+      "triangles": 226644,
+      "solves": 8,
+      "submitted": 74,
+      "occluded": 26
+    },
+    "timeSaved": 32.816027088036115,
+    "pixels": 227,
+    "peak": 50,
+    "meanRGB": 0.008383969907407408
+  },
+  {
+    "n": 250,
+    "base": {
+      "ms": 5233.10000000149,
+      "update": 65,
+      "calls": 2768,
+      "triangles": 765204,
+      "solves": 250,
+      "submitted": 250,
+      "occluded": 0
+    },
+    "gpu": {
+      "ms": 3384.89999999851,
+      "update": 2,
+      "calls": 29,
+      "triangles": 575484,
+      "solves": 8,
+      "submitted": 188,
+      "occluded": 62
+    },
+    "timeSaved": 35.31749823245216,
+    "pixels": 451,
+    "peak": 64,
+    "meanRGB": 0.0165625
+  }
+]

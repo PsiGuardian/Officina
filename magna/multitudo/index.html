@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MULTITUDO · HUM-005</title>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b23;color:#f0f3f5;font:15px system-ui}main{max-width:1330px;margin:auto;padding:2vw}header,section,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}h1{font:30px Georgia;margin:.4em 0}small,a{color:#eac48b;letter-spacing:.08em}canvas{width:100%;height:clamp(280px,59vh,800px);display:block;border-radius:12px;background:#1a3035}select,button{background:#243845;border:1px solid #536975;color:white;font:inherit;border-radius:8px;padding:10px;cursor:pointer}input{accent-color:#eac48b;max-width:35vw}section,footer{margin:15px 0}output{color:#a6e2d4;line-height:1.75}p{color:#b6c6d1}button:hover{background:#396465}#status{color:#ffd39d}label{display:flex;align-items:center;gap:7px}
+</style>
+<main><header><div><small>ARKHÉ ORIGINS　 /　 HUMANUM IV.8</small><h1>Multitudo</h1></div><a href="../index.html">Retour à MAGNA</a></header>
+<section><label>Habitants <select id="count"><option>10</option><option>25</option><option selected>50</option><option>100</option><option>250</option></select></label>
+<label>Rendu <select id="mode"><option value="auto">Automatique</option><option value="batch">Instancié · LOD 4</option><option value="classic">Individuel · LOD 4</option></select></label>
+<label><input id="wall" type="checkbox" checked>Mur opaque</label><button id="pause">Pause</button></section>
+<canvas aria-label="Foule de HUM-005 en trois dimensions"></canvas>
+<footer><button id="all">Ensemble</button><label>Approche <input type="range" min="0" max="100" step="1" value="0" id="zoom"></label><button id="portrait">Visage</button><span id="status">Chargement…</span></footer>
+<output id="metrics"></output>
+<p>Les personnages utilisent le même modèle. En mode automatique, rapproche-toi pour examiner les transitions. Les deux modes LOD 4 permettent de comparer le coût à géométrie constante. Les mesures locales incluent le décor.</p>
+</main><script type="module" src="./viewer.mjs"></script></html>

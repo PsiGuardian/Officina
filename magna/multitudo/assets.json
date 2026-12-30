@@ -1,0 +1,100 @@
+{
+  "-1": {
+    "path": "models/HUM-005.glb",
+    "parts": [
+      "chunks/HUM-005.glb.00",
+      "chunks/HUM-005.glb.01",
+      "chunks/HUM-005.glb.02",
+      "chunks/HUM-005.glb.03",
+      "chunks/HUM-005.glb.04",
+      "chunks/HUM-005.glb.05",
+      "chunks/HUM-005.glb.06"
+    ],
+    "bytes": 43653148,
+    "sha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87",
+    "version": "0.4.6-perf.1",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+    "license": "CC0-1.0 pour la base MakeHuman. Droits du projet pour le personnage composite, sans licence publique ajoutée.",
+    "provenance": "IV.6 Blender 4.3.2 + optimize.py",
+    "id": "hum005-master",
+    "role": "multitudo"
+  },
+  "0": {
+    "path": "models/HUM-005-LOD0.glb",
+    "parts": [
+      "chunks/HUM-005-LOD0.glb.00",
+      "chunks/HUM-005-LOD0.glb.01",
+      "chunks/HUM-005-LOD0.glb.02",
+      "chunks/HUM-005-LOD0.glb.03",
+      "chunks/HUM-005-LOD0.glb.04",
+      "chunks/HUM-005-LOD0.glb.05",
+      "chunks/HUM-005-LOD0.glb.06"
+    ],
+    "bytes": 43559368,
+    "sha256": "4b5a9fecd9862d8d8ef079b48dc38b9b270a0d4777fa08dd54b2edc50385b886",
+    "version": "0.4.7-rc.1",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+    "license": "CC0-1.0 pour la base MakeHuman. Droits du projet pour le personnage composite, sans licence publique ajoutée.",
+    "provenance": "IV.6 Blender 4.3.2 + optimize.py + build.py UASTC",
+    "id": "hum005-lod0",
+    "role": "multitudo"
+  },
+  "1": {
+    "path": "models/HUM-005-LOD1.glb",
+    "parts": [
+      "chunks/HUM-005-LOD1.glb.00",
+      "chunks/HUM-005-LOD1.glb.01",
+      "chunks/HUM-005-LOD1.glb.02"
+    ],
+    "bytes": 15509188,
+    "sha256": "e00091412b4bfdb9e09adb800cde66a02373a1db8b922fd3871d416d7eeb8d75",
+    "version": "0.4.7-rc.1",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+    "license": "CC0-1.0 pour la base MakeHuman. Droits du projet pour le personnage composite, sans licence publique ajoutée.",
+    "provenance": "IV.6 Blender 4.3.2 + optimize.py + build.py UASTC",
+    "id": "hum005-lod1",
+    "role": "multitudo"
+  },
+  "2": {
+    "path": "models/HUM-005-LOD2.glb",
+    "parts": [
+      "models/HUM-005-LOD2.glb"
+    ],
+    "bytes": 7251468,
+    "sha256": "13f475b3ab4678e09dc8a26ed02a600a5c5e54b4e3475399d0477c73faf5969f",
+    "version": "0.4.7-rc.1",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+    "license": "CC0-1.0 pour la base MakeHuman. Droits du projet pour le personnage composite, sans licence publique ajoutée.",
+    "provenance": "IV.6 Blender 4.3.2 + optimize.py + build.py UASTC",
+    "id": "hum005-lod2",
+    "role": "multitudo"
+  },
+  "3": {
+    "path": "models/HUM-005-LOD3.glb",
+    "parts": [
+      "models/HUM-005-LOD3.glb"
+    ],
+    "bytes": 1453056,
+    "sha256": "05645f28c6784cdf80c297db1527d59621c1847a96007a1e5b5490a65d1a6990",
+    "version": "0.4.7-rc.1",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+    "license": "CC0-1.0 pour la base MakeHuman. Droits du projet pour le personnage composite, sans licence publique ajoutée.",
+    "provenance": "IV.6 Blender 4.3.2 + optimize.py + build.py UASTC",
+    "id": "hum005-lod3",
+    "role": "multitudo"
+  },
+  "4": {
+    "path": "models/HUM-005-LOD4.glb",
+    "parts": [
+      "models/HUM-005-LOD4.glb"
+    ],
+    "bytes": 839772,
+    "sha256": "aaa69020a60a0b1fe13009ce3f5676c9af6d8c2edcf317b5db46056c4ceb8a7f",
+    "version": "0.4.7-rc.1",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
+    "license": "CC0-1.0 pour la base MakeHuman. Droits du projet pour le personnage composite, sans licence publique ajoutée.",
+    "provenance": "IV.6 Blender 4.3.2 + optimize.py + build.py UASTC",
+    "id": "hum005-lod4",
+    "role": "multitudo"
+  }
+}
