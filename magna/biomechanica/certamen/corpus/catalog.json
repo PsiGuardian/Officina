@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "boxing-0",
+      "count": 2
+    },
+    {
+      "id": "boxing-1",
+      "count": 2
+    }
+  ],
+  "clips": [
+    {
+      "id": "cmu-140-01",
+      "file": "140_01.bvh",
+      "label": "Relèvement depuis le ventre",
+      "action": "ground-140_01",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": true,
+      "postureFrom": "ground",
+      "postureTo": "standing",
+      "scope": "Motricité au sol solo, pas une prise de grappling filmée.",
+      "source": "CMU 140_01",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 828,
+      "n": 208,
+      "duration": 6.8999724,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 6.8999724,
+      "floor": -0.1551066209953687,
+      "sha256": "0e877369973888a526fc9230661ab53c12cd1a20023a71e0a3abcc8c1507bbc5"
+    },
+    {
+      "id": "cmu-140-03",
+      "file": "140_03.bvh",
+      "label": "Relèvement depuis le côté",
+      "action": "ground-140_03",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": true,
+      "postureFrom": "ground",
+      "postureTo": "standing",
+      "scope": "Motricité au sol solo, pas une prise de grappling filmée.",
+      "source": "CMU 140_03",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 1020,
+      "n": 256,
+      "duration": 8.499966,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 8.499966,
+      "floor": -0.1295755525658661,
+      "sha256": "7ba705b771ab9febcfd0bac22d7fcd4039de382cfc4a92ead264ca5c6fc1bb41"
+    },
+    {
+      "id": "cmu-140-08",
+      "file": "140_08.bvh",
+      "label": "Relèvement depuis le dos",
+      "action": "ground-140_08",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": true,
+      "postureFrom": "ground",
+      "postureTo": "standing",
+      "scope": "Motricité au sol solo, pas une prise de grappling filmée.",
+      "source": "CMU 140_08",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 896,
+      "n": 225,
+      "duration": 7.4666368,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 7.4666368,
+      "floor": -0.05271471261196297,
+      "sha256": "70e80d6da7acbbf840eeb0b149715e5668dff0d18b15168d2a1ad82d3de8d30c"
+    },
+    {
+      "id": "cmu-90-34",
+      "file": "90_34.bvh",
+      "label": "Roulade jambes écartées",
+      "action": "ground-90_34",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": true,
+      "postureFrom": "ground",
+      "postureTo": "ground",
+      "scope": "Motricité au sol solo, pas une prise de grappling filmée.",
+      "source": "CMU 90_34",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 840,
+      "n": 211,
+      "duration": 6.999972,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 6.999972,
+      "floor": -1.2156853573397342,
+      "sha256": "f48034dc9e3af24893c4eca98545b66544ccb804f82896da9b8f31ab03271a52"
+    }
+  ]
+}

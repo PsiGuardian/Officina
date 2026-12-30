@@ -1,0 +1,66 @@
+[
+  {
+    "id": "cmu-140-01",
+    "file": "140_01.bvh",
+    "label": "Relèvement depuis le ventre",
+    "action": "ground-140_01",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": true,
+    "postureFrom": "ground",
+    "postureTo": "standing",
+    "scope": "Motricité au sol solo, pas une prise de grappling filmée."
+  },
+  {
+    "id": "cmu-140-03",
+    "file": "140_03.bvh",
+    "label": "Relèvement depuis le côté",
+    "action": "ground-140_03",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": true,
+    "postureFrom": "ground",
+    "postureTo": "standing",
+    "scope": "Motricité au sol solo, pas une prise de grappling filmée."
+  },
+  {
+    "id": "cmu-140-08",
+    "file": "140_08.bvh",
+    "label": "Relèvement depuis le dos",
+    "action": "ground-140_08",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": true,
+    "postureFrom": "ground",
+    "postureTo": "standing",
+    "scope": "Motricité au sol solo, pas une prise de grappling filmée."
+  },
+  {
+    "id": "cmu-90-34",
+    "file": "90_34.bvh",
+    "label": "Roulade jambes écartées",
+    "action": "ground-90_34",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": true,
+    "postureFrom": "ground",
+    "postureTo": "ground",
+    "scope": "Motricité au sol solo, pas une prise de grappling filmée."
+  }
+]

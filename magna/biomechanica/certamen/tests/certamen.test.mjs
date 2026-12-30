@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {ids,selectHuman,loadRig,loadCertamen,phaseTime,intent} from '../runtime.mjs';
+const read=async u=>JSON.parse(await readFile(u,'utf8'));
+const bank=await loadCertamen({read});
+test('XIV · 8 identités, choix indépendant du sexe et du profil',()=>{for(const id of ids)for(const sex of ['M','F'])assert.equal(selectHuman({sex,humanId:id}),id);assert.ok(ids.includes(selectHuman({id:'personne'})))});
+test('XIV · 163 os, chargement sans eval',async()=>assert.equal((await loadRig(u=>readFile(u,'utf8'))).length,163));
+test('XIV · 72 sources antérieures, 4 nouvelles, 7 reprises XI sans duplication',()=>{assert.equal(bank.clips.length,83);assert.equal(bank.byId.size,83);for(const id of ['cmu-140-01','cmu-140-03','cmu-140-08','cmu-90-34'])assert.ok(bank.byId.get(id).meta.sha256)});
+test('XIV · calage sans modifier cadence du moteur de jeu',()=>{for(const c of bank.clips.filter(c=>Number.isFinite(c.meta.apex)&&c.meta.apex>c.meta.entry&&c.meta.apex<c.meta.finish)){assert.equal(phaseTime(c.meta,.55),c.meta.apex);assert.equal(phaseTime(c.meta,0),c.meta.entry);assert.equal(phaseTime(c.meta,1),c.meta.finish);let last=-Infinity;for(let i=0;i<=100;i++){const t=phaseTime(c.meta,i/100);assert.ok(t>=last-1e-8);last=t;}}});
+const state=(move,stance='left')=>({fighters:[{move,stance,vx:0,vz:0,yaw:0,guard:true},{move:'',stance:'left',vx:0,vz:0,yaw:Math.PI}],phase:'fight',ground:null});
+test('XIV · actions PUGNA résolues dans les deux gardes',()=>{for(const stance of ['left','right'])for(const m of ['jab','cross','hook','uppercut','body','lowkick','kick','highkick','frontkick','sidekick','knee','elbow','feint','parry','slip','check','clinch','sprawl','catch','throw','sweep','switch'])assert.ok(bank.byId.has(intent(state(m,stance),0).id),m);assert.equal(intent(state('highkick'),0).id,'high-r');assert.equal(intent(state('highkick','right'),0).id,'high-l')});
+test('XIV · rôles du tapis et retour debout explicites',()=>{const s=state('');for(const position of ['closed','half','side','mount','back']){s.ground={top:1,position};assert.equal(intent(s,0).role,'bottom');assert.equal(intent(s,1).role,'top');assert.ok(intent(s,0).estimated);}s.ground=null;assert.equal(intent(s,0,'bottom').id,'cmu-140-08');for(const id of ['cmu-140-01','cmu-140-03','cmu-140-08','cmu-90-34']){s.preview=id;assert.equal(intent(s,0).id,id)}});

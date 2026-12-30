@@ -50,7 +50,7 @@ export function studio(renderer,rig){
  const decoder=new KTX2Loader().setTranscoderPath(new URL('three/examples/jsm/libs/basis/',root).href).detectSupport(renderer)
  const loader=new GLTFLoader().setKTX2Loader(decoder)
  let catalog
- return async function load(id,lod,signal,file){
+ async function load(id,lod,signal,file){
   catalog??=await (await request('assets.json',signal)).json()
   const asset=catalog[key(id,lod)]
   if(!asset)throw Error('LOD non référencé')
@@ -67,9 +67,11 @@ export function studio(renderer,rig){
   const {scene}=await loader.parseAsync(buf,'')
   try{
    signal.throwIfAborted()
-   return {id,lod,scene,bones:bind(scene,rig)}
+   return {id,lod,scene,bones:bind(scene,rig),integrity:{path:asset.parts.join(" + "),expected:asset.sha256,sha256:hash}}
   }catch(e){dispose(scene);throw e}
  }
+ load.dispose=()=>decoder.dispose();
+ return load;
 }
 
 // Recalculer les repères au repos, jamais depuis une pose animée.
