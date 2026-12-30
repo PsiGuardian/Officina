@@ -77,3 +77,9 @@ export function restPalms(actor,accent=0){
  }
  actor.root.updateMatrixWorld(true)
 }
+
+// Keep numeric archive keys for the reference rig and stable LOD2 paths for IV.10 consumers.
+export function assetKey(id,level){
+ if(!ids.includes(id)||!Number.isInteger(level)||level<0||level>4)throw RangeError('HUMANUM '+id+' / '+level)
+ return id==='HUM-005'?level:level===2?id:id+'-LOD'+level
+}

@@ -1,4 +1,4 @@
-import {restPalms} from './naturalitas.mjs'
+import {assetKey,restPalms} from './naturalitas.mjs'
 import {archive} from '../store.mjs'
 import {batch,animate} from '../batches.mjs'
 import {indexRig} from './style.mjs'
@@ -56,7 +56,7 @@ export function liveWorld(scene,renderer,loader,report){
     try{s.batch=batch(scene,driver,capacity,6,distant)}
     catch(err){driver.release();throw err}
    }else{
-    driver.root.traverse(n=>{if(n.isMesh){n.castShadow=typeof level==="string"||level<2;n.receiveShadow=true}})
+    driver.root.traverse(n=>{if(n.isMesh){n.castShadow=typeof level==="string"?/-LOD[01]$/.test(level):level<2;n.receiveShadow=true}})
     scene.add(driver.root)
    }
    s.driver?.release();s.driver=driver;s.level=level
@@ -73,12 +73,11 @@ export function liveWorld(scene,renderer,loader,report){
   let s=states.get(a.id)
   if(s&&s.identity!==ctx.identity){s.expired=true;s.driver?.release();states.delete(a.id);s=null}
   if(!s){s={identity:ctx.identity,motion:{}};states.set(a.id,s)}
-  const variant=ctx.identity!=='HUM-005'
   s.seen=frame
   const contact=ctx.vehicle||ctx.bed||ctx.seat||ctx.hands.left||ctx.hands.right||ctx.important||a.traversal
   const level=s.lod=levelFor(ctx.distance,s.lod,contact)
   if(level>=3){
-   const key=variant?ctx.identity:level
+   const key=assetKey(ctx.identity,level)
    if(!groups.has(key))groups.set(key,{})
    const g=groups.get(key)
    g.seen=frame
@@ -89,7 +88,7 @@ export function liveWorld(scene,renderer,loader,report){
    g.batch.put({...e.root.position,yaw:e.root.rotation.y,scale:ctx.scale,id},1)
    stats.instances++
   }else{
-   s.last=frame;request(s,variant?ctx.identity:level,false)
+   s.last=frame;request(s,assetKey(ctx.identity,level),false)
    if(!s.driver){stats.waiting++;return}
    const start=performance.now()
    const errors=retarget(s.driver,e,a,{...ctx,time,state:s.motion})

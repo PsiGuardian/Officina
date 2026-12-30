@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {dynamics,express,fingers} from './naturalitas.mjs'
+import {assetKey,dynamics,express,fingers} from './naturalitas.mjs'
 import {archive} from '../store.mjs'
 
 import {sampleIdle} from '../face.mjs'
@@ -29,16 +29,17 @@ async function select(){
  const id=$('actor').value,seq=++token
  out.value='Chargement…'
  try{
-  const next=await (await pool).pool.acquire(id==='HUM-005'?0:id)
+  const next=await (await pool).pool.acquire(assetKey(id,+$('lod').value))
   if(seq!==token){next.release();return}
   actor?.release();actor=next;scene.add(actor.root)
   resident={id,sex:+id.slice(-1)%2?'M':'F',family:{}}
   state={}
   $('style').value=resident.sex==='F'?'elegante':'directe'
-  out.value=id+' · 30 phalanges'
+  out.value=id+' · LOD '+$('lod').value+(+$('lod').value>2?' · visage simplifié':' · 30 phalanges')
  }catch(err){out.value=err.message}
 }
-$('actor').onchange=select
+$('actor').onchange=$('lod').onchange=select
+$('angle').onchange=()=>{yaw=(Number($('angle').value)||0)*Math.PI/180}
 select()
 function draw(now){
  const dt=Math.min(.06,(now-last)/1000);last=now
@@ -60,6 +61,7 @@ function draw(now){
  actor.pose.jaw=k.accent*.23
  actor.idle.sample=sampleIdle(t)
  Object.assign(actor.expression,expression({emotion:$('mood').disabled?'':$('mood').value}))
+ actor.expression.Smile=Math.max(actor.expression.Smile||0,+$('smile').value/100)
  actor.apply();stride(actor,phase,speed,k.accent)
  styleUAL(actor.root,{family:{motionStyle:$('style').value}},phase,speed*1.6,{left:true,right:true},()=>{})
  if(!busy)express(actor,resident,k,{})
@@ -67,8 +69,8 @@ function draw(now){
  spine.rotateZ(k.sway)
  actor.root.updateMatrixWorld(true)
  const view=$('view').value,[center,span,angle,tilt]=actor.model.view(view)
- const radius=(view==='body'?1.98:span)*1.75/Math.min(1,camera.aspect)
- camera.position.setFromSphericalCoords(radius,Math.PI/2-tilt,yaw+angle).add(center)
+ const radius=(view==='body'?1.98:view==='face'?.37:span)*1.75/Math.min(1,camera.aspect)
+ camera.position.setFromSphericalCoords(radius,Math.PI/2-tilt-($('angle').value==='up'?.5:$('angle').value==='down'?-.5:0),yaw+angle).add(center)
  camera.lookAt(center);renderer.render(scene,camera)
 }
 renderer.setAnimationLoop(draw)

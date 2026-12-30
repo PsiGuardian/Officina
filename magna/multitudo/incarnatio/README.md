@@ -1,8 +1,31 @@
-# HUMANUM IV.10 · NATURALITAS
+# HUMANUM IV.11 · INDIVIDUALITAS
 
-Depuis MAGNA, ouvrir Multitudo puis Naturalitas. Depuis la racine du dépôt, servir le projet en HTTP et ouvrir /magna/multitudo/incarnatio/index.html. Le serveur autonome node magna/multitudo/serve.mjs donne aussi accès au studio. Le studio ne modifie aucune sauvegarde.
+Depuis MAGNA ouvrir Multitudo puis Individualitas. Servir la racine en HTTP et ouvrir /magna/multitudo/incarnatio/index.html. Dans le studio, choisir le personnage, le niveau de détail, le cadrage et l’angle. Figer la pose puis faire varier le sourire. Les courtes distances permettent d’inspecter les défauts. La souris règle aussi l’azimut librement.
 
-## NATURALITAS
+## Registre IV.11
+
+Les maillages sont des adaptations du même modèle articulé, avec mise à jour des matrices inverses et des déplacements des morph targets. HUM-005 reste le témoin IV.7. Les planches générées à partir des quatre patrons servent de références artistiques. Les angles absents et la pigmentation sont interprétés. La surface faciale est en volume avec transfert partiel de couleur sur les UV.
+
+| ID | Responsable et dépendance | Critère et état |
+|---|---|---|
+| IND-01 | Ressources ARKHÉ, base IV.6 | Sept profils de crâne, menton, nez, arcade et mandibule. Volumes de profil à confirmer. |
+| IND-02 | Ressources et studio | Quatre visages féminins proches en LOD 0. Le relief des joues et des mâchoires garde une parenté visible. Sculpture individuelle en cours. |
+| IND-03 | Visages et rig | Contour orbital, inclinaison des paupières, sourcils teintés, cils et clignement repris du rig. Fibres encore crénelées. |
+| IND-04 | Studio, morphs et Derme | Bouche ajustée, lèvres et sourire progressif en proximité. Dentition commune, sourire ouvert à reprendre. |
+| IND-05 | Ressources | Mèches, volume de la coiffure et chignons. Implantation et raccords de profil en cours. |
+| IND-06 | Derme et textures | Pigmentation individuelle, relief partagé, éclairage diffus ajusté en coordonnées de repos. Microrelief propre à chaque visage à développer. |
+| IND-07 | Modèles et animation | Morphologies et articulations adaptées aux proportions. 163 articulations sur chaque niveau. |
+| IND-08 | NATURALITAS et matériaux | Teinte des ongles, variation des extrémités, 30 phalanges, gestes et commandes conservés. Anatomie des ongles commune. |
+| IND-09 | Qualification visuelle | Par identité, patron, étude synthétique, IV.10, face, profil et sourire en WebGL. Écart géométrique et fidélité photographique non certifiés. |
+| IND-10 | MULTITUDO et monde libre | 40 niveaux distincts à nombre de triangles décroissant. Limites nominales 4, 10, 23 et 48 m, hystérésis 10 %, interactions plafonnées au LOD 2. |
+
+Le manifeste assets.json décrit les chemins logiques, les parties dans l’ordre, la provenance, la taille et la somme SHA-256 du GLB réassemblé. Les identifiants historiques des variantes désignent le LOD 2. Le témoin reste en KTX2, les sept dérivés utilisent JPEG et PNG. Les LOD 3 et 4 privilégient la silhouette et les poses partagées. Les budgets sont indicatifs, HUM-007 dépasse 180 000 triangles en gros plan. La performance sur matériel mobile reste à mesurer.
+
+    node magna/multitudo/tests/individualitas.mjs
+
+Le contrôle vérifie les 40 empreintes, les identités, les doigts et les triangles. Le validateur glTF signale des avertissements de hiérarchie et de génération de tangentes. Les contrôles techniques ne valident pas la ressemblance.
+
+## Historique NATURALITAS IV.10
 
 Les désormais huit identités possèdent chacune un fichier jouable. HUM-005 conserve son maître et ses cinq LOD. Les sept nouveaux modèles ont chacun un maillage de jeu dérivé du LOD2 IV.6, des corrections de proportions et une texture faciale par patron. Les articulations et leurs matrices inverses suivent la transformation morphologique. Les traits communs au modèle de base restent perceptibles. Les vues de profil, les coiffures, la finesse des paupières et le rendu féminin de proximité restent à qualifier. Les patrons frontaux ne mesurent pas la profondeur. Aucun seuil de ressemblance n’est certifié.
 

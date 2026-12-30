@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Naturalitas · Studio des gestes</title>
+<title>Individualitas · Studio des gestes</title>
 <script type="importmap">{"imports":{"three":"../three/build/three.module.js","three/addons/":"../three/examples/jsm/"}}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e8ebea;background:#122229;font:16px system-ui}
@@ -13,11 +13,14 @@ button{width:100%;cursor:pointer}p{color:#b7c8ce;font-size:14px;line-height:1.55
 @media(max-width:750px){main{display:block}canvas{height:52svh}aside{padding:18px}}
 </style>
 <main><canvas aria-label="Aperçu articulé"></canvas><aside>
-<a href="../index.html">← Multitudo</a><h1>Naturalitas</h1><small>HUMANUM　/　IV.10</small>
+<a href="../index.html">← Multitudo</a><h1>Individualitas</h1><small>HUMANUM　/　IV.11</small>
 <label>Modèle<select id="actor"><option value="HUM-004">HUM-004 · Asie Est</option><option value="HUM-002">HUM-002 · Europe</option><option value="HUM-006">HUM-006 · Afrique O.</option><option value="HUM-008">HUM-008 · Maghreb</option><option value="HUM-001">HUM-001 · Europe</option><option value="HUM-003">HUM-003 · Asie Est</option><option value="HUM-005">HUM-005 · Afrique O.</option><option value="HUM-007">HUM-007 · Maghreb</option></select></label>
+<label>Détail<select id="lod"><option value="0">0 · Portrait HD</option><option value="1">1 · Proximité</option><option value="2">2 · Jeu</option><option value="3">3 · Distance</option><option value="4">4 · Foule</option></select></label>
+<label>Angle<select id="angle"><option value="0">Face</option><option value="-45">Trois quarts gauche</option><option value="45">Trois quarts droit</option><option value="-90">Profil gauche</option><option value="90">Profil droit</option><option value="180">Dos</option><option value="up">Plongée</option><option value="down">Contre-plongée</option></select></label>
+<label>Sourire<input type="range" id="smile" min="0" max="100" value="0"></label>
 <label>Style<select id="style"><option value="elegante">Élégant</option><option value="directe">Direct</option><option value="sobre">Sobre</option></select></label>
 <label>Cadence<select id="speed"><option value="0">Repos</option><option value="1">Marche</option><option value="1.38">Course</option></select></label>
-<label>Cadrage<select id="view"><option value="body">En pied</option><option value="l">Main gauche</option><option value="r">Main droite</option><option value="face">Portrait</option></select></label>
+<label>Cadrage<select id="view"><option value="body">En pied</option><option value="l">Main gauche</option><option value="r">Main droite</option><option selected value="face">Portrait</option></select></label>
 <label>Émotion<select id="mood"><option>Neutre</option><option>Joie</option><option>Tristesse</option><option>Colère</option></select></label>
 <label>Geste<select id="action"><option>Repos</option><option>Conversation</option><option>Prise</option></select></label><div id="fingers"></div><button id="pause">Figer la pose</button>
 <p>Tourne le modèle en glissant sur la vue. Les curseurs donnent la priorité à ta prise sur les deux mains. Les pas sont une esquisse sur place. En jeu, les animations UAL guident les appuis et les prises.</p>

@@ -102,83 +102,501 @@
     "parts": [
       "incarnatio/models/HUM-001.glb"
     ],
-    "bytes": 3080696,
-    "sha256": "e7563b7a2ae4a146a3b04eb57e5611e8cc90a8f24ad8b171efd6372df67bab13",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2755820,
+    "sha256": "ee0f2c5747c33236e0c07f5dba6458fd03d8b09d4b582746d8fd873b08934e88",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Europe"
+    "reference": "Europe",
+    "lod": 2,
+    "triangles": 34030
   },
   "HUM-002": {
     "path": "incarnatio/models/HUM-002.glb",
     "parts": [
       "incarnatio/models/HUM-002.glb"
     ],
-    "bytes": 3495436,
-    "sha256": "67af9cefe6c9cbf9a05ec72b3e790253a8dfef6f3b462f39375fc2e7d397327a",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2752188,
+    "sha256": "a99ae169aab93f7267bf7d8d76707082ece32594407f15fa65bf10e95788195d",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Europe"
+    "reference": "Europe",
+    "lod": 2,
+    "triangles": 34750
   },
   "HUM-003": {
     "path": "incarnatio/models/HUM-003.glb",
     "parts": [
       "incarnatio/models/HUM-003.glb"
     ],
-    "bytes": 3077184,
-    "sha256": "9ec868c47654dc1e394cd0bd4a8a4268981c603d7a39f3b14620ffc9f23c568a",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2741508,
+    "sha256": "89d958cc4b7e176aa64a0e574505519714eabf38f75840b718deeb6e36f5b88e",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Asie de l’Est"
+    "reference": "Asie de l’Est",
+    "lod": 2,
+    "triangles": 34030
   },
   "HUM-004": {
     "path": "incarnatio/models/HUM-004.glb",
     "parts": [
       "incarnatio/models/HUM-004.glb"
     ],
-    "bytes": 3108804,
-    "sha256": "5e444623e69ac966a189559de4ad66b267286eee09398f1c23309bf256b5bdf3",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2726240,
+    "sha256": "fea05778cd9db2867994bf9ee10d07ddcd2ca738fd5dffe13c9af2ff3b41c70f",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Asie de l’Est"
+    "reference": "Asie de l’Est",
+    "lod": 2,
+    "triangles": 34390
   },
   "HUM-006": {
     "path": "incarnatio/models/HUM-006.glb",
     "parts": [
       "incarnatio/models/HUM-006.glb"
     ],
-    "bytes": 3081684,
-    "sha256": "1bd3dba0c13efaa1bb6a65e8e901bb3404aad9e3ed168fa6b241f84cccda31e9",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2729596,
+    "sha256": "5464ff990cc7ba43f95f084a2e9d96958a04732dfb64a131f4d31fa1ee98ff0f",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Afrique de l’Ouest"
+    "reference": "Afrique de l’Ouest",
+    "lod": 2,
+    "triangles": 34390
   },
   "HUM-007": {
     "path": "incarnatio/models/HUM-007.glb",
     "parts": [
       "incarnatio/models/HUM-007.glb"
     ],
-    "bytes": 3066612,
-    "sha256": "b5cf444bf1a569595c98e62cd48693754a055fddafd378fbbbe20f8fd707c387",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2748752,
+    "sha256": "ba46caab309738a7e92b1e8ca61099e6d0412b495fbb91bfa54f902a87b2916e",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Maghreb"
+    "reference": "Maghreb",
+    "lod": 2,
+    "triangles": 34030
   },
   "HUM-008": {
     "path": "incarnatio/models/HUM-008.glb",
     "parts": [
       "incarnatio/models/HUM-008.glb"
     ],
-    "bytes": 3478728,
-    "sha256": "e5ed93cca109223eeb4226e0ef27a8b42299c07820a2fdae883b34eae5f51508",
-    "version": "IV.10",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "bytes": 2740684,
+    "sha256": "85f1e2e41adf4caa31fcc4b257b33f1ed9f0133db7c6e144ca68c1ebc5e6032d",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
-    "reference": "Maghreb"
+    "reference": "Maghreb",
+    "lod": 2,
+    "triangles": 34750
+  },
+  "HUM-001-LOD0": {
+    "path": "incarnatio/models/HUM-001-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-001-LOD0.glb.00",
+      "incarnatio/models/HUM-001-LOD0.glb.01",
+      "incarnatio/models/HUM-001-LOD0.glb.02"
+    ],
+    "bytes": 16644880,
+    "sha256": "1f1f212c4cce9330bf29ec32de78c9aed96266c91012955b744fa17a38168d7e",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 0,
+    "triangles": 172614
+  },
+  "HUM-001-LOD1": {
+    "path": "incarnatio/models/HUM-001-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-001-LOD1.glb.00",
+      "incarnatio/models/HUM-001-LOD1.glb.01"
+    ],
+    "bytes": 7029992,
+    "sha256": "82c848256c202d4f007141a02a9285a1508847980cc8af7e8e4407a61c34d578",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 1,
+    "triangles": 75506
+  },
+  "HUM-001-LOD3": {
+    "path": "incarnatio/models/HUM-001-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-001-LOD3.glb"
+    ],
+    "bytes": 704524,
+    "sha256": "1d95906708f0e3c403bb37c33c20f516772bee75db57fa0c10150cf41ccaa6f3",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 3,
+    "triangles": 11163
+  },
+  "HUM-001-LOD4": {
+    "path": "incarnatio/models/HUM-001-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-001-LOD4.glb"
+    ],
+    "bytes": 256688,
+    "sha256": "82ec9bfd43e0175aaa27ba122fdcd92a7335f9f614214275ff904715dfa2439f",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 4,
+    "triangles": 2932
+  },
+  "HUM-002-LOD0": {
+    "path": "incarnatio/models/HUM-002-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-002-LOD0.glb.00",
+      "incarnatio/models/HUM-002-LOD0.glb.01"
+    ],
+    "bytes": 13345352,
+    "sha256": "0d94b8e605f15d149becdfc3beff18a6bb10085a45de02fc1bccd12408de043a",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 0,
+    "triangles": 163380
+  },
+  "HUM-002-LOD1": {
+    "path": "incarnatio/models/HUM-002-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-002-LOD1.glb"
+    ],
+    "bytes": 5922888,
+    "sha256": "054c2ce9712b9721e41ad34a6203e3b534e13f54ea77a54422085bc7f6e0fc8c",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 1,
+    "triangles": 72776
+  },
+  "HUM-002-LOD3": {
+    "path": "incarnatio/models/HUM-002-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-002-LOD3.glb"
+    ],
+    "bytes": 712040,
+    "sha256": "cf35178c4073e8ccf185059b34265e3a1b418cb11c3125ad082b7e84b9991f8e",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 3,
+    "triangles": 11451
+  },
+  "HUM-002-LOD4": {
+    "path": "incarnatio/models/HUM-002-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-002-LOD4.glb"
+    ],
+    "bytes": 260760,
+    "sha256": "9809821dfc8b20e853d26f3ddb7eeb4d9d9ae5feb958256994ab00c470fc8034",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe",
+    "lod": 4,
+    "triangles": 3044
+  },
+  "HUM-003-LOD0": {
+    "path": "incarnatio/models/HUM-003-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-003-LOD0.glb.00",
+      "incarnatio/models/HUM-003-LOD0.glb.01"
+    ],
+    "bytes": 13429564,
+    "sha256": "1e9a19a72f6f1a985405773a81b6f828ceed137b47c11cc9ca9dec23d33714a1",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 0,
+    "triangles": 160212
+  },
+  "HUM-003-LOD1": {
+    "path": "incarnatio/models/HUM-003-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-003-LOD1.glb"
+    ],
+    "bytes": 5906372,
+    "sha256": "d2b612f9d88c0eb498ac6da1419090203d37ac3d8829f49953685881b513d2e9",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 1,
+    "triangles": 71240
+  },
+  "HUM-003-LOD3": {
+    "path": "incarnatio/models/HUM-003-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-003-LOD3.glb"
+    ],
+    "bytes": 700792,
+    "sha256": "1351b24384d0ea36b03dda7d57791861564e633a9a0da47b7fcd7954cda7e4e8",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 3,
+    "triangles": 11163
+  },
+  "HUM-003-LOD4": {
+    "path": "incarnatio/models/HUM-003-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-003-LOD4.glb"
+    ],
+    "bytes": 255656,
+    "sha256": "78ae6e56ce29cc89bf46a20a220a3e50d9074e08e4a8dc82d542e8a7ccf5c2a9",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 4,
+    "triangles": 2932
+  },
+  "HUM-004-LOD0": {
+    "path": "incarnatio/models/HUM-004-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-004-LOD0.glb.00",
+      "incarnatio/models/HUM-004-LOD0.glb.01"
+    ],
+    "bytes": 13287772,
+    "sha256": "843b13a002bcf2f2f4f0321b5d737a2663263ea7eb72c46217e6d02bcf8d1d84",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 0,
+    "triangles": 161796
+  },
+  "HUM-004-LOD1": {
+    "path": "incarnatio/models/HUM-004-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-004-LOD1.glb"
+    ],
+    "bytes": 5883556,
+    "sha256": "ace7c16711d6895aa449f500bcb7f61e550f9f354c157c1922ae09599c13016b",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 1,
+    "triangles": 72008
+  },
+  "HUM-004-LOD3": {
+    "path": "incarnatio/models/HUM-004-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-004-LOD3.glb"
+    ],
+    "bytes": 703976,
+    "sha256": "980b61afd02863b70d849d0d900723c8d8f06986abfa27d0dd58716abbecd6e1",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 3,
+    "triangles": 11307
+  },
+  "HUM-004-LOD4": {
+    "path": "incarnatio/models/HUM-004-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-004-LOD4.glb"
+    ],
+    "bytes": 258212,
+    "sha256": "ff234e4bdcf675f4b3058c4fc256a3bf7ed3b8b49129d2893c534f3305d7fc12",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est",
+    "lod": 4,
+    "triangles": 2988
+  },
+  "HUM-006-LOD0": {
+    "path": "incarnatio/models/HUM-006-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-006-LOD0.glb.00",
+      "incarnatio/models/HUM-006-LOD0.glb.01",
+      "incarnatio/models/HUM-006-LOD0.glb.02"
+    ],
+    "bytes": 14091032,
+    "sha256": "01f9979855d0e3b570a0566a7a15673f5d15ab00c9534a10be03b270b04fe9de",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Afrique de l’Ouest",
+    "lod": 0,
+    "triangles": 178903
+  },
+  "HUM-006-LOD1": {
+    "path": "incarnatio/models/HUM-006-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-006-LOD1.glb"
+    ],
+    "bytes": 6108376,
+    "sha256": "7c76846f2ceb34d7d71e6fb194371c0179dd50be26cbea1259a2ac28678cf3dd",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Afrique de l’Ouest",
+    "lod": 1,
+    "triangles": 76720
+  },
+  "HUM-006-LOD3": {
+    "path": "incarnatio/models/HUM-006-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-006-LOD3.glb"
+    ],
+    "bytes": 705000,
+    "sha256": "badef0663993c304d4be42a93b591901475e8615f8eec39bdb0f906d4830b60e",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Afrique de l’Ouest",
+    "lod": 3,
+    "triangles": 11307
+  },
+  "HUM-006-LOD4": {
+    "path": "incarnatio/models/HUM-006-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-006-LOD4.glb"
+    ],
+    "bytes": 258452,
+    "sha256": "11dbf0ebb5dea5bae39d8344d7e57fee17676889f6d4c3189fee8684e10c76ae",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Afrique de l’Ouest",
+    "lod": 4,
+    "triangles": 2988
+  },
+  "HUM-007-LOD0": {
+    "path": "incarnatio/models/HUM-007-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-007-LOD0.glb.00",
+      "incarnatio/models/HUM-007-LOD0.glb.01",
+      "incarnatio/models/HUM-007-LOD0.glb.02"
+    ],
+    "bytes": 17436492,
+    "sha256": "57c18e237691a60b63ff2cbbe8eda5e0297a056eac1212b0c287bfa4c34bb09a",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 0,
+    "triangles": 189721
+  },
+  "HUM-007-LOD1": {
+    "path": "incarnatio/models/HUM-007-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-007-LOD1.glb.00",
+      "incarnatio/models/HUM-007-LOD1.glb.01"
+    ],
+    "bytes": 7243660,
+    "sha256": "277b945a86f112c95e5145592709f06a468f050534f8157840d717d12738f1c1",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 1,
+    "triangles": 80218
+  },
+  "HUM-007-LOD3": {
+    "path": "incarnatio/models/HUM-007-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-007-LOD3.glb"
+    ],
+    "bytes": 702516,
+    "sha256": "34e04abac527e4f2c8ac1b24d8ae85ef7a3765be33ec07863dbdf78596c868e4",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 3,
+    "triangles": 11163
+  },
+  "HUM-007-LOD4": {
+    "path": "incarnatio/models/HUM-007-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-007-LOD4.glb"
+    ],
+    "bytes": 256200,
+    "sha256": "3355104d5fbd69d77b9f4d468d32a82e31b98e065a538d6b3f03490ec36ce6c4",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 4,
+    "triangles": 2932
+  },
+  "HUM-008-LOD0": {
+    "path": "incarnatio/models/HUM-008-LOD0.glb",
+    "parts": [
+      "incarnatio/models/HUM-008-LOD0.glb.00",
+      "incarnatio/models/HUM-008-LOD0.glb.01"
+    ],
+    "bytes": 13329612,
+    "sha256": "4b0f254d22ebc0ecfd79650a85c601a3bf767437254607446ebc50be265e5218",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 0,
+    "triangles": 163380
+  },
+  "HUM-008-LOD1": {
+    "path": "incarnatio/models/HUM-008-LOD1.glb",
+    "parts": [
+      "incarnatio/models/HUM-008-LOD1.glb"
+    ],
+    "bytes": 5910492,
+    "sha256": "0b104502b3859a5a30375f1b3b4b75fabc22a9def056de7eb89c8d5057868f30",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 1,
+    "triangles": 72776
+  },
+  "HUM-008-LOD3": {
+    "path": "incarnatio/models/HUM-008-LOD3.glb",
+    "parts": [
+      "incarnatio/models/HUM-008-LOD3.glb"
+    ],
+    "bytes": 709344,
+    "sha256": "422f155277b58aed2467dd225a0243c9674fa607ff2753c5a420a9c5876052c7",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 3,
+    "triangles": 11451
+  },
+  "HUM-008-LOD4": {
+    "path": "incarnatio/models/HUM-008-LOD4.glb",
+    "parts": [
+      "incarnatio/models/HUM-008-LOD4.glb"
+    ],
+    "bytes": 260088,
+    "sha256": "5c6f79db558b7af84816cdf2b1a624a95e9dff1bff86ff5f9ebf1fa62794f097",
+    "version": "IV.11",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb",
+    "lod": 4,
+    "triangles": 3044
   }
 }
