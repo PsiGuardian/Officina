@@ -1,0 +1,28 @@
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#10181b;color:#edf2ec;--ice:#9eead9;--line:#344346}
+body{margin:0 auto;width:min(1240px,93%);padding:24px 0}
+header,footer,.overlay,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a,header,small,footer,#source{color:#aac0bf}
+a{text-decoration:none}a:hover{color:var(--ice)}
+header{font-weight:650;font-size:.78rem;letter-spacing:.15em}
+h1{font-size:clamp(1.7rem,4vw,2.55rem);font-weight:540;letter-spacing:-.04em;margin:28px 0 0}
+h1 span{color:#71918d;font-weight:300}
+h2{font-size:1.13rem;margin:0 0 18px;font-weight:570}
+#source{font-size:.87rem;margin:4px 0 24px;overflow-wrap:anywhere}
+section{display:flex;background:#192427;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:20px}
+.panel{padding:24px;width:300px;box-sizing:border-box}
+#view,.road{min-width:0;flex:1;position:relative;background:#141e22}
+.overlay{position:absolute;inset:auto 0 0;color:white;background:linear-gradient(transparent,#071016ad);padding:40px 24px 16px;font-size:.91rem}
+time{font-size:1.9rem;font-variant-numeric:tabular-nums}
+.road{display:grid;align-content:center;padding:20px}
+canvas{display:block;width:100%}#sky{position:absolute;height:100%}
+label{font-size:.86rem;margin:14px 0;flex-wrap:wrap}
+input{accent-color:var(--ice);width:100%;margin:0}
+select,button{font:inherit;font-size:.84rem;border:1px solid #53696a;background:#223236;border-radius:8px;padding:8px;color:inherit;cursor:pointer;max-width:100%}
+button{color:var(--ice);padding:10px 16px}
+button:hover,button[aria-pressed=true]{background:#315754}
+#compare{width:100%;margin-top:5px}
+small{display:block;margin-top:12px;font-size:.78rem}
+#verdict{margin:20px 0 0;color:#ffca84}
+#verdict[data-clear=true]{color:var(--ice)}
+footer{flex-wrap:wrap;font-size:.8rem}
+@media(max-width:730px){section{flex-direction:column}#view{min-height:260px}.panel{width:auto;padding:18px}.road{padding:10px}.overlay{padding-inline:15px}header{font-size:.66rem}}

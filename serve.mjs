@@ -1,3 +1,4 @@
+import {prepareUrbisSource,serveUrbisSource} from './lib/urbis-source.mjs';
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
 const nativeContactus=async base=>(await import('./lib/contactus-run.mjs')).nativeContactus(base);
@@ -20,7 +21,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 // Explicit opt-in; expose only the three inspected assets and their render adapters.
 const lite=process.env.OFFICINA_AUTONOMIA==="1";
 const origins=process.env.OFFICINA_ORIGINS;
-const routes=new Map();let assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null,kartSource=null;
+const routes=new Map();let assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null,kartSource=null,urbisSource=null;
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
 const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
 function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
@@ -31,10 +32,10 @@ async function connect(directory,interactive=false){
   if(interactive)for(const model of source.manifest.models)await verifiedAsset(source.base,model)
   const staged={speculumSource:source,originsBase:source.base,assetChecks:new Map()}
   const {speculumSource,originsBase,assetChecks}=staged
-  let manifest,footballManifest=null,lumenSource=null,baselineSource=null,kartSource=null
+  let manifest,footballManifest=null,lumenSource=null,baselineSource=null,kartSource=null,urbisSource=null
   const base=originsBase,{catalog,distribution}=speculumSource,models=speculumSource.manifest.models;
   manifest=speculumSource.manifest;
-  if(!lite){manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);kartSource=await prepareKartSource(base,manifest.origin);}
+  if(!lite){manifest.origin=await identity(base);lumenSource=await prepareLumenSource(base,manifest.origin);kartSource=await prepareKartSource(base,manifest.origin);urbisSource=await prepareUrbisSource(base,manifest.origin);}
   if(!lite&&process.env.OFFICINA_ORIGINS_BASELINE){baselineSource=await prepareSpeculumSource(process.env.OFFICINA_ORIGINS_BASELINE,'speculum-baseline');baselineSource.manifest.origin=await identity(baselineSource.base);}
   for(const m of catalog.models){
     if(!/^[a-zA-Z0-9_-]+$/.test(m.id))continue;
@@ -48,14 +49,14 @@ async function connect(directory,interactive=false){
     footballManifest={version:manifest.version,models:[...models,...sports.map(({id,role,file,sha256,license})=>({id,role,file,sha256,license}))]};
   }
 
-  return {...staged,manifest,footballManifest,lumenSource,kartSource,baselineSource,utilitas:!lite&&createPort(base,catalog)}
+  return {...staged,manifest,footballManifest,lumenSource,kartSource,urbisSource,baselineSource,utilitas:!lite&&createPort(base,catalog)}
 }
 import {createPort} from './lib/utilitas-port.mjs'
 async function mount(path,interactive){
   connecting=true
   try{
     const next=await connect(path,interactive)
-    ;({speculumSource,originsBase,assetChecks,manifest,footballManifest,lumenSource,kartSource,baselineSource,utilitas}=next)
+    ;({speculumSource,originsBase,assetChecks,manifest,footballManifest,lumenSource,kartSource,urbisSource,baselineSource,utilitas}=next)
     problem=''
   }catch(e){problem=e.code==='ENOENT'?'Dossier introuvable ou installation incomplète.':e.message}
   finally{connecting=false}
@@ -155,6 +156,7 @@ createServer(async(req,res)=>{
       }catch(e){return json(400,{error:e.message});}
     }
     if (!['GET','HEAD'].includes(req.method)) {res.writeHead(405).end();return;}
+    if(await serveUrbisSource(urbisSource,path,req,res))return;
     if(await serveKartSource(kartSource,path,req,res))return;
     if(await serveLumenSource(lumenSource,path,req,res))return;
     if(await serveSpeculumSource(speculumSource,path,req,res)||await serveSpeculumSource(baselineSource,path,req,res))return;

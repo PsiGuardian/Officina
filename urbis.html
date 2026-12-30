@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URBIS · OFFICINA</title>
+<link rel="stylesheet" href="./urbis.css">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+</head>
+<body>
+<header><a href="./">← OFFICINA</a><span>ARKHÉ ORIGINS</span></header>
+<main>
+<h1>URBIS <span>/</span> Ciel et circulation</h1>
+<p id="source" role="status">Vérification du raccord à Origins…</p>
+<div id="bench" hidden>
+<section aria-label="Atmosphère">
+ <div id="view"><canvas id="sky" aria-label="Vue du ciel"></canvas>
+ <div class="overlay"><time id="clock"></time><span id="label"></span></div></div>
+ <div class="panel">
+  <h2>Ciel extérieur</h2>
+  <label>Heure <input type="range" min="0" max="1439" step="1" value="610" id="minute"></label>
+  <label>Orientation <input type="range" min="-180" max="180" value="28" id="yaw"></label>
+  <label>Couverture <select id="weather"></select></label>
+  <label>Détail <select id="quality"><option value="high">PC élevé</option><option value="low">Léger</option></select></label>
+  <button type="button" aria-pressed="false" id="compare">Afficher l’ancien ciel</button>
+  <small id="detail"></small>
+ </div>
+</section>
+<section aria-label="Circulation">
+ <div class="panel">
+  <h2>Dépasser un obstacle</h2>
+  <label>Situation <select id="case"><option value="free">Voie libre</option><option value="opposing">Véhicule en face</option><option value="pedestrian">Piéton engagé</option><option value="junction">Carrefour</option><option value="masked">Vue masquée</option><option value="moving">Véhicule en marche</option></select></label>
+  <label>Visibilité <output id="sight"></output><input type="range" min="20" max="110" value="90" id="distance"></label>
+  <p id="verdict" aria-live="polite"></p>
+ </div>
+ <div class="road">
+ <canvas id="road" width="1440" height="360" aria-label="Plan de dépassement vu du dessus"></canvas>
+ <small>Vue de dessus · obstacle à 21 m · vitesse de référence de 6 m/s</small>
+ </div>
+</section>
+<footer>Panorama Kloofendal · Poly Haven · CC0<button type="button" id="export">Exporter les mesures</button></footer>
+</div>
+</main>
+<script type="module" src="./urbis.mjs"></script>
+</body></html>
