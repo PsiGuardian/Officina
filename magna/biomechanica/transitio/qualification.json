@@ -1,0 +1,20 @@
+{
+  "captures": 60,
+  "poses": 7334,
+  "indexedEntries": 879,
+  "searchComparisons": 1182,
+  "improvedVsFirstEligible": 1050,
+  "nonFirstFrame": 1113,
+  "nodeTestsPassed": 7,
+  "webglFightersPassed": 8,
+  "webglTransitionSequence": "forward, jab-l, roundhousebody-r, back, left",
+  "artisticValidation": false,
+  "learning": false,
+  "rootTransitionHorizontalMax_m": 4.710277376051325e-16,
+  "rootStepMax_m": 0.03896771197131779,
+  "estimatedSupportDriftMax_m": 0.22862597063417536,
+  "comparisonCaveat": "Cost vs first eligible entry; not a measured combat quality score",
+  "webglCaptureActorPairs": 480,
+  "webglSampledPoses": 2400,
+  "csvReviewExportPassed": true
+}
