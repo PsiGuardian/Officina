@@ -37,7 +37,8 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  }
  const [glb,m]=await asset(rigId(sex)),[bank,b]=await asset('animations-ual1-standard')
  const root=glb.scene,clips=rig.compatibleClips(root,ual.morphologyBank(glb,bank,m,b))
- const kit=dress(root,m,{...garments,...human},looks.Quotidien)
+ const {createTela}=await import(pathToFileURL(resolve(dir,'src/tela-presentation.js')))
+ const kit=dress(root,m,{...garments,...human,createTela},looks.Quotidien)
  const mixer=new T.AnimationMixer(root)
  assert.ok(clips.length>=43)
  const sections=kit.form.sections

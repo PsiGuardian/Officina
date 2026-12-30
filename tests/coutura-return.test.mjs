@@ -28,8 +28,10 @@ for(const sex of ['F','M'])test('COU-14 · deux fenêtres simulées et transfert
  G.fitGarmentShells(root,model,{footwear:true})
  G.prepareGarmentLayer(root,model)
  const entry={root,model,outfitMaterials:[]}
- const wearer={id:'a',age:30,sex}
- const actor={kit:dress(await source(),model,{...G,...H},looks.Quotidien),id:model.id,sex}
+ const wearer={id:'a',age:30,sex,species:'human'}
+ const world={agents:[wearer]}
+ const {createTela}=await import(pathToFileURL(resolve(dir,'src/tela-presentation.js')))
+ const actor={kit:dress(await source(),model,{...G,...H,createTela},looks.Quotidien),id:model.id,sex}
  t.after(()=>actor.kit.dispose())
  for(const look of Object.values(looks)){
   actor.kit.apply(look)
@@ -61,7 +63,7 @@ for(const sex of ['F','M'])test('COU-14 · deux fenêtres simulées et transfert
   }}
  globalThis.window=game
  globalThis.location=new URL(origin)
- const controls=ui.wardrobeStudio({current:()=>wearer,renderer:()=>({coutura:(id,bytes)=>view.equipCoutura(entry,bytes)}),notify(){},refresh(){}})
+ const controls=ui.wardrobeStudio({world:()=>world,current:()=>wearer,renderer:()=>({coutura:(id,bytes)=>view.equipCoutura(entry,bytes)}),notify(){},refresh(){}})
  const items=[]
  controls(items,wearer,model,(_,fn)=>fn,()=>null)
  items[1]()
@@ -72,6 +74,10 @@ for(const sex of ['F','M'])test('COU-14 · deux fenêtres simulées et transfert
  assert.equal(nodes.sex.value,sex)
  nodes.sendGame.onclick()
  assert.match(nodes.gameInfo.textContent,/Tenue reçue/)
+ assert.ok(entry.coutura.motion)
+ root.updateMatrixWorld(true)
+ entry.coutura.motion.tick(1/60)
+ assert.equal(entry.coutura.motion.state.steps,1)
  for(const slot of ['custom_0','custom_1','custom_2','arms','legs','lower','top'])assert.ok(root.getObjectByName('COUTURA_'+slot),slot)
  view.clearCoutura(entry)
  assert.equal(root.getObjectByName('COUTURA_custom_0'),undefined)

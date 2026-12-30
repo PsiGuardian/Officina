@@ -358,6 +358,7 @@ $('parallel').onclick=async()=>{
   const kit=dress(root,avatar.m,{...await originAdapter(),maxAnisotropy:renderer.capabilities.getMaxAnisotropy()},comparison)
   const mount=new T.Group()
   mount.add(root);scene.add(mount)
+  kit.simulate($('simulate').checked)
   twin={root,kit,mount,sex:storedSex,clips:glb.animations,mixer:new T.AnimationMixer(root)}
   root=null
   clearScan()
@@ -382,6 +383,7 @@ async function load(){
    try{const saved=localStorage.getItem(keyFor(sex));if(saved)change(JSON.parse(saved))}catch{}
   }
   const kit=dress(root,avatar.m,{...origin,maxAnisotropy:renderer.capabilities.getMaxAnisotropy()},look)
+  kit.simulate($('simulate').checked)
   const helper=new T.SkeletonHelper(root)
   helper.material.depthTest=false;helper.renderOrder=10
   if(actor){
@@ -400,13 +402,13 @@ async function load(){
   say(e.message+' · Vérifier OFFICINA_ORIGINS et les modèles installés.')
  }finally{$('sex').disabled=false;$('equip').disabled=!actor;$('reset').disabled=false}
 }
-function seek(time){
+function seek(time,step=.3){
  clearScan()
  if(!action)return
  setPlaying(false)
  const duration=action.getClip().duration
  action.time=T.MathUtils.clamp(time,0,duration-1e-6)
- actor.mixer.update(0);actor.kit.tick(.3,0,+$('wind').value);syncTwin(.3,0)
+ actor.mixer.update(0);actor.kit.tick(step,0,+$('wind').value);syncTwin(step,0)
 }
 $('wind').oninput=()=>{clearScan();if(!playing&&action)seek(action.time)}
 $('sex').onchange=load
@@ -414,7 +416,7 @@ $('bones').onchange=$('wire').onchange=inspect
 $('play').onclick=()=>setPlaying(!playing)
 $('time').oninput=()=>{if(action)seek(+$('time').value*action.getClip().duration)}
 $('prev').onclick=()=>seek((action?.time??0)-1/30)
-$('next').onclick=()=>seek((action?.time??0)+1/30)
+$('next').onclick=()=>seek((action?.time??0)+1/30,1/30)
 $('clip').onchange=()=>selectClip($('clip').value)
 $('cycle').onclick=()=>{
  cycle=!cycle;$('cycle').setAttribute('aria-pressed',String(cycle))
@@ -455,7 +457,16 @@ $('shot').onclick=()=>{
  renderer.render(scene,camera)
  download('Vestiarium.png',renderer.domElement.toDataURL())
 }
-let last=0
+let last=0,lastReading=0
+function textileStats(){
+ const s=actor?.kit.dynamics()
+ $('textileStats').textContent=!s?'':s.error?'Simulation arrêtée · '+s.error:!s.enabled?'Tissu au repos · suivi du squelette':
+  'TELA · '+s.cpuMs.toFixed(1)+' ms / pas · couture '+(1000*s.maxGap).toFixed(1)+' mm · pénétration des appuis '+(1000*s.maxPenetration).toFixed(1)+' mm · déformation max. '+(s.maxStrain*100).toFixed(0)+' % · '+s.pairs+' paires'+(s.truncated?' · budget atteint':'')
+}
+$('simulate').onchange=()=>{
+ for(const a of [actor,twin])a?.kit.simulate($('simulate').checked)
+ textileStats()
+}
 renderer.setAnimationLoop(now=>{
  const dt=Math.min(.06,(now-last)/1000)*Number($('speed').value);last=now
  if(action){
@@ -470,6 +481,7 @@ renderer.setAnimationLoop(now=>{
   $('time').value=action.time/action.getClip().duration
   $('stamp').textContent=action.time.toFixed(2)+' / '+action.getClip().duration.toFixed(2)+' s'
  }
+ if(now-lastReading>=250){textileStats();lastReading=now}
  renderer.render(scene,camera)
 })
 const read=()=>({actor,action,look})
@@ -484,7 +496,8 @@ function updateDraft(){
  (fit.gap>.002?'Vérifiez le sens et la position de '+fit.gaps.flatMap((gap,i)=>gap>.002?['S'+(i+1)]:[]).join(', ')+'. ':'')+
  (fit.penetration>.001?'Appui non résolu · '+(1000*fit.penetration).toFixed(1)+' mm. ':'')+
  'Déformation maximale des arêtes après mise en forme '+Math.round(100*fit.strain)+' %. '+
- 'Surcouche du torse. Les panneaux suivent le squelette après le drapage.':''
+ (fit.limit??(actor.kit.dynamics()?'Lancez un clip pour observer le tissu en mouvement.':'Mettez à jour le dossier ARKHÉ Origins pour activer TELA.')):''
+ textileStats()
 }
 change(look)
 load()
