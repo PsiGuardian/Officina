@@ -1,0 +1,2513 @@
+{
+ "edges": [
+  {
+   "a": "OS-001",
+   "b": "OS-003",
+   "kind": "suture",
+   "type": "suture sphéno-frontale",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-004",
+   "kind": "suture",
+   "type": "suture fronto-ethmoïdale",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-007",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-009",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-010",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-011",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-012",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-015",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-017",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-018",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-019",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-001",
+   "b": "OS-020",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-002",
+   "b": "OS-003",
+   "kind": "synostose",
+   "type": "fusion sphéno-occipitale adulte",
+   "mobility": "fixe"
+  },
+  {
+   "a": "OS-002",
+   "b": "OS-007",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-002",
+   "b": "OS-008",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-002",
+   "b": "OS-015",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-002",
+   "b": "OS-016",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-002",
+   "b": "OS-030",
+   "kind": "articulation",
+   "type": "atlanto-occipitale bilatérale",
+   "mobility": "flexion, extension et inclinaison limitée"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-004",
+   "kind": "suture",
+   "type": "suture sphéno-ethmoïdale",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-005",
+   "kind": "suture",
+   "type": "schindylèse sphéno-vomérienne",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-007",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-008",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-010",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-013",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-015",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-016",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-018",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-003",
+   "b": "OS-021",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-005",
+   "kind": "suture",
+   "type": "jonction ethmoïdo-vomérienne",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-009",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-011",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-012",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-013",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-014",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-017",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-019",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-020",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-021",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-004",
+   "b": "OS-022",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-005",
+   "b": "OS-009",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-005",
+   "b": "OS-013",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-005",
+   "b": "OS-017",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-005",
+   "b": "OS-021",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-006",
+   "b": "OS-008",
+   "kind": "articulation",
+   "type": "temporo-mandibulaire avec disque",
+   "mobility": "rotation et translation couplées"
+  },
+  {
+   "a": "OS-006",
+   "b": "OS-016",
+   "kind": "articulation",
+   "type": "temporo-mandibulaire avec disque",
+   "mobility": "rotation et translation couplées"
+  },
+  {
+   "a": "OS-006",
+   "b": "OS-029",
+   "kind": "indirecte",
+   "type": "suspension musculaire supra-hyoïdienne",
+   "mobility": "déplacement guidé par les muscles"
+  },
+  {
+   "a": "OS-007",
+   "b": "OS-008",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-007",
+   "b": "OS-015",
+   "kind": "suture",
+   "type": "suture sagittale",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-008",
+   "b": "OS-010",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-008",
+   "b": "OS-023",
+   "kind": "indirecte",
+   "type": "suspension ligamentaire du marteau",
+   "mobility": "oscillation"
+  },
+  {
+   "a": "OS-008",
+   "b": "OS-024",
+   "kind": "indirecte",
+   "type": "suspension ligamentaire de l’enclume",
+   "mobility": "oscillation"
+  },
+  {
+   "a": "OS-008",
+   "b": "OS-025",
+   "kind": "indirecte",
+   "type": "fenêtre vestibulaire et ligament annulaire",
+   "mobility": "vibration de la platine"
+  },
+  {
+   "a": "OS-008",
+   "b": "OS-029",
+   "kind": "indirecte",
+   "type": "ligament stylo-hyoïdien",
+   "mobility": "suspension souple"
+  },
+  {
+   "a": "OS-009",
+   "b": "OS-010",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-009",
+   "b": "OS-011",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-009",
+   "b": "OS-012",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-009",
+   "b": "OS-013",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-009",
+   "b": "OS-014",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-009",
+   "b": "OS-017",
+   "kind": "suture",
+   "type": "suture intermaxillaire",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-011",
+   "b": "OS-019",
+   "kind": "suture",
+   "type": "suture internasale",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-012",
+   "b": "OS-014",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-013",
+   "b": "OS-014",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-013",
+   "b": "OS-021",
+   "kind": "suture",
+   "type": "suture interpalatine",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-015",
+   "b": "OS-016",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-016",
+   "b": "OS-018",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-016",
+   "b": "OS-026",
+   "kind": "indirecte",
+   "type": "suspension ligamentaire du marteau",
+   "mobility": "oscillation"
+  },
+  {
+   "a": "OS-016",
+   "b": "OS-027",
+   "kind": "indirecte",
+   "type": "suspension ligamentaire de l’enclume",
+   "mobility": "oscillation"
+  },
+  {
+   "a": "OS-016",
+   "b": "OS-028",
+   "kind": "indirecte",
+   "type": "fenêtre vestibulaire et ligament annulaire",
+   "mobility": "vibration de la platine"
+  },
+  {
+   "a": "OS-016",
+   "b": "OS-029",
+   "kind": "indirecte",
+   "type": "ligament stylo-hyoïdien",
+   "mobility": "suspension souple"
+  },
+  {
+   "a": "OS-017",
+   "b": "OS-018",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-017",
+   "b": "OS-019",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-017",
+   "b": "OS-020",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-017",
+   "b": "OS-021",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-017",
+   "b": "OS-022",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-020",
+   "b": "OS-022",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-021",
+   "b": "OS-022",
+   "kind": "suture",
+   "type": "suture du crâne ou de la face",
+   "mobility": "fixe à l’échelle du jeu"
+  },
+  {
+   "a": "OS-023",
+   "b": "OS-024",
+   "kind": "articulation",
+   "type": "incudo-malléaire",
+   "mobility": "micro-rotation et vibration"
+  },
+  {
+   "a": "OS-024",
+   "b": "OS-025",
+   "kind": "articulation",
+   "type": "incudo-stapédienne",
+   "mobility": "microdéplacements vibratoires"
+  },
+  {
+   "a": "OS-026",
+   "b": "OS-027",
+   "kind": "articulation",
+   "type": "incudo-malléaire",
+   "mobility": "micro-rotation et vibration"
+  },
+  {
+   "a": "OS-027",
+   "b": "OS-028",
+   "kind": "articulation",
+   "type": "incudo-stapédienne",
+   "mobility": "microdéplacements vibratoires"
+  },
+  {
+   "a": "OS-030",
+   "b": "OS-031",
+   "kind": "articulation",
+   "type": "atlanto-axoïdiennes médiane et latérales",
+   "mobility": "rotation dominante"
+  },
+  {
+   "a": "OS-031",
+   "b": "OS-032",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion, extension, inclinaison et rotation couplée"
+  },
+  {
+   "a": "OS-032",
+   "b": "OS-033",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion, extension, inclinaison et rotation couplée"
+  },
+  {
+   "a": "OS-033",
+   "b": "OS-034",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion, extension, inclinaison et rotation couplée"
+  },
+  {
+   "a": "OS-034",
+   "b": "OS-035",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion, extension, inclinaison et rotation couplée"
+  },
+  {
+   "a": "OS-035",
+   "b": "OS-036",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion, extension, inclinaison et rotation couplée"
+  },
+  {
+   "a": "OS-036",
+   "b": "OS-037",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion, extension, inclinaison et rotation couplée"
+  },
+  {
+   "a": "OS-037",
+   "b": "OS-038",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-037",
+   "b": "OS-057",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-037",
+   "b": "OS-058",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-037",
+   "b": "OS-069",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-037",
+   "b": "OS-070",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-038",
+   "b": "OS-039",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-038",
+   "b": "OS-058",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-038",
+   "b": "OS-059",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-038",
+   "b": "OS-070",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-038",
+   "b": "OS-071",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-039",
+   "b": "OS-040",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-039",
+   "b": "OS-059",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-039",
+   "b": "OS-060",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-039",
+   "b": "OS-071",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-039",
+   "b": "OS-072",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-040",
+   "b": "OS-041",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-040",
+   "b": "OS-060",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-040",
+   "b": "OS-061",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-040",
+   "b": "OS-072",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-040",
+   "b": "OS-073",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-041",
+   "b": "OS-042",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-041",
+   "b": "OS-061",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-041",
+   "b": "OS-062",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-041",
+   "b": "OS-073",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-041",
+   "b": "OS-074",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-042",
+   "b": "OS-043",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-042",
+   "b": "OS-062",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-042",
+   "b": "OS-063",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-042",
+   "b": "OS-074",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-042",
+   "b": "OS-075",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-043",
+   "b": "OS-044",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-043",
+   "b": "OS-063",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-043",
+   "b": "OS-064",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-043",
+   "b": "OS-075",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-043",
+   "b": "OS-076",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-044",
+   "b": "OS-045",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-044",
+   "b": "OS-064",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-044",
+   "b": "OS-065",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-044",
+   "b": "OS-076",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-044",
+   "b": "OS-077",
+   "kind": "articulation",
+   "type": "tête costale, corps vertébral supérieur",
+   "mobility": "rotation respiratoire"
+  },
+  {
+   "a": "OS-045",
+   "b": "OS-046",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-045",
+   "b": "OS-065",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-045",
+   "b": "OS-077",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-046",
+   "b": "OS-047",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-046",
+   "b": "OS-066",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-046",
+   "b": "OS-078",
+   "kind": "articulation",
+   "type": "tête costale et costo-transversaire",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-047",
+   "b": "OS-048",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-047",
+   "b": "OS-067",
+   "kind": "articulation",
+   "type": "tête costale seule",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-047",
+   "b": "OS-079",
+   "kind": "articulation",
+   "type": "tête costale seule",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-048",
+   "b": "OS-049",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "rotation et inclinaison limitées par les côtes"
+  },
+  {
+   "a": "OS-048",
+   "b": "OS-068",
+   "kind": "articulation",
+   "type": "tête costale seule",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-048",
+   "b": "OS-080",
+   "kind": "articulation",
+   "type": "tête costale seule",
+   "mobility": "rotation et glissement respiratoires"
+  },
+  {
+   "a": "OS-049",
+   "b": "OS-050",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion et extension dominantes, rotation limitée"
+  },
+  {
+   "a": "OS-050",
+   "b": "OS-051",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion et extension dominantes, rotation limitée"
+  },
+  {
+   "a": "OS-051",
+   "b": "OS-052",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion et extension dominantes, rotation limitée"
+  },
+  {
+   "a": "OS-052",
+   "b": "OS-053",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion et extension dominantes, rotation limitée"
+  },
+  {
+   "a": "OS-053",
+   "b": "OS-054",
+   "kind": "articulation",
+   "type": "symphyse intervertébrale et facettes zygapophysaires",
+   "mobility": "flexion et extension dominantes, rotation limitée"
+  },
+  {
+   "a": "OS-054",
+   "b": "OS-055",
+   "kind": "articulation",
+   "type": "symphyse sacro-coccygienne",
+   "mobility": "flexion et extension réduites, fusion possible"
+  },
+  {
+   "a": "OS-054",
+   "b": "OS-107",
+   "kind": "articulation",
+   "type": "sacro-iliaque",
+   "mobility": "nutation et contre-nutation limitées"
+  },
+  {
+   "a": "OS-054",
+   "b": "OS-108",
+   "kind": "articulation",
+   "type": "sacro-iliaque",
+   "mobility": "nutation et contre-nutation limitées"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-057",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "déformation cartilagineuse"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-058",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-059",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-060",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-061",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-062",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-063",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-069",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "déformation cartilagineuse"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-070",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-071",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-072",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-073",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-074",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-075",
+   "kind": "indirecte",
+   "type": "cartilage costal et jonction sternocostale",
+   "mobility": "glissement respiratoire"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-082",
+   "kind": "articulation",
+   "type": "sterno-claviculaire avec disque",
+   "mobility": "élévation, projection et rotation axiale"
+  },
+  {
+   "a": "OS-056",
+   "b": "OS-084",
+   "kind": "articulation",
+   "type": "sterno-claviculaire avec disque",
+   "mobility": "élévation, projection et rotation axiale"
+  },
+  {
+   "a": "OS-057",
+   "b": "OS-082",
+   "kind": "indirecte",
+   "type": "premier cartilage costal et ligament costo-claviculaire",
+   "mobility": "guidage"
+  },
+  {
+   "a": "OS-063",
+   "b": "OS-064",
+   "kind": "indirecte",
+   "type": "arc interchondral",
+   "mobility": "déformation de l’arc costal"
+  },
+  {
+   "a": "OS-064",
+   "b": "OS-065",
+   "kind": "indirecte",
+   "type": "arc interchondral",
+   "mobility": "déformation de l’arc costal"
+  },
+  {
+   "a": "OS-065",
+   "b": "OS-066",
+   "kind": "indirecte",
+   "type": "arc interchondral",
+   "mobility": "déformation de l’arc costal"
+  },
+  {
+   "a": "OS-069",
+   "b": "OS-084",
+   "kind": "indirecte",
+   "type": "premier cartilage costal et ligament costo-claviculaire",
+   "mobility": "guidage"
+  },
+  {
+   "a": "OS-075",
+   "b": "OS-076",
+   "kind": "indirecte",
+   "type": "arc interchondral",
+   "mobility": "déformation de l’arc costal"
+  },
+  {
+   "a": "OS-076",
+   "b": "OS-077",
+   "kind": "indirecte",
+   "type": "arc interchondral",
+   "mobility": "déformation de l’arc costal"
+  },
+  {
+   "a": "OS-077",
+   "b": "OS-078",
+   "kind": "indirecte",
+   "type": "arc interchondral",
+   "mobility": "déformation de l’arc costal"
+  },
+  {
+   "a": "OS-081",
+   "b": "OS-082",
+   "kind": "articulation",
+   "type": "acromio-claviculaire",
+   "mobility": "glissement et rotation scapulaire"
+  },
+  {
+   "a": "OS-081",
+   "b": "OS-085",
+   "kind": "articulation",
+   "type": "gléno-humérale",
+   "mobility": "flexion, extension, abduction, adduction et rotation"
+  },
+  {
+   "a": "OS-083",
+   "b": "OS-084",
+   "kind": "articulation",
+   "type": "acromio-claviculaire",
+   "mobility": "glissement et rotation scapulaire"
+  },
+  {
+   "a": "OS-083",
+   "b": "OS-096",
+   "kind": "articulation",
+   "type": "gléno-humérale",
+   "mobility": "flexion, extension, abduction, adduction et rotation"
+  },
+  {
+   "a": "OS-085",
+   "b": "OS-086",
+   "kind": "articulation",
+   "type": "huméro-radiale",
+   "mobility": "flexion, extension et rotation du radius"
+  },
+  {
+   "a": "OS-085",
+   "b": "OS-087",
+   "kind": "articulation",
+   "type": "huméro-ulnaire",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-086",
+   "b": "OS-087",
+   "kind": "articulation",
+   "type": "radio-ulnaires proximale et distale avec membrane interosseuse",
+   "mobility": "prono-supination"
+  },
+  {
+   "a": "OS-086",
+   "b": "OS-088",
+   "kind": "articulation",
+   "type": "radio-carpienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-086",
+   "b": "OS-089",
+   "kind": "articulation",
+   "type": "radio-carpienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-087",
+   "b": "OS-089",
+   "kind": "indirecte",
+   "type": "interface du disque fibrocartilagineux ulnaire",
+   "mobility": "transfert de charge"
+  },
+  {
+   "a": "OS-087",
+   "b": "OS-090",
+   "kind": "indirecte",
+   "type": "interface du disque fibrocartilagineux ulnaire",
+   "mobility": "transfert de charge"
+  },
+  {
+   "a": "OS-088",
+   "b": "OS-089",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-088",
+   "b": "OS-092",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-088",
+   "b": "OS-093",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-088",
+   "b": "OS-094",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-089",
+   "b": "OS-090",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-089",
+   "b": "OS-094",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-090",
+   "b": "OS-091",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-090",
+   "b": "OS-095",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-092",
+   "b": "OS-093",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-092",
+   "b": "OS-131",
+   "kind": "articulation",
+   "type": "trapézo-métacarpienne en selle",
+   "mobility": "opposition, flexion et abduction"
+  },
+  {
+   "a": "OS-092",
+   "b": "OS-137",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-093",
+   "b": "OS-094",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-093",
+   "b": "OS-137",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-094",
+   "b": "OS-095",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-094",
+   "b": "OS-137",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-094",
+   "b": "OS-145",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-094",
+   "b": "OS-153",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "flexion limitée"
+  },
+  {
+   "a": "OS-095",
+   "b": "OS-153",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "flexion limitée"
+  },
+  {
+   "a": "OS-095",
+   "b": "OS-161",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "flexion limitée"
+  },
+  {
+   "a": "OS-096",
+   "b": "OS-097",
+   "kind": "articulation",
+   "type": "huméro-radiale",
+   "mobility": "flexion, extension et rotation du radius"
+  },
+  {
+   "a": "OS-096",
+   "b": "OS-098",
+   "kind": "articulation",
+   "type": "huméro-ulnaire",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-097",
+   "b": "OS-098",
+   "kind": "articulation",
+   "type": "radio-ulnaires proximale et distale avec membrane interosseuse",
+   "mobility": "prono-supination"
+  },
+  {
+   "a": "OS-097",
+   "b": "OS-099",
+   "kind": "articulation",
+   "type": "radio-carpienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-097",
+   "b": "OS-100",
+   "kind": "articulation",
+   "type": "radio-carpienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-098",
+   "b": "OS-100",
+   "kind": "indirecte",
+   "type": "interface du disque fibrocartilagineux ulnaire",
+   "mobility": "transfert de charge"
+  },
+  {
+   "a": "OS-098",
+   "b": "OS-101",
+   "kind": "indirecte",
+   "type": "interface du disque fibrocartilagineux ulnaire",
+   "mobility": "transfert de charge"
+  },
+  {
+   "a": "OS-099",
+   "b": "OS-100",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-099",
+   "b": "OS-103",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-099",
+   "b": "OS-104",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-099",
+   "b": "OS-105",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-100",
+   "b": "OS-101",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-100",
+   "b": "OS-105",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-101",
+   "b": "OS-102",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-101",
+   "b": "OS-106",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-103",
+   "b": "OS-104",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-103",
+   "b": "OS-134",
+   "kind": "articulation",
+   "type": "trapézo-métacarpienne en selle",
+   "mobility": "opposition, flexion et abduction"
+  },
+  {
+   "a": "OS-103",
+   "b": "OS-141",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-104",
+   "b": "OS-105",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-104",
+   "b": "OS-141",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-105",
+   "b": "OS-106",
+   "kind": "articulation",
+   "type": "intercarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-105",
+   "b": "OS-141",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-105",
+   "b": "OS-149",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-105",
+   "b": "OS-157",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "flexion limitée"
+  },
+  {
+   "a": "OS-106",
+   "b": "OS-157",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "flexion limitée"
+  },
+  {
+   "a": "OS-106",
+   "b": "OS-165",
+   "kind": "articulation",
+   "type": "carpo-métacarpienne",
+   "mobility": "flexion limitée"
+  },
+  {
+   "a": "OS-107",
+   "b": "OS-108",
+   "kind": "articulation",
+   "type": "symphyse pubienne",
+   "mobility": "microdéplacements"
+  },
+  {
+   "a": "OS-107",
+   "b": "OS-109",
+   "kind": "articulation",
+   "type": "coxo-fémorale",
+   "mobility": "flexion, extension, abduction, adduction et rotation"
+  },
+  {
+   "a": "OS-108",
+   "b": "OS-120",
+   "kind": "articulation",
+   "type": "coxo-fémorale",
+   "mobility": "flexion, extension, abduction, adduction et rotation"
+  },
+  {
+   "a": "OS-109",
+   "b": "OS-110",
+   "kind": "articulation",
+   "type": "fémoro-patellaire",
+   "mobility": "glissement dans la trochlée"
+  },
+  {
+   "a": "OS-109",
+   "b": "OS-111",
+   "kind": "articulation",
+   "type": "fémoro-tibiale",
+   "mobility": "flexion, extension et rotation couplée"
+  },
+  {
+   "a": "OS-110",
+   "b": "OS-111",
+   "kind": "indirecte",
+   "type": "ligament patellaire",
+   "mobility": "traction de l’appareil extenseur"
+  },
+  {
+   "a": "OS-111",
+   "b": "OS-112",
+   "kind": "articulation",
+   "type": "tibio-fibulaire proximale et syndesmose distale",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-111",
+   "b": "OS-113",
+   "kind": "articulation",
+   "type": "talo-crurale",
+   "mobility": "flexion dorsale et plantaire"
+  },
+  {
+   "a": "OS-112",
+   "b": "OS-113",
+   "kind": "articulation",
+   "type": "talo-crurale",
+   "mobility": "flexion dorsale et plantaire"
+  },
+  {
+   "a": "OS-113",
+   "b": "OS-114",
+   "kind": "articulation",
+   "type": "subtalaire et complexe talo-calcanéo-naviculaire",
+   "mobility": "inversion et éversion couplées"
+  },
+  {
+   "a": "OS-113",
+   "b": "OS-115",
+   "kind": "articulation",
+   "type": "talo-naviculaire",
+   "mobility": "rotation et glissement du médio-pied"
+  },
+  {
+   "a": "OS-114",
+   "b": "OS-115",
+   "kind": "indirecte",
+   "type": "ligament calcanéo-naviculaire plantaire",
+   "mobility": "soutien de la voûte"
+  },
+  {
+   "a": "OS-114",
+   "b": "OS-116",
+   "kind": "articulation",
+   "type": "calcanéo-cuboïdienne",
+   "mobility": "rotation limitée"
+  },
+  {
+   "a": "OS-115",
+   "b": "OS-116",
+   "kind": "indirecte",
+   "type": "liaison cuboïdo-naviculaire ligamentaire",
+   "mobility": "facette articulaire variable"
+  },
+  {
+   "a": "OS-115",
+   "b": "OS-117",
+   "kind": "articulation",
+   "type": "cunéo-naviculaire",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-115",
+   "b": "OS-118",
+   "kind": "articulation",
+   "type": "cunéo-naviculaire",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-115",
+   "b": "OS-119",
+   "kind": "articulation",
+   "type": "cunéo-naviculaire",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-116",
+   "b": "OS-119",
+   "kind": "articulation",
+   "type": "cunéo-cuboïdienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-116",
+   "b": "OS-191",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-116",
+   "b": "OS-199",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-117",
+   "b": "OS-118",
+   "kind": "articulation",
+   "type": "intercunéiforme",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-117",
+   "b": "OS-169",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-117",
+   "b": "OS-175",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-118",
+   "b": "OS-119",
+   "kind": "articulation",
+   "type": "intercunéiforme",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-118",
+   "b": "OS-175",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-119",
+   "b": "OS-175",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-119",
+   "b": "OS-183",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-119",
+   "b": "OS-191",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-120",
+   "b": "OS-121",
+   "kind": "articulation",
+   "type": "fémoro-patellaire",
+   "mobility": "glissement dans la trochlée"
+  },
+  {
+   "a": "OS-120",
+   "b": "OS-122",
+   "kind": "articulation",
+   "type": "fémoro-tibiale",
+   "mobility": "flexion, extension et rotation couplée"
+  },
+  {
+   "a": "OS-121",
+   "b": "OS-122",
+   "kind": "indirecte",
+   "type": "ligament patellaire",
+   "mobility": "traction de l’appareil extenseur"
+  },
+  {
+   "a": "OS-122",
+   "b": "OS-123",
+   "kind": "articulation",
+   "type": "tibio-fibulaire proximale et syndesmose distale",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-122",
+   "b": "OS-124",
+   "kind": "articulation",
+   "type": "talo-crurale",
+   "mobility": "flexion dorsale et plantaire"
+  },
+  {
+   "a": "OS-123",
+   "b": "OS-124",
+   "kind": "articulation",
+   "type": "talo-crurale",
+   "mobility": "flexion dorsale et plantaire"
+  },
+  {
+   "a": "OS-124",
+   "b": "OS-125",
+   "kind": "articulation",
+   "type": "subtalaire et complexe talo-calcanéo-naviculaire",
+   "mobility": "inversion et éversion couplées"
+  },
+  {
+   "a": "OS-124",
+   "b": "OS-126",
+   "kind": "articulation",
+   "type": "talo-naviculaire",
+   "mobility": "rotation et glissement du médio-pied"
+  },
+  {
+   "a": "OS-125",
+   "b": "OS-126",
+   "kind": "indirecte",
+   "type": "ligament calcanéo-naviculaire plantaire",
+   "mobility": "soutien de la voûte"
+  },
+  {
+   "a": "OS-125",
+   "b": "OS-127",
+   "kind": "articulation",
+   "type": "calcanéo-cuboïdienne",
+   "mobility": "rotation limitée"
+  },
+  {
+   "a": "OS-126",
+   "b": "OS-127",
+   "kind": "indirecte",
+   "type": "liaison cuboïdo-naviculaire ligamentaire",
+   "mobility": "facette articulaire variable"
+  },
+  {
+   "a": "OS-126",
+   "b": "OS-128",
+   "kind": "articulation",
+   "type": "cunéo-naviculaire",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-126",
+   "b": "OS-129",
+   "kind": "articulation",
+   "type": "cunéo-naviculaire",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-126",
+   "b": "OS-130",
+   "kind": "articulation",
+   "type": "cunéo-naviculaire",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-127",
+   "b": "OS-130",
+   "kind": "articulation",
+   "type": "cunéo-cuboïdienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-127",
+   "b": "OS-195",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-127",
+   "b": "OS-203",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-128",
+   "b": "OS-129",
+   "kind": "articulation",
+   "type": "intercunéiforme",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-128",
+   "b": "OS-172",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-128",
+   "b": "OS-179",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-129",
+   "b": "OS-130",
+   "kind": "articulation",
+   "type": "intercunéiforme",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-129",
+   "b": "OS-179",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-130",
+   "b": "OS-179",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-130",
+   "b": "OS-187",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-130",
+   "b": "OS-195",
+   "kind": "articulation",
+   "type": "tarso-métatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-131",
+   "b": "OS-132",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion et extension dominantes"
+  },
+  {
+   "a": "OS-132",
+   "b": "OS-133",
+   "kind": "articulation",
+   "type": "interphalangienne unique",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-134",
+   "b": "OS-135",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion et extension dominantes"
+  },
+  {
+   "a": "OS-135",
+   "b": "OS-136",
+   "kind": "articulation",
+   "type": "interphalangienne unique",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-137",
+   "b": "OS-138",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-137",
+   "b": "OS-145",
+   "kind": "articulation",
+   "type": "intermétacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-138",
+   "b": "OS-139",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-139",
+   "b": "OS-140",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-141",
+   "b": "OS-142",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-141",
+   "b": "OS-149",
+   "kind": "articulation",
+   "type": "intermétacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-142",
+   "b": "OS-143",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-143",
+   "b": "OS-144",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-145",
+   "b": "OS-146",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-145",
+   "b": "OS-153",
+   "kind": "articulation",
+   "type": "intermétacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-146",
+   "b": "OS-147",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-147",
+   "b": "OS-148",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-149",
+   "b": "OS-150",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-149",
+   "b": "OS-157",
+   "kind": "articulation",
+   "type": "intermétacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-150",
+   "b": "OS-151",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-151",
+   "b": "OS-152",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-153",
+   "b": "OS-154",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-153",
+   "b": "OS-161",
+   "kind": "articulation",
+   "type": "intermétacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-154",
+   "b": "OS-155",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-155",
+   "b": "OS-156",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-157",
+   "b": "OS-158",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-157",
+   "b": "OS-165",
+   "kind": "articulation",
+   "type": "intermétacarpienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-158",
+   "b": "OS-159",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-159",
+   "b": "OS-160",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-161",
+   "b": "OS-162",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-162",
+   "b": "OS-163",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-163",
+   "b": "OS-164",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-165",
+   "b": "OS-166",
+   "kind": "articulation",
+   "type": "métacarpo-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-166",
+   "b": "OS-167",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-167",
+   "b": "OS-168",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-169",
+   "b": "OS-170",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion et extension dominantes"
+  },
+  {
+   "a": "OS-170",
+   "b": "OS-171",
+   "kind": "articulation",
+   "type": "interphalangienne unique",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-172",
+   "b": "OS-173",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion et extension dominantes"
+  },
+  {
+   "a": "OS-173",
+   "b": "OS-174",
+   "kind": "articulation",
+   "type": "interphalangienne unique",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-175",
+   "b": "OS-176",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-175",
+   "b": "OS-183",
+   "kind": "articulation",
+   "type": "intermétatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-176",
+   "b": "OS-177",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-177",
+   "b": "OS-178",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-179",
+   "b": "OS-180",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-179",
+   "b": "OS-187",
+   "kind": "articulation",
+   "type": "intermétatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-180",
+   "b": "OS-181",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-181",
+   "b": "OS-182",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-183",
+   "b": "OS-184",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-183",
+   "b": "OS-191",
+   "kind": "articulation",
+   "type": "intermétatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-184",
+   "b": "OS-185",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-185",
+   "b": "OS-186",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-187",
+   "b": "OS-188",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-187",
+   "b": "OS-195",
+   "kind": "articulation",
+   "type": "intermétatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-188",
+   "b": "OS-189",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-189",
+   "b": "OS-190",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-191",
+   "b": "OS-192",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-191",
+   "b": "OS-199",
+   "kind": "articulation",
+   "type": "intermétatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-192",
+   "b": "OS-193",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-193",
+   "b": "OS-194",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-195",
+   "b": "OS-196",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-195",
+   "b": "OS-203",
+   "kind": "articulation",
+   "type": "intermétatarsienne",
+   "mobility": "glissement limité"
+  },
+  {
+   "a": "OS-196",
+   "b": "OS-197",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-197",
+   "b": "OS-198",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-199",
+   "b": "OS-200",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-200",
+   "b": "OS-201",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-201",
+   "b": "OS-202",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-203",
+   "b": "OS-204",
+   "kind": "articulation",
+   "type": "métatarso-phalangienne",
+   "mobility": "flexion, extension et déviation latérale"
+  },
+  {
+   "a": "OS-204",
+   "b": "OS-205",
+   "kind": "articulation",
+   "type": "interphalangienne proximale",
+   "mobility": "flexion et extension"
+  },
+  {
+   "a": "OS-205",
+   "b": "OS-206",
+   "kind": "articulation",
+   "type": "interphalangienne distale",
+   "mobility": "flexion et extension"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://fipat.library.dal.ca/wp-content/uploads/2020/09/FIPAT-TA2-Part-2.pdf",
+   "title": "FIPAT · Terminologia Anatomica, deuxième édition, partie 2"
+  },
+  {
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull",
+   "title": "OpenStax · Crâne"
+  },
+  {
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-1-classification-of-joints",
+   "title": "OpenStax · Classification des articulations"
+  },
+  {
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-4-synovial-joints",
+   "title": "OpenStax · Articulations synoviales"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK539726/",
+   "title": "StatPearls · Suspension de l’hyoïde"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4718166/",
+   "title": "Anatomie chirurgicale de l’oreille moyenne"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/the-palatine-bone",
+   "title": "Kenhub · Os palatin"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/costovertebral-joints",
+   "title": "Kenhub · Articulations costo-vertébrales"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/sternocostal-joints",
+   "title": "Kenhub · Articulations sternocostales"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint",
+   "title": "Kenhub · Articulation sterno-claviculaire"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/intercarpal-joints",
+   "title": "Kenhub · Articulations intercarpiennes"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/carpometacarpal-cmc-joints",
+   "title": "Kenhub · Articulations carpo-métacarpiennes"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509702/",
+   "title": "IRM du poignet et de la main, variantes du lunatum"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/tarsometatarsal-joint",
+   "title": "Kenhub · Lisfranc"
+  },
+  {
+   "url": "https://anatomie.cosminpopa.ro/en/6d-2-the-metatarsus/",
+   "title": "Gray · Métatarse, édition de 1918"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/joints-and-ligaments-of-the-foot",
+   "title": "Kenhub · Articulations et ligaments du pied"
+  }
+ ],
+ "scope": {
+  "lunate": 1,
+  "model": "Adulte de référence, fusion sphéno-occipitale, dixième côte à une facette sur T10.",
+  "edges": "Une ligne par paire non orientée. Les complexes multiples entre deux os sont regroupés.",
+  "indirect": "Liaisons fonctionnelles choisies par cartilage, disque, muscle ou ligament, sans imposer de contact direct entre os.",
+  "limits": "Mobilité descriptive. Les variations individuelles, l’ensemble des insertions et les contraintes mécaniques restent à qualifier."
+ }
+}

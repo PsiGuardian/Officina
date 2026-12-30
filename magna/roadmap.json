@@ -31,10 +31,10 @@
    "H-03",
    "III · OSSA",
    "Squelette anatomique complet",
-   "MORPHOS",
+   "Origins et OFFICINA · ressources",
    "H-02",
    "Localiser les 206 éléments et mesurer les écarts",
-   "À développer"
+   "En qualification"
   ],
   [
    "H-04",
@@ -565,5 +565,13 @@
     "Prototype"
    ]
   ]
+ },
+ "OSSA": {
+  "H-03.1": "206 maillages identifiés par personnage, intégrité de surface vérifiée par incidence des arêtes",
+  "H-03.2": "Axes locaux et barycentres contrôlés par relecture des GLB",
+  "H-03.3": "348 liaisons, mobilité descriptive, variantes à qualifier",
+  "H-03.4": "163 pivots du rig et 206 repères animés, cohérence en pose et au repos",
+  "H-03.5": "H-04 requis pour les contraintes physiques. Limites non calibrées, collisions à qualifier",
+  "H-03.6": "Deux variantes artistiques habillées, contrôle visuel Cycles. WebGL matériel et mobile à vérifier"
  }
 }

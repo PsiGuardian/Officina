@@ -1,31 +1,55 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "bases": {
-    "or": "59625a05ea1982b40bbd728a34a7b393736080f1129f26c58c1a853bdd6ffd73",
-    "of": "4b6f4c09ff1b80f53886d1114651280651355d4b"
+    "or": "870f28849c75193ef9279c5be865d0a1edbc20362426ca718a8953524a0c7097",
+    "of": "e044515ec5632b5cf93ead68fa76194911c0c1bd"
   },
   "models": [
     {
       "path": "magna/humanum/Humanum-Feminin.glb",
-      "bytes": 1589244,
-      "sha256": "ab972bc6e60089662c4212ee3e22a99d31c0363058698308f8a84f92ef5c57ff",
+      "bytes": 2143368,
+      "sha256": "cf4168891731ab473fbe7c6e8b4e3ad73472a151fa1f412e395484df92f50f68",
       "id": "humanum-feminin",
       "role": "prototype",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "CC0-1.0",
       "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
-      "adaptation": "ARKHÉ · CORPUS · Blender 4.3 · sculpture, cibles et rig"
+      "adaptation": "ARKHÉ · HUMANUM III · Blender 4.3 · coiffure, peau, tenue et rig"
     },
     {
       "path": "magna/humanum/Humanum-Masculin.glb",
-      "bytes": 1558580,
-      "sha256": "be78d7551ed2e340b96fb61736fb7348c6965a87f0152bafcb3b10182fee915f",
+      "bytes": 2069416,
+      "sha256": "c2c7d97f6a566aaaa0dedc5552aa7bac7370129f2c52ae69a827ae7ed4b62d9b",
       "id": "humanum-masculin",
       "role": "prototype",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "CC0-1.0",
       "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data",
-      "adaptation": "ARKHÉ · CORPUS · Blender 4.3 · sculpture, cibles et rig"
+      "adaptation": "ARKHÉ · HUMANUM III · Blender 4.3 · coiffure, peau, tenue et rig"
+    },
+    {
+      "path": "magna/humanum/ossa/Ossa-Feminin.glb",
+      "id": "ossa-feminin",
+      "bytes": 4063912,
+      "sha256": "abc5d75834e9a5c5f59360b11f3932c40bd1b3af9c6e63f1df98c2ffbd60366c",
+      "role": "prototype",
+      "version": "0.3.0",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://github.com/Charleeh/ecorche/tree/320805e06aee51e2e6f6b22533eb2a59d43f2d4d",
+      "notice": "magna/humanum/ossa/NOTICE-OSSA.md",
+      "adaptation": "ARKHÉ · OSSA · recalage et segmentation, voir notice"
+    },
+    {
+      "path": "magna/humanum/ossa/Ossa-Masculin.glb",
+      "id": "ossa-masculin",
+      "bytes": 4063872,
+      "sha256": "39a384a96be445eda7fb2a742293954c82955114bfaaeda27500cf6683188d40",
+      "role": "prototype",
+      "version": "0.3.0",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://github.com/Charleeh/ecorche/tree/320805e06aee51e2e6f6b22533eb2a59d43f2d4d",
+      "notice": "magna/humanum/ossa/NOTICE-OSSA.md",
+      "adaptation": "ARKHÉ · OSSA · recalage et segmentation, voir notice"
     }
   ],
   "sources": {
@@ -38,6 +62,10 @@
     "mh/makehuman/data/targets/macrodetails/caucasian-female-young.target": "118379f6e8ba9266247fdb8788a20e1df40a239f97ced0b9905bcbcc74f6e820",
     "mh/makehuman/data/targets/macrodetails/african-male-young.target": "894abc1fbb3d28543a51fef16f89d5d4bdf9aa2e1534413339811a3d47818b7d",
     "mh/makehuman/data/targets/macrodetails/universal-male-young-averagemuscle-maxweight.target": "3e77ff5a07a9b870db5226507e1cf8a295f0e09c109fb72142770f5f50427b5e",
-    "mh/makehuman/data/targets/macrodetails/universal-female-young-averagemuscle-maxweight.target": "3648e7f9b34d947726161b563b90ba92b29860bac4c4f82aea3cec37bad2bb4e"
+    "mh/makehuman/data/targets/macrodetails/universal-female-young-averagemuscle-maxweight.target": "3648e7f9b34d947726161b563b90ba92b29860bac4c4f82aea3cec37bad2bb4e",
+    "bonedata/FJ3285.obj": "8610fbb901d2ab3e8623457df8c5851bce6134d577f12ab4239a9744c97ee8f2",
+    "bonedata/ecorche.glb": "cc43a8b4f218bee5da78d6c1746bd21470d1d93c6878e33b4ccdbcfc7a72b98e",
+    "bonedata/FJ3201.obj": "a8555a746be5879e76eab80592cdedcff480c20c3c337106284348987a132a54",
+    "bonedata/FJ3390.obj": "dd0849c0ddeb831b50d1c6e2ca91b694058cf108f826bbcc14f542ee8d243181"
   }
 }

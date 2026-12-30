@@ -1,1245 +1,4040 @@
 {
- "status": "Référentiel adulte conventionnel, sans géométrie osseuse",
- "sources": [
-  "https://openstax.org/books/anatomy-and-physiology/pages/7-1-divisions-of-the-skeletal-system?query=scapula",
-  "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction"
- ],
+ "version": 3,
+ "status": "Nomenclature adulte, correspondances et surfaces de référence OSSA",
  "bones": [
   {
    "id": "OS-001",
    "region": "Crâne",
    "name": "Frontal",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os frontale",
+   "related": [
+    "OS-003",
+    "OS-004",
+    "OS-007",
+    "OS-009",
+    "OS-010",
+    "OS-011",
+    "OS-012",
+    "OS-015",
+    "OS-017",
+    "OS-018",
+    "OS-019",
+    "OS-020"
+   ],
+   "sourceStructures": [
+    "Frontal bone"
+   ],
+   "sourceIds": [
+    "FMA52734"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-002",
    "region": "Crâne",
    "name": "Occipital",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os occipitale",
+   "related": [
+    "OS-003",
+    "OS-007",
+    "OS-008",
+    "OS-015",
+    "OS-016",
+    "OS-030"
+   ],
+   "sourceStructures": [
+    "Occipital bone"
+   ],
+   "sourceIds": [
+    "FMA52735"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-003",
    "region": "Crâne",
    "name": "Sphénoïde",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os sphenoideum",
+   "related": [
+    "OS-001",
+    "OS-002",
+    "OS-004",
+    "OS-005",
+    "OS-007",
+    "OS-008",
+    "OS-010",
+    "OS-013",
+    "OS-015",
+    "OS-016",
+    "OS-018",
+    "OS-021"
+   ],
+   "sourceStructures": [
+    "Sphenoid bone"
+   ],
+   "sourceIds": [
+    "FMA52736"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-004",
    "region": "Crâne",
    "name": "Ethmoïde",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os ethmoideum",
+   "related": [
+    "OS-001",
+    "OS-003",
+    "OS-005",
+    "OS-009",
+    "OS-011",
+    "OS-012",
+    "OS-013",
+    "OS-014",
+    "OS-017",
+    "OS-019",
+    "OS-020",
+    "OS-021",
+    "OS-022"
+   ],
+   "sourceStructures": [
+    "Ethmoid"
+   ],
+   "sourceIds": [
+    "FMA52740"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-005",
    "region": "Crâne",
    "name": "Vomer",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vomer",
+   "related": [
+    "OS-003",
+    "OS-004",
+    "OS-009",
+    "OS-013",
+    "OS-017",
+    "OS-021"
+   ],
+   "sourceStructures": [
+    "Vomer"
+   ],
+   "sourceIds": [
+    "FMA9710"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-006",
    "region": "Crâne",
    "name": "Mandibule",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Mandibula",
+   "related": [
+    "OS-008",
+    "OS-016",
+    "OS-029"
+   ],
+   "sourceStructures": [
+    "Mandible"
+   ],
+   "sourceIds": [
+    "FMA52748"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-007",
    "region": "Crâne",
    "name": "Pariétal",
-   "side": "G"
+   "side": "G",
+   "latin": "Os parietale sinistrum",
+   "related": [
+    "OS-001",
+    "OS-002",
+    "OS-003",
+    "OS-008",
+    "OS-015"
+   ],
+   "sourceStructures": [
+    "Left parietal bone"
+   ],
+   "sourceIds": [
+    "FMA52789"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-008",
    "region": "Crâne",
    "name": "Temporal",
-   "side": "G"
+   "side": "G",
+   "latin": "Os temporale sinistrum",
+   "related": [
+    "OS-002",
+    "OS-003",
+    "OS-006",
+    "OS-007",
+    "OS-010",
+    "OS-023",
+    "OS-024",
+    "OS-025",
+    "OS-029"
+   ],
+   "sourceStructures": [
+    "Left temporal bone"
+   ],
+   "sourceIds": [
+    "FMA52739"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-009",
    "region": "Crâne",
    "name": "Maxillaire",
-   "side": "G"
+   "side": "G",
+   "latin": "Maxilla sinistra",
+   "related": [
+    "OS-001",
+    "OS-004",
+    "OS-005",
+    "OS-010",
+    "OS-011",
+    "OS-012",
+    "OS-013",
+    "OS-014",
+    "OS-017"
+   ],
+   "sourceStructures": [
+    "Left maxilla"
+   ],
+   "sourceIds": [
+    "FMA53650"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-010",
    "region": "Crâne",
    "name": "Zygomatique",
-   "side": "G"
+   "side": "G",
+   "latin": "Os zygomaticum sinistrum",
+   "related": [
+    "OS-001",
+    "OS-003",
+    "OS-008",
+    "OS-009"
+   ],
+   "sourceStructures": [
+    "Left zygomatic bone"
+   ],
+   "sourceIds": [
+    "FMA52893"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-011",
    "region": "Crâne",
    "name": "Nasal",
-   "side": "G"
+   "side": "G",
+   "latin": "Os nasale sinistrum",
+   "related": [
+    "OS-001",
+    "OS-004",
+    "OS-009",
+    "OS-019"
+   ],
+   "sourceStructures": [
+    "Left nasal bone"
+   ],
+   "sourceIds": [
+    "FMA53648"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-012",
    "region": "Crâne",
    "name": "Lacrymal",
-   "side": "G"
+   "side": "G",
+   "latin": "Os lacrimale sinistrum",
+   "related": [
+    "OS-001",
+    "OS-004",
+    "OS-009",
+    "OS-014"
+   ],
+   "sourceStructures": [
+    "Left lacrimal bone"
+   ],
+   "sourceIds": [
+    "FMA53646"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-013",
    "region": "Crâne",
    "name": "Palatin",
-   "side": "G"
+   "side": "G",
+   "latin": "Os palatinum sinistrum",
+   "related": [
+    "OS-003",
+    "OS-004",
+    "OS-005",
+    "OS-009",
+    "OS-014",
+    "OS-021"
+   ],
+   "sourceStructures": [
+    "Left palatine bone"
+   ],
+   "sourceIds": [
+    "FMA53656"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-014",
    "region": "Crâne",
    "name": "Cornet nasal inférieur",
-   "side": "G"
+   "side": "G",
+   "latin": "Concha nasalis inferior sinistra",
+   "related": [
+    "OS-004",
+    "OS-009",
+    "OS-012",
+    "OS-013"
+   ],
+   "sourceStructures": [
+    "Left inferior nasal concha"
+   ],
+   "sourceIds": [
+    "FMA54738"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-015",
    "region": "Crâne",
    "name": "Pariétal",
-   "side": "D"
+   "side": "D",
+   "latin": "Os parietale dextrum",
+   "related": [
+    "OS-001",
+    "OS-002",
+    "OS-003",
+    "OS-007",
+    "OS-016"
+   ],
+   "sourceStructures": [
+    "Right parietal bone"
+   ],
+   "sourceIds": [
+    "FMA52788"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-016",
    "region": "Crâne",
    "name": "Temporal",
-   "side": "D"
+   "side": "D",
+   "latin": "Os temporale dextrum",
+   "related": [
+    "OS-002",
+    "OS-003",
+    "OS-006",
+    "OS-015",
+    "OS-018",
+    "OS-026",
+    "OS-027",
+    "OS-028",
+    "OS-029"
+   ],
+   "sourceStructures": [
+    "Right temporal bone"
+   ],
+   "sourceIds": [
+    "FMA52738"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-017",
    "region": "Crâne",
    "name": "Maxillaire",
-   "side": "D"
+   "side": "D",
+   "latin": "Maxilla dextra",
+   "related": [
+    "OS-001",
+    "OS-004",
+    "OS-005",
+    "OS-009",
+    "OS-018",
+    "OS-019",
+    "OS-020",
+    "OS-021",
+    "OS-022"
+   ],
+   "sourceStructures": [
+    "Right maxilla"
+   ],
+   "sourceIds": [
+    "FMA53649"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-018",
    "region": "Crâne",
    "name": "Zygomatique",
-   "side": "D"
+   "side": "D",
+   "latin": "Os zygomaticum dextrum",
+   "related": [
+    "OS-001",
+    "OS-003",
+    "OS-016",
+    "OS-017"
+   ],
+   "sourceStructures": [
+    "Right zygomatic bone"
+   ],
+   "sourceIds": [
+    "FMA52892"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-019",
    "region": "Crâne",
    "name": "Nasal",
-   "side": "D"
+   "side": "D",
+   "latin": "Os nasale dextrum",
+   "related": [
+    "OS-001",
+    "OS-004",
+    "OS-011",
+    "OS-017"
+   ],
+   "sourceStructures": [
+    "Right nasal bone"
+   ],
+   "sourceIds": [
+    "FMA53647"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-020",
    "region": "Crâne",
    "name": "Lacrymal",
-   "side": "D"
+   "side": "D",
+   "latin": "Os lacrimale dextrum",
+   "related": [
+    "OS-001",
+    "OS-004",
+    "OS-017",
+    "OS-022"
+   ],
+   "sourceStructures": [
+    "Right lacrimal bone"
+   ],
+   "sourceIds": [
+    "FMA53645"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-021",
    "region": "Crâne",
    "name": "Palatin",
-   "side": "D"
+   "side": "D",
+   "latin": "Os palatinum dextrum",
+   "related": [
+    "OS-003",
+    "OS-004",
+    "OS-005",
+    "OS-013",
+    "OS-017",
+    "OS-022"
+   ],
+   "sourceStructures": [
+    "Right palatine bone"
+   ],
+   "sourceIds": [
+    "FMA53655"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-022",
    "region": "Crâne",
    "name": "Cornet nasal inférieur",
-   "side": "D"
+   "side": "D",
+   "latin": "Concha nasalis inferior dextra",
+   "related": [
+    "OS-004",
+    "OS-017",
+    "OS-020",
+    "OS-021"
+   ],
+   "sourceStructures": [
+    "Right inferior nasal concha"
+   ],
+   "sourceIds": [
+    "FMA54737"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-023",
    "region": "Oreille",
    "name": "Marteau",
-   "side": "G"
+   "side": "G",
+   "latin": "Malleus sinister",
+   "related": [
+    "OS-008",
+    "OS-024"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Ébauche géométrique OSSA"
   },
   {
    "id": "OS-024",
    "region": "Oreille",
    "name": "Enclume",
-   "side": "G"
+   "side": "G",
+   "latin": "Incus sinistra",
+   "related": [
+    "OS-008",
+    "OS-023",
+    "OS-025"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Ébauche géométrique OSSA"
   },
   {
    "id": "OS-025",
    "region": "Oreille",
    "name": "Étrier",
-   "side": "G"
+   "side": "G",
+   "latin": "Stapes sinister",
+   "related": [
+    "OS-008",
+    "OS-024"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Ébauche géométrique OSSA"
   },
   {
    "id": "OS-026",
    "region": "Oreille",
    "name": "Marteau",
-   "side": "D"
+   "side": "D",
+   "latin": "Malleus dexter",
+   "related": [
+    "OS-016",
+    "OS-027"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Ébauche géométrique OSSA"
   },
   {
    "id": "OS-027",
    "region": "Oreille",
    "name": "Enclume",
-   "side": "D"
+   "side": "D",
+   "latin": "Incus dextra",
+   "related": [
+    "OS-016",
+    "OS-026",
+    "OS-028"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Ébauche géométrique OSSA"
   },
   {
    "id": "OS-028",
    "region": "Oreille",
    "name": "Étrier",
-   "side": "D"
+   "side": "D",
+   "latin": "Stapes dexter",
+   "related": [
+    "OS-016",
+    "OS-027"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Ébauche géométrique OSSA"
   },
   {
    "id": "OS-029",
    "region": "Cou",
    "name": "Hyoïde",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os hyoideum",
+   "related": [
+    "OS-006",
+    "OS-008",
+    "OS-016"
+   ],
+   "sourceStructures": [
+    "Hyoid bone"
+   ],
+   "sourceIds": [
+    "FMA52749"
+   ],
+   "provenance": "BodyParts3D · OBJ"
   },
   {
    "id": "OS-030",
    "region": "Rachis",
    "name": "C1",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Atlas",
+   "related": [
+    "OS-002",
+    "OS-031"
+   ],
+   "sourceStructures": [
+    "Atlas"
+   ],
+   "sourceIds": [
+    "FMA12519"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-031",
    "region": "Rachis",
    "name": "C2",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Axis",
+   "related": [
+    "OS-030",
+    "OS-032"
+   ],
+   "sourceStructures": [
+    "Axis"
+   ],
+   "sourceIds": [
+    "FMA12520"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-032",
    "region": "Rachis",
    "name": "C3",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra cervicalis III",
+   "related": [
+    "OS-031",
+    "OS-033"
+   ],
+   "sourceStructures": [
+    "Third cervical vertebra"
+   ],
+   "sourceIds": [
+    "FMA12521"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-033",
    "region": "Rachis",
    "name": "C4",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra cervicalis IV",
+   "related": [
+    "OS-032",
+    "OS-034"
+   ],
+   "sourceStructures": [
+    "Fourth cervical vertebra"
+   ],
+   "sourceIds": [
+    "FMA12522"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-034",
    "region": "Rachis",
    "name": "C5",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra cervicalis V",
+   "related": [
+    "OS-033",
+    "OS-035"
+   ],
+   "sourceStructures": [
+    "Fifth cervical vertebra"
+   ],
+   "sourceIds": [
+    "FMA12523"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-035",
    "region": "Rachis",
    "name": "C6",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra cervicalis VI",
+   "related": [
+    "OS-034",
+    "OS-036"
+   ],
+   "sourceStructures": [
+    "Sixth cervical vertebra"
+   ],
+   "sourceIds": [
+    "FMA12524"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-036",
    "region": "Rachis",
    "name": "C7",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra cervicalis VII",
+   "related": [
+    "OS-035",
+    "OS-037"
+   ],
+   "sourceStructures": [
+    "Seventh cervical vertebra"
+   ],
+   "sourceIds": [
+    "FMA12525"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-037",
    "region": "Rachis",
    "name": "T1",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica I",
+   "related": [
+    "OS-036",
+    "OS-038",
+    "OS-057",
+    "OS-058",
+    "OS-069",
+    "OS-070"
+   ],
+   "sourceStructures": [
+    "First thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9165"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-038",
    "region": "Rachis",
    "name": "T2",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica II",
+   "related": [
+    "OS-037",
+    "OS-039",
+    "OS-058",
+    "OS-059",
+    "OS-070",
+    "OS-071"
+   ],
+   "sourceStructures": [
+    "Second thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9187"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-039",
    "region": "Rachis",
    "name": "T3",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica III",
+   "related": [
+    "OS-038",
+    "OS-040",
+    "OS-059",
+    "OS-060",
+    "OS-071",
+    "OS-072"
+   ],
+   "sourceStructures": [
+    "Third thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9209"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-040",
    "region": "Rachis",
    "name": "T4",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica IV",
+   "related": [
+    "OS-039",
+    "OS-041",
+    "OS-060",
+    "OS-061",
+    "OS-072",
+    "OS-073"
+   ],
+   "sourceStructures": [
+    "Fourth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9248"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-041",
    "region": "Rachis",
    "name": "T5",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica V",
+   "related": [
+    "OS-040",
+    "OS-042",
+    "OS-061",
+    "OS-062",
+    "OS-073",
+    "OS-074"
+   ],
+   "sourceStructures": [
+    "Fifth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9922"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-042",
    "region": "Rachis",
    "name": "T6",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica VI",
+   "related": [
+    "OS-041",
+    "OS-043",
+    "OS-062",
+    "OS-063",
+    "OS-074",
+    "OS-075"
+   ],
+   "sourceStructures": [
+    "Sixth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9945"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-043",
    "region": "Rachis",
    "name": "T7",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica VII",
+   "related": [
+    "OS-042",
+    "OS-044",
+    "OS-063",
+    "OS-064",
+    "OS-075",
+    "OS-076"
+   ],
+   "sourceStructures": [
+    "Seventh thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9968"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-044",
    "region": "Rachis",
    "name": "T8",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica VIII",
+   "related": [
+    "OS-043",
+    "OS-045",
+    "OS-064",
+    "OS-065",
+    "OS-076",
+    "OS-077"
+   ],
+   "sourceStructures": [
+    "Eighth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA9991"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-045",
    "region": "Rachis",
    "name": "T9",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica IX",
+   "related": [
+    "OS-044",
+    "OS-046",
+    "OS-065",
+    "OS-077"
+   ],
+   "sourceStructures": [
+    "Ninth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA10014"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-046",
    "region": "Rachis",
    "name": "T10",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica X",
+   "related": [
+    "OS-045",
+    "OS-047",
+    "OS-066",
+    "OS-078"
+   ],
+   "sourceStructures": [
+    "Tenth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA10037"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-047",
    "region": "Rachis",
    "name": "T11",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica XI",
+   "related": [
+    "OS-046",
+    "OS-048",
+    "OS-067",
+    "OS-079"
+   ],
+   "sourceStructures": [
+    "Eleventh thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA10059"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-048",
    "region": "Rachis",
    "name": "T12",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra thoracica XII",
+   "related": [
+    "OS-047",
+    "OS-049",
+    "OS-068",
+    "OS-080"
+   ],
+   "sourceStructures": [
+    "Twelfth thoracic vertebra"
+   ],
+   "sourceIds": [
+    "FMA10081"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-049",
    "region": "Rachis",
    "name": "L1",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra lumbalis I",
+   "related": [
+    "OS-048",
+    "OS-050"
+   ],
+   "sourceStructures": [
+    "First lumbar vertebra"
+   ],
+   "sourceIds": [
+    "FMA13072"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-050",
    "region": "Rachis",
    "name": "L2",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra lumbalis II",
+   "related": [
+    "OS-049",
+    "OS-051"
+   ],
+   "sourceStructures": [
+    "Second lumbar vertebra"
+   ],
+   "sourceIds": [
+    "FMA13073"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-051",
    "region": "Rachis",
    "name": "L3",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra lumbalis III",
+   "related": [
+    "OS-050",
+    "OS-052"
+   ],
+   "sourceStructures": [
+    "Third lumbar vertebra"
+   ],
+   "sourceIds": [
+    "FMA13074"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-052",
    "region": "Rachis",
    "name": "L4",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra lumbalis IV",
+   "related": [
+    "OS-051",
+    "OS-053"
+   ],
+   "sourceStructures": [
+    "Fourth lumbar vertebra"
+   ],
+   "sourceIds": [
+    "FMA13075"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-053",
    "region": "Rachis",
    "name": "L5",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Vertebra lumbalis V",
+   "related": [
+    "OS-052",
+    "OS-054"
+   ],
+   "sourceStructures": [
+    "Fifth lumbar vertebra"
+   ],
+   "sourceIds": [
+    "FMA13076"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-054",
    "region": "Rachis",
    "name": "Sacrum",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os sacrum",
+   "related": [
+    "OS-053",
+    "OS-055",
+    "OS-107",
+    "OS-108"
+   ],
+   "sourceStructures": [
+    "Sacrum"
+   ],
+   "sourceIds": [
+    "FMA16202"
+   ],
+   "provenance": "Section estimée du sacrum Écorché"
   },
   {
    "id": "OS-055",
    "region": "Rachis",
    "name": "Coccyx",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Os coccygis",
+   "related": [
+    "OS-054"
+   ],
+   "sourceStructures": [],
+   "sourceIds": [],
+   "provenance": "Section estimée du sacrum Écorché"
   },
   {
    "id": "OS-056",
    "region": "Thorax",
    "name": "Sternum",
-   "side": "Axial"
+   "side": "Axial",
+   "latin": "Sternum",
+   "related": [
+    "OS-057",
+    "OS-058",
+    "OS-059",
+    "OS-060",
+    "OS-061",
+    "OS-062",
+    "OS-063",
+    "OS-069",
+    "OS-070",
+    "OS-071",
+    "OS-072",
+    "OS-073",
+    "OS-074",
+    "OS-075",
+    "OS-082",
+    "OS-084"
+   ],
+   "sourceStructures": [
+    "Manubrium",
+    "Body of sternum",
+    "Xiphoid process"
+   ],
+   "sourceIds": [
+    "FMA7486",
+    "FMA7487",
+    "FMA7488"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-057",
    "region": "Thorax",
    "name": "Côte 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa I sinistra",
+   "related": [
+    "OS-037",
+    "OS-056",
+    "OS-082"
+   ],
+   "sourceStructures": [
+    "Left first rib"
+   ],
+   "sourceIds": [
+    "FMA7987"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-058",
    "region": "Thorax",
    "name": "Côte 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa II sinistra",
+   "related": [
+    "OS-037",
+    "OS-038",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Left second rib"
+   ],
+   "sourceIds": [
+    "FMA8012"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-059",
    "region": "Thorax",
    "name": "Côte 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa III sinistra",
+   "related": [
+    "OS-038",
+    "OS-039",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Left third rib"
+   ],
+   "sourceIds": [
+    "FMA8039"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-060",
    "region": "Thorax",
    "name": "Côte 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa IV sinistra",
+   "related": [
+    "OS-039",
+    "OS-040",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Left fourth rib"
+   ],
+   "sourceIds": [
+    "FMA8148"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-061",
    "region": "Thorax",
    "name": "Côte 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa V sinistra",
+   "related": [
+    "OS-040",
+    "OS-041",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Left fifth rib"
+   ],
+   "sourceIds": [
+    "FMA8093"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-062",
    "region": "Thorax",
    "name": "Côte 6",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa VI sinistra",
+   "related": [
+    "OS-041",
+    "OS-042",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Left sixth rib"
+   ],
+   "sourceIds": [
+    "FMA8202"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-063",
    "region": "Thorax",
    "name": "Côte 7",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa VII sinistra",
+   "related": [
+    "OS-042",
+    "OS-043",
+    "OS-056",
+    "OS-064"
+   ],
+   "sourceStructures": [
+    "Left seventh rib"
+   ],
+   "sourceIds": [
+    "FMA8256"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-064",
    "region": "Thorax",
    "name": "Côte 8",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa VIII sinistra",
+   "related": [
+    "OS-043",
+    "OS-044",
+    "OS-063",
+    "OS-065"
+   ],
+   "sourceStructures": [
+    "Left eighth rib"
+   ],
+   "sourceIds": [
+    "FMA8310"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-065",
    "region": "Thorax",
    "name": "Côte 9",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa IX sinistra",
+   "related": [
+    "OS-044",
+    "OS-045",
+    "OS-064",
+    "OS-066"
+   ],
+   "sourceStructures": [
+    "Left ninth rib"
+   ],
+   "sourceIds": [
+    "FMA8391"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-066",
    "region": "Thorax",
    "name": "Côte 10",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa X sinistra",
+   "related": [
+    "OS-046",
+    "OS-065"
+   ],
+   "sourceStructures": [
+    "Left tenth rib"
+   ],
+   "sourceIds": [
+    "FMA8472"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-067",
    "region": "Thorax",
    "name": "Côte 11",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa XI sinistra",
+   "related": [
+    "OS-047"
+   ],
+   "sourceStructures": [
+    "Left eleventh rib"
+   ],
+   "sourceIds": [
+    "FMA8532"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-068",
    "region": "Thorax",
    "name": "Côte 12",
-   "side": "G"
+   "side": "G",
+   "latin": "Costa XII sinistra",
+   "related": [
+    "OS-048"
+   ],
+   "sourceStructures": [
+    "Left twelfth rib"
+   ],
+   "sourceIds": [
+    "FMA8534"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-069",
    "region": "Thorax",
    "name": "Côte 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa I dextra",
+   "related": [
+    "OS-037",
+    "OS-056",
+    "OS-084"
+   ],
+   "sourceStructures": [
+    "Right first rib"
+   ],
+   "sourceIds": [
+    "FMA7857"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-070",
    "region": "Thorax",
    "name": "Côte 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa II dextra",
+   "related": [
+    "OS-037",
+    "OS-038",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Right second rib"
+   ],
+   "sourceIds": [
+    "FMA7882"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-071",
    "region": "Thorax",
    "name": "Côte 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa III dextra",
+   "related": [
+    "OS-038",
+    "OS-039",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Right third rib"
+   ],
+   "sourceIds": [
+    "FMA7909"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-072",
    "region": "Thorax",
    "name": "Côte 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa IV dextra",
+   "related": [
+    "OS-039",
+    "OS-040",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Right fourth rib"
+   ],
+   "sourceIds": [
+    "FMA7957"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-073",
    "region": "Thorax",
    "name": "Côte 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa V dextra",
+   "related": [
+    "OS-040",
+    "OS-041",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Right fifth rib"
+   ],
+   "sourceIds": [
+    "FMA8066"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-074",
    "region": "Thorax",
    "name": "Côte 6",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa VI dextra",
+   "related": [
+    "OS-041",
+    "OS-042",
+    "OS-056"
+   ],
+   "sourceStructures": [
+    "Right sixth rib"
+   ],
+   "sourceIds": [
+    "FMA8175"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-075",
    "region": "Thorax",
    "name": "Côte 7",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa VII dextra",
+   "related": [
+    "OS-042",
+    "OS-043",
+    "OS-056",
+    "OS-076"
+   ],
+   "sourceStructures": [
+    "Right seventh rib"
+   ],
+   "sourceIds": [
+    "FMA8229"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-076",
    "region": "Thorax",
    "name": "Côte 8",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa VIII dextra",
+   "related": [
+    "OS-043",
+    "OS-044",
+    "OS-075",
+    "OS-077"
+   ],
+   "sourceStructures": [
+    "Right eighth rib"
+   ],
+   "sourceIds": [
+    "FMA8283"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-077",
    "region": "Thorax",
    "name": "Côte 9",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa IX dextra",
+   "related": [
+    "OS-044",
+    "OS-045",
+    "OS-076",
+    "OS-078"
+   ],
+   "sourceStructures": [
+    "Right ninth rib"
+   ],
+   "sourceIds": [
+    "FMA8364"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-078",
    "region": "Thorax",
    "name": "Côte 10",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa X dextra",
+   "related": [
+    "OS-046",
+    "OS-077"
+   ],
+   "sourceStructures": [
+    "Right tenth rib"
+   ],
+   "sourceIds": [
+    "FMA8445"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-079",
    "region": "Thorax",
    "name": "Côte 11",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa XI dextra",
+   "related": [
+    "OS-047"
+   ],
+   "sourceStructures": [
+    "Right eleventh rib"
+   ],
+   "sourceIds": [
+    "FMA8531"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-080",
    "region": "Thorax",
    "name": "Côte 12",
-   "side": "D"
+   "side": "D",
+   "latin": "Costa XII dextra",
+   "related": [
+    "OS-048"
+   ],
+   "sourceStructures": [
+    "Right twelfth rib"
+   ],
+   "sourceIds": [
+    "FMA8533"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-081",
    "region": "Épaule",
    "name": "Scapula",
-   "side": "G"
+   "side": "G",
+   "latin": "Scapula sinistra",
+   "related": [
+    "OS-082",
+    "OS-085"
+   ],
+   "sourceStructures": [
+    "Left scapula"
+   ],
+   "sourceIds": [
+    "FMA13396"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-082",
    "region": "Épaule",
    "name": "Clavicule",
-   "side": "G"
+   "side": "G",
+   "latin": "Clavicula sinistra",
+   "related": [
+    "OS-056",
+    "OS-057",
+    "OS-081"
+   ],
+   "sourceStructures": [
+    "Left clavicle"
+   ],
+   "sourceIds": [
+    "FMA13323"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-083",
    "region": "Épaule",
    "name": "Scapula",
-   "side": "D"
+   "side": "D",
+   "latin": "Scapula dextra",
+   "related": [
+    "OS-084",
+    "OS-096"
+   ],
+   "sourceStructures": [
+    "Right scapula"
+   ],
+   "sourceIds": [
+    "FMA13395"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-084",
    "region": "Épaule",
    "name": "Clavicule",
-   "side": "D"
+   "side": "D",
+   "latin": "Clavicula dextra",
+   "related": [
+    "OS-056",
+    "OS-069",
+    "OS-083"
+   ],
+   "sourceStructures": [
+    "Right clavicle"
+   ],
+   "sourceIds": [
+    "FMA13322"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-085",
    "region": "Membre supérieur",
    "name": "Humérus",
-   "side": "G"
+   "side": "G",
+   "latin": "Humerus sinister",
+   "related": [
+    "OS-081",
+    "OS-086",
+    "OS-087"
+   ],
+   "sourceStructures": [
+    "Left humerus"
+   ],
+   "sourceIds": [
+    "FMA23131"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-086",
    "region": "Membre supérieur",
    "name": "Radius",
-   "side": "G"
+   "side": "G",
+   "latin": "Radius sinister",
+   "related": [
+    "OS-085",
+    "OS-087",
+    "OS-088",
+    "OS-089"
+   ],
+   "sourceStructures": [
+    "Left radius"
+   ],
+   "sourceIds": [
+    "FMA23465"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-087",
    "region": "Membre supérieur",
    "name": "Ulna",
-   "side": "G"
+   "side": "G",
+   "latin": "Ulna sinistra",
+   "related": [
+    "OS-085",
+    "OS-086",
+    "OS-089",
+    "OS-090"
+   ],
+   "sourceStructures": [
+    "Left ulna"
+   ],
+   "sourceIds": [
+    "FMA23468"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-088",
    "region": "Membre supérieur",
    "name": "Scaphoïde",
-   "side": "G"
+   "side": "G",
+   "latin": "Os scaphoideum sinistrum",
+   "related": [
+    "OS-086",
+    "OS-089",
+    "OS-092",
+    "OS-093",
+    "OS-094"
+   ],
+   "sourceStructures": [
+    "Left scaphoid"
+   ],
+   "sourceIds": [
+    "FMA24436"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-089",
    "region": "Membre supérieur",
    "name": "Lunatum",
-   "side": "G"
+   "side": "G",
+   "latin": "Os lunatum sinistrum",
+   "related": [
+    "OS-086",
+    "OS-087",
+    "OS-088",
+    "OS-090",
+    "OS-094"
+   ],
+   "sourceStructures": [
+    "Left lunate"
+   ],
+   "sourceIds": [
+    "FMA24438"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-090",
    "region": "Membre supérieur",
    "name": "Triquétrum",
-   "side": "G"
+   "side": "G",
+   "latin": "Os triquetrum sinistrum",
+   "related": [
+    "OS-087",
+    "OS-089",
+    "OS-091",
+    "OS-095"
+   ],
+   "sourceStructures": [
+    "Left triquetral"
+   ],
+   "sourceIds": [
+    "FMA24440"
+   ],
+   "provenance": "BodyParts3D · OBJ"
   },
   {
    "id": "OS-091",
    "region": "Membre supérieur",
    "name": "Pisiforme",
-   "side": "G"
+   "side": "G",
+   "latin": "Os pisiforme sinistrum",
+   "related": [
+    "OS-090"
+   ],
+   "sourceStructures": [
+    "Left pisiform"
+   ],
+   "sourceIds": [
+    "FMA24442"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-092",
    "region": "Membre supérieur",
    "name": "Trapèze",
-   "side": "G"
+   "side": "G",
+   "latin": "Os trapezium sinistrum",
+   "related": [
+    "OS-088",
+    "OS-093",
+    "OS-131",
+    "OS-137"
+   ],
+   "sourceStructures": [
+    "Left trapezium"
+   ],
+   "sourceIds": [
+    "FMA24444"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-093",
    "region": "Membre supérieur",
    "name": "Trapézoïde",
-   "side": "G"
+   "side": "G",
+   "latin": "Os trapezoideum sinistrum",
+   "related": [
+    "OS-088",
+    "OS-092",
+    "OS-094",
+    "OS-137"
+   ],
+   "sourceStructures": [
+    "Left trapezoid"
+   ],
+   "sourceIds": [
+    "FMA24445"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-094",
    "region": "Membre supérieur",
    "name": "Capitatum",
-   "side": "G"
+   "side": "G",
+   "latin": "Os capitatum sinistrum",
+   "related": [
+    "OS-088",
+    "OS-089",
+    "OS-093",
+    "OS-095",
+    "OS-137",
+    "OS-145",
+    "OS-153"
+   ],
+   "sourceStructures": [
+    "Left capitate"
+   ],
+   "sourceIds": [
+    "FMA24447"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-095",
    "region": "Membre supérieur",
    "name": "Hamatum",
-   "side": "G"
+   "side": "G",
+   "latin": "Os hamatum sinistrum",
+   "related": [
+    "OS-090",
+    "OS-094",
+    "OS-153",
+    "OS-161"
+   ],
+   "sourceStructures": [
+    "Left hamate"
+   ],
+   "sourceIds": [
+    "FMA24449"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-096",
    "region": "Membre supérieur",
    "name": "Humérus",
-   "side": "D"
+   "side": "D",
+   "latin": "Humerus dexter",
+   "related": [
+    "OS-083",
+    "OS-097",
+    "OS-098"
+   ],
+   "sourceStructures": [
+    "Right humerus"
+   ],
+   "sourceIds": [
+    "FMA23130"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-097",
    "region": "Membre supérieur",
    "name": "Radius",
-   "side": "D"
+   "side": "D",
+   "latin": "Radius dexter",
+   "related": [
+    "OS-096",
+    "OS-098",
+    "OS-099",
+    "OS-100"
+   ],
+   "sourceStructures": [
+    "Right radius"
+   ],
+   "sourceIds": [
+    "FMA23464"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-098",
    "region": "Membre supérieur",
    "name": "Ulna",
-   "side": "D"
+   "side": "D",
+   "latin": "Ulna dextra",
+   "related": [
+    "OS-096",
+    "OS-097",
+    "OS-100",
+    "OS-101"
+   ],
+   "sourceStructures": [
+    "Right ulna"
+   ],
+   "sourceIds": [
+    "FMA23467"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-099",
    "region": "Membre supérieur",
    "name": "Scaphoïde",
-   "side": "D"
+   "side": "D",
+   "latin": "Os scaphoideum dextrum",
+   "related": [
+    "OS-097",
+    "OS-100",
+    "OS-103",
+    "OS-104",
+    "OS-105"
+   ],
+   "sourceStructures": [
+    "Right scaphoid"
+   ],
+   "sourceIds": [
+    "FMA24435"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-100",
    "region": "Membre supérieur",
    "name": "Lunatum",
-   "side": "D"
+   "side": "D",
+   "latin": "Os lunatum dextrum",
+   "related": [
+    "OS-097",
+    "OS-098",
+    "OS-099",
+    "OS-101",
+    "OS-105"
+   ],
+   "sourceStructures": [
+    "Right lunate"
+   ],
+   "sourceIds": [
+    "FMA24437"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-101",
    "region": "Membre supérieur",
    "name": "Triquétrum",
-   "side": "D"
+   "side": "D",
+   "latin": "Os triquetrum dextrum",
+   "related": [
+    "OS-098",
+    "OS-100",
+    "OS-102",
+    "OS-106"
+   ],
+   "sourceStructures": [
+    "Right triquetral"
+   ],
+   "sourceIds": [
+    "FMA24439"
+   ],
+   "provenance": "BodyParts3D · OBJ"
   },
   {
    "id": "OS-102",
    "region": "Membre supérieur",
    "name": "Pisiforme",
-   "side": "D"
+   "side": "D",
+   "latin": "Os pisiforme dextrum",
+   "related": [
+    "OS-101"
+   ],
+   "sourceStructures": [
+    "Right pisiform"
+   ],
+   "sourceIds": [
+    "FMA24441"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-103",
    "region": "Membre supérieur",
    "name": "Trapèze",
-   "side": "D"
+   "side": "D",
+   "latin": "Os trapezium dextrum",
+   "related": [
+    "OS-099",
+    "OS-104",
+    "OS-134",
+    "OS-141"
+   ],
+   "sourceStructures": [
+    "Right trapezium"
+   ],
+   "sourceIds": [
+    "FMA24443"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-104",
    "region": "Membre supérieur",
    "name": "Trapézoïde",
-   "side": "D"
+   "side": "D",
+   "latin": "Os trapezoideum dextrum",
+   "related": [
+    "OS-099",
+    "OS-103",
+    "OS-105",
+    "OS-141"
+   ],
+   "sourceStructures": [
+    "Right trapezoid"
+   ],
+   "sourceIds": [
+    "FMA23725"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-105",
    "region": "Membre supérieur",
    "name": "Capitatum",
-   "side": "D"
+   "side": "D",
+   "latin": "Os capitatum dextrum",
+   "related": [
+    "OS-099",
+    "OS-100",
+    "OS-104",
+    "OS-106",
+    "OS-141",
+    "OS-149",
+    "OS-157"
+   ],
+   "sourceStructures": [
+    "Right capitate"
+   ],
+   "sourceIds": [
+    "FMA24446"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-106",
    "region": "Membre supérieur",
    "name": "Hamatum",
-   "side": "D"
+   "side": "D",
+   "latin": "Os hamatum dextrum",
+   "related": [
+    "OS-101",
+    "OS-105",
+    "OS-157",
+    "OS-165"
+   ],
+   "sourceStructures": [
+    "Right hamate"
+   ],
+   "sourceIds": [
+    "FMA24448"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-107",
    "region": "Bassin",
    "name": "Os coxal",
-   "side": "G"
+   "side": "G",
+   "latin": "Os coxae sinistrum",
+   "related": [
+    "OS-054",
+    "OS-108",
+    "OS-109"
+   ],
+   "sourceStructures": [
+    "Left hip bone"
+   ],
+   "sourceIds": [
+    "FMA16587"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-108",
    "region": "Bassin",
    "name": "Os coxal",
-   "side": "D"
+   "side": "D",
+   "latin": "Os coxae dextrum",
+   "related": [
+    "OS-054",
+    "OS-107",
+    "OS-120"
+   ],
+   "sourceStructures": [
+    "Right hip bone"
+   ],
+   "sourceIds": [
+    "FMA16586"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-109",
    "region": "Membre inférieur",
    "name": "Fémur",
-   "side": "G"
+   "side": "G",
+   "latin": "Femur sinistrum",
+   "related": [
+    "OS-107",
+    "OS-110",
+    "OS-111"
+   ],
+   "sourceStructures": [
+    "Left femur"
+   ],
+   "sourceIds": [
+    "FMA24475"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-110",
    "region": "Membre inférieur",
    "name": "Patella",
-   "side": "G"
+   "side": "G",
+   "latin": "Patella sinistra",
+   "related": [
+    "OS-109",
+    "OS-111"
+   ],
+   "sourceStructures": [
+    "Left patella"
+   ],
+   "sourceIds": [
+    "FMA24487"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-111",
    "region": "Membre inférieur",
    "name": "Tibia",
-   "side": "G"
+   "side": "G",
+   "latin": "Tibia sinistra",
+   "related": [
+    "OS-109",
+    "OS-110",
+    "OS-112",
+    "OS-113"
+   ],
+   "sourceStructures": [
+    "Left tibia"
+   ],
+   "sourceIds": [
+    "FMA24478"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-112",
    "region": "Membre inférieur",
    "name": "Fibula",
-   "side": "G"
+   "side": "G",
+   "latin": "Fibula sinistra",
+   "related": [
+    "OS-111",
+    "OS-113"
+   ],
+   "sourceStructures": [
+    "Left fibula"
+   ],
+   "sourceIds": [
+    "FMA24481"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-113",
    "region": "Membre inférieur",
    "name": "Talus",
-   "side": "G"
+   "side": "G",
+   "latin": "Talus sinister",
+   "related": [
+    "OS-111",
+    "OS-112",
+    "OS-114",
+    "OS-115"
+   ],
+   "sourceStructures": [
+    "Left talus"
+   ],
+   "sourceIds": [
+    "FMA24483"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-114",
    "region": "Membre inférieur",
    "name": "Calcanéus",
-   "side": "G"
+   "side": "G",
+   "latin": "Calcaneus sinister",
+   "related": [
+    "OS-113",
+    "OS-115",
+    "OS-116"
+   ],
+   "sourceStructures": [
+    "Left calcaneus"
+   ],
+   "sourceIds": [
+    "FMA24498"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-115",
    "region": "Membre inférieur",
    "name": "Naviculaire",
-   "side": "G"
+   "side": "G",
+   "latin": "Os naviculare sinistrum",
+   "related": [
+    "OS-113",
+    "OS-114",
+    "OS-116",
+    "OS-117",
+    "OS-118",
+    "OS-119"
+   ],
+   "sourceStructures": [
+    "Navicular bone of left foot"
+   ],
+   "sourceIds": [
+    "FMA24501"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-116",
    "region": "Membre inférieur",
    "name": "Cuboïde",
-   "side": "G"
+   "side": "G",
+   "latin": "Os cuboideum sinistrum",
+   "related": [
+    "OS-114",
+    "OS-115",
+    "OS-119",
+    "OS-191",
+    "OS-199"
+   ],
+   "sourceStructures": [
+    "Left cuboid bone"
+   ],
+   "sourceIds": [
+    "FMA24529"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-117",
    "region": "Membre inférieur",
    "name": "Cunéiforme médial",
-   "side": "G"
+   "side": "G",
+   "latin": "Os cuneiforme mediale sinistrum",
+   "related": [
+    "OS-115",
+    "OS-118",
+    "OS-169",
+    "OS-175"
+   ],
+   "sourceStructures": [
+    "Left medial cuneiform bone"
+   ],
+   "sourceIds": [
+    "FMA24522"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-118",
    "region": "Membre inférieur",
    "name": "Cunéiforme intermédiaire",
-   "side": "G"
+   "side": "G",
+   "latin": "Os cuneiforme intermedium sinistrum",
+   "related": [
+    "OS-115",
+    "OS-117",
+    "OS-119",
+    "OS-175"
+   ],
+   "sourceStructures": [
+    "Left intermediate cuneiform bone"
+   ],
+   "sourceIds": [
+    "FMA24524"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-119",
    "region": "Membre inférieur",
    "name": "Cunéiforme latéral",
-   "side": "G"
+   "side": "G",
+   "latin": "Os cuneiforme laterale sinistrum",
+   "related": [
+    "OS-115",
+    "OS-116",
+    "OS-118",
+    "OS-175",
+    "OS-183",
+    "OS-191"
+   ],
+   "sourceStructures": [
+    "Left lateral cuneiform bone"
+   ],
+   "sourceIds": [
+    "FMA24526"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-120",
    "region": "Membre inférieur",
    "name": "Fémur",
-   "side": "D"
+   "side": "D",
+   "latin": "Femur dextrum",
+   "related": [
+    "OS-108",
+    "OS-121",
+    "OS-122"
+   ],
+   "sourceStructures": [
+    "Right femur"
+   ],
+   "sourceIds": [
+    "FMA24474"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-121",
    "region": "Membre inférieur",
    "name": "Patella",
-   "side": "D"
+   "side": "D",
+   "latin": "Patella dextra",
+   "related": [
+    "OS-120",
+    "OS-122"
+   ],
+   "sourceStructures": [
+    "Right patella"
+   ],
+   "sourceIds": [
+    "FMA24486"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-122",
    "region": "Membre inférieur",
    "name": "Tibia",
-   "side": "D"
+   "side": "D",
+   "latin": "Tibia dextra",
+   "related": [
+    "OS-120",
+    "OS-121",
+    "OS-123",
+    "OS-124"
+   ],
+   "sourceStructures": [
+    "Right tibia"
+   ],
+   "sourceIds": [
+    "FMA24477"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-123",
    "region": "Membre inférieur",
    "name": "Fibula",
-   "side": "D"
+   "side": "D",
+   "latin": "Fibula dextra",
+   "related": [
+    "OS-122",
+    "OS-124"
+   ],
+   "sourceStructures": [
+    "Right fibula"
+   ],
+   "sourceIds": [
+    "FMA24480"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-124",
    "region": "Membre inférieur",
    "name": "Talus",
-   "side": "D"
+   "side": "D",
+   "latin": "Talus dexter",
+   "related": [
+    "OS-122",
+    "OS-123",
+    "OS-125",
+    "OS-126"
+   ],
+   "sourceStructures": [
+    "Right talus"
+   ],
+   "sourceIds": [
+    "FMA24482"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-125",
    "region": "Membre inférieur",
    "name": "Calcanéus",
-   "side": "D"
+   "side": "D",
+   "latin": "Calcaneus dexter",
+   "related": [
+    "OS-124",
+    "OS-126",
+    "OS-127"
+   ],
+   "sourceStructures": [
+    "Right calcaneus"
+   ],
+   "sourceIds": [
+    "FMA24497"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-126",
    "region": "Membre inférieur",
    "name": "Naviculaire",
-   "side": "D"
+   "side": "D",
+   "latin": "Os naviculare dextrum",
+   "related": [
+    "OS-124",
+    "OS-125",
+    "OS-127",
+    "OS-128",
+    "OS-129",
+    "OS-130"
+   ],
+   "sourceStructures": [
+    "Navicular bone of right foot"
+   ],
+   "sourceIds": [
+    "FMA24500"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-127",
    "region": "Membre inférieur",
    "name": "Cuboïde",
-   "side": "D"
+   "side": "D",
+   "latin": "Os cuboideum dextrum",
+   "related": [
+    "OS-125",
+    "OS-126",
+    "OS-130",
+    "OS-195",
+    "OS-203"
+   ],
+   "sourceStructures": [
+    "Right cuboid bone"
+   ],
+   "sourceIds": [
+    "FMA24528"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-128",
    "region": "Membre inférieur",
    "name": "Cunéiforme médial",
-   "side": "D"
+   "side": "D",
+   "latin": "Os cuneiforme mediale dextrum",
+   "related": [
+    "OS-126",
+    "OS-129",
+    "OS-172",
+    "OS-179"
+   ],
+   "sourceStructures": [
+    "Right medial cuneiform bone"
+   ],
+   "sourceIds": [
+    "FMA24521"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-129",
    "region": "Membre inférieur",
    "name": "Cunéiforme intermédiaire",
-   "side": "D"
+   "side": "D",
+   "latin": "Os cuneiforme intermedium dextrum",
+   "related": [
+    "OS-126",
+    "OS-128",
+    "OS-130",
+    "OS-179"
+   ],
+   "sourceStructures": [
+    "Right intermediate cuneiform bone"
+   ],
+   "sourceIds": [
+    "FMA24523"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-130",
    "region": "Membre inférieur",
    "name": "Cunéiforme latéral",
-   "side": "D"
+   "side": "D",
+   "latin": "Os cuneiforme laterale dextrum",
+   "related": [
+    "OS-126",
+    "OS-127",
+    "OS-129",
+    "OS-179",
+    "OS-187",
+    "OS-195"
+   ],
+   "sourceStructures": [
+    "Right lateral cuneiform bone"
+   ],
+   "sourceIds": [
+    "FMA24525"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-131",
    "region": "Main",
    "name": "Métacarpien 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metacarpi I sinistrum",
+   "related": [
+    "OS-092",
+    "OS-132"
+   ],
+   "sourceStructures": [
+    "Left first metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24465"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-132",
    "region": "Main",
    "name": "Phalange proximale 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti I manus sinistrae",
+   "related": [
+    "OS-131",
+    "OS-133"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left thumb"
+   ],
+   "sourceIds": [
+    "FMA65470"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-133",
    "region": "Main",
    "name": "Phalange distale 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti I manus sinistrae",
+   "related": [
+    "OS-132"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left thumb"
+   ],
+   "sourceIds": [
+    "FMA23951"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-134",
    "region": "Main",
    "name": "Métacarpien 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metacarpi I dextrum",
+   "related": [
+    "OS-103",
+    "OS-135"
+   ],
+   "sourceStructures": [
+    "Right first metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24464"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-135",
    "region": "Main",
    "name": "Phalange proximale 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti I manus dextrae",
+   "related": [
+    "OS-134",
+    "OS-136"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right thumb"
+   ],
+   "sourceIds": [
+    "FMA24450"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-136",
    "region": "Main",
    "name": "Phalange distale 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti I manus dextrae",
+   "related": [
+    "OS-135"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right thumb"
+   ],
+   "sourceIds": [
+    "FMA24459"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-137",
    "region": "Main",
    "name": "Métacarpien 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metacarpi II sinistrum",
+   "related": [
+    "OS-092",
+    "OS-093",
+    "OS-094",
+    "OS-138",
+    "OS-145"
+   ],
+   "sourceStructures": [
+    "Left second metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24467"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-138",
    "region": "Main",
    "name": "Phalange proximale 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti II manus sinistrae",
+   "related": [
+    "OS-137",
+    "OS-139"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left index finger"
+   ],
+   "sourceIds": [
+    "FMA71915"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-139",
    "region": "Main",
    "name": "Phalange intermédiaire 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti II manus sinistrae",
+   "related": [
+    "OS-138",
+    "OS-140"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left index finger"
+   ],
+   "sourceIds": [
+    "FMA23938"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-140",
    "region": "Main",
    "name": "Phalange distale 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti II manus sinistrae",
+   "related": [
+    "OS-139"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left index finger"
+   ],
+   "sourceIds": [
+    "FMA23953"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-141",
    "region": "Main",
    "name": "Métacarpien 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metacarpi II dextrum",
+   "related": [
+    "OS-103",
+    "OS-104",
+    "OS-105",
+    "OS-142",
+    "OS-149"
+   ],
+   "sourceStructures": [
+    "Right second metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24466"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-142",
    "region": "Main",
    "name": "Phalange proximale 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti II manus dextrae",
+   "related": [
+    "OS-141",
+    "OS-143"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right index finger"
+   ],
+   "sourceIds": [
+    "FMA24451"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-143",
    "region": "Main",
    "name": "Phalange intermédiaire 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti II manus dextrae",
+   "related": [
+    "OS-142",
+    "OS-144"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right index finger"
+   ],
+   "sourceIds": [
+    "FMA24455"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-144",
    "region": "Main",
    "name": "Phalange distale 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti II manus dextrae",
+   "related": [
+    "OS-143"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right index finger"
+   ],
+   "sourceIds": [
+    "FMA24460"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-145",
    "region": "Main",
    "name": "Métacarpien 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metacarpi III sinistrum",
+   "related": [
+    "OS-094",
+    "OS-137",
+    "OS-146",
+    "OS-153"
+   ],
+   "sourceStructures": [
+    "Left third metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24469"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-146",
    "region": "Main",
    "name": "Phalange proximale 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti III manus sinistrae",
+   "related": [
+    "OS-145",
+    "OS-147"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left middle finger"
+   ],
+   "sourceIds": [
+    "FMA71908"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-147",
    "region": "Main",
    "name": "Phalange intermédiaire 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti III manus sinistrae",
+   "related": [
+    "OS-146",
+    "OS-148"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left middle finger"
+   ],
+   "sourceIds": [
+    "FMA23940"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-148",
    "region": "Main",
    "name": "Phalange distale 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti III manus sinistrae",
+   "related": [
+    "OS-147"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left middle finger"
+   ],
+   "sourceIds": [
+    "FMA23955"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-149",
    "region": "Main",
    "name": "Métacarpien 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metacarpi III dextrum",
+   "related": [
+    "OS-105",
+    "OS-141",
+    "OS-150",
+    "OS-157"
+   ],
+   "sourceStructures": [
+    "Right third metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24468"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-150",
    "region": "Main",
    "name": "Phalange proximale 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti III manus dextrae",
+   "related": [
+    "OS-149",
+    "OS-151"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right middle finger"
+   ],
+   "sourceIds": [
+    "FMA24452"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-151",
    "region": "Main",
    "name": "Phalange intermédiaire 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti III manus dextrae",
+   "related": [
+    "OS-150",
+    "OS-152"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right middle finger"
+   ],
+   "sourceIds": [
+    "FMA24456"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-152",
    "region": "Main",
    "name": "Phalange distale 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti III manus dextrae",
+   "related": [
+    "OS-151"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right middle finger"
+   ],
+   "sourceIds": [
+    "FMA24461"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-153",
    "region": "Main",
    "name": "Métacarpien 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metacarpi IV sinistrum",
+   "related": [
+    "OS-094",
+    "OS-095",
+    "OS-145",
+    "OS-154",
+    "OS-161"
+   ],
+   "sourceStructures": [
+    "Left fourth metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24471"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-154",
    "region": "Main",
    "name": "Phalange proximale 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti IV manus sinistrae",
+   "related": [
+    "OS-153",
+    "OS-155"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left ring finger"
+   ],
+   "sourceIds": [
+    "FMA71916"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-155",
    "region": "Main",
    "name": "Phalange intermédiaire 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti IV manus sinistrae",
+   "related": [
+    "OS-154",
+    "OS-156"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left ring finger"
+   ],
+   "sourceIds": [
+    "FMA23942"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-156",
    "region": "Main",
    "name": "Phalange distale 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti IV manus sinistrae",
+   "related": [
+    "OS-155"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left ring finger"
+   ],
+   "sourceIds": [
+    "FMA23957"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-157",
    "region": "Main",
    "name": "Métacarpien 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metacarpi IV dextrum",
+   "related": [
+    "OS-105",
+    "OS-106",
+    "OS-149",
+    "OS-158",
+    "OS-165"
+   ],
+   "sourceStructures": [
+    "Right fourth metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24470"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-158",
    "region": "Main",
    "name": "Phalange proximale 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti IV manus dextrae",
+   "related": [
+    "OS-157",
+    "OS-159"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right ring finger"
+   ],
+   "sourceIds": [
+    "FMA24453"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-159",
    "region": "Main",
    "name": "Phalange intermédiaire 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti IV manus dextrae",
+   "related": [
+    "OS-158",
+    "OS-160"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right ring finger"
+   ],
+   "sourceIds": [
+    "FMA24457"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-160",
    "region": "Main",
    "name": "Phalange distale 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti IV manus dextrae",
+   "related": [
+    "OS-159"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right ring finger"
+   ],
+   "sourceIds": [
+    "FMA24462"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-161",
    "region": "Main",
    "name": "Métacarpien 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metacarpi V sinistrum",
+   "related": [
+    "OS-095",
+    "OS-153",
+    "OS-162"
+   ],
+   "sourceStructures": [
+    "Left fifth metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24473"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-162",
    "region": "Main",
    "name": "Phalange proximale 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti V manus sinistrae",
+   "related": [
+    "OS-161",
+    "OS-163"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left little finger"
+   ],
+   "sourceIds": [
+    "FMA66791"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-163",
    "region": "Main",
    "name": "Phalange intermédiaire 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti V manus sinistrae",
+   "related": [
+    "OS-162",
+    "OS-164"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left little finger"
+   ],
+   "sourceIds": [
+    "FMA23944"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-164",
    "region": "Main",
    "name": "Phalange distale 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti V manus sinistrae",
+   "related": [
+    "OS-163"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left little finger"
+   ],
+   "sourceIds": [
+    "FMA23959"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-165",
    "region": "Main",
    "name": "Métacarpien 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metacarpi V dextrum",
+   "related": [
+    "OS-106",
+    "OS-157",
+    "OS-166"
+   ],
+   "sourceStructures": [
+    "Right fifth metacarpal bone"
+   ],
+   "sourceIds": [
+    "FMA24472"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-166",
    "region": "Main",
    "name": "Phalange proximale 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti V manus dextrae",
+   "related": [
+    "OS-165",
+    "OS-167"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right little finger"
+   ],
+   "sourceIds": [
+    "FMA24454"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-167",
    "region": "Main",
    "name": "Phalange intermédiaire 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti V manus dextrae",
+   "related": [
+    "OS-166",
+    "OS-168"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right little finger"
+   ],
+   "sourceIds": [
+    "FMA24458"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-168",
    "region": "Main",
    "name": "Phalange distale 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti V manus dextrae",
+   "related": [
+    "OS-167"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right little finger"
+   ],
+   "sourceIds": [
+    "FMA24463"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-169",
    "region": "Pied",
    "name": "Métatarsien 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metatarsi I sinistrum",
+   "related": [
+    "OS-117",
+    "OS-170"
+   ],
+   "sourceStructures": [
+    "Left first metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24508"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-170",
    "region": "Pied",
    "name": "Phalange proximale 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti I pedis sinistri",
+   "related": [
+    "OS-169",
+    "OS-171"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left big toe"
+   ],
+   "sourceIds": [
+    "FMA43254"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-171",
    "region": "Pied",
    "name": "Phalange distale 1",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti I pedis sinistri",
+   "related": [
+    "OS-170"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left big toe"
+   ],
+   "sourceIds": [
+    "FMA32651"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-172",
    "region": "Pied",
    "name": "Métatarsien 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metatarsi I dextrum",
+   "related": [
+    "OS-128",
+    "OS-173"
+   ],
+   "sourceStructures": [
+    "Right first metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24507"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-173",
    "region": "Pied",
    "name": "Phalange proximale 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti I pedis dextri",
+   "related": [
+    "OS-172",
+    "OS-174"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right big toe"
+   ],
+   "sourceIds": [
+    "FMA43253"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-174",
    "region": "Pied",
    "name": "Phalange distale 1",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti I pedis dextri",
+   "related": [
+    "OS-173"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right big toe"
+   ],
+   "sourceIds": [
+    "FMA32650"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-175",
    "region": "Pied",
    "name": "Métatarsien 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metatarsi II sinistrum",
+   "related": [
+    "OS-117",
+    "OS-118",
+    "OS-119",
+    "OS-176",
+    "OS-183"
+   ],
+   "sourceStructures": [
+    "Left second metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24510"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-176",
    "region": "Pied",
    "name": "Phalange proximale 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti II pedis sinistri",
+   "related": [
+    "OS-175",
+    "OS-177"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left second toe"
+   ],
+   "sourceIds": [
+    "FMA32635"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-177",
    "region": "Pied",
    "name": "Phalange intermédiaire 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti II pedis sinistri",
+   "related": [
+    "OS-176",
+    "OS-178"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left second toe"
+   ],
+   "sourceIds": [
+    "FMA32643"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-178",
    "region": "Pied",
    "name": "Phalange distale 2",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti II pedis sinistri",
+   "related": [
+    "OS-177"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left second toe"
+   ],
+   "sourceIds": [
+    "FMA32653"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-179",
    "region": "Pied",
    "name": "Métatarsien 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metatarsi II dextrum",
+   "related": [
+    "OS-128",
+    "OS-129",
+    "OS-130",
+    "OS-180",
+    "OS-187"
+   ],
+   "sourceStructures": [
+    "Right second metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24509"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-180",
    "region": "Pied",
    "name": "Phalange proximale 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti II pedis dextri",
+   "related": [
+    "OS-179",
+    "OS-181"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right second toe"
+   ],
+   "sourceIds": [
+    "FMA32634"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-181",
    "region": "Pied",
    "name": "Phalange intermédiaire 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti II pedis dextri",
+   "related": [
+    "OS-180",
+    "OS-182"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right second toe"
+   ],
+   "sourceIds": [
+    "FMA32642"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-182",
    "region": "Pied",
    "name": "Phalange distale 2",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti II pedis dextri",
+   "related": [
+    "OS-181"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right second toe"
+   ],
+   "sourceIds": [
+    "FMA32652"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-183",
    "region": "Pied",
    "name": "Métatarsien 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metatarsi III sinistrum",
+   "related": [
+    "OS-119",
+    "OS-175",
+    "OS-184",
+    "OS-191"
+   ],
+   "sourceStructures": [
+    "Left third metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24512"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-184",
    "region": "Pied",
    "name": "Phalange proximale 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti III pedis sinistri",
+   "related": [
+    "OS-183",
+    "OS-185"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left third toe"
+   ],
+   "sourceIds": [
+    "FMA32637"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-185",
    "region": "Pied",
    "name": "Phalange intermédiaire 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti III pedis sinistri",
+   "related": [
+    "OS-184",
+    "OS-186"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left third toe"
+   ],
+   "sourceIds": [
+    "FMA32645"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-186",
    "region": "Pied",
    "name": "Phalange distale 3",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti III pedis sinistri",
+   "related": [
+    "OS-185"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left third toe"
+   ],
+   "sourceIds": [
+    "FMA32655"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-187",
    "region": "Pied",
    "name": "Métatarsien 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metatarsi III dextrum",
+   "related": [
+    "OS-130",
+    "OS-179",
+    "OS-188",
+    "OS-195"
+   ],
+   "sourceStructures": [
+    "Right third metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24511"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-188",
    "region": "Pied",
    "name": "Phalange proximale 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti III pedis dextri",
+   "related": [
+    "OS-187",
+    "OS-189"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right third toe"
+   ],
+   "sourceIds": [
+    "FMA32636"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-189",
    "region": "Pied",
    "name": "Phalange intermédiaire 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti III pedis dextri",
+   "related": [
+    "OS-188",
+    "OS-190"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right third toe"
+   ],
+   "sourceIds": [
+    "FMA32644"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-190",
    "region": "Pied",
    "name": "Phalange distale 3",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti III pedis dextri",
+   "related": [
+    "OS-189"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right third toe"
+   ],
+   "sourceIds": [
+    "FMA32654"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-191",
    "region": "Pied",
    "name": "Métatarsien 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metatarsi IV sinistrum",
+   "related": [
+    "OS-116",
+    "OS-119",
+    "OS-183",
+    "OS-192",
+    "OS-199"
+   ],
+   "sourceStructures": [
+    "Left fourth metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24514"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-192",
    "region": "Pied",
    "name": "Phalange proximale 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti IV pedis sinistri",
+   "related": [
+    "OS-191",
+    "OS-193"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left fourth toe"
+   ],
+   "sourceIds": [
+    "FMA32639"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-193",
    "region": "Pied",
    "name": "Phalange intermédiaire 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti IV pedis sinistri",
+   "related": [
+    "OS-192",
+    "OS-194"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left fourth toe"
+   ],
+   "sourceIds": [
+    "FMA32647"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-194",
    "region": "Pied",
    "name": "Phalange distale 4",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti IV pedis sinistri",
+   "related": [
+    "OS-193"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left fourth toe"
+   ],
+   "sourceIds": [
+    "FMA32657"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-195",
    "region": "Pied",
    "name": "Métatarsien 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metatarsi IV dextrum",
+   "related": [
+    "OS-127",
+    "OS-130",
+    "OS-187",
+    "OS-196",
+    "OS-203"
+   ],
+   "sourceStructures": [
+    "Right fourth metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24513"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-196",
    "region": "Pied",
    "name": "Phalange proximale 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti IV pedis dextri",
+   "related": [
+    "OS-195",
+    "OS-197"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right fourth toe"
+   ],
+   "sourceIds": [
+    "FMA32638"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-197",
    "region": "Pied",
    "name": "Phalange intermédiaire 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti IV pedis dextri",
+   "related": [
+    "OS-196",
+    "OS-198"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right fourth toe"
+   ],
+   "sourceIds": [
+    "FMA32646"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-198",
    "region": "Pied",
    "name": "Phalange distale 4",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti IV pedis dextri",
+   "related": [
+    "OS-197"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right fourth toe"
+   ],
+   "sourceIds": [
+    "FMA32656"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-199",
    "region": "Pied",
    "name": "Métatarsien 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Os metatarsi V sinistrum",
+   "related": [
+    "OS-116",
+    "OS-191",
+    "OS-200"
+   ],
+   "sourceStructures": [
+    "Left fifth metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24516"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-200",
    "region": "Pied",
    "name": "Phalange proximale 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx proximalis digiti V pedis sinistri",
+   "related": [
+    "OS-199",
+    "OS-201"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of left little toe"
+   ],
+   "sourceIds": [
+    "FMA32641"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-201",
    "region": "Pied",
    "name": "Phalange intermédiaire 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx media digiti V pedis sinistri",
+   "related": [
+    "OS-200",
+    "OS-202"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of left little toe"
+   ],
+   "sourceIds": [
+    "FMA230988"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-202",
    "region": "Pied",
    "name": "Phalange distale 5",
-   "side": "G"
+   "side": "G",
+   "latin": "Phalanx distalis digiti V pedis sinistri",
+   "related": [
+    "OS-201"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of left little toe"
+   ],
+   "sourceIds": [
+    "FMA32659"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-203",
    "region": "Pied",
    "name": "Métatarsien 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Os metatarsi V dextrum",
+   "related": [
+    "OS-127",
+    "OS-195",
+    "OS-204"
+   ],
+   "sourceStructures": [
+    "Right fifth metatarsal bone"
+   ],
+   "sourceIds": [
+    "FMA24515"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-204",
    "region": "Pied",
    "name": "Phalange proximale 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx proximalis digiti V pedis dextri",
+   "related": [
+    "OS-203",
+    "OS-205"
+   ],
+   "sourceStructures": [
+    "Proximal phalanx of right little toe"
+   ],
+   "sourceIds": [
+    "FMA32640"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-205",
    "region": "Pied",
    "name": "Phalange intermédiaire 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx media digiti V pedis dextri",
+   "related": [
+    "OS-204",
+    "OS-206"
+   ],
+   "sourceStructures": [
+    "Middle phalanx of right little toe"
+   ],
+   "sourceIds": [
+    "FMA230986"
+   ],
+   "provenance": "BodyParts3D via Écorché"
   },
   {
    "id": "OS-206",
    "region": "Pied",
    "name": "Phalange distale 5",
-   "side": "D"
+   "side": "D",
+   "latin": "Phalanx distalis digiti V pedis dextri",
+   "related": [
+    "OS-205"
+   ],
+   "sourceStructures": [
+    "Distal phalanx of right little toe"
+   ],
+   "sourceIds": [
+    "FMA32658"
+   ],
+   "provenance": "BodyParts3D via Écorché"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://fipat.library.dal.ca/wp-content/uploads/2020/09/FIPAT-TA2-Part-2.pdf",
+   "title": "FIPAT · Terminologia Anatomica, deuxième édition, partie 2"
+  },
+  {
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull",
+   "title": "OpenStax · Crâne"
+  },
+  {
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-1-classification-of-joints",
+   "title": "OpenStax · Classification des articulations"
+  },
+  {
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-4-synovial-joints",
+   "title": "OpenStax · Articulations synoviales"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK539726/",
+   "title": "StatPearls · Suspension de l’hyoïde"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4718166/",
+   "title": "Anatomie chirurgicale de l’oreille moyenne"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/the-palatine-bone",
+   "title": "Kenhub · Os palatin"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/costovertebral-joints",
+   "title": "Kenhub · Articulations costo-vertébrales"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/sternocostal-joints",
+   "title": "Kenhub · Articulations sternocostales"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint",
+   "title": "Kenhub · Articulation sterno-claviculaire"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/intercarpal-joints",
+   "title": "Kenhub · Articulations intercarpiennes"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/carpometacarpal-cmc-joints",
+   "title": "Kenhub · Articulations carpo-métacarpiennes"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509702/",
+   "title": "IRM du poignet et de la main, variantes du lunatum"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/tarsometatarsal-joint",
+   "title": "Kenhub · Lisfranc"
+  },
+  {
+   "url": "https://anatomie.cosminpopa.ro/en/6d-2-the-metatarsus/",
+   "title": "Gray · Métatarse, édition de 1918"
+  },
+  {
+   "url": "https://www.kenhub.com/en/library/anatomy/joints-and-ligaments-of-the-foot",
+   "title": "Kenhub · Articulations et ligaments du pied"
   }
  ]
 }

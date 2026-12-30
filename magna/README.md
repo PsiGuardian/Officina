@@ -1,6 +1,18 @@
-# MAGNA I · Inventaire et atelier 0.2.0
+# MAGNA · Atelier 0.3.0
 
 Ouvrir magna/index.html depuis le serveur de chaque projet. Le menu principal contient un accès à l’atelier. Celui-ci ne modifie ni les sauvegardes ni les acteurs en service. Les ressources sont chargées à la demande. Le rendu se déclenche sur changement de vue ou de pose. Les deux modèles restent en cache jusqu’à la fermeture de la page.
+
+## HUMANUM III · OSSA
+
+Choisir OSSA dans le menu Représentation. Sélectionner une pièce par clic, numéro, nom français ou latin. Les voisins directs sont verts. Les liens indirects restent consultables dans la liste des relations. Isoler recentre la caméra. Le repère affiche une boîte orientée et un point rouge au barycentre. Superposer le corps permet de contrôler le recalage. Les 206 pièces GLB de chaque adulte sont chargées à la demande dans une seule géométrie skinnée, hors aides visuelles, attachée au squelette existant. Un changement de pose est piloté par le panneau CORPUS. Aucun nouveau cycle d’animation ni calcul de dynamique.
+
+Les surfaces dérivées et leurs notices sont isolées dans humanum/ossa sous CC BY-SA 4.0. Les deux adaptations partent du même atlas masculin. La variante féminine est recalée sur son rig, sans validation indépendante par imagerie. Hyoïde et triquétrums complètent Écorché, la limite sacrococcygienne est estimée et seuls les six osselets sont synthétiques. Le visage et la tenue sont deux adaptations artistiques du patron. Blender préserve un matériau de peau plus élaboré que le GLB. Les acteurs du monde et leurs fichiers historiques ne changent pas.
+
+Chaque fichier Ossa-*.json utilise le repère du GLB au repos en mètres. centerM est le barycentre volumique à densité constante et l’origine du maillage local. orientationXYZW oriente les axes principaux de la distribution des sommets, avec axe dominant Y, sans valeur d’axe clinique. dimensionsM et boxOffsetM définissent la boîte locale. Un axe principal peut changer de signe entre deux profils. Les décalages rigides de pose sont appliqués par le pivot driver, avec mise à l’échelle héritée lors de la respiration. Le même transformé pilote le repère et la géométrie. Les glissements articulaires complexes et la pénétration entre os ou avec la peau ne sont pas résolus.
+
+Les masses des os utilisent une densité uniforme de scénario fixée à 1 200 kg/m³ sur le volume signé des surfaces fermées. Ces valeurs ne proviennent pas de mesures de densité osseuse. Les masses des segments corporels de CORPUS incluent déjà les tissus. Ne pas additionner ces deux modèles. Les boîtes sont des aides de présentation, sans activation HYDROS. Aucun axe de butée, force ou point d’insertion fictif n’est injecté. Le graphe est descriptif et les arêtes agrègent les contacts par paire.
+
+Le manifeste MORPHOS et les modules anatomia et corpus à la révision b827c1b6b2c75ed6b30f4e6c4a7a229d4c01d6d4 ont été examinés. Le profil de contrôle CORPUS générique limite le nombre de joints à 64. Ces ressources visuelles utilisent directement les fichiers de l’atelier et le rig déjà livré. Aucun changement de vendor, de limite ou de contrat générique.
 
 ## HUMANUM
 

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {bindCorpus,defaults,massTable,digits} from './humanum/corpus.mjs'
+import {inspector} from './inspector.mjs'
 const el=id=>document.getElementById(id)
 const canvas=document.querySelector('canvas')
 try{
@@ -9,14 +10,18 @@ try{
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.01,30)
  const light=new T.DirectionalLight(0xffefd9,2.1)
  light.position.set(3,4,4)
- scene.add(light,new T.HemisphereLight(0xeaf6ff,0xd1aea7,1.8))
+ const rim=new T.DirectionalLight(0xbde2ff,1.65)
+ rim.position.set(-2,3,-3)
+ scene.add(light,rim,new T.HemisphereLight(0xeaf6ff,0xd1aea7,1.42))
  const cache=new Map(),loader=new GLTFLoader()
  let current,angle=.18,tilt=.015,drag=null,pose=defaults()
  const controls=[]
+ const ossa=inspector({scene,loader,camera,canvas,current:()=>current,draw,reframe})
  function draw(){
   if(!current)return
-  const [center,r]=current.view(el('focus').value)
+  const [center,r]=ossa.view()??current.view(el('focus').value)
   camera.position.setFromSphericalCoords(r,Math.PI/2-tilt,angle).add(center)
+  camera.near=Math.min(.01,r*.06)
   camera.lookAt(center)
   camera.zoom=Number(el('zoom').value)*Math.min(1,camera.aspect/.72)
   camera.updateProjectionMatrix()
@@ -29,6 +34,7 @@ try{
  }
  function update(){
   current?.apply(pose)
+  ossa.update()
   pinch()
   for(const refresh of controls)refresh()
   draw()
@@ -74,12 +80,13 @@ try{
   try{
    const next=await cache.get(sex)
    if(sex!==el('model').value)return
+   ossa.hide(current)
    if(current)current.root.visible=current.helper.visible=false
    current=next
    current.root.visible=true
    current.helper.visible=el('bones').getAttribute('aria-pressed')==='true'
-   el('info').textContent='163 os · 30 articulations des doigts · pose libre'
-   update();reframe();measure()
+   el('info').textContent='163 pivots d’animation · 30 articulations des doigts'
+   update();reframe();measure();ossa.load()
   }catch(error){cache.delete(sex);console.error(error);if(sex===el('model').value)el('info').textContent='Modèle indisponible'}
  }
  const profiles=fetch('./humanum/Humanum-Morphologie.json').then(r=>r.json()).then(d=>d.profiles).catch(()=>null)

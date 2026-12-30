@@ -4,14 +4,33 @@
 <script type="importmap">{"imports":{"three":"../three/build/three.module.js","three/addons/":"../three/examples/jsm/"}}</script>
 <style>
 *{box-sizing:border-box}body{max-width:1180px;margin:auto;background:#101c20;color:#eff4ed;font:16px/1.5 system-ui;padding:3vw}a,h2,small{color:#eac48b}small{letter-spacing:.13em}h2{font:30px Georgia;margin:.4em 0}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{padding:18px;border-radius:20px;background:#1a3035;min-width:0}select,button,input{color:inherit;background:#25434a;border:1px solid #587376;padding:10px;border-radius:10px;font:inherit;max-width:100%;margin:3px 1px}button:hover,button[aria-pressed=true]{background:#356e63;cursor:pointer}canvas{width:100%;height:48vh;touch-action:none;display:block;background:radial-gradient(#466369,#14262c);border-radius:14px}output{display:block;color:#a6e2d4;margin:12px 0}ul{height:230px;overflow:auto;padding:0;list-style:none}li{border-bottom:1px solid #415458;padding:6px}p,li{color:#c1d5d4}header{display:flex;justify-content:space-between;margin-bottom:18px}@media(max-width:750px){main{grid-template-columns:1fr}}
-label{display:flex;align-items:center;justify-content:space-between;gap:8px}label input{width:46%;min-width:0;accent-color:#eac48b}details{margin-top:10px;border-top:1px solid #547174;padding:10px 0}summary{cursor:pointer;color:#a6e2d4}canvas{height:clamp(280px,44vh,540px)}main{align-items:start}button:disabled{opacity:.5}</style></head>
-<body><header><small>ARKHÉ / LABORATOIRE 02</small><a href="../index.html">Retour à l’accueil</a></header>
-<main><section><small>HUMANUM II · CORPUS</small><h2>Corps en mouvement</h2>
+label{display:flex;align-items:center;justify-content:space-between;gap:8px}label input{width:46%;min-width:0;accent-color:#eac48b}details{margin-top:10px;border-top:1px solid #547174;padding:10px 0}summary{cursor:pointer;color:#a6e2d4}canvas{height:clamp(280px,44vh,540px)}main{align-items:start}button:disabled{opacity:.5}#atlas{background:#102529;padding:12px;border-radius:12px;margin:12px 0}
+#neighbors{max-height:160px;overflow:auto}#neighbors button{text-align:left;font-size:.86rem}
+#part{margin:8px 0}#stats{font-size:.9rem}#catalog{width:98%}#atlas label{display:inline-flex}
+#atlas input[type=checkbox]{width:1.2em;height:1.2em}#atlas a{font-size:.82rem}
+</style></head>
+<body><header><small>ARKHÉ / LABORATOIRE 03</small><a href="../index.html">Retour à l’accueil</a></header>
+<main><section><small>HUMANUM III · OSSA</small><h2>Anatomie en mouvement</h2>
+<select id="layer" aria-label="Représentation"><option value="body">Corps habillé</option><option value="ossa">OSSA · 206 os</option></select>
 <canvas aria-label="Modèle 3D"></canvas><output id="info">Préparation du modèle…</output>
 <select aria-label="Modèle" id="model"><option value="Feminin">Féminin</option><option>Masculin</option></select>
 <select id="focus" aria-label="Cadrage"><option value="all">Corps entier</option><option value="face">Visage</option><option value="torso">Buste</option><option value="l">Main gauche</option><option value="r">Main droite</option><option value="feet">Pieds</option></select>
-<button id="resetPose">Pose neutre</button><button id="bones">Squelette</button><button id="grip">Fléchir les doigts</button>
+<button id="resetPose">Pose neutre</button><button id="bones">Rig d’animation</button><button id="grip">Fléchir les doigts</button>
 <p>Glissez pour tourner. Réglez le zoom ci-dessous.</p><input type="range" min="1" max="4" value="1" step=".1" aria-label="Zoom" id="zoom">
+<div id="atlas" hidden>
+<output id="statusOssa" aria-live="polite"></output>
+<div id="ossacontrols" hidden>
+<input id="find" type="search" aria-label="Rechercher un os" placeholder="Nom français, latin ou numéro"><span id="results"></span>
+<select id="catalog" aria-label="Os"></select>
+<label><input id="isolate" type="checkbox">Isoler</label>
+<label><input id="shell" type="checkbox">Superposer le corps</label>
+<label><input id="guides" type="checkbox">Centre, axes et volume</label>
+<h3 id="part"></h3><p id="stats"></p>
+<details><summary>Repères numériques</summary><p id="coords"></p></details>
+<details><summary>Relations anatomiques</summary><div id="neighbors"></div></details>
+<p>Centre à densité uniforme. La boîte indique les dimensions locales. La superposition est suspendue en vue isolée. Sélectionnez un os dans la vue ou dans la liste.</p>
+</div>
+<a href="./humanum/ossa/NOTICE-OSSA.md">Écorché · BodyParts3D · Z-Anatomy · CC BY-SA 4.0</a></div>
 <output id="pinch"></output><details open><summary>Silhouette et articulations</summary><div id="pose"></div></details>
 <details><summary>Main gauche</summary><div id="l"></div></details>
 <details><summary>Main droite</summary><div id="r"></div></details>
