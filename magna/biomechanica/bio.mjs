@@ -1,3 +1,4 @@
+import {platform,transfer,recovery} from './equilibrium.mjs'
 import * as T from 'three'
 const [rig,F]=window.bioData,$=id=>document.getElementById(id),V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion(),Y=V(0,1,0),pos=b=>b.getWorldPosition(V()),deg=180/Math.PI
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.02,50),renderer=new T.WebGLRenderer({canvas:$('view'),antialias:true,alpha:true})
@@ -30,14 +31,27 @@ function solve(a,s,arm,target){
  aim(y,z,o.clone().addScaledVector(v,h))
  return [Math.acos(T.MathUtils.clamp((h*h-l*l-r*r)/(2*l*r),-1,1))*deg,pos(z).distanceTo(target)]
 }
-function pose(a,i,partner=false){
+function pose(a,i,partner=false,iv=true,state=null){
  let [id,n,surf,origin,x,y,u,v]=F[+$('f').value],arm=origin=='épaule',sg=$('side').value=='r'?-1:1
  let t=Math.min(i/16,(32-i)/16),w=t*t*(3-2*t),p=partner?0:w,turn=-sg*p*(arm?.32:.54)
  a.bones.forEach((b,j)=>b.quaternion.copy(a.q[j]))
  a.root.position.set(partner?0:($('balance').checked&&!arm?-sg*.075*p:0),-.035,partner?+$('gap').value/100:0)
+ const moved=iv&&!partner&&$('balance').checked, load=moved&&!arm?transfer(t):0
+ if(moved){
+  a.root.position.x=-sg*load*(.177+.022*w)
+  a.root.position.z=.036*load-.043*load*w+.014*p*(arm?1:0)
+  a.root.position.y-=.03*load
+ }
+ if(state)a.root.position.z-=state.x
  a.D.pelvis.rotateOnWorldAxis(Y,turn)
  for(let j=1;j<=5;j++){
- let b=a.D['spine_0'+j];b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),-sg*p*(arm?.075:-.038))
+ let b=a.D['spine_0'+j];b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),-sg*p*(arm?.075:(iv?-.066:-.038)))
+ }
+ if(load){
+  for(let j=1;j<=5;j++){
+   let b=a.D['spine_0'+j],inv=b.getWorldQuaternion(Q()).invert()
+   b.rotateOnAxis(V(1,0,0).applyQuaternion(inv),-.042*load*w)
+  }
  }
  let stats=[]
  for(let side of [-1,1]){
@@ -47,18 +61,33 @@ function pose(a,i,partner=false){
  }
  for(let isArm of [true,false]){
  let end=(isArm?'hand':'foot')+s,base=(isArm?'upperarm':'thigh')+s
- let anchor=a.R(end).applyQuaternion(a.root.quaternion).add(V(0,0,a.root.position.z))
+ let anchor=a.R(end).applyQuaternion(a.root.quaternion).add(V(0,0,partner?a.root.position.z:0))
+ if(state&&!isArm&&side!==sg){anchor.z-=state.foot;anchor.y+=state.lift}
  let start=isArm?pos(a.D[base]).add(V(side*.013,.025,.27).applyQuaternion(a.root.quaternion)):anchor
  let target=start.clone()
  if(active&&arm===isArm){
  let L=a.R(base).distanceTo(a.R(end)),O=pos(a.D[base])
  let high=/haut|High|hache/i.test(n),low=/bas|Low|calf|balay/i.test(n)
  let dest=O.add(V(-side*.10,arm?(/corps/.test(n)?-.18:.015):high?.54:low?-.52:.16,1).normalize().multiplyScalar(L*(['coude','genou'].includes(surf)?.49:.95)))
- target.lerp(dest,w).addScaledVector(V(side*((1-w)*x+w*u),(1-w)*y+w*v,0),3*w*(1-w)*L)
+ const phase=load?T.MathUtils.clamp((t-.25)/.75,0,1):t
+ let k=phase*phase*(3-2*phase)
+ target.lerp(dest,k).addScaledVector(V(side*((1-k)*x+k*u),(1-k)*y+k*v,0),3*k*(1-k)*L)
  }
+ if(load&&active&&!isArm)target.y+=.03*load*w
  stats.push(...solve(a,s,isArm,target))
  if(!isArm)a.D[end].quaternion.premultiply(a.D[end].parent.getWorldQuaternion(Q()).invert().multiply(a.root.quaternion).multiply(a.D[end].parent.userData.bind))
+ if(load&&!active&&!isArm){
+  let b=a.D[end]
+  b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),sg*.42*load*w)
  }
+ }
+ }
+ if(state?.angle){
+  let pelvis=a.D.pelvis
+  pelvis.rotateOnWorldAxis(V(1,0,0),-state.angle)
+  a.root.position.y-=.75*(1-Math.cos(state.angle))
+  a.root.updateMatrixWorld(true)
+  a.root.position.y-=Math.min(0,...a.bones.map(b=>b.matrixWorld.elements[13]-.04))
  }
  a.root.updateMatrixWorld(true)
  let pts=a.bones.map(b=>V().setFromMatrixPosition(b.matrixWorld)),C=V()
@@ -71,6 +100,7 @@ for(let a of [A,B])for(let s of ['_l','_r']){
 function contacts(a,b){
  let out=[]
  a.seg.forEach(([p,q,r],i)=>b.seg.forEach(([s,t,h],j)=>{
+ if(Math.min(p.z,q.z)>Math.max(s.z,t.z)+r+h||Math.max(p.z,q.z)<Math.min(s.z,t.z)-r-h||Math.min(p.y,q.y)>Math.max(s.y,t.y)+r+h||Math.max(p.y,q.y)<Math.min(s.y,t.y)-r-h)return
  const u=q.clone().sub(p),v=t.clone().sub(s),d=p.clone().sub(s),l=u.dot(u),m=v.dot(v),n=u.dot(v),o=u.dot(d),k=v.dot(d),clip=x=>Math.max(0,Math.min(1,x))
  const y=clip((n*clip((n*k-m*o)/Math.max(1e-12,l*m-n*n))+k)/m),x=clip((n*y-o)/l)
  const X=p.clone().addScaledVector(u,x),Z=s.clone().addScaledVector(v,y),depth=r+h-X.distanceTo(Z)
@@ -93,22 +123,42 @@ function line(a,v){
  a.lines.geometry.dispose();a.lines.geometry=new T.BufferGeometry().setFromPoints(v.pts.flatMap((p,j)=>rig[j][1]<0?[]:[v.pts[rig[j][1]],p]))
  a.dot.position.copy(v.C).setY(.01)
 }
-function sample(i){
- let a=pose(A,i),b=pose(B,i,true),h=$('duo').checked?contacts(a,b):[]
- return {a,b,h}
+function shift(actor,v,z){
+ actor.root.position.z+=z
+ for(let p of v.pts)p.z+=z
+ for(let [p,q] of v.seg){p.z+=z;q.z+=z}
+ v.C.z+=z
 }
+function sample(i,iv=$('version').value==='4'){
+ const stress=iv?+$('stress').value:0
+ const state=stress?recovery(i,stress):null
+ let a=pose(A,stress?0:i,false,iv,state),b=pose(B,i,true,iv),h=$('duo').checked?contacts(a,b):[]
+ let before=h.length,push=0,peak=Math.max(0,...h.map(x=>x[2]))
+ // Séparation bornée le long de l'axe du duel. Le déplacement global des appuis est comptabilisé.
+ for(let k=0;iv&&h.length&&k<5&&push<.12;k++){
+  let step=Math.min(.12-push,.85*Math.max(...h.map(x=>x[2])))
+  shift(A,a,-.35*step);shift(B,b,.65*step);push+=step;h=contacts(a,b)
+ }
+ return {a,b,h,before,push,peak,state}
+}
+const polygon=new T.LineLoop(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x9fe5ff}))
+polygon.frustumCulled=false;scene.add(polygon)
 function draw(){
- let i=+$('t').value,{a,b,h}=sample(i),g=+$('gap').value/100
+ let i=+$('t').value,{a,b,h,before,push,state}=sample(i),g=+$('gap').value/100
  line(A,a);line(B,b);B.lines.visible=B.dot.visible=$('duo').checked
  for(let [bone,j] of meshMap)bone.quaternion.copy(A.bones[j].quaternion)
  hits.geometry.dispose();hits.geometry=new T.BufferGeometry().setFromPoints(h.map(x=>x[3]))
  $('frame').value=i+' / 32';$('dist').value=g.toFixed(2)+' m'
- let margin=support(a)
- $('report').textContent='Marge d’appui estimée '+Math.round(margin*1000)+' mm   •   '+h.length+' contacts   •   '+Math.round(1000*Math.max(0,...h.map(x=>x[2])))+' mm de chevauchement maximal\nHauteur du centre de masse '+a.C.y.toFixed(3)+' m   •   Cible la plus éloignée de sa solution '+Math.round(1000*Math.max(...a.stats.filter((_,k)=>k%2)))+' mm'
+ let {margin,hull}=platform(a)
+ polygon.geometry.dispose();polygon.geometry=new T.BufferGeometry().setFromPoints(hull.map(p=>V(p.x,.006,p.z)))
+ polygon.material.color.set(margin>=0?0x74ecd0:0xff6048)
+ $('report').textContent='Marge d’appui estimée '+(margin===null?'indisponible':Math.round(margin*1000)+' mm')+'   •   '+h.length+' contacts   •   '+Math.round(1000*Math.max(0,...h.map(x=>x[2])))+' mm de chevauchement maximal\nHauteur du centre de masse '+a.C.y.toFixed(3)+' m   •   Cible la plus éloignée de sa solution '+Math.round(1000*Math.max(...a.stats.filter((_,k)=>k%2)))+' mm'
+ $('report').textContent+='\nContacts avant correction '+before+' • séparation '+Math.round(push*1000)+' mm • '+(state?.mode||'geste')
  let c=$('view'),z=B.lines.visible?g/2:.2
  renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix()
  let r=Math.max(3.35,3.05/camera.aspect)
  camera.position.set(r*Math.sin(az),.91+el*r,z+r*Math.cos(az));camera.lookAt(0,.91,z);renderer.render(scene,camera)
+ $('report').textContent+='\nWebGL · '+renderer.info.render.calls+' appels · '+renderer.info.render.triangles+' triangles' 
 }
 function tables(){
  const out={
@@ -155,7 +205,11 @@ $('cap').onchange=async()=>{
  let W=tables()['14_Capture'].slice(1)
  if(map.size!==W.length||rows.length!==W.length)throw Error()
  let sum=W.reduce((s,[i,n,...p])=>s+map.get(i+n).distanceToSquared(V(...p)),0)
- $('err').value='Écart RMS '+(1000*Math.sqrt(sum/W.length)).toFixed(2)+' mm'
+ const bias=V()
+ for(let [i,n,...p] of W)if(i===0)bias.add(map.get(i+n)).sub(V(...p))
+ bias.divideScalar(rig.length)
+ let fit=W.reduce((s,[i,n,...p])=>s+map.get(i+n).distanceToSquared(V(...p).add(bias)),0)
+ $('err').value='RMS brut '+(1000*Math.sqrt(sum/W.length)).toFixed(2)+' mm • après translation initiale '+(1000*Math.sqrt(fit/W.length)).toFixed(2)+' mm'
  }catch{$('err').value='CSV incomplet ou incompatible'}
 }
 $('mesh').onchange=async()=>{
@@ -171,10 +225,18 @@ $('mesh').onchange=async()=>{
  }catch(e){$('msg').textContent=e.message}
 }
 F.forEach(([id,n],i)=>$('f').add(new Option(id+' · '+n,i)))
-for(let id of ['t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
+for(let id of ['version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
 let timer,drag
 $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Lecture'}else{timer=setInterval(()=>{$('t').value=(+$('t').value+1)%33;draw()},90);$('play').textContent='Pause'}}
 $('view').onpointerdown=e=>{drag=e;$('view').setPointerCapture(e.pointerId)}
 $('view').onpointermove=e=>{if(drag){az+=(e.clientX-drag.clientX)*.01;el=T.MathUtils.clamp(el+(e.clientY-drag.clientY)*.008,-1,1);drag=e;draw()}}
 $('view').onpointerup=$('view').onpointercancel=()=>drag=null
-window.onresize=draw;draw();window.lab={tables,sample,draw}
+window.onresize=draw;draw();window.lab={tables,sample,draw,platform,support,recovery}
+$('csvIV').onclick=()=>{
+ const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m']]
+ for(let i=0;i<33;i++){
+ let {a,h,before,push,peak,state}=sample(i)
+ rows.push([F[+$('f').value][0],$('side').value,i,$('version').value,state?.mode||'geste',platform(a).margin,before,h.length,push,peak,Math.max(0,...h.map(x=>x[2]))])
+ }
+ draw();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(rows)]));a.download='AEQ-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
