@@ -1,6 +1,7 @@
 import {Vector3,Quaternion} from 'three'
 import {sampleIdle} from '../face.mjs'
-import {expression,indexRig,signature,articulation} from './style.mjs'
+import {expression,indexRig,signature} from './style.mjs'
+import {express,dynamics,fingers,roll} from './naturalitas.mjs'
 import {digits} from '../../humanum/corpus.mjs'
 const v=()=>new Vector3()
 const pos=b=>v().setFromMatrixPosition(b.matrixWorld)
@@ -36,18 +37,24 @@ export function retarget(driver,e,a,ctx){
  const root=driver.root
  root.position.copy(e.root.position);root.quaternion.copy(e.root.quaternion)
  root.scale.setScalar(scale)
- driver.idle.sample=sampleIdle(time)
+ const k=dynamics(ctx.state??{},a,{...ctx,yaw:e.lookYaw})
+ const constrained=!!(bed||seat||vehicle||hands.left||hands.right||a.traversal)
+ driver.idle.sample=sampleIdle(time+k.phase)
+ driver.pose.gaze=k.focus
+ driver.eyes.pitch=.08*Math.sin(k.beat)
+ driver.eyes.convergence=ctx.talking?.23:0
  Object.assign(driver.expression,expression(cue,a.emotion?.name??a.mood))
  driver.pose.jaw=driver.expression.Viseme_A||0
  for(const side of ['l','r']){
   const busy=side==='l'?hands.left:hands.right
-  for(let i=0;i<5;i++)driver.pose[side][i]=(busy||vehicle) ? .6 : articulation(signature(a),i,0,time,1).bend
+  for(let i=0;i<5;i++)driver.pose[side][i]=(busy||vehicle) ? .6 : fingers(signature(a),k,i,side==='l'?1:-1)
  }
  driver.apply()
  root.updateMatrixWorld(true)
  e.root.updateWorldMatrix(true,true)
  const offset=pos(s.pelvis).sub(pos(d.pelvis))
  if(!bed&&!seat&&!vehicle)offset.y=clamp(offset.y,-.115,.115)
+ if(!constrained)offset.addScaledVector(ray(s.thigh_r,s.thigh_l).normalize(),k.sway*.45)
  root.position.add(offset);root.updateMatrixWorld(true)
  const shoulder=ray(s.upperarm_r,s.upperarm_l)
  aim(d.pelvis,d.spine_04,ray(s.pelvis,s.spine_03))
@@ -60,26 +67,53 @@ export function retarget(driver,e,a,ctx){
  d.spine_03.quaternion.premultiply(new Quaternion().setFromAxisAngle(local,angle))
  d.spine_03.updateWorldMatrix(false,true)
  if(s.Head&&s.neck_01)aim(d.neck_01,d.head,ray(s.neck_01,s.Head))
- if(Number.isFinite(e.lookYaw)){
-  d.head.rotateY(clamp(e.lookYaw,-.55,.55))
+ if(!constrained){
+  d.spine_02.rotateZ(-k.sway*.38)
+  d.spine_02.updateWorldMatrix(false,true)
+ }
+ if(!bed){
+  d.head.rotateY(k.gaze)
+  d.head.rotateX(.014*k.idle+.046*k.accent)
   d.head.updateWorldMatrix(false,true)
  }
+ // Lower the visual pelvis only if the current projected leg exceeds reach.
+ // Never move the simulation root or the contact owner.
+ const goals={}
+ let drop=0
+ for(const side of ['l','r']){
+  const target=goals[side]=pos(s['foot_'+side])
+  if(bed||seat||vehicle)continue
+  const y=ground(target.x,target.z,a)
+  target.y+=scale*.042
+  if(Number.isFinite(y)&&Math.abs(y-target.y)<.26)target.y=Math.max(target.y,y+.112*scale)
+  const hip=d['thigh_'+side],knee=d['calf_'+side],foot=d['foot_'+side]
+  const length=ray(hip,knee).length()+ray(knee,foot).length()-.0001
+  const diff=pos(hip).sub(target)
+  const square=length*length-diff.x*diff.x-diff.z*diff.z
+  if(square>0)drop=Math.max(drop,diff.y-Math.sqrt(square))
+ }
+ if(drop>0&&!constrained){root.position.y-=Math.min(drop,.032);root.updateMatrixWorld(true)}
  let handError=0,footError=0
  for(const side of ['l','r']){
   const key=name=>name+'_'+side
   const get=(map,name)=>map[key(name)]
   const from=name=>get(s,name),to=name=>get(d,name)
   const wrist=from('hand'),ankle=from('foot')
-  const target=pos(ankle)
-  if(!bed&&!seat&&!vehicle){
-   const y=ground(target.x,target.z,a)
-   const extra=scale*.042
-   target.y+=extra
-   if(Number.isFinite(y)&&Math.abs(y-target.y)<.26)target.y=Math.max(target.y,y+.112*scale)
-  }
+  const target=goals[side]
   footError=Math.max(footError,hinge(to('thigh'),to('calf'),to('foot'),target,pos(from('calf'))))
-  if(from('ball'))aim(to('foot'),to('toe3-1'),ray(ankle,from('ball')))
-  handError=Math.max(handError,hinge(to('upperarm'),to('lowerarm'),to('hand'),pos(wrist),pos(from('lowerarm'))))
+  if(from('ball')){
+   const dir=ray(ankle,from('ball'))
+   if(!seat&&!bed&&!vehicle)roll(dir,target,ground,a)
+   aim(to('foot'),to('toe3-1'),dir)
+  }
+  const handGoal=pos(wrist)
+  const free=!vehicle&&!seat&&!bed&&!(side==='l'?hands.left:hands.right)
+  if(free&&ctx.talking){
+   const emphasis=k.accent*((side==='l'?1:-1)===k.sign?1:.32)
+   handGoal.y+=emphasis*.062
+   handGoal.addScaledVector(new Vector3(0,0,1).applyQuaternion(root.quaternion),emphasis*.04)
+  }
+  handError=Math.max(handError,hinge(to('upperarm'),to('lowerarm'),to('hand'),handGoal,pos(from('lowerarm'))))
   if(from('middle_01')){
    aim(to('hand'),to('middle_01'),ray(wrist,from('middle_01')))
    // Transport the palm plane as well as the longitudinal finger axis.
@@ -95,9 +129,18 @@ export function retarget(driver,e,a,ctx){
     for(const finger of digits)for(let j=1;j<=2;j++){
      const one= finger+'_0'+j,two=finger+'_0'+(j+1)
      if(from(one)&&from(two))aim(to(one),to(two),ray(from(one),from(two)))
+     if(j===2&&from(finger+'_04_leaf')){
+      const end=from(finger+'_04_leaf')
+      const rest=from(two)
+      const upstream=ray(from(one),rest).normalize()
+      const distal=ray(rest,end).normalize()
+      const curl=Math.acos(clamp(upstream.dot(distal),-1,1))
+      to(two).rotateX(clamp(curl-.32,-.09,.12))
+     }
     }
    }
   }
  }
+ if(!vehicle&&!seat&&!bed)express(driver,a,k,hands)
  return {handError,footError}
 }

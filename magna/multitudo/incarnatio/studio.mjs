@@ -1,9 +1,9 @@
 import * as T from 'three'
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {dynamics,express,fingers} from './naturalitas.mjs'
 import {archive} from '../store.mjs'
-import {bindPerformance} from '../preview.mjs'
+
 import {sampleIdle} from '../face.mjs'
-import {expression,styleUAL} from './style.mjs'
+import {expression,styleUAL,signature} from './style.mjs'
 import {stride} from './live.mjs'
 const $=id=>document.getElementById(id)
 const canvas=document.querySelector('canvas'),out=document.querySelector('output')
@@ -24,19 +24,19 @@ canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))yaw+=e.movementX*.01}
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Reprendre':'Figer la pose'}
 const pool=archive(renderer)
-const cache=[]
+let resident,state={}
 async function select(){
- const id=$('actor').selectedIndex,seq=++token
+ const id=$('actor').value,seq=++token
  out.value='Chargement…'
  try{
-  cache[id]??=id?new GLTFLoader().loadAsync('../../humanum/Humanum-Feminin.glb').then(bindPerformance):pool.then(db=>db.pool.acquire(0))
-  const next=await cache[id]
-  if(seq!==token)return
-  actor?.root.removeFromParent();actor=next;scene.add(actor.root)
-  $('style').value=id?'elegante':'directe'
-  $('mood').disabled=!!id
-  out.value=id?'CORPUS · 30 phalanges':'HUM-005 · LOD 0'
- }catch(err){out.value=err.message;cache[id]=null}
+  const next=await (await pool).pool.acquire(id==='HUM-005'?0:id)
+  if(seq!==token){next.release();return}
+  actor?.release();actor=next;scene.add(actor.root)
+  resident={id,sex:+id.slice(-1)%2?'M':'F',family:{}}
+  state={}
+  $('style').value=resident.sex==='F'?'elegante':'directe'
+  out.value=id+' · 30 phalanges'
+ }catch(err){out.value=err.message}
 }
 $('actor').onchange=select
 select()
@@ -50,12 +50,21 @@ function draw(now){
  if(!(w&&h))return
  if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio()))renderer.setSize(w,h,false)
  camera.aspect=w/h;camera.updateProjectionMatrix()
- for(const side of ['l','r'])actor.pose[side]=inputs.map(i=>+i.value/100)
+ resident.family.motionStyle=$('style').value
+ const k=dynamics(state,resident,{time:t,speed:speed*1.6,phase,talking:$('action').selectedIndex===1})
+ const busy=inputs.some(i=>+i.value>0)||$('action').selectedIndex===2
+ for(const side of ['l','r'])actor.pose[side]=inputs.map((input,i)=>busy?
+  (inputs.some(e=>+e.value)?+input.value/100:.67):fingers(signature(resident),k,i,side==='l'?1:-1))
+ actor.pose.gaze=k.focus
+ actor.pose.head=k.gaze
+ actor.pose.jaw=k.accent*.23
  actor.idle.sample=sampleIdle(t)
  Object.assign(actor.expression,expression({emotion:$('mood').disabled?'':$('mood').value}))
- actor.apply();stride(actor,phase,speed)
- const busy=inputs.some(i=>+i.value>0)
- styleUAL(actor.root,{family:{motionStyle:$('style').value}},phase,speed*1.6,{left:busy,right:busy},()=>{})
+ actor.apply();stride(actor,phase,speed,k.accent)
+ styleUAL(actor.root,{family:{motionStyle:$('style').value}},phase,speed*1.6,{left:true,right:true},()=>{})
+ if(!busy)express(actor,resident,k,{})
+ const spine=actor.root.getObjectByName('spine_02')
+ spine.rotateZ(k.sway)
  actor.root.updateMatrixWorld(true)
  const view=$('view').value,[center,span,angle,tilt]=actor.model.view(view)
  const radius=(view==='body'?1.98:span)*1.75/Math.min(1,camera.aspect)

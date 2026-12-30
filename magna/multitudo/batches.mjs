@@ -74,11 +74,13 @@ export function batch(scene,driver,capacity,phases,solve=animate){
   m.frustumCulled=false;m.count=0;m.visible=false;scene.add(m);return m
  })
  let tick=-1,count=0
+ const used=new Uint8Array(phases),sampled=new Uint8Array(phases)
  const matrix=new T.Matrix4(),scale=new T.Vector3()
  return {
-  reset(){count=0},
+  reset(){count=0;used.fill(0)},
   put(p,alpha){
    if(count>=capacity)throw Error('Capacité dépassée')
+   used[p.id%phases]=1
    attr.setXY(count,p.id%phases,coverage(alpha))
    matrix.makeRotationY(p.yaw).scale(scale.setScalar(p.scale??1)).setPosition(p.x,p.y??0,p.z)
    for(const m of meshes)m.setMatrixAt(count,matrix)
@@ -86,15 +88,17 @@ export function batch(scene,driver,capacity,phases,solve=animate){
   },
   flush(time){
    let solves=0
-   if(count&&tick!==time){
-    tick=time
+   if(count){
+    if(tick!==time){sampled.fill(0);tick=time}
     for(let i=0;i<phases;i++){
+     if(!used[i]||sampled[i])continue
+     sampled[i]=1
      solve(driver,i,tick)
      rig.update()
      data.set(rig.boneMatrices.subarray(0,size),i*size)
      solves++
     }
-    tex.needsUpdate=true
+    if(solves)tex.needsUpdate=true
    }
    for(const m of meshes){
     m.visible=count>0;m.count=count

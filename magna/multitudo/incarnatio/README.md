@@ -1,10 +1,36 @@
-# HUMANUM IV.9 · INCARNATIO
+# HUMANUM IV.10 · NATURALITAS
 
-Depuis MAGNA, ouvrir Multitudo puis Incarnatio. Depuis la racine du dépôt, servir le projet en HTTP et ouvrir /magna/multitudo/incarnatio/index.html. Le serveur autonome node magna/multitudo/serve.mjs donne aussi accès au studio. Le studio ne modifie aucune sauvegarde.
+Depuis MAGNA, ouvrir Multitudo puis Naturalitas. Depuis la racine du dépôt, servir le projet en HTTP et ouvrir /magna/multitudo/incarnatio/index.html. Le serveur autonome node magna/multitudo/serve.mjs donne aussi accès au studio. Le studio ne modifie aucune sauvegarde.
 
-## Contrat et registre
+## NATURALITAS
 
-Origins est responsable de la présentation. Le monde fournit les états du corps, des véhicules, des surfaces et des émotions. La boucle du jeu transmet dt, la caméra et les poses déjà résolues. Le studio autonome a sa propre horloge. Les deux éditions partagent le même module. Aucun nouveau GLB. Les empreintes des six versions sont dans ../assets.json.
+Les désormais huit identités possèdent chacune un fichier jouable. HUM-005 conserve son maître et ses cinq LOD. Les sept nouveaux modèles ont chacun un maillage de jeu dérivé du LOD2 IV.6, des corrections de proportions et une texture faciale par patron. Les articulations et leurs matrices inverses suivent la transformation morphologique. Les traits communs au modèle de base restent perceptibles. Les vues de profil, les coiffures, la finesse des paupières et le rendu féminin de proximité restent à qualifier. Les patrons frontaux ne mesurent pas la profondeur. Aucun seuil de ressemblance n’est certifié.
+
+| Patrons | Masculin | Féminin |
+|---|---|---|
+| Europe | HUM-001 | HUM-002 |
+| Asie de l’Est | HUM-003 | HUM-004 |
+| Afrique de l’Ouest | HUM-005 | HUM-006 |
+| Maghreb | HUM-007 | HUM-008 |
+
+| ID | Adaptateur ou ressource | Vérification et limite |
+|---|---|---|
+| NAT-01 | naturalitas.mjs | Respiration déphasée, pauses et balancement sans déplacement physique. |
+| NAT-02 | style.mjs et dynamics | Trois profils personnalisables, phases individuelles. Le pas UAL reste commun. |
+| NAT-03 | retarget.mjs et roll | Cible talon et avant-pied sur pente modérée. Les discontinuités sont laissées aux appuis du jeu. |
+| NAT-04 | retarget.mjs | Transfert latéral du bassin et abaissement visuel limité à 32 mm en cas de jambe tendue. |
+| NAT-05 | express, fingers et retarget | 30 phalanges contrôlées. Les corrections de prise UAL ont priorité. Les contacts pulpe par pulpe ne sont pas certifiés. |
+| NAT-06 | dynamics et express | Accents de conversation asymétriques sur les mains libres. La voix ne dicte pas de gestes sémantiques. |
+| NAT-07 | regard et tête | Suivi visuel filtré, convergence en conversation et mouvements oculaires. |
+| NAT-08 | dynamics | Filtrage temporel du style et du regard entre états. Aucune interpolation des contraintes de contact. |
+| NAT-09 | models | Quatre modèles féminins articulés, prévisualisations Blender, 163 articulations par rig. Travail artistique en cours. |
+| NAT-10 | batches.mjs | Palette actualisée une seule fois par phase effectivement utilisée et par intervalle. Vérification du changement de groupe dans le même intervalle. Profil matériel restant. |
+
+Dans OFFICINA, MAGNA donne accès à PUGILATUS III–V. Le bouton Charger HUM-005 du jeu résout directement le modèle IV.7 LOD2 avec contrôle SHA-256. Le banc de contacts reste distinct de la simulation du monde libre.
+
+## Historique INCARNATIO IV.9
+
+Origins est responsable de la présentation. Le monde fournit les états du corps, des véhicules, des surfaces et des émotions. La boucle du jeu transmet dt, la caméra et les poses déjà résolues. Le studio autonome a sa propre horloge. Les deux éditions partagent le même module. Le manifeste ../assets.json décrit les six niveaux de HUM-005 et les sept variantes de jeu ajoutées en IV.10.
 
 | ID | Intégration et dépendance | Qualification et limite |
 |---|---|---|
@@ -21,15 +47,16 @@ Origins est responsable de la présentation. Le monde fournit les états du corp
 
 ## Sélection et gestes
 
-Le champ family.humanum vaut HUM-005 pour demander explicitement ce modèle à un homme adulte, ou original pour conserver son modèle. Sans choix, le premier adulte masculin et les hommes adultes de palette deep utilisent HUM-005. La nage, le sport spécialisé et la caméra subjective restent sur les modèles du jeu. Les silhouettes HUM-005 partagent la même tête et la même tenue. Les tailles respectent humanHeight.
+Le champ family.humanum accepte HUM-001 à HUM-008 ou original. Sans choix, le premier adulte masculin utilise HUM-005 et les autres adultes reçoivent une variante stable par identifiant et sexe. Le style reste indépendant de cette distribution. Les ressources sont chargées à la demande. Les groupes distants partagent les poses par identité. Les sept nouveaux modèles conservent leur géométrie à distance, ce qui augmente le coût si de nombreuses identités différentes sont visibles. La nage, le sport spécialisé, la caméra subjective et les tenues Coutura utilisent encore la présentation historique.
 
-Le champ family.motionStyle accepte elegante, directe ou sobre quel que soit le personnage. Le réglage artistique initial est elegante pour F et directe pour M. Les trois profils modulent balancement, contre-rotation, avant-bras, inclinaison des poignets, écartement et courbure des doigts. Aucun changement de force, de compétence ou de décision. En studio le premier curseur actif donne priorité à la prise manuelle des deux mains. Le modèle féminin CORPUS est la référence de gestuelle déjà disponible, avec un niveau de détail inférieur à HUM-005.
+Le champ family.motionStyle accepte elegante, directe ou sobre quel que soit le personnage. Le réglage artistique initial est elegante pour F et directe pour M. Les trois profils modulent balancement, contre-rotation, avant-bras, inclinaison des poignets, écartement et courbure des doigts. Aucun changement de force, de compétence ou de décision. En studio le premier curseur actif donne priorité à la prise manuelle des deux mains. Le studio présente les huit modèles et ne modifie pas la sauvegarde.
 
 ## Reproduction
 
 Dans les deux dépôts, Node 24 permet les contrôles suivants.
 
     node magna/multitudo/verify.mjs
+    node magna/multitudo/tests/naturalitas.mjs
     node --test magna/multitudo/tests/policy.test.mjs
 
 Dans Origins avec les GLB UAL, les ressources du quartier et les dépendances du jeu disponibles localement, exécuter depuis la racine les commandes suivantes. Le banc géométrique remplace uniquement le décodage des pixels. Le banc navigateur requiert Playwright Python et Chromium, avec CHROME pour choisir le binaire.
@@ -38,4 +65,4 @@ Dans Origins avec les GLB UAL, les ressources du quartier et les dépendances du
     node --test tests/gressus.test.mjs tests/ascensus.test.mjs tests/vehicle-lod.test.mjs tests/steering-presentation.test.mjs tests/tactus-steering.test.mjs
     python tests/incarnatio-world.py 24 Incarnatio 60
 
-La graine 427 initialise le quartier. Le test place quatre voisins autour du personnage contrôlé et attend neuf images consécutives avec quatre modèles actifs. reports9 contient le journal et la capture. Les mesures en mètres comparent des articulations à leurs cibles, après correction de la hauteur des chevilles. Les résultats matériels restent à établir sur ordinateur et mobile.
+La graine 427 initialise le quartier. Le test place quatre voisins autour du personnage contrôlé et attend neuf images consécutives avec trois modèles proches dont une femme et deux instances distantes. reports9 contient le journal et la capture. Les mesures en mètres comparent des articulations à leurs cibles, après correction de la hauteur des chevilles. Les résultats matériels restent à établir sur ordinateur et mobile.

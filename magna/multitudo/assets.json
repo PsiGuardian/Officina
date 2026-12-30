@@ -96,5 +96,89 @@
     "provenance": "IV.6 Blender 4.3.2 + optimize.py + build.py UASTC",
     "id": "hum005-lod4",
     "role": "multitudo"
+  },
+  "HUM-001": {
+    "path": "incarnatio/models/HUM-001.glb",
+    "parts": [
+      "incarnatio/models/HUM-001.glb"
+    ],
+    "bytes": 3080696,
+    "sha256": "e7563b7a2ae4a146a3b04eb57e5611e8cc90a8f24ad8b171efd6372df67bab13",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe"
+  },
+  "HUM-002": {
+    "path": "incarnatio/models/HUM-002.glb",
+    "parts": [
+      "incarnatio/models/HUM-002.glb"
+    ],
+    "bytes": 3495436,
+    "sha256": "67af9cefe6c9cbf9a05ec72b3e790253a8dfef6f3b462f39375fc2e7d397327a",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Europe"
+  },
+  "HUM-003": {
+    "path": "incarnatio/models/HUM-003.glb",
+    "parts": [
+      "incarnatio/models/HUM-003.glb"
+    ],
+    "bytes": 3077184,
+    "sha256": "9ec868c47654dc1e394cd0bd4a8a4268981c603d7a39f3b14620ffc9f23c568a",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est"
+  },
+  "HUM-004": {
+    "path": "incarnatio/models/HUM-004.glb",
+    "parts": [
+      "incarnatio/models/HUM-004.glb"
+    ],
+    "bytes": 3108804,
+    "sha256": "5e444623e69ac966a189559de4ad66b267286eee09398f1c23309bf256b5bdf3",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Asie de l’Est"
+  },
+  "HUM-006": {
+    "path": "incarnatio/models/HUM-006.glb",
+    "parts": [
+      "incarnatio/models/HUM-006.glb"
+    ],
+    "bytes": 3081684,
+    "sha256": "1bd3dba0c13efaa1bb6a65e8e901bb3404aad9e3ed168fa6b241f84cccda31e9",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Afrique de l’Ouest"
+  },
+  "HUM-007": {
+    "path": "incarnatio/models/HUM-007.glb",
+    "parts": [
+      "incarnatio/models/HUM-007.glb"
+    ],
+    "bytes": 3066612,
+    "sha256": "b5cf444bf1a569595c98e62cd48693754a055fddafd378fbbbe20f8fd707c387",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb"
+  },
+  "HUM-008": {
+    "path": "incarnatio/models/HUM-008.glb",
+    "parts": [
+      "incarnatio/models/HUM-008.glb"
+    ],
+    "bytes": 3478728,
+    "sha256": "e5ed93cca109223eeb4226e0ef27a8b42299c07820a2fdae883b34eae5f51508",
+    "version": "IV.10",
+    "source": "ARKHÉ · HUM-005 IV.6 LOD2 + morphologie et coiffure IV.10",
+    "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
+    "reference": "Maghreb"
   }
 }

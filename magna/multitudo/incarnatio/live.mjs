@@ -1,10 +1,11 @@
+import {restPalms} from './naturalitas.mjs'
 import {archive} from '../store.mjs'
 import {batch,animate} from '../batches.mjs'
 import {indexRig} from './style.mjs'
 import {Vector3} from 'three'
 import {aim,retarget} from './retarget.mjs'
 
-export function stride(driver,phase,speed){
+export function stride(driver,phase,speed,accent=0){
  const rig=indexRig(driver.root)
  for(const side of ['l','r']){
   const swing=Math.sin(phase)*(side==='l'?1:-1)
@@ -13,10 +14,10 @@ export function stride(driver,phase,speed){
   const sign=side==='l'?1:-1
   const arm=rig['upperarm_'+side],elbow=rig['lowerarm_'+side],hand=rig['hand_'+side]
   aim(arm,elbow,new Vector3(sign*.19,-1,swing*.39*speed-.12))
-  aim(elbow,hand,new Vector3(sign*.13,-1,.19+swing*.42*speed+Math.max(0,speed-1)))
+  aim(elbow,hand,new Vector3(sign*.13,-1,.19+swing*.42*speed+Math.max(0,speed-1)+accent*.89))
   aim(hand,rig['middle_01_'+side],new Vector3(sign*.05,-1,.11+swing*.34*speed))
  }
- driver.root.updateMatrixWorld(true)
+ restPalms(driver,accent)
 }
 function distant(driver,i,ms){
  animate(driver,i,ms)
@@ -55,7 +56,7 @@ export function liveWorld(scene,renderer,loader,report){
     try{s.batch=batch(scene,driver,capacity,6,distant)}
     catch(err){driver.release();throw err}
    }else{
-    driver.root.traverse(n=>{if(n.isMesh){n.castShadow=level<2;n.receiveShadow=true}})
+    driver.root.traverse(n=>{if(n.isMesh){n.castShadow=typeof level==="string"||level<2;n.receiveShadow=true}})
     scene.add(driver.root)
    }
    s.driver?.release();s.driver=driver;s.level=level
@@ -63,30 +64,37 @@ export function liveWorld(scene,renderer,loader,report){
  }
  function begin(w,dt){
   restore();frame++;time+=dt;capacity=Math.max(512,w.agents.length)
-  stats={near:0,instances:0,styles:0,occluded:0,waiting:0,handError:0,footError:0}
+  stats={paletteSolves:0,poseMs:0,female:0,near:0,instances:0,styles:0,occluded:0,waiting:0,handError:0,footError:0}
   for(const s of states.values())if(s.driver)s.driver.root.visible=false
   for(const g of groups.values())g.batch?.reset()
  }
  function pose(e,a,ctx){
   if(!e.root.visible||!indexRig(e.root).spine_03)return
   let s=states.get(a.id)
-  if(!s){s={};states.set(a.id,s)}
+  if(s&&s.identity!==ctx.identity){s.expired=true;s.driver?.release();states.delete(a.id);s=null}
+  if(!s){s={identity:ctx.identity,motion:{}};states.set(a.id,s)}
+  const variant=ctx.identity!=='HUM-005'
   s.seen=frame
   const contact=ctx.vehicle||ctx.bed||ctx.seat||ctx.hands.left||ctx.hands.right||ctx.important||a.traversal
   const level=s.lod=levelFor(ctx.distance,s.lod,contact)
   if(level>=3){
-   if(!groups.has(level))groups.set(level,{})
-   const g=groups.get(level)
-   request(g,level,true)
+   const key=variant?ctx.identity:level
+   if(!groups.has(key))groups.set(key,{})
+   const g=groups.get(key)
+   g.seen=frame
+   request(g,key,true)
    if(!g.batch){stats.waiting++;return}
    const speed=e.frameMotion?.speed||0
    const id=(speed>2.6?4:speed>.1?2:0)+(String(a.id).charCodeAt(String(a.id).length-1)&1)
    g.batch.put({...e.root.position,yaw:e.root.rotation.y,scale:ctx.scale,id},1)
    stats.instances++
   }else{
-   s.last=frame;request(s,level,false)
+   s.last=frame;request(s,variant?ctx.identity:level,false)
    if(!s.driver){stats.waiting++;return}
-   const errors=retarget(s.driver,e,a,{...ctx,time})
+   const start=performance.now()
+   const errors=retarget(s.driver,e,a,{...ctx,time,state:s.motion})
+   stats.poseMs+=performance.now()-start
+   if(a.sex==='F')stats.female++
    stats.handError=Math.max(stats.handError,errors.handError)
    stats.footError=Math.max(stats.footError,errors.footError)
    s.driver.root.userData.agent=a.id;s.driver.root.visible=true;stats.near++
@@ -102,7 +110,10 @@ export function liveWorld(scene,renderer,loader,report){
   for(const [id,s] of states)if(frame-s.seen>120||s.last!=null&&frame-s.last>120){
    s.expired=true;s.driver?.release();states.delete(id)
   }
-  for(const g of groups.values())g.batch?.flush(Math.floor(time*15)*1000/15)
+  for(const [key,g] of groups){
+   if(frame-g.seen>120){g.expired=true;g.batch?.dispose();g.driver?.release();groups.delete(key)}
+   else if(g.batch)stats.paletteSolves+=g.batch.flush(Math.floor(time*15)*1000/15)
+  }
   return stats
  }
  return {dispose,begin,pose,end,styled(){stats.styles++},culled(){stats.occluded++;return true}}
