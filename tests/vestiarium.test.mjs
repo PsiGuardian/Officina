@@ -1,3 +1,4 @@
+import {inspection} from '../lib/draperia.mjs'
 import {locateSegments,surfacePair} from '../lib/sartoria-scan.mjs'
 import {scanPenetrations} from '../lib/penetratio.mjs'
 import test from 'node:test'
@@ -80,6 +81,24 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  assert.ok(pants.morphTargetInfluences[pants.morphTargetDictionary.cloth_mode_0]>0)
  joint.quaternion.copy(rest)
  kit.apply(looks.Quotidien)
+ const {refs,dims}=kit.form
+ const original=refs.torso.geometry.attributes.position.array.slice()
+ assert.ok(dims.shoulders>250&&dims.leg>700&&dims.foot>180)
+ assert.equal(arm.skeleton,refs.torso.skeleton)
+ assert.notEqual(arm.geometry.attributes.position.array.buffer,refs.torso.geometry.attributes.position.array.buffer)
+ for(const mode of ['body','solid','overlay','cloth','dressed']){
+  inspection(root,mode)
+  assert.equal(arm.layers.isEnabled(0),mode!=='body')
+  assert.equal(refs.torso.visible,['body','solid','overlay'].includes(mode))
+  assert.equal(surfacePair(root,m.id,'torso').meshes.length,2)
+ }
+ const feetPair=surfacePair(root,m.id,'shoes')
+ kit.apply({...looks.Quotidien,edge:4,chest:12,belt:18,sleeve:6,leg:7,shoeFit:8})
+ assert.notDeepEqual(arm.geometry.attributes.position.array,start)
+ assert.notDeepEqual(surfacePair(root,m.id,'shoes').meshes[0].positions,feetPair.meshes[0].positions)
+ assert.deepEqual(refs.torso.geometry.attributes.position.array,original)
+ kit.apply(looks.Quotidien)
+ assert.deepEqual(arm.geometry.attributes.position.array,start)
  const nodes=[]
  root.traverse(o=>{
   if(o.isMesh)nodes.push(o)
@@ -154,10 +173,42 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
    }
   }
  }
+ mixer.stopAllAction()
+ const roll=clips.find(c=>c.name==='Roll')
+ mixer.clipAction(roll).reset().play()
+ mixer.update(roll.duration*.48)
+ const lengths=[]
+ for(const compression of [0,100]){
+  kit.apply({...looks['Athlétisme'],compression})
+  kit.tick(.9,0,0)
+  const {segment,lengthM}=scanPenetrations(surfacePair(root,m.id,'waist')).summary[0]
+  lengths.push(lengthM)
+  t.diagnostic(JSON.stringify({sex,clip:'Roll',compression,segment,lengthM}))
+ }
+ assert.ok(lengths[1]<lengths[0])
+ assert.deepEqual(refs.torso.geometry.attributes.position.array,original)
  assert.ok(body.hand!==null&&body.palm(1).toArray().every(Number.isFinite))
  const after=[]
  root.traverse(o=>{if(o.isMesh)after.push(o)})
  assert.equal(after.length,nodes.length)
  t.diagnostic(JSON.stringify({sex,clips:clips.length,looks:Object.keys(looks).length,frames,witnesses}))
+ if(process.env.DRAPERIA_BENCH==='1'){
+  kit.apply(looks.Ville)
+  mixer.stopAllAction()
+  mixer.clipAction(clips.find(c=>c.name==='Walk_Loop')).reset().play()
+  const times=[],buffers=new Set()
+  for(let i=0;i<720;i++){
+   mixer.update(1/60)
+   const start=performance.now()
+   kit.tick(1/60,1.5,1.8)
+   if(i>=120)times.push(performance.now()-start)
+  }
+  root.traverse(o=>{
+   if(o.userData.form)for(const a of [o.geometry.index,...Object.values(o.geometry.attributes)])buffers.add(a.array.buffer)
+   for(const a of Object.values(o.geometry?.morphAttributes??{}).flat())if(a.name.startsWith('draperia_'))buffers.add(a.array.buffer)
+  })
+  times.sort((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({sex,tickP95ms:times[569],referenceAndFoldBytes:[...buffers].reduce((n,b)=>n+b.byteLength,0)}))
+ }
  kit.dispose()
 })

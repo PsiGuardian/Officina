@@ -45,3 +45,9 @@ button:disabled{opacity:.55}
 #measures label{grid-template-columns:1fr 33% 3ch}
 #pairInfo{color:var(--sea)}
 @media(max-width:700px){header h1{font-size:11px;letter-spacing:0}}
+.layers,#pattern summary{display:flex;align-items:center;justify-content:space-between;margin:9px 0;color:var(--sea);cursor:pointer}
+#pattern{padding:4px 10px 10px;border:1px solid var(--edge);border-radius:8px}
+#patternInputs label{display:grid;grid-template-columns:1fr 31% 3ch;gap:6px;align-items:center;margin:10px 0;font-size:13px}
+#patternInputs input{width:100%;min-width:0}
+#repair{background:#9ee3cc;color:#102721;font-weight:650}
+#undoFit:disabled{opacity:.5}

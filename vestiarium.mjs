@@ -1,3 +1,4 @@
+import {inspection,neutral,patternControls,proposals,improves,preserves} from './lib/draperia.mjs'
 import {adjustments} from './lib/sartoria.mjs'
 import {locateSegments,surfacePair} from './lib/sartoria-scan.mjs'
 import * as T from 'three'
@@ -81,7 +82,7 @@ for(const [k,[label,min,max]] of Object.entries(adjustments)){
  const value=document.createElement('output')
  value.id='value-'+k
  Object.assign(slider,{type:'range',min,max,step:1})
- row.append(slider,value);$('measures').append(row)
+ row.append(slider,value);$(Object.hasOwn(patternControls,k)?'patternInputs':'measures').append(row)
 }
 for(const [k,label] of Object.entries(extras)){
  const l=document.createElement('label'),box=input(k,document.createElement('input'))
@@ -125,13 +126,97 @@ $('report').onclick=()=>{
  download('Essais-vestiarium.json',url);setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 const scanRecords=[]
-let worker,lines
+let worker,lines,undo
 function clearScan(){
  worker?.terminate();worker=null
  if(lines){dispose(lines);lines=null}
  $('finding').textContent='La lecture s’arrête sur la pose analysée.'
 }
+$('inspection').onchange=inspect
+$('neutral').onclick=()=>change({...look,...neutral})
+$('undoFit').onclick=()=>{if(undo)change(undo)}
 $('zone').onchange=clearScan
+$('repair').onclick=()=>bench(true)
+$('collection').onclick=()=>bench(false)
+
+// Each comparison snapshots the same pose and restores the active outfit
+// before yielding to the worker. Cancellation never leaves a trial fitted.
+function bench(repair){
+ if(!actor||!action)return
+ setPlaying(false);clearScan()
+ const note=$('finding'),zone=$('zone').value,saved=look
+ const rows=repair?proposals(zone,saved).map((value,i)=>[String(i),value]):Object.entries(looks)
+ const running=worker=new Worker(new URL('./lib/penetratio-worker.mjs',import.meta.url),{type:'module'})
+ let at=0,best=null,baseRow=null,tested=0,guard=null,guardBase=null
+ const secondary={upper:'torso',torso:'upper',layers:'torso',waist:'torso',legs:'thighs',thighs:'legs'}[zone]
+ function fail(message){
+  if(worker!==running)return
+  clearScan();note.textContent=message
+ }
+ function finish(){
+  clearScan()
+  if(!best){note.textContent='Paire absente. Vérifiez la tenue ou la zone.';return}
+  if(!repair){
+   note.textContent=tested+' / '+rows.length+' tenues comparables · maximum '+best.name+' · '+best.row.segment+' segments · '+(1000*best.row.lengthM).toFixed(1)+' mm. Détail dans le bilan JSON.'
+   return
+  }
+  if(best.value===saved){note.textContent='Coupe conservée · '+baseRow.segment+' segments. Aucun gain vérifié sur cette paire.';return}
+  change(best.value)
+  undo=saved;$('undoFit').disabled=false
+  $('pattern').open=true
+  const keys=Object.keys(saved).filter(k=>saved[k]!==best.value[k])
+  const changes=keys.map(k=>adjustments[k][0]+' '+best.value[k]).join(' · ')
+  note.textContent=changes+' · '+baseRow.segment+' → '+best.row.segment+' segments · '+(1000*baseRow.lengthM).toFixed(1)+' → '+(1000*best.row.lengthM).toFixed(1)+' mm.'
+ }
+ function next(){
+  try{
+   while(at<rows.length){
+    const [name,value]=rows[at]
+    let input
+    try{
+     if(value!==saved)actor.kit.apply(value)
+     activeMount.updateMatrixWorld(true)
+     input=surfacePair(actor.root,actor.id,guard??zone)
+    }finally{
+     if(value!==saved)actor.kit.apply(saved)
+    }
+    if(!input){at++;continue}
+    note.textContent=guard?'Contrôle croisé '+(at+1)+' / 2…':(repair?'Coupe ':'Collection · '+name+' · ')+(at+1)+' / '+rows.length
+    running.postMessage({id:at,input})
+    return
+   }
+   if(!guard&&repair&&secondary&&best&&best.value!==saved){
+    guard=secondary
+    rows.splice(0,rows.length,['avant',saved],['après',best.value])
+    at=0
+    next()
+   }else finish()
+  }catch(e){fail(e.message)}
+ }
+ running.onerror=()=>fail('Analyse indisponible.')
+ running.onmessage=({data})=>{
+  if(worker!==running)return
+  if(data.error){fail(data.error);return}
+  const [name,value]=rows[at],row=data.result.summary[0]
+  tested++
+  baseRow??=row
+  if(!guard&&(!best||(repair?improves(row,best.row):row.lengthM>best.row.lengthM)))best={row,value,name}
+  scanRecords.push({sex:actor.sex,clip:action.getClip().name,phase:action.time/action.getClip().duration,
+   zone:guard??zone,control:!!guard,look:value,wind:+$('wind').value,collection:repair?null:name,trial:repair?at:null,...row})
+  if(scanRecords.length>500)scanRecords.shift()
+  if(guard){
+   if(at===0)guardBase=row
+   else if(!guardBase||!preserves(row,guardBase)){
+    fail('Retouche refusée · le contrôle croisé relève une dégradation. Coupe initiale conservée.')
+    return
+   }
+  }
+  at++
+  if(repair&&!baseRow.segment)finish()
+  else next()
+ }
+ next()
+}
 $('cancelScan').onclick=clearScan
 $('scan').onclick=()=>analyze(false)
 $('sweep').onclick=()=>analyze(true)
@@ -187,7 +272,7 @@ function analyze(sweep,all=false){
  }catch(e){clearScan();note.textContent=e.message}
 }
 function change(value){
- clearScan()
+ clearScan();undo=null;$('undoFit').disabled=true
  look=recipe(value)
  for(const [k,el] of Object.entries(inputs))if(el.type==='checkbox')el.checked=look[k];else el.value=look[k]
  for(const b of $('looks').children)b.setAttribute('aria-pressed',String(Object.keys(look).every(k=>looks[b.textContent][k]===look[k])))
@@ -219,6 +304,9 @@ function inspect(){
  if(!actor)return
  actor.helper.visible=$('bones').checked
  actor.root.traverse(m=>{if(m.isMesh)m.material.wireframe=$('wire').checked})
+ inspection(actor.root,$('inspection').value)
+ const d=actor.kit.form.dims
+ $('dimensions').textContent='Repères en mm · épaules '+d.shoulders+' · hanches '+d.hips+' · bras '+d.arm+' · jambe '+d.leg+' · pied '+d.foot
 }
 const activeMount=new T.Group()
 scene.add(activeMount)
@@ -275,6 +363,7 @@ $('parallel').onclick=async()=>{
  finally{loadingTwin=false;$('parallel').disabled=$('save').disabled=$('swap').disabled=false}
 }
 async function load(){
+ clearScan();undo=null;$('undoFit').disabled=true
  const sex=$('sex').value,prior=$('clip').value
  $('sex').disabled=true;$('equip').disabled=true
  $('reset').disabled=true

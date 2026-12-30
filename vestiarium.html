@@ -5,11 +5,14 @@
 <link rel="stylesheet" href="./vestiarium.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
 </head><body><script type="module" src="./raccord.mjs"></script>
-<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM III · TEXTILIS</h1><a href="./speculum.html">SPECULUM ↗</a></header>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM IV · DRAPERIA</h1><a href="./speculum.html">SPECULUM ↗</a></header>
 <main>
 <aside>
 <h2>01　Silhouette</h2>
 <select id="sex" aria-label="Personnage"><option value="F">Femme</option><option value="M">Homme</option></select>
+<label class="layers">Inspection
+<select id="inspection"><option value="dressed">Personnage habillé</option><option value="body">Mannequin seul</option><option value="cloth">Vêtements seuls</option><option value="solid">Mannequin sous la tenue</option><option value="overlay">Mannequin en filaire</option></select></label>
+<p id="dimensions"></p>
 <h2>02　Collection</h2>
 <div id="looks"></div>
 <h2>03　Pièces et couleurs</h2>
@@ -17,6 +20,10 @@
 <h2>Tissus et mouvement</h2>
 <div id="weaves"></div>
 <div id="measures"></div>
+<details id="pattern"><summary>Ajuster le patron</summary>
+<div id="patternInputs"></div>
+<p>Le revers à zéro conserve le bord d’origine. Les autres valeurs limitent sa profondeur.</p>
+<button id="neutral">Réinitialiser les retouches</button></details>
 <p id="fit"></p>
 <div id="extras"></div>
 <h2>04　Intersections</h2>
@@ -25,9 +32,12 @@
 <option value="thighs">Bas et corps source</option>
 <option value="upper">Haut et peau</option><option value="waist">Haut et bas</option>
 <option value="legs">Bas et jambes</option><option value="layers">Veste et haut</option>
-<option value="socks">Chaussettes et jambes</option></select>
+<option value="shoes">Chaussures et pieds</option><option value="socks">Chaussettes et jambes</option></select>
 <button id="scan">Analyser la pose</button></div>
 <div class="row"><button id="sweep">Balayer 5 poses</button><button id="cancelScan">Effacer</button></div>
+<div class="row"><button id="repair">Corriger la coupe</button><button id="undoFit" disabled>Annuler la retouche</button></div>
+<p>La correction compare les coupes sur la pose et la paire choisies. Contrôlez les autres zones avant d’équiper la tenue.</p>
+<button id="collection">Tester la collection sur cette pose</button>
 <button id="sweepAll">Tous les clips · une pose à 48 %</button>
 <p>Le balayage conserve les 500 derniers relevés dans le bilan JSON et revient au maximum de longueur cumulée. Le corps source est la surface de la combinaison d’origine. Les tests portent sur le personnage actif.</p>
 <p id="finding" role="status">La lecture s’arrête sur la pose analysée.</p>
