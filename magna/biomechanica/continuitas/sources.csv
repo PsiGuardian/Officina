@@ -1,0 +1,8 @@
+resource,url,content,license_or_access,decision
+ACCAD Open Motion Project,https://accad.osu.edu/research/motion-lab/mocap-system-and-data,Single actor physical motion capture,CC BY 3.0,12 original derived clips admitted; full source provenance in corpus/catalog.json
+ACCAD Male 2 General,https://accad.osu.edu/sites/accad.osu.edu/files/ACCAD_mocap_Data_Male_2_General.pdf,General crouch lie crawl,CC BY 3.0 from project,Admitted as generic movement not MMA or paired grappling
+Harmony4D,https://jyuntins.github.io/harmony4d/,Paired MMA wrestling and close interactions,Research dataset; Hugging Face card says MIT but footage rights and conversion must be verified,Not imported; source reconstruction needed
+Harmony4D train,https://huggingface.co/datasets/Jyun-Ting/Harmony4D/tree/main/train,44.1 GB grappling archive and 17 GB grappling2 archive,Metadata MIT; large archives not inspected,Future offline authorized acquisition and audit
+RTK BJJ,https://huggingface.co/datasets/rtk-training/bjj-sidecontrol-lesson001-commercial,Paired BJJ side control BVH,Commercial tier paid and gated,Not purchased or imported
+Rokoko martial arts,https://www.rokoko.com/resources/rokoko-mocap-6-free-martial-arts-animations,Solo martial arts FBX 30 FPS,Commercial projects permitted per publisher; redistribution terms not verified,Not imported
+Motion Matching foot locking,https://www.theorangeduck.com/page/code-vs-data-driven-displacement,Foot contact locking and inertial transition methodology,Technical reference only,Original implementation; no third-party code copied

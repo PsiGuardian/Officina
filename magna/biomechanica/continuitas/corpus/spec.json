@@ -1,0 +1,212 @@
+[
+  {
+    "id": "low-squat",
+    "file": "Male2_A7_Crouch.bvh",
+    "label": "Accroupissement",
+    "action": "low-squat",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "crouched",
+    "ground": true,
+    "scope": "motricité générique ACCAD, non combat MMA à deux"
+  },
+  {
+    "id": "lower-to-mat",
+    "file": "Male2_A8_CrouchToLie.bvh",
+    "label": "Descente partielle vers le tapis",
+    "action": "lower-to-mat",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "crouched",
+    "postureTo": "ground",
+    "ground": true,
+    "scope": "motricité générique ACCAD, non combat MMA à deux"
+  },
+  {
+    "id": "mat-rest",
+    "file": "Male2_A9_Lie.bvh",
+    "label": "Position allongée",
+    "action": "mat-rest",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "ground",
+    "postureTo": "ground",
+    "ground": true,
+    "scope": "motricité générique ACCAD, non combat MMA à deux"
+  },
+  {
+    "id": "mat-to-crouch",
+    "file": "Male2_A10_LieToCrouch.bvh",
+    "label": "Sol vers accroupissement",
+    "action": "mat-to-crouch",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "ground",
+    "postureTo": "crouched",
+    "ground": true,
+    "scope": "motricité générique ACCAD, non combat MMA à deux"
+  },
+  {
+    "id": "mat-crawl-forward",
+    "file": "Male2_A11_Crawl.bvh",
+    "label": "Ramper vers l’avant",
+    "action": "mat-crawl-forward",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "ground",
+    "postureTo": "ground",
+    "ground": true,
+    "scope": "motricité générique ACCAD, non combat MMA à deux"
+  },
+  {
+    "id": "mat-crawl-back",
+    "file": "Male2_A12_CrawlBackwards.bvh",
+    "label": "Ramper vers l’arrière",
+    "action": "mat-crawl-back",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "ground",
+    "postureTo": "ground",
+    "ground": true,
+    "scope": "motricité générique ACCAD, non combat MMA à deux"
+  },
+  {
+    "id": "pivot-left-45",
+    "file": "Male2_B10_WalkTurnLeft45.bvh",
+    "label": "Pivot de marche gauche 45°",
+    "action": "pivot-left-45",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "boxe",
+      "kickboxing",
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "standing",
+    "ground": false,
+    "scope": "pivot de marche ACCAD, non pivot frappé",
+    "nominalAngle": 45
+  },
+  {
+    "id": "pivot-left-90",
+    "file": "Male2_B9_WalkTurnLeft90.bvh",
+    "label": "Pivot de marche gauche 90°",
+    "action": "pivot-left-90",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "boxe",
+      "kickboxing",
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "standing",
+    "ground": false,
+    "scope": "pivot de marche ACCAD, non pivot frappé",
+    "nominalAngle": 90
+  },
+  {
+    "id": "pivot-left-135",
+    "file": "Male2_B11_WalkTurnLeft135.bvh",
+    "label": "Pivot de marche gauche 135°",
+    "action": "pivot-left-135",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "boxe",
+      "kickboxing",
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "standing",
+    "ground": false,
+    "scope": "pivot de marche ACCAD, non pivot frappé",
+    "nominalAngle": 135
+  },
+  {
+    "id": "pivot-right-45",
+    "file": "Male2_B14_WalkTurnRight45.bvh",
+    "label": "Pivot de marche droit 45°",
+    "action": "pivot-right-45",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "boxe",
+      "kickboxing",
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "standing",
+    "ground": false,
+    "scope": "pivot de marche ACCAD, non pivot frappé",
+    "nominalAngle": 45
+  },
+  {
+    "id": "pivot-right-90",
+    "file": "Male2_B12_WalkTurnRight90.bvh",
+    "label": "Pivot de marche droit 90°",
+    "action": "pivot-right-90",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "boxe",
+      "kickboxing",
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "standing",
+    "ground": false,
+    "scope": "pivot de marche ACCAD, non pivot frappé",
+    "nominalAngle": 90
+  },
+  {
+    "id": "pivot-right-135",
+    "file": "Male2_B13_WalkTurnRight135.bvh",
+    "label": "Pivot de marche droit 135°",
+    "action": "pivot-right-135",
+    "side": null,
+    "kind": "transition",
+    "profiles": [
+      "boxe",
+      "kickboxing",
+      "mma"
+    ],
+    "sourceGroup": "accad",
+    "postureFrom": "standing",
+    "postureTo": "standing",
+    "ground": false,
+    "scope": "pivot de marche ACCAD, non pivot frappé",
+    "nominalAngle": 135
+  }
+]

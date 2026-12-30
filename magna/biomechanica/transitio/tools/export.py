@@ -8,6 +8,7 @@ parser=argparse.ArgumentParser(description="Rebuild TRANSITIO source packs")
 parser.add_argument("sources",type=pathlib.Path,help="Directory with accad/*.bvh and CMU 14_01.bvh, 79_08.bvh")
 parser.add_argument("output",type=pathlib.Path)
 parser.add_argument("--template",type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[2]/"cinematica/high-r.json")
+parser.add_argument("--spec",type=pathlib.Path,help="Optional alternate source catalog (same schema)")
 args=parser.parse_args()
 ROOT=args.sources
 OUT=args.output
@@ -146,6 +147,8 @@ def extract(s):
  meta={k:v for k,v in s.items() if k not in ('crop',)}
  meta.update(source='ACCAD Male 2' if s['sourceGroup']=='accad' else 'CMU '+s['file'].split('.')[0],license='CC BY 3.0' if s['sourceGroup']=='accad' else 'CMU terms',sourceHz=round(1/dt),dt=dt*stride,first=int(frames[0]),last=int(frames[-1]),n=len(frames),duration=float((frames[-1]-a)*dt),apex=None if apex is None else float((apex-a)*dt),side=side,limb='leg' if isKick else 'arm' if s['kind']=='strike' else None,entry=entry,entryEnd=entryEnd,finish=min(finish,float((frames[-1]-a)*dt)),floor=floor,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
  return dict(meta=meta,bones=bones,posnames=posnames,rest=rest,poses=q.round(5).reshape(len(frames),-1).tolist(),points=points.round(5).reshape(len(frames),-1).tolist())
+if args.spec is not None:
+ spec=json.loads(args.spec.read_text())
 packs={};allmeta=[]
 for s in spec:
  try:c=extract(s)

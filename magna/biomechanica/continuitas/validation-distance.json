@@ -1,0 +1,18 @@
+{
+  "fighter": "HUM-005",
+  "initialDistance_m": 1.25,
+  "minDistance_m": 0.6363414771000155,
+  "firstGesture": {
+    "time": 0.4499666666666659,
+    "distance": 0.9729055112897064
+  },
+  "events": [
+    "idle",
+    "forward",
+    "jab-l",
+    "idle",
+    "idle"
+  ],
+  "pending": null,
+  "virtualTargetOnly": true
+}
