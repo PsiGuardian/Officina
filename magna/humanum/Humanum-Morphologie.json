@@ -1,17 +1,1187 @@
 {
- "version": 1,
+ "version": 2,
  "profiles": {
   "Masculin": {
    "height": 1.81,
    "mesh": "Humanum-Masculin.glb",
    "ageClass": "adult",
-   "armSpanRest": 1.1914
+   "armSpanRest": 1.1914,
+   "measuresM": {
+    "stature": 1.81,
+    "eyes": 0.05844,
+    "upperarmSpan": 0.38934,
+    "thighSpan": 0.22705,
+    "clavicleSpan": 0.04794,
+    "upperarm_l": 0.26308,
+    "lowerarm_l": 0.293,
+    "thigh_l": 0.42248,
+    "calf_l": 0.47738,
+    "hand_l": 0.2119,
+    "upperarm_r": 0.26308,
+    "lowerarm_r": 0.293,
+    "thigh_r": 0.42248,
+    "calf_r": 0.47738,
+    "hand_r": 0.2119
+   },
+   "segments": [
+    {
+     "id": "headNeck",
+     "anchor": "head",
+     "percent": 6.94
+    },
+    {
+     "id": "trunk",
+     "anchor": "spine_03",
+     "percent": 43.46
+    },
+    {
+     "id": "arm_l",
+     "anchor": "upperarm_l",
+     "percent": 2.71
+    },
+    {
+     "id": "arm_r",
+     "anchor": "upperarm_r",
+     "percent": 2.71
+    },
+    {
+     "id": "forearm_l",
+     "anchor": "lowerarm_l",
+     "percent": 1.62
+    },
+    {
+     "id": "forearm_r",
+     "anchor": "lowerarm_r",
+     "percent": 1.62
+    },
+    {
+     "id": "hand_l",
+     "anchor": "hand_l",
+     "percent": 0.61
+    },
+    {
+     "id": "hand_r",
+     "anchor": "hand_r",
+     "percent": 0.61
+    },
+    {
+     "id": "thigh_l",
+     "anchor": "thigh_l",
+     "percent": 14.16
+    },
+    {
+     "id": "thigh_r",
+     "anchor": "thigh_r",
+     "percent": 14.16
+    },
+    {
+     "id": "leg_l",
+     "anchor": "calf_l",
+     "percent": 4.33
+    },
+    {
+     "id": "leg_r",
+     "anchor": "calf_r",
+     "percent": 4.33
+    },
+    {
+     "id": "foot_l",
+     "anchor": "foot_l",
+     "percent": 1.37
+    },
+    {
+     "id": "foot_r",
+     "anchor": "foot_r",
+     "percent": 1.37
+    }
+   ],
+   "restMassKg": 79,
+   "sectionsM": {
+    "cranium": {
+     "y": 1.7347,
+     "width": 0.14426,
+     "depth": 0.20043
+    },
+    "neck": {
+     "y": 1.58244,
+     "width": 0.12029,
+     "depth": 0.15767
+    },
+    "thorax": {
+     "y": 1.34302,
+     "width": 0.37477,
+     "depth": 0.24377
+    },
+    "waist": {
+     "y": 1.11496,
+     "width": 0.29777,
+     "depth": 0.20401
+    },
+    "hips": {
+     "y": 0.9593,
+     "width": 0.34809,
+     "depth": 0.23911
+    }
+   },
+   "sectionsNote": "Plans de coupe du maillage de travail en pose neutre, avant lissage des vêtements. Les largeurs incluent les tissus et les cheveux au niveau du crâne.",
+   "probes": [
+    {
+     "bone": "thumb_01_l",
+     "offsetM": [
+      -0.023417,
+      -0.008852,
+      0.024496
+     ]
+    },
+    {
+     "bone": "thumb_01_r",
+     "offsetM": [
+      0.023417,
+      -0.008852,
+      0.024496
+     ]
+    },
+    {
+     "bone": "thumb_02_l",
+     "offsetM": [
+      -0.013908,
+      -0.015034,
+      0.036168
+     ]
+    },
+    {
+     "bone": "thumb_02_r",
+     "offsetM": [
+      0.013908,
+      -0.015034,
+      0.036168
+     ]
+    },
+    {
+     "bone": "thumb_03_l",
+     "offsetM": [
+      -0.006611,
+      -0.018175,
+      0.024837
+     ]
+    },
+    {
+     "bone": "thumb_03_r",
+     "offsetM": [
+      0.006611,
+      -0.018175,
+      0.024837
+     ]
+    },
+    {
+     "bone": "index_01_l",
+     "offsetM": [
+      0.003937,
+      -0.016167,
+      0.024427
+     ]
+    },
+    {
+     "bone": "index_01_r",
+     "offsetM": [
+      -0.003937,
+      -0.016167,
+      0.024427
+     ]
+    },
+    {
+     "bone": "index_02_l",
+     "offsetM": [
+      -0.000531,
+      -0.017796,
+      0.01943
+     ]
+    },
+    {
+     "bone": "index_02_r",
+     "offsetM": [
+      0.000531,
+      -0.017796,
+      0.01943
+     ]
+    },
+    {
+     "bone": "index_03_l",
+     "offsetM": [
+      -0.003769,
+      -0.021928,
+      0.020878
+     ]
+    },
+    {
+     "bone": "index_03_r",
+     "offsetM": [
+      0.003769,
+      -0.021928,
+      0.020878
+     ]
+    },
+    {
+     "bone": "middle_01_l",
+     "offsetM": [
+      0.008153,
+      -0.028266,
+      0.024097
+     ]
+    },
+    {
+     "bone": "middle_01_r",
+     "offsetM": [
+      -0.008153,
+      -0.028266,
+      0.024097
+     ]
+    },
+    {
+     "bone": "middle_02_l",
+     "offsetM": [
+      0.003257,
+      -0.023665,
+      0.020499
+     ]
+    },
+    {
+     "bone": "middle_02_r",
+     "offsetM": [
+      -0.003257,
+      -0.023665,
+      0.020499
+     ]
+    },
+    {
+     "bone": "middle_03_l",
+     "offsetM": [
+      2e-06,
+      -0.024903,
+      0.017914
+     ]
+    },
+    {
+     "bone": "middle_03_r",
+     "offsetM": [
+      -2e-06,
+      -0.024903,
+      0.017914
+     ]
+    },
+    {
+     "bone": "ring_01_l",
+     "offsetM": [
+      0.01063,
+      -0.026954,
+      0.016945
+     ]
+    },
+    {
+     "bone": "ring_01_r",
+     "offsetM": [
+      -0.01063,
+      -0.026954,
+      0.016945
+     ]
+    },
+    {
+     "bone": "ring_02_l",
+     "offsetM": [
+      0.00486,
+      -0.023376,
+      0.01534
+     ]
+    },
+    {
+     "bone": "ring_02_r",
+     "offsetM": [
+      -0.00486,
+      -0.023376,
+      0.01534
+     ]
+    },
+    {
+     "bone": "ring_03_l",
+     "offsetM": [
+      0.002818,
+      -0.026909,
+      0.013714
+     ]
+    },
+    {
+     "bone": "ring_03_r",
+     "offsetM": [
+      -0.002818,
+      -0.026909,
+      0.013714
+     ]
+    },
+    {
+     "bone": "pinky_01_l",
+     "offsetM": [
+      0.006818,
+      -0.021373,
+      0.009483
+     ]
+    },
+    {
+     "bone": "pinky_01_r",
+     "offsetM": [
+      -0.006818,
+      -0.021373,
+      0.009483
+     ]
+    },
+    {
+     "bone": "pinky_02_l",
+     "offsetM": [
+      0.002069,
+      -0.016153,
+      0.00714
+     ]
+    },
+    {
+     "bone": "pinky_02_r",
+     "offsetM": [
+      -0.002069,
+      -0.016153,
+      0.00714
+     ]
+    },
+    {
+     "bone": "pinky_03_l",
+     "offsetM": [
+      0.002858,
+      -0.020743,
+      0.008729
+     ]
+    },
+    {
+     "bone": "pinky_03_r",
+     "offsetM": [
+      -0.002858,
+      -0.020743,
+      0.008729
+     ]
+    },
+    {
+     "bone": "toe1-1_l",
+     "offsetM": [
+      0.002371,
+      -0.00748,
+      0.028086
+     ]
+    },
+    {
+     "bone": "toe1-1_r",
+     "offsetM": [
+      -0.002371,
+      -0.00748,
+      0.028086
+     ]
+    },
+    {
+     "bone": "toe1-2_l",
+     "offsetM": [
+      0.004172,
+      -0.010902,
+      0.031055
+     ]
+    },
+    {
+     "bone": "toe1-2_r",
+     "offsetM": [
+      -0.004172,
+      -0.010902,
+      0.031055
+     ]
+    },
+    {
+     "bone": "toe2-1_l",
+     "offsetM": [
+      0.001516,
+      -0.002936,
+      0.023343
+     ]
+    },
+    {
+     "bone": "toe2-1_r",
+     "offsetM": [
+      -0.001516,
+      -0.002936,
+      0.023343
+     ]
+    },
+    {
+     "bone": "toe2-2_l",
+     "offsetM": [
+      0.000299,
+      -0.005471,
+      0.014622
+     ]
+    },
+    {
+     "bone": "toe2-2_r",
+     "offsetM": [
+      -0.000299,
+      -0.005471,
+      0.014622
+     ]
+    },
+    {
+     "bone": "toe2-3_l",
+     "offsetM": [
+      0.000902,
+      -0.005915,
+      0.018039
+     ]
+    },
+    {
+     "bone": "toe2-3_r",
+     "offsetM": [
+      -0.000902,
+      -0.005915,
+      0.018039
+     ]
+    },
+    {
+     "bone": "toe3-1_l",
+     "offsetM": [
+      0.000443,
+      -0.002343,
+      0.021531
+     ]
+    },
+    {
+     "bone": "toe3-1_r",
+     "offsetM": [
+      -0.000443,
+      -0.002343,
+      0.021531
+     ]
+    },
+    {
+     "bone": "toe3-2_l",
+     "offsetM": [
+      -0.000424,
+      -0.0044,
+      0.013445
+     ]
+    },
+    {
+     "bone": "toe3-2_r",
+     "offsetM": [
+      0.000424,
+      -0.0044,
+      0.013445
+     ]
+    },
+    {
+     "bone": "toe3-3_l",
+     "offsetM": [
+      2.8e-05,
+      -0.003726,
+      0.014101
+     ]
+    },
+    {
+     "bone": "toe3-3_r",
+     "offsetM": [
+      -2.8e-05,
+      -0.003726,
+      0.014101
+     ]
+    },
+    {
+     "bone": "toe4-1_l",
+     "offsetM": [
+      0.000219,
+      -0.002205,
+      0.016839
+     ]
+    },
+    {
+     "bone": "toe4-1_r",
+     "offsetM": [
+      -0.000219,
+      -0.002205,
+      0.016839
+     ]
+    },
+    {
+     "bone": "toe4-2_l",
+     "offsetM": [
+      -0.001191,
+      -0.004205,
+      0.013059
+     ]
+    },
+    {
+     "bone": "toe4-2_r",
+     "offsetM": [
+      0.001191,
+      -0.004205,
+      0.013059
+     ]
+    },
+    {
+     "bone": "toe4-3_l",
+     "offsetM": [
+      0.000645,
+      -0.005541,
+      0.011817
+     ]
+    },
+    {
+     "bone": "toe4-3_r",
+     "offsetM": [
+      -0.000645,
+      -0.005541,
+      0.011817
+     ]
+    },
+    {
+     "bone": "toe5-1_l",
+     "offsetM": [
+      -8e-05,
+      -0.002791,
+      0.012465
+     ]
+    },
+    {
+     "bone": "toe5-1_r",
+     "offsetM": [
+      8e-05,
+      -0.002791,
+      0.012465
+     ]
+    },
+    {
+     "bone": "toe5-2_l",
+     "offsetM": [
+      -0.001495,
+      -0.002662,
+      0.008918
+     ]
+    },
+    {
+     "bone": "toe5-2_r",
+     "offsetM": [
+      0.001495,
+      -0.002662,
+      0.008918
+     ]
+    },
+    {
+     "bone": "toe5-3_l",
+     "offsetM": [
+      -6.5e-05,
+      -0.007039,
+      0.01195
+     ]
+    },
+    {
+     "bone": "toe5-3_r",
+     "offsetM": [
+      6.5e-05,
+      -0.007039,
+      0.01195
+     ]
+    }
+   ]
   },
   "Feminin": {
    "height": 1.69,
    "mesh": "Humanum-Feminin.glb",
    "ageClass": "adult",
-   "armSpanRest": 1.0318
+   "armSpanRest": 1.0318,
+   "measuresM": {
+    "stature": 1.69,
+    "eyes": 0.06069,
+    "upperarmSpan": 0.3272,
+    "thighSpan": 0.20099,
+    "clavicleSpan": 0.04828,
+    "upperarm_l": 0.24663,
+    "lowerarm_l": 0.22398,
+    "thigh_l": 0.39537,
+    "calf_l": 0.40261,
+    "hand_l": 0.17808,
+    "upperarm_r": 0.24663,
+    "lowerarm_r": 0.22398,
+    "thigh_r": 0.39537,
+    "calf_r": 0.40261,
+    "hand_r": 0.17808
+   },
+   "segments": [
+    {
+     "id": "headNeck",
+     "anchor": "head",
+     "percent": 6.68
+    },
+    {
+     "id": "trunk",
+     "anchor": "spine_03",
+     "percent": 42.58
+    },
+    {
+     "id": "arm_l",
+     "anchor": "upperarm_l",
+     "percent": 2.55
+    },
+    {
+     "id": "arm_r",
+     "anchor": "upperarm_r",
+     "percent": 2.55
+    },
+    {
+     "id": "forearm_l",
+     "anchor": "lowerarm_l",
+     "percent": 1.38
+    },
+    {
+     "id": "forearm_r",
+     "anchor": "lowerarm_r",
+     "percent": 1.38
+    },
+    {
+     "id": "hand_l",
+     "anchor": "hand_l",
+     "percent": 0.56
+    },
+    {
+     "id": "hand_r",
+     "anchor": "hand_r",
+     "percent": 0.56
+    },
+    {
+     "id": "thigh_l",
+     "anchor": "thigh_l",
+     "percent": 14.78
+    },
+    {
+     "id": "thigh_r",
+     "anchor": "thigh_r",
+     "percent": 14.78
+    },
+    {
+     "id": "leg_l",
+     "anchor": "calf_l",
+     "percent": 4.81
+    },
+    {
+     "id": "leg_r",
+     "anchor": "calf_r",
+     "percent": 4.81
+    },
+    {
+     "id": "foot_l",
+     "anchor": "foot_l",
+     "percent": 1.29
+    },
+    {
+     "id": "foot_r",
+     "anchor": "foot_r",
+     "percent": 1.29
+    }
+   ],
+   "restMassKg": 63,
+   "sectionsM": {
+    "cranium": {
+     "y": 1.61152,
+     "width": 0.14728,
+     "depth": 0.19589
+    },
+    "neck": {
+     "y": 1.47214,
+     "width": 0.09557,
+     "depth": 0.14627
+    },
+    "thorax": {
+     "y": 1.25398,
+     "width": 0.38313,
+     "depth": 0.22515
+    },
+    "waist": {
+     "y": 1.04104,
+     "width": 0.27733,
+     "depth": 0.17785
+    },
+    "hips": {
+     "y": 0.8957,
+     "width": 0.35608,
+     "depth": 0.23883
+    }
+   },
+   "sectionsNote": "Plans de coupe du maillage de travail en pose neutre, avant lissage des vêtements. Les largeurs incluent les tissus et les cheveux au niveau du crâne.",
+   "probes": [
+    {
+     "bone": "thumb_01_l",
+     "offsetM": [
+      -0.020474,
+      -0.009333,
+      0.019718
+     ]
+    },
+    {
+     "bone": "thumb_01_r",
+     "offsetM": [
+      0.020474,
+      -0.009333,
+      0.019718
+     ]
+    },
+    {
+     "bone": "thumb_02_l",
+     "offsetM": [
+      -0.011881,
+      -0.014702,
+      0.02895
+     ]
+    },
+    {
+     "bone": "thumb_02_r",
+     "offsetM": [
+      0.011881,
+      -0.014702,
+      0.02895
+     ]
+    },
+    {
+     "bone": "thumb_03_l",
+     "offsetM": [
+      -0.005218,
+      -0.017992,
+      0.020235
+     ]
+    },
+    {
+     "bone": "thumb_03_r",
+     "offsetM": [
+      0.005218,
+      -0.017992,
+      0.020235
+     ]
+    },
+    {
+     "bone": "index_01_l",
+     "offsetM": [
+      0.003236,
+      -0.015332,
+      0.019212
+     ]
+    },
+    {
+     "bone": "index_01_r",
+     "offsetM": [
+      -0.003236,
+      -0.015332,
+      0.019212
+     ]
+    },
+    {
+     "bone": "index_02_l",
+     "offsetM": [
+      -0.000614,
+      -0.016342,
+      0.014829
+     ]
+    },
+    {
+     "bone": "index_02_r",
+     "offsetM": [
+      0.000614,
+      -0.016342,
+      0.014829
+     ]
+    },
+    {
+     "bone": "index_03_l",
+     "offsetM": [
+      -0.0039,
+      -0.020547,
+      0.016241
+     ]
+    },
+    {
+     "bone": "index_03_r",
+     "offsetM": [
+      0.0039,
+      -0.020547,
+      0.016241
+     ]
+    },
+    {
+     "bone": "middle_01_l",
+     "offsetM": [
+      0.00699,
+      -0.026001,
+      0.018547
+     ]
+    },
+    {
+     "bone": "middle_01_r",
+     "offsetM": [
+      -0.00699,
+      -0.026001,
+      0.018547
+     ]
+    },
+    {
+     "bone": "middle_02_l",
+     "offsetM": [
+      0.002412,
+      -0.021498,
+      0.015774
+     ]
+    },
+    {
+     "bone": "middle_02_r",
+     "offsetM": [
+      -0.002412,
+      -0.021498,
+      0.015774
+     ]
+    },
+    {
+     "bone": "middle_03_l",
+     "offsetM": [
+      -0.000313,
+      -0.022609,
+      0.013427
+     ]
+    },
+    {
+     "bone": "middle_03_r",
+     "offsetM": [
+      0.000313,
+      -0.022609,
+      0.013427
+     ]
+    },
+    {
+     "bone": "ring_01_l",
+     "offsetM": [
+      0.00946,
+      -0.024247,
+      0.012537
+     ]
+    },
+    {
+     "bone": "ring_01_r",
+     "offsetM": [
+      -0.00946,
+      -0.024247,
+      0.012537
+     ]
+    },
+    {
+     "bone": "ring_02_l",
+     "offsetM": [
+      0.003881,
+      -0.020563,
+      0.01105
+     ]
+    },
+    {
+     "bone": "ring_02_r",
+     "offsetM": [
+      -0.003881,
+      -0.020563,
+      0.01105
+     ]
+    },
+    {
+     "bone": "ring_03_l",
+     "offsetM": [
+      0.002133,
+      -0.024029,
+      0.009716
+     ]
+    },
+    {
+     "bone": "ring_03_r",
+     "offsetM": [
+      -0.002133,
+      -0.024029,
+      0.009716
+     ]
+    },
+    {
+     "bone": "pinky_01_l",
+     "offsetM": [
+      0.005712,
+      -0.018657,
+      0.006091
+     ]
+    },
+    {
+     "bone": "pinky_01_r",
+     "offsetM": [
+      -0.005712,
+      -0.018657,
+      0.006091
+     ]
+    },
+    {
+     "bone": "pinky_02_l",
+     "offsetM": [
+      0.001803,
+      -0.0142,
+      0.004999
+     ]
+    },
+    {
+     "bone": "pinky_02_r",
+     "offsetM": [
+      -0.001803,
+      -0.0142,
+      0.004999
+     ]
+    },
+    {
+     "bone": "pinky_03_l",
+     "offsetM": [
+      0.002306,
+      -0.018032,
+      0.005822
+     ]
+    },
+    {
+     "bone": "pinky_03_r",
+     "offsetM": [
+      -0.002306,
+      -0.018032,
+      0.005822
+     ]
+    },
+    {
+     "bone": "toe1-1_l",
+     "offsetM": [
+      0.002108,
+      -0.005543,
+      0.02343
+     ]
+    },
+    {
+     "bone": "toe1-1_r",
+     "offsetM": [
+      -0.002108,
+      -0.005543,
+      0.02343
+     ]
+    },
+    {
+     "bone": "toe1-2_l",
+     "offsetM": [
+      0.004261,
+      -0.004616,
+      0.026657
+     ]
+    },
+    {
+     "bone": "toe1-2_r",
+     "offsetM": [
+      -0.004261,
+      -0.004616,
+      0.026657
+     ]
+    },
+    {
+     "bone": "toe2-1_l",
+     "offsetM": [
+      0.002179,
+      -0.003508,
+      0.01979
+     ]
+    },
+    {
+     "bone": "toe2-1_r",
+     "offsetM": [
+      -0.002179,
+      -0.003508,
+      0.01979
+     ]
+    },
+    {
+     "bone": "toe2-2_l",
+     "offsetM": [
+      0.001106,
+      -0.003185,
+      0.011806
+     ]
+    },
+    {
+     "bone": "toe2-2_r",
+     "offsetM": [
+      -0.001106,
+      -0.003185,
+      0.011806
+     ]
+    },
+    {
+     "bone": "toe2-3_l",
+     "offsetM": [
+      5.8e-05,
+      -0.006389,
+      0.017112
+     ]
+    },
+    {
+     "bone": "toe2-3_r",
+     "offsetM": [
+      -5.8e-05,
+      -0.006389,
+      0.017112
+     ]
+    },
+    {
+     "bone": "toe3-1_l",
+     "offsetM": [
+      0.002876,
+      -0.002631,
+      0.016732
+     ]
+    },
+    {
+     "bone": "toe3-1_r",
+     "offsetM": [
+      -0.002876,
+      -0.002631,
+      0.016732
+     ]
+    },
+    {
+     "bone": "toe3-2_l",
+     "offsetM": [
+      0.001079,
+      -0.004474,
+      0.012116
+     ]
+    },
+    {
+     "bone": "toe3-2_r",
+     "offsetM": [
+      -0.001079,
+      -0.004474,
+      0.012116
+     ]
+    },
+    {
+     "bone": "toe3-3_l",
+     "offsetM": [
+      -0.000708,
+      -0.004632,
+      0.012849
+     ]
+    },
+    {
+     "bone": "toe3-3_r",
+     "offsetM": [
+      0.000708,
+      -0.004632,
+      0.012849
+     ]
+    },
+    {
+     "bone": "toe4-1_l",
+     "offsetM": [
+      0.003008,
+      -0.004855,
+      0.014701
+     ]
+    },
+    {
+     "bone": "toe4-1_r",
+     "offsetM": [
+      -0.003008,
+      -0.004855,
+      0.014701
+     ]
+    },
+    {
+     "bone": "toe4-2_l",
+     "offsetM": [
+      0.000531,
+      -0.000822,
+      0.01113
+     ]
+    },
+    {
+     "bone": "toe4-2_r",
+     "offsetM": [
+      -0.000531,
+      -0.000822,
+      0.01113
+     ]
+    },
+    {
+     "bone": "toe4-3_l",
+     "offsetM": [
+      0.001208,
+      -0.006034,
+      0.008713
+     ]
+    },
+    {
+     "bone": "toe4-3_r",
+     "offsetM": [
+      -0.001208,
+      -0.006034,
+      0.008713
+     ]
+    },
+    {
+     "bone": "toe5-1_l",
+     "offsetM": [
+      0.001034,
+      -0.002961,
+      0.008411
+     ]
+    },
+    {
+     "bone": "toe5-1_r",
+     "offsetM": [
+      -0.001034,
+      -0.002961,
+      0.008411
+     ]
+    },
+    {
+     "bone": "toe5-2_l",
+     "offsetM": [
+      -0.000329,
+      -0.005732,
+      0.00789
+     ]
+    },
+    {
+     "bone": "toe5-2_r",
+     "offsetM": [
+      0.000329,
+      -0.005732,
+      0.00789
+     ]
+    },
+    {
+     "bone": "toe5-3_l",
+     "offsetM": [
+      0.000958,
+      -0.00434,
+      0.010958
+     ]
+    },
+    {
+     "bone": "toe5-3_r",
+     "offsetM": [
+      -0.000958,
+      -0.00434,
+      0.010958
+     ]
+    }
+   ]
   }
- }
+ },
+ "source": "https://www.longjump-academy.com/centreDeMasse/",
+ "massNote": "Masses de scénario. Pourcentages de référence De Leva 1996 à normaliser. Aucun transfert au moteur physique."
 }

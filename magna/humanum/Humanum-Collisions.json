@@ -62,6 +62,126 @@
     "toBone": "foot_r",
     "radius": 0.05,
     "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_01_l",
+    "toBone": "thumb_02_l",
+    "radius": 0.009,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_02_l",
+    "toBone": "thumb_03_l",
+    "radius": 0.009,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_01_l",
+    "toBone": "index_02_l",
+    "radius": 0.00768,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_02_l",
+    "toBone": "index_03_l",
+    "radius": 0.00685,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_01_l",
+    "toBone": "middle_02_l",
+    "radius": 0.009,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_02_l",
+    "toBone": "middle_03_l",
+    "radius": 0.00818,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_01_l",
+    "toBone": "ring_02_l",
+    "radius": 0.00873,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_02_l",
+    "toBone": "ring_03_l",
+    "radius": 0.00738,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_01_l",
+    "toBone": "pinky_02_l",
+    "radius": 0.00633,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_02_l",
+    "toBone": "pinky_03_l",
+    "radius": 0.00462,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_01_r",
+    "toBone": "thumb_02_r",
+    "radius": 0.009,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_02_r",
+    "toBone": "thumb_03_r",
+    "radius": 0.009,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_01_r",
+    "toBone": "index_02_r",
+    "radius": 0.00768,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_02_r",
+    "toBone": "index_03_r",
+    "radius": 0.00685,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_01_r",
+    "toBone": "middle_02_r",
+    "radius": 0.009,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_02_r",
+    "toBone": "middle_03_r",
+    "radius": 0.00818,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_01_r",
+    "toBone": "ring_02_r",
+    "radius": 0.00873,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_02_r",
+    "toBone": "ring_03_r",
+    "radius": 0.00738,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_01_r",
+    "toBone": "pinky_02_r",
+    "radius": 0.00633,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_02_r",
+    "toBone": "pinky_03_r",
+    "radius": 0.00462,
+    "shape": "capsule"
    }
   ],
   "Feminin": [
@@ -123,6 +243,126 @@
     "fromBone": "calf_r",
     "toBone": "foot_r",
     "radius": 0.0467,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_01_l",
+    "toBone": "thumb_02_l",
+    "radius": 0.00778,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_02_l",
+    "toBone": "thumb_03_l",
+    "radius": 0.00899,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_01_l",
+    "toBone": "index_02_l",
+    "radius": 0.00645,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_02_l",
+    "toBone": "index_03_l",
+    "radius": 0.00574,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_01_l",
+    "toBone": "middle_02_l",
+    "radius": 0.0085,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_02_l",
+    "toBone": "middle_03_l",
+    "radius": 0.00696,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_01_l",
+    "toBone": "ring_02_l",
+    "radius": 0.00751,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_02_l",
+    "toBone": "ring_03_l",
+    "radius": 0.00615,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_01_l",
+    "toBone": "pinky_02_l",
+    "radius": 0.00531,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_02_l",
+    "toBone": "pinky_03_l",
+    "radius": 0.004,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_01_r",
+    "toBone": "thumb_02_r",
+    "radius": 0.00778,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thumb_02_r",
+    "toBone": "thumb_03_r",
+    "radius": 0.00899,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_01_r",
+    "toBone": "index_02_r",
+    "radius": 0.00645,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "index_02_r",
+    "toBone": "index_03_r",
+    "radius": 0.00574,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_01_r",
+    "toBone": "middle_02_r",
+    "radius": 0.0085,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "middle_02_r",
+    "toBone": "middle_03_r",
+    "radius": 0.00696,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_01_r",
+    "toBone": "ring_02_r",
+    "radius": 0.00751,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "ring_02_r",
+    "toBone": "ring_03_r",
+    "radius": 0.00615,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_01_r",
+    "toBone": "pinky_02_r",
+    "radius": 0.00531,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "pinky_02_r",
+    "toBone": "pinky_03_r",
+    "radius": 0.004,
     "shape": "capsule"
    }
   ]

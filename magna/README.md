@@ -1,4 +1,4 @@
-# MAGNA I · Inventaire et atelier 0.1.0
+# MAGNA I · Inventaire et atelier 0.2.0
 
 Ouvrir magna/index.html depuis le serveur de chaque projet. Le menu principal contient un accès à l’atelier. Celui-ci ne modifie ni les sauvegardes ni les acteurs en service. Les ressources sont chargées à la demande. Le rendu se déclenche sur changement de vue ou de pose. Les deux modèles restent en cache jusqu’à la fermeture de la page.
 
@@ -8,7 +8,15 @@ Inventaire ciblé sur les chemins des acteurs et de l’arène. Dans Origins, as
 
 Réutiliser src/organism-rig.js pour le cadrage et la compatibilité des clips, src/rig-retarget-presentation.js pour le transfert, src/contact-presentation.js et src/arena-pose.js pour les chaînes, src/arena-gloves.js pour les gants. Requalifier les volumes et l’habillage avant de modifier les identifiants dans src/humanitas.js. Dans OFFICINA, glb-index.js référence les anciens personnages. lib/autonomia.mjs utilise la banque commune. Conserver lib/corpus-session.mjs, lib/contactus-motion.mjs et lib/vestiarium.mjs pour les essais de pose, contacts et vêtements. Ne pas appliquer automatiquement les masques historiques.
 
-Les deux adaptations de la base MakeHuman comportent une tenue par régions de matériaux, sans simulation de tissu. Les tailles de conception sont 1,81 et 1,69 m. Les 163 os pilotent la déformation. Le clip fléchit quatre doigts de chaque main sans opposition du pouce. Les 206 entrées d’anatomie constituent une nomenclature distincte. Les capsules sont indicatives. Les limites, masses, insertions et forces ne sont pas calibrées. Les valeurs nulles et listes vides indiquent un manque de données. Le référentiel ne vaut pas validation anatomique. Aucune modification des frameworks.
+Les deux adaptations de la base MakeHuman comportent une tenue par régions de matériaux, sans simulation de tissu. Les tailles de conception sont 1,81 et 1,69 m. Les 163 os pilotent la déformation. Le clip fléchit les dix doigts. Le pouce se dirige vers les doigts longs. Les 206 entrées d’anatomie constituent une nomenclature distincte. Les capsules sont indicatives. Les limites, masses, insertions et forces ne sont pas calibrées. Les valeurs nulles et listes vides indiquent un manque de données. Le référentiel ne vaut pas validation anatomique. Aucune modification des frameworks.
+
+### CORPUS · ANA-01 à ANA-20
+
+Le tableau ANA de roadmap.json décrit chaque développement et sa limite. Les six cadrages suivent les repères du rig. Les déplacements numériques du panneau sont des poses de présentation. Les écarts pouce–index utilisent les extrémités osseuses, indépendamment de la peau. Les 58 vecteurs distaux sont exprimés en mètres dans les axes de repos du GLB avant conversion dans le repère local de chaque os. Le bouton de pose neutre réinitialise les angles et les volumes.
+
+Le panneau de masses normalise les proportions de référence De Leva par leur somme. Les masses de scénario ne sont pas des pesées. La cible Muscle et la cible Volume modifient seulement la surface. Les valeurs sont bornées à 68 % de chaque déplacement artistique supplémentaire. Les normales de base restent fixes pour ces deux cibles. Les sections sont extraites du maillage de travail en pose neutre. Les capsules des doigts sont des propositions de volumes non résolues par HYDROS.
+
+Les applications utilisent le même module humanum/corpus.mjs. Origins conserve ses acteurs de production. Les deux dépôts restent sans nouvelle dépendance. Pour répercuter une évolution, comparer les SHA-256 des fichiers de l’atelier, hormis le chemin des imports dans index.html.
 
 ## PUGILATUS
 
@@ -22,4 +30,4 @@ Essai reproductible dans le panneau des prises. Choisir le contrôle latéral, p
 
 ## Qualification
 
-Depuis la racine d’Origins, exécuter `node --test magna/tests/magna.test.mjs`. Depuis OFFICINA, utiliser `node --import ./magna/tests/officina.mjs --test magna/tests/magna.test.mjs` sous Node 22.15 ou supérieur. Exécuter `node magna/tests/bench.mjs` pour mesurer le seul exercice logique. Sur Node 24.24, 100 000 cycles ont consommé 58 ms CPU avec 46,7 Mo résidents pour le processus entier. Aucune extrapolation au jeu. Restent à mesurer sur ordinateur et mobile les temps CPU et GPU, la mémoire graphique, les contacts de peau et la stabilité en jeu.
+Depuis la racine d’Origins, exécuter `node --test magna/tests/*.test.mjs`. Depuis OFFICINA, utiliser `node --import ./magna/tests/officina.mjs --test magna/tests/*.test.mjs` sous Node 22.15 ou supérieur. Exécuter `node magna/tests/bench.mjs` pour mesurer le seul exercice logique. Sur Node 24.24, 100 000 cycles ont consommé 58 ms CPU avec 46,7 Mo résidents pour le processus entier. Aucune extrapolation au jeu. Restent à mesurer sur ordinateur et mobile les temps CPU et GPU, la mémoire graphique, les contacts de peau et la stabilité en jeu.

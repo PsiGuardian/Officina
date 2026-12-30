@@ -20,12 +20,12 @@
   ],
   [
    "H-02",
-   "II · ANATOMIA",
+   "II · CORPUS",
    "Nouveaux modèles féminin et masculin",
    "Origins OFFICINA",
    "H-01",
    "Vérifier silhouettes et déformations en flexion",
-   "En cours"
+   "En qualification"
   ],
   [
    "H-03",
@@ -414,5 +414,156 @@
    "Profiler deux appareils et rejouer les régressions",
    "À développer"
   ]
- ]
+ ],
+ "ANA": {
+  "columns": [
+   "ID",
+   "Objectif",
+   "Prototype",
+   "Limite",
+   "État"
+  ],
+  "rows": [
+   [
+    "ANA-01",
+    "Anatomie masculine adulte",
+    "Modèle adulte de 1,81 m, épaules et mâchoire propres au profil",
+    "Silhouette et déformation à contrôler en combat",
+    "Prototype"
+   ],
+   [
+    "ANA-02",
+    "Anatomie féminine adulte",
+    "Modèle adulte de 1,69 m, visage et proportions propres au profil",
+    "Vérifier le transfert des animations historiques",
+    "Prototype"
+   ],
+   [
+    "ANA-03",
+    "Proportions anthropométriques",
+    "Mesures bilatérales du rig et cinq coupes par modèle",
+    "Les vêtements influencent certaines coupes",
+    "Prototype"
+   ],
+   [
+    "ANA-04",
+    "Asymétries corporelles naturelles",
+    "Décalages doux des joues, commissures et sourcils",
+    "Pas de distribution statistique individuelle",
+    "Prototype"
+   ],
+   [
+    "ANA-05",
+    "Structure crânienne",
+    "Volume externe et coupe transversale au-dessus des yeux",
+    "Os du crâne séparés à construire",
+    "Prototype"
+   ],
+   [
+    "ANA-06",
+    "Anatomie faciale",
+    "Arcades, sourcils, lèvres, yeux articulés et mandibule",
+    "Dentition et expressions complexes à créer",
+    "Prototype"
+   ],
+   [
+    "ANA-07",
+    "Structure cervicale",
+    "Rotation répartie sur trois pivots cervicaux",
+    "Valider les butées sous charge",
+    "Prototype"
+   ],
+   [
+    "ANA-08",
+    "Cage thoracique",
+    "Expansion visuelle du thorax et coupe au repos",
+    "Pas de côtes articulées ni de mesure respiratoire",
+    "Prototype"
+   ],
+   [
+    "ANA-09",
+    "Ceinture scapulaire",
+    "Couplage clavicule et élévation de chaque épaule",
+    "Glissement scapulaire à calibrer",
+    "Prototype"
+   ],
+   [
+    "ANA-10",
+    "Colonne vertébrale",
+    "Flexion distribuée sur cinq segments rachidiens",
+    "Absence de simulation intervertébrale",
+    "Prototype"
+   ],
+   [
+    "ANA-11",
+    "Bassin",
+    "Rotation du bassin et mesure entre les hanches",
+    "Les appuis ne sont pas verrouillés",
+    "Prototype"
+   ],
+   [
+    "ANA-12",
+    "Membres supérieurs",
+    "Chaînes de bras, coude, avant-bras et main mesurées",
+    "Tester portée, torsion et contact des gants",
+    "Prototype"
+   ],
+   [
+    "ANA-13",
+    "Membres inférieurs",
+    "Flexion couplée des hanches et des genoux",
+    "Valider en appui dynamique et en escalier",
+    "Prototype"
+   ],
+   [
+    "ANA-14",
+    "Mains et doigts",
+    "Dix doigts réglables, 30 canaux et opposition du pouce",
+    "Contact des pulpes et fermeture autour d’un objet à résoudre",
+    "Prototype"
+   ],
+   [
+    "ANA-15",
+    "Pieds et orteils",
+    "Flexion des dix orteils et 28 repères distaux",
+    "Tester la charge sur talon et avant-pied",
+    "Prototype"
+   ],
+   [
+    "ANA-16",
+    "Répartition des masses",
+    "Répartition normalisée sur 14 segments",
+    "Scénario indicatif sans masses individuelles mesurées",
+    "Prototype"
+   ],
+   [
+    "ANA-17",
+    "Volumes musculaires",
+    "Cible de forme Muscle indépendante",
+    "Aucune force ni contraction locale calculée",
+    "Prototype"
+   ],
+   [
+    "ANA-18",
+    "Tissus adipeux",
+    "Cible Volume, variation de corpulence MakeHuman",
+    "Aucune mesure de graisse ni déformation de tissu mou",
+    "Prototype"
+   ],
+   [
+    "ANA-19",
+    "Enveloppe cutanée",
+    "Teinte par sommet et modulation locale des joues",
+    "Pores, diffusion sous-cutanée et glissement à améliorer",
+    "Prototype"
+   ],
+   [
+    "ANA-20",
+    "Variations morphologiques individuelles",
+    "Combinaison bornée des deux cibles sur chaque profil",
+    "Reste à relier au générateur de population",
+    "Prototype"
+   ]
+  ]
+ }
 }
