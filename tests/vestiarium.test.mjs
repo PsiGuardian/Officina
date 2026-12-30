@@ -1,3 +1,5 @@
+import {garmentGLB} from '../lib/pannea-glb.mjs'
+import {panelSVG} from '../lib/pannea.mjs'
 import {inspection} from '../lib/draperia.mjs'
 import {locateSegments,surfacePair} from '../lib/sartoria-scan.mjs'
 import {scanPenetrations} from '../lib/penetratio.mjs'
@@ -37,6 +39,37 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  const kit=dress(root,m,{...garments,...human},looks.Quotidien)
  const mixer=new T.AnimationMixer(root)
  assert.ok(clips.length>=43)
+ const sections=kit.form.sections
+ kit.apply({...looks.Fjord,bustSize:106,midSize:106,hipSize:106})
+ for(const k of ['chest','waist','hips'])assert.ok(kit.form.sections[k].contour>sections[k].contour,k)
+ const walk=clips.find(c=>c.name==='Walk_Loop')
+ for(const thickness of [0,3]){
+  kit.apply({...looks.Fjord,thickness})
+  const {mesh,plan}=kit.panels('top')
+  assert.equal(plan.panels.length,4)
+  assert.ok(plan.seams.length>0)
+  assert.match(panelSVG(plan,mesh.geometry),/<svg/)
+  const bytes=garmentGLB(kit,m.id,walk,'top')
+  const result=await new GLTFLoader().parseAsync(bytes.buffer,'')
+  assert.equal(result.animations.length,1)
+  const copy=result.scene.getObjectByName('PANNEA_top')
+  assert.equal(copy.geometry.attributes.position.count,thickness?mesh.geometry.userData.garment.outerCount*2:mesh.geometry.attributes.position.count)
+  const playback=new T.AnimationMixer(result.scene)
+  playback.clipAction(result.animations[0]).play()
+  mixer.clipAction(walk).reset().play()
+  playback.update(.48*walk.duration)
+  mixer.update(.48*walk.duration)
+  root.updateMatrixWorld(true)
+  result.scene.updateMatrixWorld(true)
+  for(let i=0;i<mesh.geometry.userData.garment.outerCount;i+=17){
+   const point=o=>o.getVertexPosition(i,new T.Vector3()).applyMatrix4(o.matrixWorld)
+   const gap=point(copy).distanceTo(point(mesh))
+   assert.ok(gap<.0001,'écart GLB en m '+gap)
+  }
+  mixer.stopAllAction()
+  root.updateMatrixWorld(true)
+ }
+ kit.apply(looks.Quotidien)
  const arm=root.getObjectByName('Vestis_tee')
  assert.ok(arm.skeleton===root.getObjectByName('Vestis_crop').skeleton)
  const start=arm.geometry.attributes.position.array.slice()

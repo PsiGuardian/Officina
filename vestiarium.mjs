@@ -1,3 +1,4 @@
+import {studioUI,inputGroup} from './lib/pannea-ui.mjs'
 import {inspection,neutral,patternControls,proposals,improves,preserves} from './lib/draperia.mjs'
 import {adjustments} from './lib/sartoria.mjs'
 import {locateSegments,surfacePair} from './lib/sartoria-scan.mjs'
@@ -82,7 +83,7 @@ for(const [k,[label,min,max]] of Object.entries(adjustments)){
  const value=document.createElement('output')
  value.id='value-'+k
  Object.assign(slider,{type:'range',min,max,step:1})
- row.append(slider,value);$(Object.hasOwn(patternControls,k)?'patternInputs':'measures').append(row)
+ row.append(slider,value);$(inputGroup(k)??(Object.hasOwn(patternControls,k)?'patternInputs':'measures')).append(row)
 }
 for(const [k,label] of Object.entries(extras)){
  const l=document.createElement('label'),box=input(k,document.createElement('input'))
@@ -279,6 +280,7 @@ function change(value){
  for(const k of Object.keys(adjustments))$('value-'+k).value=look[k]
  actor?.kit.apply(look)
  if(actor)inspect()
+ updateDraft()
  refreshTrials()
  $('fit').textContent=[['pants','jeans','cargo','jog'].includes(look.lower)&&look.socks!=='none'?'Le pantalon recouvre les chaussettes.':'',
   look.shoes==='boots'&&look.socks==='ankle'?'Les bottines couvrent les chevilles.':'',
@@ -388,7 +390,7 @@ async function load(){
   activeMount.add(root,helper);root=null
   $('clip').replaceChildren(...actor.clips.map(c=>new Option(c.name,c.name)))
   selectClip(prior.replace(/Female|Male/,sex==='F'?'Female':'Male')||'Walk_Loop')
-  inspect();view(angle)
+  inspect();updateDraft();view(angle)
  }catch(e){
   if(root)dispose(root)
   if(actor)$('sex').value=actor.sex
@@ -467,5 +469,6 @@ renderer.setAnimationLoop(now=>{
  }
  renderer.render(scene,camera)
 })
+const updateDraft=studioUI({$,read:()=>({actor,action,look}),change,download,say})
 change(look)
 load()

@@ -5,28 +5,42 @@
 <link rel="stylesheet" href="./vestiarium.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
 </head><body><script type="module" src="./raccord.mjs"></script>
-<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM IV · DRAPERIA</h1><a href="./speculum.html">SPECULUM ↗</a></header>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM V · PANNEA</h1><a id="mode" href="?joueur=1">Vue joueur</a><a class="expert" href="./speculum.html">SPECULUM ↗</a></header>
 <main>
 <aside>
 <h2>01　Silhouette</h2>
 <select id="sex" aria-label="Personnage"><option value="F">Femme</option><option value="M">Homme</option></select>
-<label class="layers">Inspection
+<label class="layers expert">Inspection
 <select id="inspection"><option value="dressed">Personnage habillé</option><option value="body">Mannequin seul</option><option value="cloth">Vêtements seuls</option><option value="solid">Mannequin sous la tenue</option><option value="overlay">Mannequin en filaire</option></select></label>
-<p id="dimensions"></p>
+<p id="dimensions" class="expert"></p>
+<details id="bodySizes"><summary>Mensurations</summary><p id="sections"></p><div id="bodyInputs"></div></details>
+<h2>Mes créations</h2>
+<div class="row"><input type="text" id="designName" maxlength="40" placeholder="Nom de ma tenue" aria-label="Nom de ma tenue"><button id="keep">Garder</button></div>
+<div class="row"><select id="library" aria-label="Mes créations"></select><button id="wear">Essayer</button><button id="forget">Retirer</button></div>
+<p id="shelfInfo" role="status">Tenues enregistrées dans ce navigateur.</p>
 <h2>02　Collection</h2>
 <div id="looks"></div>
 <h2>03　Pièces et couleurs</h2>
 <div id="clothes"></div>
+<details id="draft" open><summary>Patrons et assemblage</summary>
+<div class="row"><select id="part" aria-label="Pièce à éditer"><option value="top">Haut</option><option value="lower">Bas</option><option value="outer">Veste ouverte</option></select>
+<button id="svgFile">SVG</button></div>
+<p>Glissez un panneau vers le bas pour allonger le devant ou le dos, ou élargir les poignets ou les genoux. Coutures en orange.</p>
+<div id="paper"></div><p id="seams"></p>
+<div id="gradeInputs"></div>
+<button id="restoreCut">Réinitialiser la coupe</button>
+<p class="expert">Dimensions projetées au repos. Les segments orange relient les panneaux.</p>
+</details>
 <h2>Tissus et mouvement</h2>
 <div id="weaves"></div>
 <div id="measures"></div>
-<details id="pattern"><summary>Ajuster le patron</summary>
+<details class="expert" id="pattern"><summary>Ajuster le patron</summary>
 <div id="patternInputs"></div>
 <p>Le revers à zéro conserve le bord d’origine. Les autres valeurs limitent sa profondeur.</p>
 <button id="neutral">Réinitialiser les retouches</button></details>
 <p id="fit"></p>
 <div id="extras"></div>
-<h2>04　Intersections</h2>
+<div class="expert"><h2>04　Intersections</h2>
 <div class="row"><select id="zone" aria-label="Surfaces à comparer">
 <option value="torso">Haut et corps source</option>
 <option value="thighs">Bas et corps source</option>
@@ -41,11 +55,13 @@
 <button id="sweepAll">Tous les clips · une pose à 48 %</button>
 <p>Le balayage conserve les 500 derniers relevés dans le bilan JSON et revient au maximum de longueur cumulée. Le corps source est la surface de la combinaison d’origine. Les tests portent sur le personnage actif.</p>
 <p id="finding" role="status">La lecture s’arrête sur la pose analysée.</p>
-<h2>05　Ma tenue</h2>
+</div><h2>Ma tenue</h2>
 <div class="row"><button id="save">Mémoriser A</button><button id="swap">Échanger A / B</button></div>
 <button id="parallel" aria-pressed="false">Comparer côte à côte</button>
 <p id="pairInfo">Mémoriser A, puis choisir une autre tenue ou silhouette.</p>
 <div class="row"><button id="export">Exporter JSON</button><button id="import">Importer</button></div>
+<div class="row"><button id="glb">GLB de la tenue</button><button id="glbPart">GLB de la pièce</button></div>
+<p>Export avec squelette et animation sélectionnée, sans le corps ni les accessoires rigides.</p>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <button class="main" id="equip">Équiper dans AUTONOMIA</button>
 <button id="reset">Rétablir la tenue du jeu</button>
@@ -61,10 +77,10 @@
 <div class="row"><input type="range" id="time" min="0" max="1" step=".001" value="0" aria-label="Position dans le clip"><output id="stamp"></output></div>
 <div class="row"><label>Vitesse <select id="speed"><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option></select></label>
 <label>Vent <input id="wind" type="range" min="-5" max="5" step=".1" value="0"></label>
-<label><input type="checkbox" id="bones"> Os</label>
-<label><input type="checkbox" id="wire"> Maillage</label>
+<label class="expert"><input type="checkbox" id="bones"> Os</label>
+<label class="expert"><input type="checkbox" id="wire"> Maillage</label>
 <button id="cycle">Défiler les clips</button><button id="shot">Photo</button></div>
-<details id="qa"><summary>Fiche d’essai · <span id="count">0 clip vérifié</span></summary>
+<details class="expert" id="qa"><summary>Fiche d’essai · <span id="count">0 clip vérifié</span></summary>
 <div class="row"><input id="note" type="text" maxlength="180" placeholder="Ex. manche au coude droit" aria-label="Observation">
 <button id="good">Conforme</button><button id="review">À revoir</button><button id="unseen">Clip non testé</button>
 <button id="revisit">Revoir la pose</button><button id="report">Bilan JSON</button></div></details>
