@@ -1,3 +1,4 @@
+import {detect,grip,obstacle,spring} from './contactus.mjs'
 import {platform,transfer,recovery} from './equilibrium.mjs'
 import * as T from 'three'
 const [rig,F]=window.bioData,$=id=>document.getElementById(id),V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion(),Y=V(0,1,0),pos=b=>b.getWorldPosition(V()),deg=180/Math.PI
@@ -31,7 +32,7 @@ function solve(a,s,arm,target){
  aim(y,z,o.clone().addScaledVector(v,h))
  return [Math.acos(T.MathUtils.clamp((h*h-l*l-r*r)/(2*l*r),-1,1))*deg,pos(z).distanceTo(target)]
 }
-function pose(a,i,partner=false,iv=true,state=null){
+function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  let [id,n,surf,origin,x,y,u,v]=F[+$('f').value],arm=origin=='épaule',sg=$('side').value=='r'?-1:1
  let t=Math.min(i/16,(32-i)/16),w=t*t*(3-2*t),p=partner?0:w,turn=-sg*p*(arm?.32:.54)
  a.bones.forEach((b,j)=>b.quaternion.copy(a.q[j]))
@@ -43,6 +44,13 @@ function pose(a,i,partner=false,iv=true,state=null){
   a.root.position.y-=.03*load
  }
  if(state)a.root.position.z-=state.x
+ if(ctl){
+  a.root.position.x+=ctl.center||0
+  a.root.position.z+=partner?ctl.recoil:0
+  if(state?.angle)for(let [n,b] of Object.entries(a.D)){
+   if(/^spine_0[2-5]$/.test(n))b.rotateX(.075*spring(i)*state.angle)
+  }
+ }
  a.D.pelvis.rotateOnWorldAxis(Y,turn)
  for(let j=1;j<=5;j++){
  let b=a.D['spine_0'+j];b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),-sg*p*(arm?.075:(iv?-.066:-.038)))
@@ -61,7 +69,7 @@ function pose(a,i,partner=false,iv=true,state=null){
  }
  for(let isArm of [true,false]){
  let end=(isArm?'hand':'foot')+s,base=(isArm?'upperarm':'thigh')+s
- let anchor=a.R(end).applyQuaternion(a.root.quaternion).add(V(0,0,partner?a.root.position.z:0))
+ let anchor=a.R(end).applyQuaternion(a.root.quaternion).add(V(0,0,partner?+$("gap").value/100:0))
  if(state&&!isArm&&side!==sg){anchor.z-=state.foot;anchor.y+=state.lift}
  let start=isArm?pos(a.D[base]).add(V(side*.013,.025,.27).applyQuaternion(a.root.quaternion)):anchor
  let target=start.clone()
@@ -74,6 +82,20 @@ function pose(a,i,partner=false,iv=true,state=null){
  target.lerp(dest,k).addScaledVector(V(side*((1-k)*x+k*u),(1-k)*y+k*v,0),3*k*(1-k)*L)
  }
  if(load&&active&&!isArm)target.y+=.03*load*w
+ if(ctl){
+  if(partner&&isArm)target.z+=ctl.guard[side<0?0:1]
+  if(active&&arm===isArm){
+   target.z-=ctl.back
+   target.x+=ctl.tangent
+  }
+  if(active&&isArm&&ctl.lock){
+   target.lerp(ctl.lock,Math.min(1,p*2))
+   for(let finger of ['thumb','index','middle','ring','pinky'])for(let k=1;k<=3;k++){
+    const bone=a.D[finger+'_0'+k+s]
+    if(bone)bone.rotateX(.63*ctl.curl*p)
+   }
+  }
+ }
  stats.push(...solve(a,s,isArm,target))
  if(!isArm)a.D[end].quaternion.premultiply(a.D[end].parent.getWorldQuaternion(Q()).invert().multiply(a.root.quaternion).multiply(a.D[end].parent.userData.bind))
  if(load&&!active&&!isArm){
@@ -129,9 +151,10 @@ function shift(actor,v,z){
  for(let [p,q] of v.seg){p.z+=z;q.z+=z}
  v.C.z+=z
 }
-function sample(i,iv=$('version').value==='4'){
+function sample(i,iv=$('version').value!=='3',five=$('version').value==='5'){
  const stress=iv?+$('stress').value:0
  const state=stress?recovery(i,stress):null
+ if(five)return resolveV(i,state)
  let a=pose(A,stress?0:i,false,iv,state),b=pose(B,i,true,iv),h=$('duo').checked?contacts(a,b):[]
  let before=h.length,push=0,peak=Math.max(0,...h.map(x=>x[2]))
  // Séparation bornée le long de l'axe du duel. Le déplacement global des appuis est comptabilisé.
@@ -141,10 +164,78 @@ function sample(i,iv=$('version').value==='4'){
  }
  return {a,b,h,before,push,peak,state}
 }
+const barrier=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x688ab0}))
+scene.add(barrier)
+const byName=Object.fromEntries(rig.map(([n],i)=>[n,i]))
+function detailed(v){
+ let seg=v.seg.slice()
+ for(let s of ['_l','_r']){
+  const P=n=>v.pts[byName[n+s]]
+  seg.push([P('hand'),P('middle_01'),.036])
+  for(let f of ['thumb','index','middle','ring','pinky'])seg.push([P(f+'_01'),P(f+'_03'),.011])
+ }
+ return seg
+}
+function resolveV(i,state){
+ const ctl={back:0,recoil:0,tangent:0,guard:[0,0],lock:null,curl:0}
+ const mode=$('boundary').value,arm=F[+$('f').value][3]==='épaule',right=$('side').value==='r',duo=$('duo').checked
+ const id=arm?(right?8:3):(right?10:5)
+ const bSide=right?'_l':'_r',aSide=right?'_r':'_l'
+ let b=pose(B,i,true,true,null,ctl)
+ if(duo&&$('hold').value!=='free'&&!state&&arm){
+  const wrist=b.pts[byName['hand'+bSide]],elbow=b.pts[byName['lowerarm'+bSide]]
+  ctl.lock=($('hold').value==='under'?elbow:wrist).clone()
+  ctl.lock.z-=.055
+  if($('hold').value==='under'){ctl.lock.x*=.7;ctl.lock.y-=.03}
+  ctl.curl=.3
+ }
+ const prev=i>0&&duo&&!state?detailed(pose(A,i-1,false,true,null,ctl)):null
+ let a=pose(A,state?0:i,false,true,state,ctl)
+ const raw=detailed(a),def=detailed(b)
+ const probe=duo?detect(raw,def,prev?[prev,def]:null):{hits:[],early:0,uncertain:0}
+ let h=probe.hits,peak=Math.max(0,...h.map(x=>x[2])),before=h.length
+ let soft=Math.min(.008,peak*.16),status='libre',bend=0
+ if(ctl.lock){
+  let hand=a.pts[byName['hand'+aSide]],gap=hand.distanceTo(ctl.lock)
+  status=grip($('hold').value,gap,Math.abs(hand.x)<Math.abs(b.pts[byName['lowerarm'+bSide]].x),peak>.065)
+  ctl.curl=status==='établi'?1:.2
+  if(status==='contesté'||status==='hors de portée')ctl.lock=null
+  a=pose(A,i,false,true,null,ctl);h=detect(detailed(a),def).hits
+ }
+ const active=j=>j===id||j===id-1||(!arm&&j===id+1)||(arm&&(right?j>=18:j>=12&&j<18))
+ for(let k=0;k<10&&h.length&&!state;k++){
+  const depth=Math.max(0,...h.filter(([j])=>active(j)).map(x=>x[2]))
+  const step=Math.min(.085,depth*1.22+.002)
+  if(depth>.0001&&!ctl.lock)ctl.back=Math.min(.34,ctl.back+step)
+  // Limiteur de glissement tangent proportionnel à la correction normale.
+  if(prev&&depth>0)ctl.tangent=Math.max(-.028,Math.min(.028,Math.sign(prev[id][1].x-raw[id][1].x)*Math.min(.32*ctl.back,Math.abs(prev[id][1].x-raw[id][1].x))))
+  const d=Math.max(...h.map(x=>x[2]))
+  const wall=obstacle(b.seg,mode,+$('gap').value/100+.19)
+  bend=Math.max(bend,wall.bend)
+  ctl.recoil=Math.min(.044,Math.max(0,ctl.recoil+.36*d-Math.max(0,wall.depth-wall.bend)))
+  for(let j=0;j<2;j++){
+   let amount=Math.max(0,...h.filter(([,y])=>j===0?(y===7||y===8||y>=18):(y===2||y===3||(y>=12&&y<18))).map(x=>x[2]))
+   ctl.guard[j]=Math.min(.085,ctl.guard[j]+.56*amount)
+  }
+  b=pose(B,i,true,true,null,ctl)
+  a=pose(A,i,false,true,null,ctl)
+  h=detect(detailed(a),detailed(b)).hits
+  if(h.length&&Math.max(...h.map(x=>x[2]))<.00002)break
+ }
+ if(platform(a).margin<0&&!arm&&!state&&$('balance').checked){
+  let foot=a.seg[right?6:11][0]
+  ctl.center=Math.sign(foot.x-a.C.x)*.006
+  a=pose(A,i,false,true,null,ctl)
+  h=duo?detect(detailed(a),detailed(b)).hits:[]
+ }
+ if(status==='établi'&&ctl.lock&&a.pts[byName['hand'+aSide]].distanceTo(ctl.lock)>.069)status='relâché'
+ if(duo)bend=Math.max(bend,obstacle(b.seg,mode,+$('gap').value/100+.19).bend)
+ return {a,b,h,before,push:0,peak,state,detail:{...ctl,early:probe.early,uncertain:probe.uncertain,soft,status,bend}}
+}
 const polygon=new T.LineLoop(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x9fe5ff}))
 polygon.frustumCulled=false;scene.add(polygon)
 function draw(){
- let i=+$('t').value,{a,b,h,before,push,state}=sample(i),g=+$('gap').value/100
+ let i=+$('t').value,{a,b,h,before,push,state,detail}=sample(i),g=+$('gap').value/100
  line(A,a);line(B,b);B.lines.visible=B.dot.visible=$('duo').checked
  for(let [bone,j] of meshMap)bone.quaternion.copy(A.bones[j].quaternion)
  hits.geometry.dispose();hits.geometry=new T.BufferGeometry().setFromPoints(h.map(x=>x[3]))
@@ -154,6 +245,17 @@ function draw(){
  polygon.material.color.set(margin>=0?0x74ecd0:0xff6048)
  $('report').textContent='Marge d’appui estimée '+(margin===null?'indisponible':Math.round(margin*1000)+' mm')+'   •   '+h.length+' contacts   •   '+Math.round(1000*Math.max(0,...h.map(x=>x[2])))+' mm de chevauchement maximal\nHauteur du centre de masse '+a.C.y.toFixed(3)+' m   •   Cible la plus éloignée de sa solution '+Math.round(1000*Math.max(...a.stats.filter((_,k)=>k%2)))+' mm'
  $('report').textContent+='\nContacts avant correction '+before+' • séparation '+Math.round(push*1000)+' mm • '+(state?.mode||'geste')
+ barrier.visible=!!detail&&$('boundary').value!=='open'
+ if(barrier.visible){
+  let pts=[],wall=$('boundary').value==='wall',z=g+.19
+  for(let y of wall?Array.from({length:13},(_,j)=>j*.15):[.48,.87,1.26]){
+   let mid=V(0,y,z+detail.bend)
+   pts.push(V(-1.3,y,z),mid,mid,V(1.3,y,z))
+  }
+  if(wall)for(let x=-1.2;x<=1.21;x+=.15)pts.push(V(x,0,z),V(x,1.8,z))
+  barrier.geometry.dispose();barrier.geometry=new T.BufferGeometry().setFromPoints(pts)
+ }
+ if(detail)$('report').textContent+='\nMain · '+detail.status+'   •   balayages traversants '+detail.early+'   •   compression estimée '+Math.round(detail.soft*1000)+' mm   •   flexion barrière '+Math.round(detail.bend*1000)+' mm'
  let c=$('view'),z=B.lines.visible?g/2:.2
  renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix()
  let r=Math.max(3.35,3.05/camera.aspect)
@@ -225,18 +327,18 @@ $('mesh').onchange=async()=>{
  }catch(e){$('msg').textContent=e.message}
 }
 F.forEach(([id,n],i)=>$('f').add(new Option(id+' · '+n,i)))
-for(let id of ['version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
+for(let id of ['hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
 let timer,drag
 $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Lecture'}else{timer=setInterval(()=>{$('t').value=(+$('t').value+1)%33;draw()},90);$('play').textContent='Pause'}}
 $('view').onpointerdown=e=>{drag=e;$('view').setPointerCapture(e.pointerId)}
 $('view').onpointermove=e=>{if(drag){az+=(e.clientX-drag.clientX)*.01;el=T.MathUtils.clamp(el+(e.clientY-drag.clientY)*.008,-1,1);drag=e;draw()}}
 $('view').onpointerup=$('view').onpointercancel=()=>drag=null
-window.onresize=draw;draw();window.lab={tables,sample,draw,platform,support,recovery}
+window.onresize=draw;draw();window.lab={detailed,tables,sample,draw,platform,support,recovery}
 $('csvIV').onclick=()=>{
- const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m']]
+ const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m','main','compression_m','cisaillement_m','traversees','indetermines','barriere_m','recul_B_m','retrait_effecteur_m']]
  for(let i=0;i<33;i++){
- let {a,h,before,push,peak,state}=sample(i)
- rows.push([F[+$('f').value][0],$('side').value,i,$('version').value,state?.mode||'geste',platform(a).margin,before,h.length,push,peak,Math.max(0,...h.map(x=>x[2]))])
+ let {a,h,before,push,peak,state,detail:d}=sample(i)
+ rows.push([F[+$('f').value][0],$('side').value,i,$('version').value,state?.mode||'geste',platform(a).margin,before,h.length,push,peak,Math.max(0,...h.map(x=>x[2])),d?.status,d?.soft,d?.tangent,d?.early,d?.uncertain,d?.bend,d?.recoil,d?.back])
  }
- draw();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(rows)]));a.download='AEQ-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ draw();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(rows)]));a.download='CNT-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
