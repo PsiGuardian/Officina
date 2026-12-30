@@ -1,3 +1,8 @@
+import {study,refine,marker9,kneePole,trace9} from './perfectio.mjs'
+import {observatory} from './observer9.mjs'
+import {profiles,profile} from './profils.mjs'
+import {plan,codes,referenceMotion,segmentAt,markers} from './fluiditas.mjs'
+import {checkPose} from './rigueur.mjs'
 import {motion,combos,duration} from './motus.mjs'
 import {studio,ids,install,sync,dispose} from './incarnatio.mjs'
 import {detect,grip,obstacle,spring} from './contactus.mjs'
@@ -30,12 +35,28 @@ function aim(b,child,target){
  const o=pos(b),u=pos(child).sub(o).normalize(),v=target.clone().sub(o).normalize(),p=b.parent.getWorldQuaternion(Q())
  b.quaternion.premultiply(p.clone().invert().multiply(Q().setFromUnitVectors(u,v)).multiply(p)).normalize()
 }
-function solve(a,s,arm,target){
+function solve(a,s,arm,target,hook=0,ix=null){
  const [x,y,z]=(arm?['upperarm','lowerarm','hand']:['thigh','calf','foot']).map(n=>a.D[n+s])
  const o=pos(x),l=o.distanceTo(pos(y)),r=pos(y).distanceTo(pos(z)),d=target.clone().sub(o),len=d.length(),v=d.normalize()
  const min=arm?8:3,max=arm?145:139,reach=angle=>Math.sqrt(l*l+r*r+2*l*r*Math.cos(angle/deg))
  const h=T.MathUtils.clamp(len,reach(max),reach(min)),k=(l*l-r*r+h*h)/(2*h)
- const pole=(arm?V(s=='_r'?-.6:.6,-1,-.38):V(s=='_r'?-.18:.18,.14,1)).applyQuaternion(a.root.quaternion)
+ let pole=(arm?V(s=='_r'?-.6:.6,-1,-.38):V(s=='_r'?-.18:.18,.14,1)).applyQuaternion(a.root.quaternion)
+ if(ix&&!arm){
+  if(ix.g.arm||ix.g.side!==s[1]){
+   // Le genou d'appui accompagne la rotation de l'avant-pied.
+   pole.applyAxisAngle(Y,ix.pivot*(ix.g.arm?.25:.63))
+  }else pole=kneePole(v,s==='_r'?-1:1,ix,V)
+ }
+ if(ix&&arm){
+  const sign=s==='_r'?-1:1
+  // Coudes plus proches des côtes au repos. Sur un crochet, le coude
+  // rejoint progressivement le plan horizontal de l'épaule.
+  pole.set(.31*sign,-1,-.12)
+  if(hook){
+   const angle=.30+hook*(ix.g.family.startsWith('crochet')?1.69:1.04)
+   pole.set(sign*Math.sin(angle),-Math.cos(angle),-.11)
+  }
+ }else if(hook)pole.lerp(V(s==='_r'?-1:1,-.12,-.14),hook)
  pole.addScaledVector(v,-pole.dot(v)).normalize()
  aim(x,y,o.clone().addScaledVector(v,k).addScaledVector(pole,Math.sqrt(Math.max(0,l*l-k*k))))
  aim(y,z,o.clone().addScaledVector(v,h))
@@ -44,7 +65,11 @@ function solve(a,s,arm,target){
 function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  let [id,n,surf,origin,x,y,u,v]=F[+$('f').value],arm=origin=='épaule',sg=$('side').value=='r'?-1:1
  let t=Math.min(i/16,(32-i)/16),w=t*t*(3-2*t),p=partner?0:w,turn=-sg*p*(arm?.32:.54)
- const m=ctl?.config?motion(i,arm,sg,partner,ctl.config):null
+ const ref=ctl?.config?.g
+ if(ref){arm=ref.arm;sg=ref.side==='l'?1:-1}
+ let m=ref?referenceMotion(i,partner,ctl.config):ctl?.config?motion(i,arm,sg,partner,ctl.config):null
+ const ix=!!ref?.spec&&!partner
+ if(ix)m=refine(m,i,ctl.config)
  if(m){p=m.strike;turn=m.yaw}
  a.bones.forEach((b,j)=>b.quaternion.copy(a.q[j]))
  a.root.position.set(partner?0:($('balance').checked&&!arm?-sg*.075*p:0),-.035,partner?+$('gap').value/100:0)
@@ -56,7 +81,7 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  }
  if(m){
   const k=a.shape.lower
-  a.root.position.set(m.shift*k*($('balance').checked?1:0),-(m.drop+.032)*k,partner?+$('gap').value/100-m.body-m.drive:m.body+m.drive)
+  a.root.position.set(m.shift*k*(ref||$('balance').checked?1:0),-(m.drop+.032)*k,partner?+$('gap').value/100-m.body-m.drive:m.body*(ref?k:1)+m.drive)
  }
  if(state)a.root.position.z-=state.x
  if(ctl){
@@ -73,8 +98,8 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
   for(let j=1;j<=5;j++){
    const b=a.D['spine_0'+j]
    rotate(b,Y.clone(),m.shoulder/5)
-   rotate(b,V(1,0,0),(partner?-1:1)*(.13+.05*m.gather-.19*m.recoil)/5)
-   rotate(b,V(0,0,1),(-sg*.22*m.slip+(arm?0:-sg*.28*p))/5)
+   rotate(b,V(1,0,0),(partner?-1:1)*(.13+.05*m.gather-.19*m.recoil-(m.lean||0)*.33)/5)
+   rotate(b,V(0,0,1),(-sg*(m.style.angle||.22)*m.slip+(arm?0:-sg*.28*p))/5)
   }
   for(const name of ['neck_01','neck_02','neck_03','head']){
    const b=a.D[name]
@@ -97,6 +122,7 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  let s=side<0?'_r':'_l',active=!partner&&side===sg
  for(let [name,k] of [['clavicle',.1],['shoulder01',.07]]){
  let b=a.D[name+s];b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),active?-side*k*p:0)
+ if(ix&&arm&&active)b.rotateOnAxis(V(0,0,1).applyQuaternion(b.getWorldQuaternion(Q()).invert()),side*k*1.98*m.pole)
  }
  for(let isArm of [true,false]){
  let end=(isArm?'hand':'foot')+s,base=(isArm?'upperarm':'thigh')+s
@@ -109,15 +135,56 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
   const dir=partner?-1:1,scale=a.shape.limb
   if(isArm){
    const head=pos(a.D.head)
-   target.copy(head).add(V(dir*side*.108*scale,(side>0?-.022:0)-m.style.chin*scale,dir*(m.style.hand+(side>0?.065:0))*scale))
+   if(ref){
+    const forward=side===m.lead
+    const retreat=(m.carrySide===side?.062*m.carry:0)
+    target.copy(head).add(V(dir*side*(ix?.127:.108)*scale,(forward?-.022:0)-m.style.chin*scale-(ix?.043:0),
+      dir*((forward?m.style.leadHand:m.style.rearHand)+retreat)*scale))
+    if(ix){
+     // La main en garde reste devant l'épaule, même en forte rotation.
+     // Construire le dégagement minimal avec les deux longueurs du côté.
+     const upper=pos(a.D[base]),elbow=a.R('lowerarm'+s)
+     const u=a.R(base).distanceTo(elbow),v=a.R(end).distanceTo(elbow)
+     const min2=u*u+v*v+2*u*v*Math.cos(137/deg)
+     const z=Math.sqrt(Math.max(.004,min2-(target.x-upper.x)**2-(target.y-upper.y)**2))
+     target.z=Math.max(target.z,upper.z+z)
+    }
+   }else target.copy(head).add(V(dir*side*.108*scale,(side>0?-.022:0)-m.style.chin*scale,dir*(m.style.hand+(side>0?.065:0))*scale))
   }else{
    const foot=m.foot(side)
    pivot=(active&&!arm?0:m.pivot*(arm?(active?1:.24):1))
-   target.set(dir*side*m.style.width*a.shape.lower,anchor.y-.032*a.shape.lower+foot.lift,(partner?+$('gap').value/100:0)+dir*foot.z*a.shape.lower)
+   target.set(dir*(ref?foot.x:side*m.style.width)*a.shape.lower,anchor.y-.032*a.shape.lower+foot.lift,(partner?+$('gap').value/100:0)+dir*foot.z*a.shape.lower)
    const ball=a.R('toe2-1'+s).sub(a.R(end)).applyQuaternion(a.root.quaternion)
    target.add(ball).sub(ball.clone().applyAxisAngle(Y,pivot))
   }
-  if(active&&arm===isArm){
+  if(ref&&active&&arm===isArm){
+   const o=pos(a.D[base]),joint=a.R((arm?'lowerarm':'calf')+s)
+   const L=ix?a.R(base).distanceTo(joint)+joint.distanceTo(a.R(end)):arm?a.shape.arm:a.shape.leg
+   const family=ref.family,hook=family.startsWith('crochet'),upper=family==='remontant'
+   const short=hook||upper
+   const level=family==='bas'?(ix?'thigh'+(side>0?'_r':'_l'):'thigh_l'):arm&&!/corps|bas/.test(family)?'head':'spine_03'
+   const refActor=$('duo').checked?B:A
+   const knee=$('duo').checked?ctl.config.B.knee:m.style.knee
+   const height=refActor.R(level).y-(knee+.032)*refActor.shape.lower+(family==='bas'?-.23:0)
+   const range=L*ref.reach
+   const aimLevel=ix&&arm?(level==='head'?(upper?-.089:hook?-.079:-.082):.087):0
+   const dy=T.MathUtils.clamp(height+aimLevel-o.y,-.73*range,.75*range)
+   const dx=T.MathUtils.clamp(-o.x+(ix?side*ref.spec.lane:short?side*.066:0),-.43*range,.43*range)
+   const destination=o.clone().add(V(dx,dy,Math.sqrt(Math.max(.001,range*range-dx*dx-dy*dy))))
+   if(ix)trace9(target,o,destination,m,side,arm?scale:a.shape.lower,a.R(base).distanceTo(joint),joint.distanceTo(a.R(end)))
+   else{
+   const arc=Math.sin(Math.PI*p)
+   target.lerp(destination,p)
+   if(arm){
+    target.x+=side*arc*(hook?.14:upper?.036:.009)*scale
+    target.y+=arc*(upper?-.137:hook?.018:-.009)*scale
+   }else{
+    const round=family==='circulaire'||family==='bas'
+    target.x+=side*arc*(ref.code==='F030'?-.104:round?.22:family==='latéral'?.105:.043)*scale
+    target.y+=arc*(round?.16:.26)*scale
+    target.z-=arc*(round?0:.078)*scale
+   }}
+  }else if(active&&arm===isArm){
    const o=pos(a.D[base]),L=arm?a.shape.arm:a.shape.leg
    const high=/haut|high|hache/i.test(n),low=/bas|low|calf|balay/i.test(n)
    const targetBone=arm?(/corps/i.test(n)?'spine_03':'head'):high?'head':low?'thigh_l':'spine_03'
@@ -156,24 +223,39 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
    }
   }
  }
- if(isArm&&ctl&&!(active&&ctl.lock)&&$('hold').value==='free'){
+ if(isArm&&ctl&&!(active&&ctl.lock)&&(ref||$('hold').value==='free')){
   // Garde fermée. La flexion des phalanges suit les axes locaux HUMANUM.
   for(const finger of ['index','middle','ring','pinky'])for(let k=1;k<=3;k++)
-   a.D[finger+'_0'+k+s].rotateX(-[0,1.18,1.45,.92][k]*(!m?1:.88+.12*p))
+   a.D[finger+'_0'+k+s].rotateX(-[0,1.18,1.45,.92][k]*(ix?1:!m?1:.88+.12*p))
   const thumb=k=>a.D['thumb_0'+k+s]
   aim(thumb(1),thumb(2),pos(a.D['index_02'+s]))
   aim(thumb(2),thumb(3),pos(a.D['middle_02'+s]))
  }
- stats.push(...solve(a,s,isArm,target))
+ const opening=ix&&active&&arm&&isArm?ref.spec.open*m.pole:
+  ref&&active&&isArm&&ref.family.startsWith('crochet')?p:0
+ stats.push(...solve(a,s,isArm,target,opening,ix?m:null))
  if(m&&isArm){
   const direction=pos(a.D[end]).sub(pos(a.D['lowerarm'+s])).normalize()
   aim(a.D[end],a.D['middle_01'+s],pos(a.D[end]).add(direction))
+  if(ix&&arm&&active&&['direct','corps'].includes(ref.family)){
+   // Pronation progressive autour de l'axe de l'avant-bras.
+   const axis=direction.clone().applyQuaternion(a.D[end].getWorldQuaternion(Q()).invert())
+   a.D[end].rotateOnAxis(axis,side*1.10*p)
+  }
  }
  if(!isArm)a.D[end].quaternion.premultiply(a.D[end].parent.getWorldQuaternion(Q()).invert().multiply(a.root.quaternion).multiply(a.D[end].parent.userData.bind))
  if(m&&!isArm){
   const b=a.D[end]
   b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),pivot)
-  if(active&&!arm)b.rotateX(.55*p)
+  if(active&&!arm){
+   if(ref){
+    const lateral=ref.family==='latéral',front=ref.family==='frontal'
+    // Le talon précède les orteils pour les poussées, le cou-de-pied prolonge le tibia pour les circulaires.
+    const tip=a.D['toe2-1'+s],dir=pos(tip).sub(pos(b)).normalize()
+    const out=lateral?V(-side*.65,.75,.03):front?V(0,.965,.26):V(side*.13,-.41,.90)
+    aim(b,tip,pos(b).add(dir.lerp(out,p)))
+   }else b.rotateX(.55*p)
+  }
  }else if(load&&!m&&!active&&!isArm){
   let b=a.D[end]
   b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),sg*.42*load*w)
@@ -227,7 +309,208 @@ function shift(actor,v,z){
  for(let [p,q] of v.seg){p.z+=z;q.z+=z}
  v.C.z+=z
 }
+// VIII s'appuie sur le même rig, le même solveur et le même catalogue que VII.
+const is9=()=>$('version').value==='9'
+const is8=()=>$('version').value==='8'||is9()
+let viewer
+let rows8=[],epoch=0,config8,offset8=0,queued=null,transition=null
+const impacts=new Map()
+function invalidate8(){++epoch;impacts.clear();memo.clear()}
+function stop(){if(timer)cancelAnimationFrame(timer);timer=null;$('play').textContent='Lecture'}
+function reset8(offset=0){
+ stop();invalidate8()
+ offset8=offset;transition=null;queued=null
+ $('pending8').textContent=''
+ if(is9()){
+  const g=study($('gesture9').value,$('side9').value)
+  rows8=[g]
+  config8={A:profile(viewer.styleFor(g.code)),B:profile('S01-03'),leadB:g.lead==='l'?'r':'l',defense:$('defense9').value,hit:0,hitAt:0}
+  $('t').max=32;$('t').value=0
+  viewer.select(g)
+  return
+ }
+ const A=profile($('styleA').value),B=profile($('styleB').value)
+ const single=$('series').value==='single'?{code:$('tech8').value,side:$('side8').value}:null
+ $('isolated').hidden=!single
+ rows8=plan(A.id,$('leadA').value,single,$('feint8').checked,$('step').value,offset)
+ config8={A,B,leadB:$('leadB').value,defense:$('defense').value,hit:0,hitAt:0}
+ $('t').max=rows8.length*32;$('t').value=0
+ $('seriesNote').textContent=(A.id==='S03-02'&&!single?'Illustration basse, sans capture ni balayage. ':'')+
+   rows8.map(g=>(g.feint?'Amorce ':'')+F.find(f=>f[0]===g.code)[1]+' '+(g.side==='l'?'G':'D')).join(' → ')+
+   (rows8[0].arm?'':' · Pas désactivé sur appui unique')
+}
+function mode8(){
+ stop();invalidate8()
+ const on=is8()
+ document.body.classList.toggle('v9',is9())
+ viewer.enable(is9())
+ document.body.classList.toggle('v8',on)
+ $('eight').hidden=!on||is9();$('quality').hidden=!on
+ $('studioTitle').textContent=is9()?'PERFECTIO IX':on?'FLUIDITAS VIII':'MOTUS VII'
+ document.title=document.title.split(' • ')[0]+' • '+$('studioTitle').textContent
+ if(!is9()&&A.skin&&B.skin)$('pair').textContent=A.skin.id+' × '+B.skin.id+' · LOD '+A.skin.lod
+ if(on)reset8()
+ else{$('t').max=32;$('t').value=Math.min(32,+$('t').value)}
+}
+function setup8(){
+ for(const p of profiles)for(const id of ['styleA','styleB','target8'])$(id).add(new Option(p.id+' · '+p.name,p.id))
+ for(const [code,n] of F)if(codes.includes(code))$('tech8').add(new Option(code+' · '+n,code))
+ $('styleB').value='S01-03';$('target8').value='S02-01'
+ for(const id of ['styleA','styleB','leadA','leadB','series','feint8','side8','tech8']){
+  $(id).oninput=()=>{reset8();draw()}
+ }
+ $('switch8').onclick=()=>{
+  queued=profile($('target8').value)
+  $('pending8').textContent='Au prochain double appui en fin de série → '+queued.name
+  if(!timer)play8(true)
+ }
+ $('csv8').onclick=export8
+ $('t').addEventListener('pointerdown',()=>{if(is8())stop()})
+ const v=new URLSearchParams(location.search).get('version')
+ if(['8','9'].includes(v))$('version').value=v
+ mode8()
+}
+function switchAtRest(){
+ if(transition){
+  const next=transition
+  $('styleA').value=next.id
+  const later=queued
+  reset8(offset8)
+  queued=later
+  draw()
+  return true
+ }
+ if(!queued)return false
+ const last=rows8.at(-1)
+ offset8=last.z+last.move
+ transition=queued;queued=null
+ $('pending8').textContent='Reprise des appuis · '+transition.name
+ rows8=[{...last,z:offset8,move:0,ms:520,prev:null,next:null,arm:true,feint:false}]
+ config8={...config8,swap:transition}
+ $('t').max=32;$('t').value=0
+ invalidate8();draw()
+ return true
+}
+function play8(continueAtRest=false){
+ if(!continueAtRest&&+$('t').value===+$('t').max&&!transition)reset8()
+ $('play').textContent='Pause'
+ let last=performance.now(),frame=+$('t').value,shown=frame
+ function tick(now){
+  const {g}=segmentAt(rows8,frame)
+  frame+=Math.max(0,Math.min(90,now-last))*32*config8.A.tempo*(+$('speed').value)/g.ms
+  last=now
+  if(frame>=+$('t').max){
+   $('t').value=$('t').max;draw()
+   if(is9()){
+    if(!viewer.loop()){stop();return}
+    frame=shown=0;last=now;$('t').value=0;draw()
+    timer=requestAnimationFrame(tick);return
+   }
+   if(!switchAtRest()){stop();return}
+   frame=0;$('play').textContent='Pause'
+  }
+  if(is9()){
+   // Résoudre aussi les quarts de pose pendant la lecture. Le cache reste
+   // borné à 129 instants et les 33 repères entiers restent exportables.
+   const knot=Math.floor(frame*4)/4
+   if(knot!==shown){shown=knot;$('t').value=Math.round(knot);draw(knot)}
+  }else if(Math.floor(frame)!==+$('t').value){$('t').value=Math.floor(frame);draw()}
+  timer=requestAnimationFrame(tick)
+ }
+ timer=requestAnimationFrame(tick)
+}
+const ctl8=config=>({config,back:0,recoil:0,tangent:0,guard:[0,0],lock:null,curl:0})
+function resolve8(i,c){
+ const g=c.g,right=g.side==='r',arm=g.arm
+ const active=j=>arm?(right?j>=18&&j<24:j>=12&&j<18):right?j===10||j===11:j===5||j===6
+ // Les avant-bras peuvent traverser la garde même si la main la dépasse.
+ // Corriger le membre entier sans lui attribuer une deuxième touche.
+ const movable=j=>active(j)||(arm&&j===(right?8:3))
+ const duo=$('duo').checked,mode=$('boundary').value
+ const protect=j=>j===2||j===3||j===7||j===8||j>=12&&j<24
+ // Recherche ordonnée du premier contact de l'effecteur, même en lecture aléatoire.
+ if(duo&&!g.feint&&!c.swap&&i>=g.start){
+  if(!impacts.has(g)){
+   let first=null,prev=null
+   const raw=ctl8(c)
+   for(let j=g.start;j<=g.peak;j++){
+    const av=detailed(pose(A,j,false,true,null,raw))
+    const bv=detailed(pose(B,j,true,true,null,raw))
+    const test=detect(av,bv,prev)
+    const touched=test.hits.filter(([k])=>active(k))
+    const target=touched.find(([,k])=>protect(k))||touched[0]
+    if(target){
+     first={hitAt:j,kind:protect(target[1])?'garde':'cible',hit:protect(target[1])?.23:.68}
+     break
+    }
+    prev=[av,bv]
+   }
+   impacts.set(g,first)
+  }
+  const impact=impacts.get(g)
+  if(impact&&i>=impact.hitAt)Object.assign(c,impact)
+ }
+ const ctl=ctl8(c)
+ let b=pose(B,i,true,true,null,ctl),a=pose(A,i,false,true,null,ctl)
+ let h=duo?detect(detailed(a),detailed(b)).hits:[]
+ const before=h.length,peak=Math.max(0,...h.map(x=>x[2]))
+ // Une amorce n'inflige aucune réaction, même si les capsules se chevauchent.
+ for(let k=0;k<24&&h.length&&!g.feint&&!c.swap;k++){
+  const depth=Math.max(0,...h.filter(([x])=>movable(x)).map(x=>x[2]))
+  if(depth<.0005)break
+  ctl.back=Math.min(.34,ctl.back+Math.min(.045,.00035+depth*.91))
+  if(c.hit)for(let f=0;f<2;f++){
+   const touch=h.filter(([x,y])=>movable(x)&&protect(y)&&(f===0?(y===7||y===8||y>=18):(y===2||y===3||y>=12&&y<18)))
+   ctl.guard[f]=Math.min(.067,ctl.guard[f]+.45*Math.max(0,...touch.map(x=>x[2])))
+  }
+  b=pose(B,i,true,true,null,ctl);a=pose(A,i,false,true,null,ctl)
+  h=detect(detailed(a),detailed(b)).hits
+ }
+ const bend=duo?obstacle(b.seg,mode,+$('gap').value/100+.19).bend:0
+ let reference=markers(i,c)
+ if(g.spec)reference=marker9(reference,refine(referenceMotion(i,false,c),i,c))
+ const status=c.swap?'transition':g.feint?'amorce sans impact':c.kind||'libre'
+ const detail={...ctl,reference,status,bend,soft:Math.min(.008,peak*.16)}
+ return {a,b,h,before,push:0,peak,state:null,detail}
+}
+function sample8(t){
+ const {g,i}=segmentAt(rows8,t)
+ const result=resolve8(i,{...config8,g})
+ result.detail.quality=checkPose(result)
+ return result
+}
+function readout8(d,i){
+ const r=d.reference,q=d.quality
+ $('phase').textContent=r.code+' · '+(r.side==='l'?'Gauche':'Droite')+' · '+r.phase+' · '+d.status
+ $('quality').classList.toggle('warn',!q.ok)
+ $('quality').textContent=(q.ok?'Contrôles de pose satisfaits':q.issues.join(' · '))+
+  ' · Appui '+r.planted.map(s=>s==='l'?'G':'D').join(' + ')+
+  ' · Écart de cible '+(1000*q.residual).toFixed(1)+' mm'+(q.margin<0?' · Centre hors appui statique':'')
+}
+function export8(){
+ const table=[['A','B','style_A','style_B','garde_A','garde_B','pose','code','cote','appui','phase','feinte','reponse','type','derive_m','residu_m','penetration_m','marge_statique_m','anomalies']]
+ for(let i=0;i<=+$('t').max;i++){
+  const d=replay(i).detail,q=d.quality,r=d.reference
+  table.push([A.skin?.id,B.skin?.id,config8.A.id,config8.B.id,r.lead,config8.leadB,i,r.code,r.side,r.planted.join('+'),r.phase,r.feint,r.hit,d.status,q.drift,q.residual,q.overlap,q.margin,q.issues.join(' | ')])
+ }
+ if(is9()){
+  table[0].push('distance_cm','defense','lod','flexion_active_deg','articulation','x_m','y_m','z_m')
+  const g=rows8[0],name=(g.arm?'middle_01_':'foot_')+g.side
+  const idx=(g.side==='l'?4:0)+(g.arm?0:2)
+  for(let i=0;i<33;i++){
+   const a=replay(i).a
+   table[i+1].push($('duo').checked?$('gap').value:'',$('duo').checked?config8.defense:'solo',A.skin?.lod,a.stats[idx],name,...a.pts[byName[name]].toArray())
+   if(!$('duo').checked){table[i+1][1]='';table[i+1][3]='';table[i+1][5]=''}
+  }
+ }
+ draw()
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(table)],{type:'text/csv;charset=utf-8'}))
+ a.download=is9()?'PERFECTIO-'+A.skin?.id+'-'+rows8[0].code+'-'+rows8[0].side+'.csv':'FLUIDITAS-controle.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+
 function sample(i,iv=$('version').value!=='3',five=['5','7'].includes($('version').value)){
+ if(is8())return sample8(i)
  const stress=iv?+$('stress').value:0
  const state=stress?recovery(i,stress):null
  if(five)return resolveV(i,state)
@@ -341,11 +624,15 @@ polygon.frustumCulled=false;scene.add(polygon)
 const memo=new Map()
 let signature=''
 function replay(i){
- const key=[A.skin?.id,B.skin?.id,A.skin?.lod,...['version','style','defense','step','gap','f','side','stress','boundary','hold'].map(k=>$(k).value),...['release','duo','balance'].map(k=>$(k).checked)].join('/')
+ const key=[is8()?epoch:0,A.skin?.id,B.skin?.id,A.skin?.lod,...['version','style','defense','step','gap','f','side','stress','boundary','hold'].map(k=>$(k).value),...['release','duo','balance'].map(k=>$(k).checked)].join('/')
  if(key!==signature){memo.clear();signature=key}
  const pair=[A,B]
  if(!memo.has(i)){
+  const prior=is8()&&i>0?(memo.get(i-1)?.result??sample8(i-1)):null
   const result=sample(i)
+  if(is8()){
+   if(prior)result.detail.quality=checkPose(result,prior)
+  }
   const pose=pair.map(a=>{
    const rotations=new Float64Array(4*a.bones.length)
    a.bones.forEach((b,j)=>b.quaternion.toArray(rotations,j*4))
@@ -361,17 +648,18 @@ function replay(i){
  })
  return result
 }
-function draw(){
- const mot=$('version').value==='7'
+function draw(subframe){
+ const mot=$('version').value==='7'||is8()
  $('controls').hidden=!mot
- let i=+$('t').value,{a,b,h,before,push,state,detail}=replay(i),g=+$('gap').value/100
+ let i=is9()&&Number.isFinite(subframe)?subframe:+$('t').value,{a,b,h,before,push,state,detail}=replay(i),g=+$('gap').value/100
  $('phase').textContent=F[+$('f').value][1]+' · '+(i<4?'Garde':i<10?'Transfert':i<16?'Accélération':i===16?'Extension':i<29?'Retour':'Garde')+(detail?.config?.hit?' · Contact à l’extension':'')
+ if(is8())readout8(detail,i)
  if($('bones').checked||!A.skin)line(A,a);else A.dot.position.copy(a.C).setY(.01)
  if($('bones').checked||!B.skin)line(B,b);else B.dot.position.copy(b.C).setY(.01)
  sync(A,true,$('bones').checked);sync(B,$('duo').checked,$('bones').checked)
 
  hits.geometry.dispose();hits.geometry=new T.BufferGeometry().setFromPoints(h.map(x=>x[3]))
- $('frame').value=i+' / 32';$('dist').value=g.toFixed(2)+' m'
+ $('frame').value=Math.round(i)+' / '+$('t').max;$('dist').value=g.toFixed(2)+' m'
  let {margin,hull}=platform(a)
  polygon.geometry.dispose();polygon.geometry=new T.BufferGeometry().setFromPoints(hull.map(p=>V(p.x,.006,p.z)))
  polygon.material.color.set(margin>=0?0x74ecd0:0xff6048)
@@ -387,11 +675,18 @@ function draw(){
   if(wall)for(let x=-1.2;x<=1.21;x+=.15)pts.push(V(x,0,z),V(x,1.8,z))
   barrier.geometry.dispose();barrier.geometry=new T.BufferGeometry().setFromPoints(pts)
  }
- if(detail)$('report').textContent+='\nMain · '+detail.status+'   •   balayages traversants '+detail.early+'   •   compression estimée '+Math.round(detail.soft*1000)+' mm   •   flexion barrière '+Math.round(detail.bend*1000)+' mm'
+ if(detail&&!is8())$('report').textContent+='\nMain · '+detail.status+'   •   balayages traversants '+detail.early+'   •   compression estimée '+Math.round(detail.soft*1000)+' mm   •   flexion barrière '+Math.round(detail.bend*1000)+' mm'
  let c=$('view'),z=B.root.visible?g/2:.2
- renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix()
+ if(!c.clientWidth||!c.clientHeight)return
+ const dpr=is9()?Math.min(1.75,devicePixelRatio||1):1
+ if(c.width!==Math.floor(c.clientWidth*dpr)||c.height!==Math.floor(c.clientHeight*dpr)||renderer.getPixelRatio()!==dpr)
+  renderer.setDrawingBufferSize(c.clientWidth,c.clientHeight,dpr)
+ camera.aspect=c.clientWidth/c.clientHeight
+ camera.updateProjectionMatrix()
  let r=Math.max(3.35,3.05/camera.aspect)
- camera.position.set(r*Math.sin(az),.91+el*r,z+r*Math.cos(az));camera.lookAt(0,.91,z);renderer.render(scene,camera)
+ if(is9())viewer.render({i,a,b,detail,az,el,epoch,g,config:config8})
+ else{camera.position.set(r*Math.sin(az),.91+el*r,z+r*Math.cos(az));camera.lookAt(0,.91,z)}
+ renderer.render(scene,camera)
  $('report').textContent+='\nWebGL · '+renderer.info.render.calls+' appels · '+renderer.info.render.triangles+' triangles' 
 }
 function tables(){
@@ -451,6 +746,11 @@ let pending
 for(const id of ids)for(const slot of ['left','right'])$(slot).add(new Option(id,id))
 $('left').value='HUM-005';$('right').value='HUM-002'
 function reach(){
+ if(is8()){
+  const {g}=segmentAt(rows8,+$('t').value)
+  $('gap').value=Math.round(100*((g.arm?A.shape.arm:A.shape.leg)*g.reach+(g.arm?.38:.20)+g.z+g.move))
+  invalidate8();draw();return
+ }
  const arm=F[+$('f').value][3]==='épaule'
  const range=arm?A.shape.arm:A.shape.leg
  if($('version').value==='7'&&$('hold').value==='free'){
@@ -463,6 +763,7 @@ function reach(){
  draw()
 }
 async function choose(file=null,force=false){
+ if(is9())stop()
  pending?.abort()
  const controller=pending=new AbortController(),signal=controller.signal
  const lod=+$('lod').value,staged=[]
@@ -473,7 +774,7 @@ async function choose(file=null,force=false){
    staged.push([actor,await load(id,lod,signal,local)])
   }
   signal.throwIfAborted()
-  memo.clear();lastImpact=null
+  memo.clear();lastImpact=null;invalidate8()
   for(const [actor,model] of staged)install(actor,model)
   staged.length=0
   $('pair').textContent=A.skin.id+' × '+B.skin.id+' · LOD '+lod
@@ -491,7 +792,11 @@ $('mesh').onchange=()=>{const file=$('mesh').files[0];if(file)choose(file);$('me
 $('resident').onclick=()=>choose(null,true)
 $('reach').onclick=reach
 F.forEach(([id,n],i)=>$('f').add(new Option(id+' · '+n,i)))
-for(let id of ['style','defense','step','release','bones','hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
+for(let id of ['style','defense','step','release','bones','hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value=''
+ if(is9()&&id==='t')stop()
+ if(id==='version')mode8()
+ else if(is8()&&['step','defense','boundary','duo','gap'].includes(id))reset8()
+ draw()}
 let timer,drag,cycle=0
 function nextGesture(){
  const combo=combos[$('combo').value]
@@ -501,7 +806,8 @@ function nextGesture(){
 }
 $('combo').onchange=()=>{cycle=0;nextGesture();$('t').value=0;draw()}
 $('play').onclick=()=>{
- if(timer){cancelAnimationFrame(timer);timer=null;$('play').textContent='Lecture';return}
+ if(timer){stop();if(is9())draw();return}
+ if(is8()){play8();return}
  $('play').textContent='Pause'
  let last=performance.now(),frame=+$('t').value
  function tick(now){
@@ -514,9 +820,11 @@ $('play').onclick=()=>{
  timer=requestAnimationFrame(tick)
 }
 $('view').onpointerdown=e=>{drag=e;$('view').setPointerCapture(e.pointerId)}
-$('view').onpointermove=e=>{if(drag){az+=(e.clientX-drag.clientX)*.01;el=T.MathUtils.clamp(el+(e.clientY-drag.clientY)*.008,-1,1);drag=e;draw()}}
+$('view').onpointermove=e=>{if(drag){az+=(e.clientX-drag.clientX)*.01;el=T.MathUtils.clamp(el+(e.clientY-drag.clientY)*.008,-1,is9()?1.52:1);drag=e;draw()}}
 $('view').onpointerup=$('view').onpointercancel=()=>drag=null
-window.onresize=draw;draw();window.lab={replay,actors:[A,B],ready:choose(),detailed,tables,sample,draw,platform,support,recovery}
+viewer=observatory({$,T,A,B,F,byName,scene,camera,profiles,codes,reset8,stop,draw,export8,replay,
+  orient:(x,y)=>{az=x;el=y},is9})
+setup8();window.onresize=draw;draw();window.lab={reset8,choose,replay,actors:[A,B],ready:choose(),detailed,tables,sample,draw,platform,support,recovery}
 $('csvIV').onclick=()=>{
  const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m','main','compression_m','cisaillement_m','traversees','indetermines','barriere_m','recul_B_m','retrait_effecteur_m','a','b','lod']]
  for(let i=0;i<33;i++){
