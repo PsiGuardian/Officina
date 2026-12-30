@@ -1,11 +1,11 @@
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js'
 import {createHumanumPool} from './instances.mjs'
-export async function archive(renderer){
+export async function archive(renderer,shared){
  const url=p=>new URL(p,import.meta.url)
  const index=await (await fetch(url('assets.json'))).json()
- const decoder=new KTX2Loader().setTranscoderPath(url('three/examples/jsm/libs/basis/').href).setWorkerLimit(2).detectSupport(renderer)
- const loader=new GLTFLoader().setKTX2Loader(decoder)
+ const decoder=shared?null:new KTX2Loader().setTranscoderPath(url('three/examples/jsm/libs/basis/').href).setWorkerLimit(2).detectSupport(renderer)
+ const loader=shared??new GLTFLoader().setKTX2Loader(decoder)
  const counts={loads:0,bytes:0}
  const pool=createHumanumPool({async loadAsync(level){
   const row=index[level]
@@ -26,5 +26,5 @@ export async function archive(renderer){
   counts.loads++;counts.bytes+=offset
   return g
  }})
- return {pool,counts,close(){decoder.dispose()}}
+ return {pool,counts,close(){decoder?.dispose()}}
 }

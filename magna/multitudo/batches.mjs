@@ -55,7 +55,7 @@ function material(node,tex){
  return m
 }
 // A single palette texture for all pieces. Each row is a complete animated rig.
-export function batch(scene,driver,capacity,phases){
+export function batch(scene,driver,capacity,phases,solve=animate){
  const nodes=[]
  driver.root.updateMatrixWorld(true)
  driver.root.traverse(n=>{if(n.isSkinnedMesh)nodes.push(n)})
@@ -74,13 +74,13 @@ export function batch(scene,driver,capacity,phases){
   m.frustumCulled=false;m.count=0;m.visible=false;scene.add(m);return m
  })
  let tick=-1,count=0
- const matrix=new T.Matrix4()
+ const matrix=new T.Matrix4(),scale=new T.Vector3()
  return {
   reset(){count=0},
   put(p,alpha){
    if(count>=capacity)throw Error('Capacité dépassée')
    attr.setXY(count,p.id%phases,coverage(alpha))
-   matrix.makeRotationY(p.yaw).setPosition(p.x,0,p.z)
+   matrix.makeRotationY(p.yaw).scale(scale.setScalar(p.scale??1)).setPosition(p.x,p.y??0,p.z)
    for(const m of meshes)m.setMatrixAt(count,matrix)
    count++
   },
@@ -89,7 +89,7 @@ export function batch(scene,driver,capacity,phases){
    if(count&&tick!==time){
     tick=time
     for(let i=0;i<phases;i++){
-     animate(driver,i,tick)
+     solve(driver,i,tick)
      rig.update()
      data.set(rig.boneMatrices.subarray(0,size),i*size)
      solves++

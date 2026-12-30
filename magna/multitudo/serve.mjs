@@ -7,7 +7,8 @@ const server=createServer((req,res)=>{
  try{
   const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
   if(!/^[a-zA-Z0-9_./-]+$/.test(path)||path.includes('..')||!['GET','HEAD'].includes(req.method))throw Error()
-  const file=fileURLToPath(new URL(path,import.meta.url))
+  const source=['humanum/corpus.mjs','humanum/Humanum-Feminin.glb'].includes(path)?'../'+path:path==='incarnatio/'?'incarnatio/index.html':path
+  const file=fileURLToPath(new URL(source,import.meta.url))
   const st=statSync(file)
   if(!st.isFile())throw Error()
   res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Content-Length':st.size})

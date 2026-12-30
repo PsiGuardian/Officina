@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incarnatio · Studio des gestes</title>
+<script type="importmap">{"imports":{"three":"../three/build/three.module.js","three/addons/":"../three/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8ebea;background:#122229;font:16px system-ui}
+main{display:grid;grid-template-columns:1fr minmax(270px,24vw);min-height:100svh}
+canvas{width:100%;height:100svh;display:block;touch-action:none}
+aside{padding:28px;background:#102029}h1{font:36px Georgia;margin:12px 0}
+a,small,output{color:#ebc48a}label{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:8px}
+input{width:54%;accent-color:#ebc48a}select,button{padding:9px;color:inherit;background:#253841;border:1px solid #4d6069;border-radius:6px}
+button{width:100%;cursor:pointer}p{color:#b7c8ce;font-size:14px;line-height:1.55}
+@media(max-width:750px){main{display:block}canvas{height:52svh}aside{padding:18px}}
+</style>
+<main><canvas aria-label="Aperçu articulé"></canvas><aside>
+<a href="../index.html">← Multitudo</a><h1>Incarnatio</h1><small>HUMANUM　/　IV.9</small>
+<label>Modèle<select id="actor"><option>HUM-005</option><option>Corpus féminin</option></select></label>
+<label>Style<select id="style"><option value="elegante">Élégant</option><option value="directe">Direct</option><option value="sobre">Sobre</option></select></label>
+<label>Cadence<select id="speed"><option value="0">Repos</option><option value="1">Marche</option><option value="1.38">Course</option></select></label>
+<label>Cadrage<select id="view"><option value="body">En pied</option><option value="l">Main gauche</option><option value="r">Main droite</option><option value="face">Portrait</option></select></label>
+<label>Émotion<select id="mood"><option>Neutre</option><option>Joie</option><option>Tristesse</option><option>Colère</option></select></label>
+<div id="fingers"></div><button id="pause">Figer la pose</button>
+<p>Tourne le modèle en glissant sur la vue. Les curseurs règlent la prise des deux mains. Les pas sont une esquisse sur place. En jeu, les animations UAL guident les appuis et les prises.</p>
+<output>Chargement…</output></aside></main>
+<script type="module" src="studio.mjs"></script></html>
