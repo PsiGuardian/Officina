@@ -1,3 +1,4 @@
+import {example} from '../lib/coutura-editor.mjs'
 import {garmentGLB} from '../lib/pannea-glb.mjs'
 import {panelSVG} from '../lib/pannea.mjs'
 import {inspection} from '../lib/draperia.mjs'
@@ -156,9 +157,19 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  const body=corpus.createCorpus(root)
  let frames=0,witnesses=0
  const v=new T.Vector3()
- for(const [name,r] of Object.entries(looks)){
+ const samples={...looks,Gilet:{...looks.Quotidien,coutura:example()}}
+ for(const [name,r] of Object.entries(samples)){
   kit.apply(r)
   assert.deepEqual(kit.read(),r)
+  if(name==='Gilet'){
+   const report=kit.coutura()
+   assert.equal(report.stitches,68)
+   assert.ok(report.gap<.0001)
+   const exported=garmentGLB(kit,m.id,walk,'all',true)
+   const loaded=await new GLTFLoader().parseAsync(exported.buffer,'')
+   for(const name of ['custom_0','custom_1','top','lower','arms'])assert.ok(loaded.scene.getObjectByName('PANNEA_'+name)?.isSkinnedMesh)
+   t.diagnostic(JSON.stringify({sex,report,bytes:exported.length}))
+  }
   assert.equal(arm.visible,r.top==='tee'&&!['zip','coat'].includes(r.jacket))
   if(r.shoes!=='none'){
    assert.ok(shoe.geometry.index.count>500)
@@ -195,6 +206,11 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
       t.diagnostic(JSON.stringify({sex,name,clip:clip.name,phase,zone,segment,point,sharedEdge,coplanar,lengthM}))
      }
     }
+    if(name==='Gilet'&&clip.name==='Walk_Loop'&&phase===.48){
+     const result=scanPenetrations(surfacePair(root,m.id,'custom')).summary[0]
+     assert.ok(result.available&&Number.isFinite(result.lengthM))
+     t.diagnostic(JSON.stringify({sex,name,segment:result.segment,lengthM:result.lengthM}))
+    }
     if(name==='Athlétisme'&&clip.name==='Walk_Loop'&&phase===.48){
      for(const zone of ['waist','legs','socks']){
       const result=scanPenetrations(surfacePair(root,m.id,zone)).summary[0]
@@ -224,7 +240,7 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  const after=[]
  root.traverse(o=>{if(o.isMesh)after.push(o)})
  assert.equal(after.length,nodes.length)
- t.diagnostic(JSON.stringify({sex,clips:clips.length,looks:Object.keys(looks).length,frames,witnesses}))
+ t.diagnostic(JSON.stringify({sex,clips:clips.length,looks:Object.keys(samples).length,frames,witnesses}))
  if(process.env.DRAPERIA_BENCH==='1'){
   kit.apply(looks.Ville)
   mixer.stopAllAction()

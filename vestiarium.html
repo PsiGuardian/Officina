@@ -3,9 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OFFICINA · Vestiarium</title>
 <link rel="stylesheet" href="./vestiarium.css">
+<link rel="stylesheet" href="./coutura.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
 </head><body><script type="module" src="./raccord.mjs"></script>
-<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM V · PANNEA</h1><a id="mode" href="?joueur=1">Vue joueur</a><a class="expert" href="./speculum.html">SPECULUM ↗</a></header>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM VI · COUTURA</h1><a id="mode" href="?joueur=1">Vue joueur</a><a class="expert" href="./speculum.html">SPECULUM ↗</a></header>
 <main>
 <aside>
 <h2>01　Silhouette</h2>
@@ -14,6 +15,10 @@
 <select id="inspection"><option value="dressed">Personnage habillé</option><option value="body">Mannequin seul</option><option value="cloth">Vêtements seuls</option><option value="solid">Mannequin sous la tenue</option><option value="overlay">Mannequin en filaire</option></select></label>
 <p id="dimensions" class="expert"></p>
 <details id="bodySizes"><summary>Mensurations</summary><p id="sections"></p><div id="bodyInputs"></div></details>
+<div id="toGame" hidden><button class="main" id="sendGame">Envoyer la tenue au jeu</button>
+<p id="gameInfo" role="status">Conservez le même personnage en 3D pendant le transfert. La tenue reste active pour cette session.</p></div>
+<div id="coutura"></div>
+<p id="stitches" role="status"></p>
 <h2>Mes créations</h2>
 <div class="row"><input type="text" id="designName" maxlength="40" placeholder="Nom de ma tenue" aria-label="Nom de ma tenue"><button id="keep">Garder</button></div>
 <div class="row"><select id="library" aria-label="Mes créations"></select><button id="wear">Essayer</button><button id="forget">Retirer</button></div>
@@ -22,7 +27,7 @@
 <div id="looks"></div>
 <h2>03　Pièces et couleurs</h2>
 <div id="clothes"></div>
-<details id="draft" open><summary>Patrons et assemblage</summary>
+<details id="draft"><summary>Patrons et assemblage</summary>
 <div class="row"><select id="part" aria-label="Pièce à éditer"><option value="top">Haut</option><option value="lower">Bas</option><option value="outer">Veste ouverte</option></select>
 <button id="svgFile">SVG</button></div>
 <p>Glissez un panneau vers le bas pour allonger le devant ou le dos, ou élargir les poignets ou les genoux. Coutures en orange.</p>
@@ -42,6 +47,7 @@
 <div id="extras"></div>
 <div class="expert"><h2>04　Intersections</h2>
 <div class="row"><select id="zone" aria-label="Surfaces à comparer">
+<option value="custom">Patron libre et haut</option><option value="customOuter">Patron libre et veste</option>
 <option value="torso">Haut et corps source</option>
 <option value="thighs">Bas et corps source</option>
 <option value="upper">Haut et peau</option><option value="waist">Haut et bas</option>
@@ -61,6 +67,7 @@
 <p id="pairInfo">Mémoriser A, puis choisir une autre tenue ou silhouette.</p>
 <div class="row"><button id="export">Exporter JSON</button><button id="import">Importer</button></div>
 <div class="row"><button id="glb">GLB de la tenue</button><button id="glbPart">GLB de la pièce</button></div>
+<p>Le GLB de la tenue inclut les panneaux libres. Le GLB de la pièce concerne le haut, le bas ou la veste sélectionnée dans Patrons et assemblage.</p>
 <p>Export avec squelette et animation sélectionnée, sans le corps ni les accessoires rigides.</p>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <button class="main" id="equip">Équiper dans AUTONOMIA</button>

@@ -1,0 +1,13 @@
+#coutura{background:#10232b;padding:10px;border:1px solid #47736e;border-radius:8px;margin:12px 0}
+#coutura summary{font-weight:650}
+#coutura [hidden]{display:none}
+#coutura .cou-row{display:flex;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap}
+#coutura :is(button,select){flex:1 1 auto;padding:6px;font-size:12px}
+#coutura [data-box=list]{flex:1 0 90px;width:90px}
+#coutura [data-box=stage]{display:block;background:#0d202a;border-radius:6px;width:100%;max-height:58dvh;touch-action:none;user-select:none;cursor:crosshair}
+#coutura [data-box=stage] :is(circle,rect[data-control]){cursor:grab}
+#coutura [data-box=note]{color:#ffce90}
+#coutura [data-box=reverse]{font-size:12px}
+#coutura [aria-pressed=true]{background:#18473e}
+@media(min-width:781px){main:has(#coutura.cou-wide){grid-template-columns:min(49vw,590px) 1fr}}
+@media(max-width:780px){#coutura.cou-wide{position:fixed;inset:0;z-index:5;overflow:auto;margin:0}}

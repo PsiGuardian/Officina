@@ -1,3 +1,5 @@
+import {editor} from './lib/coutura-editor.mjs'
+import {linkPlayer} from './lib/coutura-link.mjs'
 import {studioUI,inputGroup} from './lib/pannea-ui.mjs'
 import {inspection,neutral,patternControls,proposals,improves,preserves} from './lib/draperia.mjs'
 import {adjustments} from './lib/sartoria.mjs'
@@ -274,11 +276,12 @@ function analyze(sweep,all=false){
 }
 function change(value){
  clearScan();undo=null;$('undoFit').disabled=true
- look=recipe(value)
+ const next=recipe(value)
+ actor?.kit.apply(next)
+ look=next
  for(const [k,el] of Object.entries(inputs))if(el.type==='checkbox')el.checked=look[k];else el.value=look[k]
- for(const b of $('looks').children)b.setAttribute('aria-pressed',String(Object.keys(look).every(k=>looks[b.textContent][k]===look[k])))
+ for(const b of $('looks').children)b.setAttribute('aria-pressed',String(!look.coutura&&Object.keys(look).every(k=>looks[b.textContent][k]===look[k])))
  for(const k of Object.keys(adjustments))$('value-'+k).value=look[k]
- actor?.kit.apply(look)
  if(actor)inspect()
  updateDraft()
  refreshTrials()
@@ -432,7 +435,7 @@ $('import').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  try{
-  if(file.size>16384)throw Error('Fichier trop volumineux')
+  if(file.size>131072)throw Error('Fichier trop volumineux')
   const d=JSON.parse(await file.text())
   if(d.schema!=='vestiarium/1')throw Error('Recette incompatible')
   change(d.look)
@@ -469,6 +472,19 @@ renderer.setAnimationLoop(now=>{
  }
  renderer.render(scene,camera)
 })
-const updateDraft=studioUI({$,read:()=>({actor,action,look}),change,download,say})
+const read=()=>({actor,action,look})
+const updatePanels=studioUI({$,read,change,download,say})
+const refreshEditor=editor($('coutura'),{read:()=>look.coutura??null,apply:coutura=>change({...look,coutura}),say})
+linkPlayer({$,read,say})
+function updateDraft(){
+ updatePanels()
+ refreshEditor()
+ const fit=actor?.kit.coutura()
+ $('stitches').textContent=fit?fit.stitches+' points de couture · écart maximal '+(fit.gap*1000).toFixed(2)+' mm au repos · '+fit.vertices+' sommets. '+
+ (fit.gap>.002?'Vérifiez le sens et la position de '+fit.gaps.flatMap((gap,i)=>gap>.002?['S'+(i+1)]:[]).join(', ')+'. ':'')+
+ (fit.penetration>.001?'Appui non résolu · '+(1000*fit.penetration).toFixed(1)+' mm. ':'')+
+ 'Déformation maximale des arêtes après mise en forme '+Math.round(100*fit.strain)+' %. '+
+ 'Surcouche du torse. Les panneaux suivent le squelette après le drapage.':''
+}
 change(look)
 load()

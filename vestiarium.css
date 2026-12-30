@@ -52,6 +52,8 @@ button:disabled{opacity:.55}
 #repair{background:#9ee3cc;color:#102721;font-weight:650}
 #undoFit:disabled{opacity:.5}
 .player .expert{display:none!important}
+#toGame button{width:100%;margin-top:12px}
+#stitches{color:#ffcf84}
 #draft,#bodySizes{background:#10232b;padding:10px;border:1px solid var(--edge);border-radius:8px;margin:12px 0}
 #draft summary,#bodySizes summary{cursor:pointer;color:var(--sea);font-weight:600}
 #bodyInputs label,#gradeInputs label{display:grid;grid-template-columns:1fr 30% 3ch;gap:6px;align-items:center;font-size:13px;margin:9px 0}
