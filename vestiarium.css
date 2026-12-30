@@ -68,3 +68,11 @@ button:disabled{opacity:.55}
 #seams{color:#ffd69d}
 #gradeInputs label:focus-within{color:var(--sea)}
 @media(max-width:700px){header{flex-wrap:wrap;height:auto;min-height:56px;gap:6px}header h1{width:100%;order:-1}}
+.adh{margin:12px 0;padding:12px;border:1px solid var(--edge);border-radius:8px;background:#10232b}
+.adh label{display:grid;gap:6px;color:var(--sea);font-weight:600}
+.adh output{display:block;color:var(--paper);font-size:12px;font-variant-numeric:tabular-nums}
+.adh output:not(:empty){margin-top:7px}
+.adh p:empty{display:none}
+#stressKey div{height:5px;margin:9px 0 6px;border-radius:4px;background:linear-gradient(90deg,#304bc9,#39cebb,#ebdf58,#fb4621)}
+#localFit{margin:9px 0 2px;width:100%;border-color:var(--sea);color:var(--sea)}
+#zone{width:100%}

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./coutura.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
 </head><body><script type="module" src="./raccord.mjs"></script>
-<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM VII · TELA</h1><a id="mode" href="?joueur=1">Vue joueur</a><a class="expert" href="./speculum.html">SPECULUM ↗</a></header>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM VIII · ADHAESIO</h1><a id="mode" href="?joueur=1">Vue joueur</a><a class="expert" href="./speculum.html">SPECULUM ↗</a></header>
 <main>
 <aside>
 <h2>01　Silhouette</h2>
@@ -19,7 +19,13 @@
 <p id="gameInfo" role="status">Conservez le même personnage en 3D pendant le transfert. Enregistrez ensuite la partie pour retrouver votre tenue.</p></div>
 <div id="coutura"></div>
 <p id="stitches" role="status"></p>
+<div class="adh">
+<label>Carte du tissu
+<select id="stress"><option value="">Couleurs du vêtement</option><option value="strain">Étirement</option><option value="compression">Compression</option><option value="penetration">Contacts</option><option value="fold">Plis</option></select></label>
+<div id="stressKey" hidden><div></div><output id="stressLegend"></output></div>
 <output id="textileStats" aria-live="off"></output>
+<p id="surfaceStats"></p>
+</div>
 <h2>Mes créations</h2>
 <div class="row"><input type="text" id="designName" maxlength="40" placeholder="Nom de ma tenue" aria-label="Nom de ma tenue"><button id="keep">Garder</button></div>
 <div class="row"><select id="library" aria-label="Mes créations"></select><button id="wear">Essayer</button><button id="forget">Retirer</button></div>
@@ -46,7 +52,7 @@
 <button id="neutral">Réinitialiser les retouches</button></details>
 <p id="fit"></p>
 <div id="extras"></div>
-<div class="expert"><h2>04　Intersections</h2>
+<div><h2>04　Intersections</h2>
 <div class="row"><select id="zone" aria-label="Surfaces à comparer">
 <option value="custom">Patron libre et haut</option><option value="customOuter">Patron libre et veste</option>
 <option value="freeArms">Manches libres et peau</option><option value="freeLegs">Pantalon libre et bas</option>
@@ -59,10 +65,12 @@
 <button id="scan">Analyser la pose</button></div>
 <div class="row"><button id="sweep">Balayer 5 poses</button><button id="cancelScan">Effacer</button></div>
 <div class="row"><button id="repair">Corriger la coupe</button><button id="undoFit" disabled>Annuler la retouche</button></div>
+<button id="localFit">Retoucher le patron aux intersections</button>
+<p>Sur un patron libre, teste trois épaisseurs d’aisance locale dans les zones traversées. La retouche retenue apparaît en orange dans le patron.</p>
 <p>La correction compare les coupes sur la pose et la paire choisies. Contrôlez les autres zones avant d’équiper la tenue.</p>
-<button id="collection">Tester la collection sur cette pose</button>
-<button id="sweepAll">Tous les clips · une pose à 48 %</button>
-<p>Le balayage conserve les 500 derniers relevés dans le bilan JSON et revient au maximum de longueur cumulée. Le corps source est la surface de la combinaison d’origine. Les tests portent sur le personnage actif.</p>
+<button class="expert" id="collection">Tester la collection sur cette pose</button>
+<button class="expert" id="sweepAll">Tous les clips · une pose à 48 %</button>
+<p class="expert">Le balayage conserve les 500 derniers relevés dans le bilan JSON et revient au maximum de longueur cumulée. Le corps source est la surface de la combinaison d’origine. Les tests portent sur le personnage actif.</p>
 <p id="finding" role="status">La lecture s’arrête sur la pose analysée.</p>
 </div><h2>Ma tenue</h2>
 <div class="row"><button id="save">Mémoriser A</button><button id="swap">Échanger A / B</button></div>

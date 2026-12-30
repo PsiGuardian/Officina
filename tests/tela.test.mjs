@@ -9,6 +9,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {chart,validate,stitches} from '../lib/coutura-cut.mjs'
 import {example} from '../lib/coutura-editor.mjs'
 import {pairOfLimbs} from '../lib/tela-limbs.mjs'
+import {heat,snapshot} from '../lib/adhaesio.mjs'
 import {surfacePair} from '../lib/sartoria-scan.mjs'
 import {dress,looks} from '../lib/vestiarium.mjs'
 import {garmentGLB} from '../lib/pannea-glb.mjs'
@@ -65,6 +66,8 @@ for(const sex of ['F','M'])test('TEL-03 à 15 · marche, flexion, transfert et r
   const state=kit.dynamics(),rows=kit.exportables().filter(x=>x.slot.startsWith('custom_'))
   const template=kit.tela()
   assert.equal(state.count,kit.coutura().vertices)
+  assert.ok(state.support.mapped>.85*state.count&&state.support.faces>0)
+  assert.equal(state.support.limited,false)
   assert.ok(kit.coutura().gap<.0001)
   const broken=structuredClone(template)
   broken.seams[0]=state.count
@@ -89,15 +92,25 @@ for(const sex of ['F','M'])test('TEL-03 à 15 · marche, flexion, transfert et r
    }
   }
   assert.equal(state.steps,108)
-  assert.ok(peak>.0001&&peak<.052)
-  assert.ok(gap<.012)
+  assert.ok(peak>.0001&&peak<.0261)
+  assert.ok(gap<1e-6)
   assert.ok(Number.isFinite(strain+residual))
   const g=rows[0].mesh.geometry
   const posed=g.attributes.position.array.slice()
   assert.notDeepEqual(posed,g.userData.telaRest.array)
   kit.tick(0)
   assert.deepEqual(g.attributes.position.array,posed)
+  assert.ok(Number.isFinite(snapshot(state).maxStretch))
+  const original=g.attributes.color.array.slice()
+  const before=garmentGLB(kit,m.id,null,'all',true)
+  for(const field of ['strain','compression','penetration','fold']){
+   assert.match(heat(kit,field),/pièce/)
+   assert.notDeepEqual(g.attributes.color.array,original)
+  }
   const packet=garmentGLB(kit,m.id,null,'all',true)
+  assert.deepEqual(packet,before)
+  heat(kit,'')
+  assert.deepEqual(g.attributes.color.array,original)
   const decoded=view.decodeCoutura(packet.buffer,m.id,rows[0].mesh.skeleton)
   assert.deepEqual(decoded.tela,template)
   assert.deepEqual(decoded.parts[0].points,g.userData.telaRest.array)
@@ -125,6 +138,7 @@ for(const sex of ['F','M'])test('TEL-03 à 15 · marche, flexion, transfert et r
  kit.apply({...looks.Quotidien,coutura:full})
  assert.ok(surfacePair(root,m.id,'freeLayers'))
  const state=kit.dynamics()
+ let maxStretch=0,fold=0,bodies=0,within=0,between=0,swept=0,budget=0,maxResidual=0
  let maxGap=0,peak=0,pairs=0,saturated=0,maxStrain=0,maxPenetration=0
  for(const clip of clips){
   mixer.stopAllAction()
@@ -140,12 +154,26 @@ for(const sex of ['F','M'])test('TEL-03 à 15 · marche, flexion, transfert et r
    peak=Math.max(peak,state.peak)
    maxStrain=Math.max(maxStrain,state.maxStrain)
    maxPenetration=Math.max(maxPenetration,state.maxPenetration)
+   const s=snapshot(state)
+   maxStretch=Math.max(maxStretch,s.maxStretch)
+   maxResidual=Math.max(maxResidual,s.residual)
+   fold=Math.max(fold,s.maxFold)
+   bodies+=s.body;within+=s.self;between+=s.layers;swept+=s.crossings
+   budget+=Number(s.limited)
    pairs+=state.pairs
    if(state.truncated)saturated++
   }
  }
  assert.equal(state.steps,clips.length*6)
- assert.ok(pairs>0&&peak<.052)
+ assert.ok(pairs>0&&peak<.0261)
+ assert.ok(fold>0&&bodies>0&&within>0&&between>0&&swept>0)
+ // Regression guardrails on these UAL clips. The 22% projection target
+ // is still exceeded when the skin envelope or the pins take priority.
+ assert.ok(maxGap<1e-6&&maxStretch<1.7)
+ assert.ok(maxResidual<.1&&fold<=.004001)
+ assert.equal(saturated,0)
+ assert.ok(budget<=state.steps*.05)
+ t.diagnostic(JSON.stringify({sex,bodies,within,between,swept,fold,peak,maxStretch,maxResidual,budget}))
  assert.ok(Number.isFinite(maxGap+maxStrain+maxPenetration))
  t.diagnostic(JSON.stringify({sex,panels:full.pieces.length,n:state.count,clips:clips.length,steps:state.steps,pairs,saturated,peak,maxGap,maxStrain,maxPenetration}))
 })

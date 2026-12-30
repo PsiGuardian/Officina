@@ -78,6 +78,8 @@ for(const sex of ['F','M'])test('COU-14 · deux fenêtres simulées et transfert
  root.updateMatrixWorld(true)
  entry.coutura.motion.tick(1/60)
  assert.equal(entry.coutura.motion.state.steps,1)
+ assert.ok(entry.coutura.motion.state.support.mapped>0)
+ assert.ok(entry.coutura.motion.state.surface.tested>0)
  for(const slot of ['custom_0','custom_1','custom_2','arms','legs','lower','top'])assert.ok(root.getObjectByName('COUTURA_'+slot),slot)
  view.clearCoutura(entry)
  assert.equal(root.getObjectByName('COUTURA_custom_0'),undefined)

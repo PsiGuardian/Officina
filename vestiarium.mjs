@@ -1,3 +1,4 @@
+import {heat,snapshot,localCuts} from './lib/adhaesio.mjs'
 import {editor} from './lib/coutura-editor.mjs'
 import {linkPlayer} from './lib/coutura-link.mjs'
 import {studioUI,inputGroup} from './lib/pannea-ui.mjs'
@@ -109,7 +110,7 @@ for(const [id,result] of [['good','conforme'],['review','à revoir']]){
  $(id).onclick=()=>{
   if(!actor||!action)return
   trials.set(recordKey(),{sex:actor.sex,look:{...look},clip:$('clip').value,timeS:action.time,
-   result,note:$('note').value.trim(),wind:+$('wind').value})
+   result,textile:snapshot(actor.kit.dynamics()),note:$('note').value.trim(),wind:+$('wind').value})
   refreshTrials()
   say('Avis mémorisé pour cette session · exporter le bilan avant de quitter.')
  }
@@ -140,16 +141,23 @@ $('neutral').onclick=()=>change({...look,...neutral})
 $('undoFit').onclick=()=>{if(undo)change(undo)}
 $('zone').onchange=clearScan
 $('repair').onclick=()=>bench(true)
+$('localFit').onclick=()=>bench(true,true)
 $('collection').onclick=()=>bench(false)
 
 // Each comparison snapshots the same pose and restores the active outfit
 // before yielding to the worker. Cancellation never leaves a trial fitted.
-function bench(repair){
+function bench(repair,local=false){
  if(!actor||!action)return
  setPlaying(false);clearScan()
  const note=$('finding'),zone=$('zone').value,saved=look
- const rows=repair?proposals(zone,saved).map((value,i)=>[String(i),value]):Object.entries(looks)
+ const savedSpec=actor.kit.tela()
+ if(local&&(!savedSpec||!['custom','customOuter','freeLegs','freeArms','freeLayers'].includes(zone))){
+  note.textContent='Choisissez un patron libre et une paire de surfaces incluant ce patron.'
+  return
+ }
+ const rows=local?[['0',saved]]:repair?proposals(zone,saved).map((value,i)=>[String(i),value]):Object.entries(looks)
  const running=worker=new Worker(new URL('./lib/penetratio-worker.mjs',import.meta.url),{type:'module'})
+ let input,trial,reference
  let at=0,best=null,baseRow=null,tested=0,guard=null,guardBase=null
  const secondary={upper:'torso',torso:'upper',layers:'torso',waist:'torso',legs:'thighs',thighs:'legs'}[zone]
  function fail(message){
@@ -165,23 +173,35 @@ function bench(repair){
   }
   if(best.value===saved){note.textContent='Coupe conservée · '+baseRow.segment+' segments. Aucun gain vérifié sur cette paire.';return}
   change(best.value)
+  if(local){settle();textileStats()}
   undo=saved;$('undoFit').disabled=false
   $('pattern').open=true
   const keys=Object.keys(saved).filter(k=>saved[k]!==best.value[k])
-  const changes=keys.map(k=>adjustments[k][0]+' '+best.value[k]).join(' · ')
+  const changes=local?best.value.coutura.pieces.flatMap((p,i)=>
+   (p.relief?.length??0)>(saved.coutura.pieces[i].relief?.length??0)?['Pièce '+(i+1)+' +'+p.relief.at(-1)[2]+' mm']:[]).join(' · '):
+   keys.map(k=>adjustments[k][0]+' '+best.value[k]).join(' · ')
   note.textContent=changes+' · '+baseRow.segment+' → '+best.row.segment+' segments · '+(1000*baseRow.lengthM).toFixed(1)+' → '+(1000*best.row.lengthM).toFixed(1)+' mm.'
+ }
+ function settle(){
+  actor.kit.tick(.25)
+  actor.kit.tick(1/30)
+  activeMount.updateMatrixWorld(true)
+  return snapshot(actor.kit.dynamics())
  }
  function next(){
   try{
    while(at<rows.length){
     const [name,value]=rows[at]
-    let input
     try{
      if(value!==saved)actor.kit.apply(value)
-     activeMount.updateMatrixWorld(true)
+     if(local)trial=settle()
+     else activeMount.updateMatrixWorld(true)
      input=surfacePair(actor.root,actor.id,guard??zone)
     }finally{
-     if(value!==saved)actor.kit.apply(saved)
+     if(value!==saved){
+      actor.kit.apply(saved)
+      if(local)settle()
+     }
     }
     if(!input){at++;continue}
     note.textContent=guard?'Contrôle croisé '+(at+1)+' / 2…':(repair?'Coupe ':'Collection · '+name+' · ')+(at+1)+' / '+rows.length
@@ -203,9 +223,14 @@ function bench(repair){
   const [name,value]=rows[at],row=data.result.summary[0]
   tested++
   baseRow??=row
-  if(!guard&&(!best||(repair?improves(row,best.row):row.lengthM>best.row.lengthM)))best={row,value,name}
+  if(local&&at===0){
+   reference=trial
+   for(const cut of localCuts(saved,savedSpec,input,data.result.hits))rows.push([String(rows.length),cut])
+  }
+  const stable=!local||!at||!reference||trial&&!trial.limited&&trial.maxGap<=reference.maxGap+.0001&&trial.maxStretch<=reference.maxStretch+.005
+  if(!guard&&stable&&(!best||(repair?improves(row,best.row):row.lengthM>best.row.lengthM)))best={row,value,name}
   scanRecords.push({sex:actor.sex,clip:action.getClip().name,phase:action.time/action.getClip().duration,
-   zone:guard??zone,control:!!guard,look:value,wind:+$('wind').value,collection:repair?null:name,trial:repair?at:null,...row})
+   zone:guard??zone,control:!!guard,textile:trial,look:value,wind:+$('wind').value,collection:repair?null:name,trial:repair?at:null,...row})
   if(scanRecords.length>500)scanRecords.shift()
   if(guard){
    if(at===0)guardBase=row
@@ -236,6 +261,7 @@ function analyze(sweep,all=false){
    if(all)selectClip(clip,true)
    action.time=phase*action.getClip().duration
    actor.mixer.update(0);actor.kit.tick(.9,0,+$('wind').value)
+   if(actor.kit.dynamics()?.enabled)actor.kit.tick(1/30)
    syncTwin(.9,0)
   }
   function next(){
@@ -252,7 +278,7 @@ function analyze(sweep,all=false){
   worker.onmessage=({data})=>{
    if(running!==worker)return
    if(data.error){clearScan();note.textContent=data.error;return}
-   const row={...data.result.summary[0],regions:locateSegments(input,data.result.hits,actor.kit.measures)}
+   const row={...data.result.summary[0],textile:snapshot(actor.kit.dynamics()),regions:locateSegments(input,data.result.hits,actor.kit.measures)}
    const phase=phases[pass]
    scanRecords.push({sex:actor.sex,clip:action.getClip().name,look:{...look},phase,zone,wind:+$('wind').value,...row})
    if(scanRecords.length>500)scanRecords.shift()
@@ -459,10 +485,17 @@ $('shot').onclick=()=>{
 }
 let last=0,lastReading=0
 function textileStats(){
- const s=actor?.kit.dynamics()
+ const s=actor?.kit.dynamics(),mode=$('stress').value
+ const message=heat(actor?.kit,mode)
+ $('stressKey').hidden=!message
+ $('stressLegend').textContent=message
+ if(twin)heat(twin.kit,mode)
  $('textileStats').textContent=!s?'':s.error?'Simulation arrêtée · '+s.error:!s.enabled?'Tissu au repos · suivi du squelette':
-  'TELA · '+s.cpuMs.toFixed(1)+' ms / pas · couture '+(1000*s.maxGap).toFixed(1)+' mm · pénétration des appuis '+(1000*s.maxPenetration).toFixed(1)+' mm · déformation max. '+(s.maxStrain*100).toFixed(0)+' % · '+s.pairs+' paires'+(s.truncated?' · budget atteint':'')
+  'Tissu · '+s.cpuMs.toFixed(1)+' ms / pas · couture '+(1000*s.maxGap).toFixed(2)+' mm · appuis '+(1000*s.maxPenetration).toFixed(1)+' mm · allongement '+((s.maxStretch??s.maxStrain)*100).toFixed(1)+' %'
+ const info=snapshot(s)
+ $('surfaceStats').textContent=info?'Sur ce pas · '+info.body+' contacts avec le support · '+info.self+' sur une couche · '+info.layers+' entre couches · '+info.crossings+' franchissements détectés · pli '+(1000*info.maxFold).toFixed(1)+' mm'+(info.limited?' · budget atteint':''):s&&!s.support?'Surfaces indisponibles · vérifiez la version du jeu.':''
 }
+$('stress').onchange=textileStats
 $('simulate').onchange=()=>{
  for(const a of [actor,twin])a?.kit.simulate($('simulate').checked)
  textileStats()
