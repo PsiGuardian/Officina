@@ -33,6 +33,7 @@ async function select(){
   if(seq!==token){next.release();return}
   actor?.release();actor=next;scene.add(actor.root)
   resident={id,sex:+id.slice(-1)%2?'M':'F',family:{}}
+  $('sculpt').hidden=id!=='HUM-002'||+$('lod').value>2
   state={}
   $('style').value=resident.sex==='F'?'elegante':'directe'
   out.value=id+' · LOD '+$('lod').value+(+$('lod').value>2?' · visage simplifié':' · 30 phalanges')
@@ -40,6 +41,13 @@ async function select(){
 }
 $('actor').onchange=$('lod').onchange=select
 $('angle').onchange=()=>{yaw=(Number($('angle').value)||0)*Math.PI/180}
+$('neutral').onclick=()=>{
+ paused=true;t=0;state={};yaw=0
+ $('pause').textContent='Reprendre'
+ for(const id of ['angle','action','speed','mood'])$(id).selectedIndex=0
+ for(const id of ['smile','openSmile','lids'])$(id).value=0
+ $('view').value='face'
+}
 select()
 function draw(now){
  const dt=Math.min(.06,(now-last)/1000);last=now
@@ -62,6 +70,13 @@ function draw(now){
  actor.idle.sample=sampleIdle(t)
  Object.assign(actor.expression,expression({emotion:$('mood').disabled?'':$('mood').value}))
  actor.expression.Smile=Math.max(actor.expression.Smile||0,+$('smile').value/100)
+ if(!$('sculpt').hidden){
+  const open=+$('openSmile').value/100
+  actor.expression.Smile_Open=open
+  actor.pose.jaw+=.26*open
+  actor.expression.Blink_L=actor.expression.Blink_R=+$('lids').value/100
+  if(paused&&t===0){actor.pose.head=actor.pose.gaze=0;actor.idle.sample=null}
+ }
  actor.apply();stride(actor,phase,speed,k.accent)
  styleUAL(actor.root,{family:{motionStyle:$('style').value}},phase,speed*1.6,{left:true,right:true},()=>{})
  if(!busy)express(actor,resident,k,{})

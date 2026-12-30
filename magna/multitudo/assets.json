@@ -116,14 +116,15 @@
     "parts": [
       "incarnatio/models/HUM-002.glb"
     ],
-    "bytes": 2752188,
-    "sha256": "a99ae169aab93f7267bf7d8d76707082ece32594407f15fa65bf10e95788195d",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2804740,
+    "sha256": "ffbafea2d9f52f998c802f8abf4aeaca9cd09a0720270eb151809f49b49a1dcb",
+    "version": "IV.12",
+    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 2,
-    "triangles": 34750
+    "triangles": 34832,
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
   },
   "HUM-003": {
     "path": "incarnatio/models/HUM-003.glb",
@@ -258,58 +259,63 @@
     "path": "incarnatio/models/HUM-002-LOD0.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD0.glb.00",
-      "incarnatio/models/HUM-002-LOD0.glb.01"
+      "incarnatio/models/HUM-002-LOD0.glb.01",
+      "incarnatio/models/HUM-002-LOD0.glb.02"
     ],
-    "bytes": 13345352,
-    "sha256": "0d94b8e605f15d149becdfc3beff18a6bb10085a45de02fc1bccd12408de043a",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 17618276,
+    "sha256": "254f4c322a528ca73b2154e496ab6ed9575cdb78f4c66bb423c0a60c5660a34a",
+    "version": "IV.12",
+    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 0,
-    "triangles": 163380
+    "triangles": 203448,
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
   },
   "HUM-002-LOD1": {
     "path": "incarnatio/models/HUM-002-LOD1.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD1.glb"
     ],
-    "bytes": 5922888,
-    "sha256": "054c2ce9712b9721e41ad34a6203e3b534e13f54ea77a54422085bc7f6e0fc8c",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 6355764,
+    "sha256": "e3a0573c0cebbf6f676a6bed4b6d6943b379d2d45203c5f31927b1513bee1e31",
+    "version": "IV.12",
+    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 1,
-    "triangles": 72776
+    "triangles": 74520,
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
   },
   "HUM-002-LOD3": {
     "path": "incarnatio/models/HUM-002-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD3.glb"
     ],
-    "bytes": 712040,
-    "sha256": "cf35178c4073e8ccf185059b34265e3a1b418cb11c3125ad082b7e84b9991f8e",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 721192,
+    "sha256": "7906ac1ca304c1afd54eaea1c55acaf59ade48cf9111e6588167ad43a687f412",
+    "version": "IV.12",
+    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 3,
-    "triangles": 11451
+    "triangles": 11424,
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
   },
   "HUM-002-LOD4": {
     "path": "incarnatio/models/HUM-002-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD4.glb"
     ],
-    "bytes": 260760,
-    "sha256": "9809821dfc8b20e853d26f3ddb7eeb4d9d9ae5feb958256994ab00c470fc8034",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 266016,
+    "sha256": "832b8ca4dee5b133f3b388e3c6bf9066f883f540e5f636a49c83b6b0d95a62ce",
+    "version": "IV.12",
+    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 4,
-    "triangles": 3044
+    "triangles": 3092,
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
   },
   "HUM-003-LOD0": {
     "path": "incarnatio/models/HUM-003-LOD0.glb",

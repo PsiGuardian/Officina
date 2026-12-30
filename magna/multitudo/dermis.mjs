@@ -3,7 +3,7 @@ import {ShaderChunk} from 'three'
 // IV.6 and IV.11. Bind-space tissue coordinates survive skinning and expressions.
 // A normalized diffuse wrap redistributes part of the direct irradiance.
 // Integral over the sphere of max(dot(N,L)+w,0)/(1+w)^2 equals that of Lambert.
-export function patchSkin(shader,scale=1){
+export function patchSkin(shader,scale=1,sculpt=false){
  const direct='reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );'
  const src=ShaderChunk.lights_physical_pars_fragment
  if(!src.includes(direct))throw Error('Three r170 attendu pour Derme')
@@ -14,7 +14,7 @@ export function patchSkin(shader,scale=1){
  shader.fragmentShader=common+shader.fragmentShader
   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     vec3 mm = restTissue*1000.;
-    ${scale===1?'':`
+    ${scale===1||sculpt?'':`
     float face=smoothstep(1540.,1600.,mm.y)*smoothstep(81.,135.,mm.z);
     float lipBand=abs(mm.y-1622.-2.4*smoothstep(14.,25.,abs(mm.x)));
     float lip=(1.-smoothstep(3.,10.,lipBand))*(1.-smoothstep(17.,29.,abs(mm.x)))*face;
@@ -39,13 +39,14 @@ export function attachDermis(root){
  root.traverse(n=>{if(n.isMesh&&n.material)materials.add(n.material)})
  const skin=[...materials].find(m=>m.name==='Derme'&&m.userData.dermisVersion===6)
  if(!skin)return false
+ const sculpt=skin.userData.sculptura===12
  const scale=skin.userData.templateScale||1
  if(scale!==1){
-   skin.aoMapIntensity=.54
+   skin.aoMapIntensity=sculpt?.32:.54
    skin.normalScale.set(.27,-.27)
  }
- skin.onBeforeCompile=shader=>patchSkin(shader,scale)
- skin.customProgramCacheKey=()=> 'HUM-DERMIS-11-'+(scale!==1)
+ skin.onBeforeCompile=shader=>patchSkin(shader,scale,sculpt)
+ skin.customProgramCacheKey=()=> 'HUM-DERMIS-11-'+(scale!==1)+sculpt
  skin.needsUpdate=true
  for(const m of materials){
    if(m.name==='Cornée'){

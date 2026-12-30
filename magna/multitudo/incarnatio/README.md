@@ -1,3 +1,31 @@
+# HUMANUM IV.12 · SCULPTURA
+
+Dans MAGNA → Multitudo → Individualitas, sélectionner HUM-002 puis Portrait HD. Le bouton de cadrage neutre remet la tête, les paupières et la bouche au repos. Deux réglages supplémentaires permettent d’isoler le sourire ouvert et la fermeture des yeux sur les trois niveaux de proximité. Le monde libre conserve le choix automatique des niveaux.
+
+Le LOD 0 dérive directement du maître HUM-005 IV.6 dont l’empreinte est enregistrée dans assets.json. Les LOD 1 à 4 utilisent ses déclinaisons avant transcodage KTX2. Le crâne est remodelé sur cette topologie commune suivant le patron frontal Europe. Les angles complémentaires sont des interprétations synthétiques. Le maître et les autres identités ne changent pas.
+
+| ID | Travail sur HUM-002 | État de qualification |
+|---|---|---|
+| SCU-01 | Crâne, voûte, largeur temporale et cou ajustés en coordonnées de repos | Adaptation spécifique, pas de topologie indépendante |
+| SCU-02 | Transition des joues et des pommettes | Relief encore marqué de trois quarts |
+| SCU-03 | Mandibule, menton et raccord au cou | Contour à affiner |
+| SCU-04 | Orbites, paupières, position des surfaces optiques, iris et sourcils | Commandes de fermeture vérifiées, cils encore crénelés |
+| SCU-05 | Arête, projection de la pointe et ailes nasales | Profil interprété |
+| SCU-06 | Lèvres, commissures, mâchoire et sourire ouvert | Dentition articulée héritée, expression à assouplir |
+| SCU-07 | Raie centrale, mèches orientées et chignon bas décalé | Coiffure attachée à la tête, volumes encore réguliers |
+| SCU-08 | Pigmentation projetée en UV, atlas 4096² en gros plan, relief et diffusion approchée du derme | Détail source limité par les références, diffusion temps réel approximative |
+| SCU-09 | Comparaison frontale et superposition, profils et trois quarts | Contrôle visuel, sans mesure certifiée de ressemblance |
+| SCU-10 | WebGL, cinq niveaux, empreintes et articulations | 203 448 triangles au LOD 0, au-dessus du budget indicatif. Performances GPU à qualifier |
+
+Depuis la racine, lancer les vérifications suivantes.
+
+    node magna/multitudo/tests/sculptura.mjs
+    node magna/multitudo/tests/individualitas.mjs
+    node magna/multitudo/tests/naturalitas.mjs
+    node magna/multitudo/verify.mjs
+
+Le test SCULPTURA compare les noms des articulations, le nombre de sommets du visage et les canaux du maître avec le modèle dérivé. Les matériaux dédiés sont identifiés par la propriété sculptura du derme. Les GLB en plusieurs parties se lisent dans l’ordre du manifeste.
+
 # HUMANUM IV.11 · INDIVIDUALITAS
 
 Depuis MAGNA ouvrir Multitudo puis Individualitas. Servir la racine en HTTP et ouvrir /magna/multitudo/incarnatio/index.html. Dans le studio, choisir le personnage, le niveau de détail, le cadrage et l’angle. Figer la pose puis faire varier le sourire. Les courtes distances permettent d’inspecter les défauts. La souris règle aussi l’azimut librement.

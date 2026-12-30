@@ -18,6 +18,9 @@ button{width:100%;cursor:pointer}p{color:#b7c8ce;font-size:14px;line-height:1.55
 <label>Détail<select id="lod"><option value="0">0 · Portrait HD</option><option value="1">1 · Proximité</option><option value="2">2 · Jeu</option><option value="3">3 · Distance</option><option value="4">4 · Foule</option></select></label>
 <label>Angle<select id="angle"><option value="0">Face</option><option value="-45">Trois quarts gauche</option><option value="45">Trois quarts droit</option><option value="-90">Profil gauche</option><option value="90">Profil droit</option><option value="180">Dos</option><option value="up">Plongée</option><option value="down">Contre-plongée</option></select></label>
 <label>Sourire<input type="range" id="smile" min="0" max="100" value="0"></label>
+<div id="sculpt" hidden><label>Sourire ouvert<input id="openSmile" type="range" min="0" max="100" value="0"></label>
+<label>Paupières<input type="range" id="lids" min="0" max="100" value="0"></label>
+<button id="neutral">Cadrage neutre · SCULPTURA</button></div>
 <label>Style<select id="style"><option value="elegante">Élégant</option><option value="directe">Direct</option><option value="sobre">Sobre</option></select></label>
 <label>Cadence<select id="speed"><option value="0">Repos</option><option value="1">Marche</option><option value="1.38">Course</option></select></label>
 <label>Cadrage<select id="view"><option value="body">En pied</option><option value="l">Main gauche</option><option value="r">Main droite</option><option selected value="face">Portrait</option></select></label>
