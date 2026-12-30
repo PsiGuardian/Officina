@@ -1,4 +1,4 @@
-import {surfacePair} from '../lib/sartoria-scan.mjs'
+import {locateSegments,surfacePair} from '../lib/sartoria-scan.mjs'
 import {scanPenetrations} from '../lib/penetratio.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -13,9 +13,9 @@ import {rigId} from '../lib/autonomia.mjs'
 const base=process.env.OFFICINA_ORIGINS
 test('Recettes portables, validation stricte et filtrage des propriétés',()=>{
  for(const r of Object.values(looks))assert.deepEqual(recipe({...r,unknown:1}),r)
- const {length,ease,...old}=looks.Ville
+ const {grain,folds,drape,gap,coatFabric,topFabric,lowerFabric,length,ease,...old}=looks.Ville
  assert.deepEqual(recipe(old),looks.Ville)
- for(const x of [{ease:19},{length:1.2},{ease:null},{lower:'constructor'},{socksColor:'#fff'},{hat:null},{pack:'true'}])assert.throws(()=>recipe({...looks.Ville,...x}))
+ for(const x of [{grain:161},{folds:-1},{drape:101},{gap:23},{topFabric:'prototype'},{coatFabric:null},{ease:19},{length:1.2},{ease:null},{lower:'constructor'},{socksColor:'#fff'},{hat:null},{pack:'true'}])assert.throws(()=>recipe({...looks.Ville,...x}))
 })
 for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses UAL',{skip:!base},async t=>{
  const dir=resolve(base)
@@ -49,11 +49,46 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
  assert.equal(surfacePair(root,m.id,'layers'),null)
  assert.deepEqual(arm.geometry.attributes.position.array,start)
  assert.deepEqual(shoe.geometry.attributes.position.array,street)
+ const source=surfacePair(root,m.id,'torso')
+ assert.equal(source.meshes.length,2)
+ assert.equal(root.getObjectByName('Vestis_reference_torso').visible,false)
+ const sample={kind:'segment',a:{mesh:source.meshes[0].id,triangle:0}}
+ assert.deepEqual(Object.values(locateSegments(source,[sample],kit.measures)),[1])
+ const tiles=new Set()
+ for(const topFabric of ['cotton','wool','denim','leather']){
+  kit.apply({...looks.Quotidien,topFabric})
+  const mat=arm.material
+  assert.ok(mat.normalMap.name.includes(topFabric))
+  assert.equal(mat.roughnessMap.image.width,128)
+  assert.notEqual(mat.normalMap.image.data,mat.roughnessMap.image.data)
+  tiles.add(mat.normalMap)
+ }
+ assert.equal(tiles.size,4)
+ kit.apply({...looks.Campus,grain:0,folds:0,drape:0})
+ const pants=root.getObjectByName('Vestis_crop').parent.children.find(n=>n.visible&&n.geometry?.userData.garment?.slot==='lower')
+ assert.equal(pants.material.normalScale.x,0)
+ const fold=pants.morphTargetDictionary.flex_calf_l
+ assert.ok(Number.isInteger(fold))
+ const joint=root.getObjectByName('calf_l'),rest=joint.quaternion.clone()
+ joint.rotateX(1.3)
+ kit.tick(.25,3,4)
+ assert.equal(pants.morphTargetInfluences[fold],0)
+ assert.equal(pants.morphTargetInfluences[pants.morphTargetDictionary.cloth_mode_0],0)
+ kit.apply(looks.Campus)
+ kit.tick(.25,3,4)
+ assert.ok(pants.morphTargetInfluences[fold]>.2)
+ assert.ok(pants.morphTargetInfluences[pants.morphTargetDictionary.cloth_mode_0]>0)
+ joint.quaternion.copy(rest)
+ kit.apply(looks.Quotidien)
  const nodes=[]
  root.traverse(o=>{
   if(o.isMesh)nodes.push(o)
   if(!o.isSkinnedMesh)return
   const g=o.geometry,{skinIndex,skinWeight,position}=g.attributes
+  if(g.morphAttributes.normal){
+   assert.equal(g.morphAttributes.normal.length,g.morphAttributes.position.length)
+   for(const a of g.morphAttributes.normal)assert.ok(a.array.every(Number.isFinite))
+  }
   assert.ok([...position.array].every(Number.isFinite))
   for(const i of new Set(g.index.array)){
    let sum=0
@@ -101,7 +136,7 @@ for(const sex of ['F','M'])test('VESTIARIUM · '+sex+' · coupes, poids et poses
     })
     if(process.env.SARTORIA_SCAN==='1'&&phase===.48&&(
      name==='Athlétisme'&&clip.name==='Walk_Loop'||name==='Ville'&&clip.name==='Sitting_Idle_Loop'||name==='Bord de mer'&&clip.name==='Crouch_Idle_Loop')){
-     for(const zone of ['upper','waist','layers','legs','socks']){
+     for(const zone of ['upper','waist','layers','legs','socks',...(name==='Athlétisme'?['torso','thighs']:[])]){
       const pair=surfacePair(root,m.id,zone)
       if(!pair)continue
       const {segment,point,sharedEdge,coplanar,lengthM}=scanPenetrations(pair).summary[0]

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="./vestiarium.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","#coupling-calendar":"./speculum-adapters/coupling-calendar.mjs"}}</script>
 </head><body><script type="module" src="./raccord.mjs"></script>
-<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM II · SARTORIA</h1><a href="./speculum.html">SPECULUM ↗</a></header>
+<header><a href="./">‹ OFFICINA</a><h1>VESTIARIUM III · TEXTILIS</h1><a href="./speculum.html">SPECULUM ↗</a></header>
 <main>
 <aside>
 <h2>01　Silhouette</h2>
@@ -14,18 +14,27 @@
 <div id="looks"></div>
 <h2>03　Pièces et couleurs</h2>
 <div id="clothes"></div>
+<h2>Tissus et mouvement</h2>
+<div id="weaves"></div>
 <div id="measures"></div>
 <p id="fit"></p>
 <div id="extras"></div>
 <h2>04　Intersections</h2>
 <div class="row"><select id="zone" aria-label="Surfaces à comparer">
+<option value="torso">Haut et corps source</option>
+<option value="thighs">Bas et corps source</option>
 <option value="upper">Haut et peau</option><option value="waist">Haut et bas</option>
 <option value="legs">Bas et jambes</option><option value="layers">Veste et haut</option>
 <option value="socks">Chaussettes et jambes</option></select>
 <button id="scan">Analyser la pose</button></div>
+<div class="row"><button id="sweep">Balayer 5 poses</button><button id="cancelScan">Effacer</button></div>
+<button id="sweepAll">Tous les clips · une pose à 48 %</button>
+<p>Le balayage conserve les 500 derniers relevés dans le bilan JSON et revient au maximum de longueur cumulée. Le corps source est la surface de la combinaison d’origine. Les tests portent sur le personnage actif.</p>
 <p id="finding" role="status">La lecture s’arrête sur la pose analysée.</p>
 <h2>05　Ma tenue</h2>
 <div class="row"><button id="save">Mémoriser A</button><button id="swap">Échanger A / B</button></div>
+<button id="parallel" aria-pressed="false">Comparer côte à côte</button>
+<p id="pairInfo">Mémoriser A, puis choisir une autre tenue ou silhouette.</p>
 <div class="row"><button id="export">Exporter JSON</button><button id="import">Importer</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <button class="main" id="equip">Équiper dans AUTONOMIA</button>
@@ -34,7 +43,7 @@
 </aside>
 <section>
 <div id="stage">
-<div id="view"><button data-view="front">Face</button><button data-view="side">Profil</button><button data-view="back">Dos</button><button data-view="foot">Pieds</button><button data-view="head">Visage</button></div>
+<div id="view"><button data-view="front">Face</button><button data-view="side">Profil</button><button data-view="back">Dos</button><button data-view="waist">Taille</button><button data-view="foot">Pieds</button><button data-view="head">Visage</button></div>
 <output id="status" role="status">Chargement du modèle…</output>
 </div>
 <footer>

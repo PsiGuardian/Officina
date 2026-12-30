@@ -1,5 +1,5 @@
 import {adjustments} from './lib/sartoria.mjs'
-import {surfacePair} from './lib/sartoria-scan.mjs'
+import {locateSegments,surfacePair} from './lib/sartoria-scan.mjs'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createGLBLoader} from './lib/glb-view.mjs'
@@ -38,13 +38,15 @@ function dispose(root){
  for(const r of resources){r.dispose();if(r.isTexture)r.image?.close?.()}
  root.removeFromParent()
 }
+let twin,storedSex,loadingTwin=false
 let actor,action,playing=true,cycle=false,comparison,look=looks.Quotidien,angle='front'
 function view(id){
  angle=id
- const h=id==='head'?1.61:id==='foot'?.19:.91
- const d=(id==='head'?.95:id==='foot'?1.25:3.64)*Math.max(1,.92/camera.aspect)
- controls.target.set(0,h,0)
- camera.position.set(id==='side'?d:0,h+.075,id==='side'?0:id==='back'?-d:d)
+ const h=id==='waist'?1.04:id==='head'?1.61:id==='foot'?.19:.91
+ const d=(id==='waist'?1.59:id==='head'?.95:id==='foot'?1.25:3.64)*Math.max(1,(twin?2.16:.92)/camera.aspect)
+ const focus=twin&&['head','waist','foot'].includes(id)?.57:0
+ controls.target.set(focus,h,0)
+ camera.position.set(id==='side'?d:focus,h+.075,id==='side'?0:id==='back'?-d:d)
  controls.update()
 }
 new ResizeObserver(()=>{
@@ -64,7 +66,7 @@ for(const [k,[label,items]] of Object.entries(choices)){
  row.textContent=label
  const select=input(k,document.createElement('select'))
  for(const [id,title] of Object.entries(items))select.add(new Option(title,id))
- row.append(select);$('clothes').append(row)
+ row.append(select);$(k.endsWith('Fabric')?'weaves':'clothes').append(row)
  const key=k==='shoes'?'shoeColor':k==='hat'?'accent':k+'Color'
  if(colors[key]){
   const el=input(key,document.createElement('input'))
@@ -119,9 +121,10 @@ $('revisit').onclick=()=>{
  if(trial){$('wind').value=trial.wind;seek(trial.timeS)}
 }
 $('report').onclick=()=>{
- const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'vestiarium/trials/1',trials:[...trials.values()]},null,2)],{type:'application/json'}))
+ const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'vestiarium/trials/1',trials:[...trials.values()],scans:scanRecords},null,2)],{type:'application/json'}))
  download('Essais-vestiarium.json',url);setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
+const scanRecords=[]
 let worker,lines
 function clearScan(){
  worker?.terminate();worker=null
@@ -129,21 +132,48 @@ function clearScan(){
  $('finding').textContent='La lecture s’arrête sur la pose analysée.'
 }
 $('zone').onchange=clearScan
-$('scan').onclick=()=>{
+$('cancelScan').onclick=clearScan
+$('scan').onclick=()=>analyze(false)
+$('sweep').onclick=()=>analyze(true)
+$('sweepAll').onclick=()=>analyze(true,true)
+function analyze(sweep,all=false){
  if(!actor||!action)return
  setPlaying(false);clearScan()
  const note=$('finding')
  try{
-  const input=surfacePair(actor.root,actor.id,$('zone').value)
-  if(!input){note.textContent='Ces deux surfaces ne sont pas visibles ensemble.';return}
-  note.textContent='Calcul en cours…'
+  const phases=all?actor.clips.map(()=>.48):sweep?[.05,.25,.48,.72,.90]:[action.time/action.getClip().duration]
+  const zone=$('zone').value
+  let pass=0,worst=null,input
+  function pose(phase,clip){
+   if(all)selectClip(clip,true)
+   action.time=phase*action.getClip().duration
+   actor.mixer.update(0);actor.kit.tick(.9,0,+$('wind').value)
+   syncTwin(.9,0)
+  }
+  function next(){
+   if(sweep)pose(phases[pass],actor.clips[pass]?.name)
+   activeMount.updateMatrixWorld(true)
+   input=surfacePair(actor.root,actor.id,zone)
+   if(!input){clearScan();note.textContent='Ces deux surfaces ne sont pas présentes ensemble.';return}
+   note.textContent='Analyse '+(pass+1)+' / '+phases.length+'…'
+   worker.postMessage({id:pass,input})
+  }
   worker=new Worker(new URL('./lib/penetratio-worker.mjs',import.meta.url),{type:'module'})
   worker.onerror=()=>{clearScan();note.textContent='Analyse indisponible.'}
+  const running=worker
   worker.onmessage=({data})=>{
+   if(running!==worker)return
+   if(data.error){clearScan();note.textContent=data.error;return}
+   const row={...data.result.summary[0],regions:locateSegments(input,data.result.hits,actor.kit.measures)}
+   const phase=phases[pass]
+   scanRecords.push({sex:actor.sex,clip:action.getClip().name,look:{...look},phase,zone,wind:+$('wind').value,...row})
+   if(scanRecords.length>500)scanRecords.shift()
+   if(!worst||row.lengthM>worst.row.lengthM)worst={row,phase,result:data.result,clip:action.getClip().name}
+   if(++pass<phases.length){next();return}
    worker.terminate();worker=null
-   if(data.error){note.textContent=data.error;return}
-   const {summary,hits,detailTruncated}=data.result
-   const {segment,sharedEdge,point,coplanar,lengthM}=summary[0]
+   if(sweep)pose(worst.phase,worst.clip)
+   const {hits,detailTruncated}=worst.result
+   const {segment,sharedEdge,point,coplanar,lengthM}=worst.row
    const positions=hits.filter(h=>h.kind==='segment').flatMap(h=>h.vertices.flat())
    if(positions.length){
     const geometry=new T.BufferGeometry()
@@ -151,9 +181,9 @@ $('scan').onclick=()=>{
     lines=new T.LineSegments(geometry,new T.LineBasicMaterial({color:0xff3162,depthTest:false,depthWrite:false}))
     lines.renderOrder=20;scene.add(lines)
    }
-   note.textContent=segment+' segments à examiner · '+(1000*lengthM).toFixed(1)+' mm cumulés · '+coplanar+' coplanaires · '+point+' points · '+sharedEdge+' arêtes communes.'+(detailTruncated?' Affichage limité à 500 contacts.':'')
+   note.textContent=(all?'Maximum sur '+phases.length+' clips · '+worst.clip+' à 48 % · ':sweep?'Maximum sur 5 poses à '+Math.round(worst.phase*100)+' % · ':'')+segment+' segments à examiner · '+(1000*lengthM).toFixed(1)+' mm cumulés · '+coplanar+' coplanaires · '+point+' points · '+sharedEdge+' arêtes communes.'+' '+Object.entries(worst.row.regions).map(([label,n])=>label+' '+n).join(' · ')+(detailTruncated?' Affichage limité à 500 contacts.':'')
   }
-  worker.postMessage({id:1,input})
+  next()
  }catch(e){clearScan();note.textContent=e.message}
 }
 function change(value){
@@ -163,6 +193,7 @@ function change(value){
  for(const b of $('looks').children)b.setAttribute('aria-pressed',String(Object.keys(look).every(k=>looks[b.textContent][k]===look[k])))
  for(const k of Object.keys(adjustments))$('value-'+k).value=look[k]
  actor?.kit.apply(look)
+ if(actor)inspect()
  refreshTrials()
  $('fit').textContent=[['pants','jeans','cargo','jog'].includes(look.lower)&&look.socks!=='none'?'Le pantalon recouvre les chaussettes.':'',
   look.shoes==='boots'&&look.socks==='ankle'?'Les bottines couvrent les chevilles.':'',
@@ -173,21 +204,75 @@ function setPlaying(value){
  if(value)clearScan()
  playing=value;$('play').textContent=value?'Pause':'Lecture'
 }
-function selectClip(name){
- clearScan()
+function selectClip(name,scanning=false){
+ if(!scanning)clearScan()
  if(!actor)return
  const clip=actor.clips.find(c=>c.name===name)??actor.clips.find(c=>c.name==='Idle_Loop')
  $('clip').value=clip.name
  refreshTrials()
  actor.mixer.stopAllAction()
  action=actor.mixer.clipAction(clip).reset().play()
- actor.mixer.update(0)
+ actor.mixer.update(0);actor.kit.tick(.5,0,+$('wind').value);syncTwin(.5,0)
  say(actor.clips.length+' animations · '+clip.name+' · glisser pour tourner, molette pour zoomer')
 }
 function inspect(){
  if(!actor)return
  actor.helper.visible=$('bones').checked
  actor.root.traverse(m=>{if(m.isMesh)m.material.wireframe=$('wire').checked})
+}
+const activeMount=new T.Group()
+scene.add(activeMount)
+function syncTwin(dt,speed){
+ if(!twin||!action)return
+ const source=action.getClip()
+ if(twin.source!==source){
+  twin.source=source
+  twin.mixer.stopAllAction()
+  const name=source.name.replace(/Female|Male/,twin.sex==='F'?'Female':'Male')
+  const clip=twin.clips.find(c=>c.name===name)??twin.clips.find(c=>c.name===source.name)
+  twin.action=clip?twin.mixer.clipAction(clip).reset().play():null
+  twin.mount.visible=!!clip
+  $('pairInfo').textContent=clip?'Gauche · A mémorisée / Droite · tenue active':'Clip absent de la silhouette A.'
+ }
+ if(!twin.action)return
+ twin.action.time=action.time/source.duration*twin.action.getClip().duration
+ twin.mixer.update(0)
+ twin.kit.tick(dt,speed,+$('wind').value)
+}
+function releaseTwin(){
+ clearScan()
+ if(twin){
+  twin.mixer.stopAllAction();twin.mixer.uncacheRoot(twin.root)
+  twin.kit.dispose();dispose(twin.root);twin.mount.removeFromParent()
+  twin=null
+ }
+ activeMount.position.x=0;base.scale.x=1
+ $('parallel').setAttribute('aria-pressed','false')
+ $('pairInfo').textContent='Référence A mémorisée · '+storedSex
+ view(angle)
+}
+$('parallel').disabled=true
+$('parallel').onclick=async()=>{
+ if(twin){releaseTwin();return}
+ if(!comparison||!actor||loadingTwin)return
+ clearScan()
+ loadingTwin=true
+ $('parallel').disabled=$('save').disabled=$('swap').disabled=true
+ let root
+ try{
+  const {glb,avatar}=await dependencies(storedSex,parse,dispose)
+  root=glb.scene
+  const kit=dress(root,avatar.m,{...await originAdapter(),maxAnisotropy:renderer.capabilities.getMaxAnisotropy()},comparison)
+  const mount=new T.Group()
+  mount.add(root);scene.add(mount)
+  twin={root,kit,mount,sex:storedSex,clips:glb.animations,mixer:new T.AnimationMixer(root)}
+  root=null
+  clearScan()
+  base.scale.x=2;activeMount.position.x=.57;mount.position.x=-.57
+  $('parallel').setAttribute('aria-pressed','true')
+  syncTwin(.3,0);view('front')
+ }catch(e){if(root)dispose(root);say(e.message)}
+ finally{loadingTwin=false;$('parallel').disabled=$('save').disabled=$('swap').disabled=false}
 }
 async function load(){
  const sex=$('sex').value,prior=$('clip').value
@@ -202,7 +287,7 @@ async function load(){
   if(!actor){
    try{const saved=localStorage.getItem(keyFor(sex));if(saved)change(JSON.parse(saved))}catch{}
   }
-  const kit=dress(root,avatar.m,origin,look)
+  const kit=dress(root,avatar.m,{...origin,maxAnisotropy:renderer.capabilities.getMaxAnisotropy()},look)
   const helper=new T.SkeletonHelper(root)
   helper.material.depthTest=false;helper.renderOrder=10
   if(actor){
@@ -211,7 +296,7 @@ async function load(){
    actor.kit.dispose();dispose(actor.root)
   }
   actor={id:avatar.m.id,root,sex,kit,helper,mixer:new T.AnimationMixer(root),clips:glb.animations}
-  scene.add(root,helper);root=null
+  activeMount.add(root,helper);root=null
   $('clip').replaceChildren(...actor.clips.map(c=>new Option(c.name,c.name)))
   selectClip(prior.replace(/Female|Male/,sex==='F'?'Female':'Male')||'Walk_Loop')
   inspect();view(angle)
@@ -227,8 +312,9 @@ function seek(time){
  setPlaying(false)
  const duration=action.getClip().duration
  action.time=T.MathUtils.clamp(time,0,duration-1e-6)
- actor.mixer.update(0);actor.kit.tick(.3,0,+$('wind').value)
+ actor.mixer.update(0);actor.kit.tick(.3,0,+$('wind').value);syncTwin(.3,0)
 }
+$('wind').oninput=()=>{clearScan();if(!playing&&action)seek(action.time)}
 $('sex').onchange=load
 $('bones').onchange=$('wire').onchange=inspect
 $('play').onclick=()=>setPlaying(!playing)
@@ -241,8 +327,8 @@ $('cycle').onclick=()=>{
  if(cycle)setPlaying(true)
 }
 $('swap').disabled=true
-$('save').onclick=()=>{comparison={...look};$('swap').disabled=false;say('Tenue A mémorisée pour cette session.')}
-$('swap').onclick=()=>{const old=look;change(comparison);comparison=old}
+$('save').onclick=()=>{if(!actor||loadingTwin)return;storedSex=actor.sex;releaseTwin();$('parallel').disabled=false;comparison={...look};$('swap').disabled=false;say('Tenue A mémorisée pour cette session.')}
+$('swap').onclick=()=>{if(!actor||loadingTwin)return;storedSex=actor.sex;releaseTwin();const old=look;change(comparison);comparison=old}
 function download(name,url){
  const a=document.createElement('a');a.href=url;a.download=name;a.click()
 }
@@ -284,7 +370,8 @@ renderer.setAnimationLoop(now=>{
    actor.mixer.update(dt)
    if(cycle&&action.time<old)selectClip(actor.clips[($('clip').selectedIndex+1)%actor.clips.length].name)
    const name=action.getClip().name
-   actor.kit.tick(dt,/Sprint/.test(name)?5:/Jog/.test(name)?3:/Walk/.test(name)?1.5:0,+$('wind').value)
+   const speed=/Sprint/.test(name)?5:/Jog/.test(name)?3:/Walk/.test(name)?1.5:0
+   actor.kit.tick(dt,speed,+$('wind').value);syncTwin(dt,speed)
   }
   $('time').value=action.time/action.getClip().duration
   $('stamp').textContent=action.time.toFixed(2)+' / '+action.getClip().duration.toFixed(2)+' s'

@@ -40,3 +40,8 @@ button:disabled{opacity:.55}
 #measures input{min-width:0;width:100%}
 #finding{font-size:.85rem;color:#f6cb90;line-height:1.55}
 #zone{min-width:0;flex:1}
+#weaves label{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center;margin:5px 0}
+#weaves select{width:100%}
+#measures label{grid-template-columns:1fr 33% 3ch}
+#pairInfo{color:var(--sea)}
+@media(max-width:700px){header h1{font-size:11px;letter-spacing:0}}
