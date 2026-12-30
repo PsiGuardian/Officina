@@ -1,0 +1,103 @@
+﻿code;geste;surface_catalogue;origine;position_catalogue;statut;validation
+F001;Jab;poing;épaule;debout;Candidat X;À examiner
+F002;Cross;poing;épaule;debout;Candidat X;À examiner
+F003;Direct court;poing;épaule;debout;Candidat X;À examiner
+F004;Direct en recul;poing;épaule;debout;Candidat X;À examiner
+F005;Jab en pas glissé;poing;épaule;debout;Candidat X;À examiner
+F006;Jab au corps;poing;épaule;debout;Candidat X;À examiner
+F007;Jab vertical;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F008;Jab de mesure;poing;épaule;debout;Candidat X;À examiner
+F009;Crochet court;poing;épaule;debout;Candidat X;À examiner
+F010;Crochet long;poing;épaule;debout;Candidat X;À examiner
+F011;Check hook;poing;épaule;debout;Candidat X;À examiner
+F012;Gazelle punch;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F013;Crochet au corps;poing;épaule;debout;Candidat X;À examiner
+F014;Crochet montant;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F015;Shovel hook;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F016;Crochet descendant;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F017;Overhand;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F018;Uppercut court;poing;épaule;debout;Candidat X;À examiner
+F019;Uppercut long;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F020;Bolo punch;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F021;Superman punch;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F022;Backfist;dos_du_gant;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F023;Spinning backfist;dos_du_gant;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F024;Hammerfist;bord_du_gant;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F025;Direct au sol;poing;épaule;sol;Ébauche VII;Non qualifiée — nouvelle animation requise
+F026;Frappe courte en clinch au sol;poing;épaule;sol;Ébauche VII;Non qualifiée — nouvelle animation requise
+F027;Crochet au sol;poing;épaule;sol;Ébauche VII;Non qualifiée — nouvelle animation requise
+F028;Hammerfist au sol;bord_du_gant;épaule;sol;Ébauche VII;Non qualifiée — nouvelle animation requise
+F029;Direct court en clinch;poing;épaule;clinch;Ébauche VII;Non qualifiée — nouvelle animation requise
+F030;Low kick intérieur;tibia;hanche;debout;Candidat X;À examiner
+F031;Low kick extérieur;tibia;hanche;debout;Candidat X;À examiner
+F032;Middle kick;tibia;hanche;debout;Candidat X;À examiner
+F033;High kick;tibia;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F034;Switch kick;tibia;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F035;Roundhouse kick;tibia;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F036;Calf kick;tibia;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F037;Dollyo chagi;cou_de_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F038;Tornado kick;cou_de_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F039;Circulaire sauté;cou_de_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F040;Front kick;avant_pied;hanche;debout;Candidat X;À examiner
+F041;Front kick sauté;avant_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F042;Teep;plante;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F043;Teep sauté;plante;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F044;Teep latéral;plante;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F045;Side kick;talon;hanche;debout;Candidat X;À examiner
+F046;Side kick sauté;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F047;Back kick;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F048;Spinning back kick;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F049;Hook kick;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F050;Spinning hook kick;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F051;Axe kick intérieur;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F052;Axe kick extérieur;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F053;Crescent kick intérieur;bord_interne;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F054;Crescent kick extérieur;bord_externe;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F055;Question mark kick;cou_de_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F056;Brazilian kick;cou_de_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F057;Oblique kick;plante;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F058;Upkick depuis le sol;plante;hanche;sol;Ébauche VII;Non qualifiée — nouvelle animation requise
+F059;Balayage intérieur;pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F060;Balayage tournant bas;pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F061;Bian tui;cou_de_pied;hanche;debout;Candidat X;À examiner
+F062;Deng tui;plante;hanche;debout;Candidat X;À examiner
+F063;Ce chuai tui;talon;hanche;debout;Candidat X;À examiner
+F064;Zhi quan;poing;épaule;debout;Candidat X;À examiner
+F065;Bai quan;poing;épaule;debout;Candidat X;À examiner
+F066;Gou quan;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F067;Fouetté bas;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F068;Fouetté médian;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F069;Fouetté haut;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F070;Chassé latéral;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F071;Chassé frontal;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F072;Revers fouetté;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F073;Revers balancé;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F074;Coup de pied bas;chaussure;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F075;Gyaku zuki;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F076;Oi zuki;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F077;Kizami zuki;poing;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F078;Mae geri;avant_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F079;Mawashi geri;cou_de_pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F080;Yoko geri kekomi;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F081;Meia lua de compasso;talon;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F082;Meia lua de frente;pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F083;Queixada;pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F084;Martelo;pied;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F085;Genou direct;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F086;Genou montant;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F087;Genou sauté;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F088;Genou en clinch;genou;hanche;clinch;Ébauche VII;Non qualifiée — nouvelle animation requise
+F089;Genou long;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F090;Genou circulaire;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F091;Genou court latéral;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F092;Genou diagonal;genou;hanche;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F093;Genou au sol;genou;hanche;sol;Ébauche VII;Non qualifiée — nouvelle animation requise
+F094;Coude horizontal;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F095;Coude court en clinch;coude;épaule;clinch;Ébauche VII;Non qualifiée — nouvelle animation requise
+F096;Coude retourné;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F097;Coude sauté;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F098;Coude montant;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F099;Coude descendant;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F100;Coude diagonal;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F101;Coude de revers;coude;épaule;debout;Ébauche VII;Non qualifiée — nouvelle animation requise
+F102;Coude au sol;coude;épaule;sol;Ébauche VII;Non qualifiée — nouvelle animation requise

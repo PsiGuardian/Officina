@@ -14,7 +14,7 @@ with sync_playwright() as pw:
  errors=[]
  page.on('pageerror',lambda e: errors.append(str(e)))
  page.on('console',lambda m: errors.append(m.text[:160]) if m.type=='error' else None)
- page.goto(f'http://127.0.0.1:{server.server_port}/magna/biomechanica/')
+ page.goto(f'http://127.0.0.1:{server.server_port}/magna/biomechanica/?version=7')
  page.evaluate('lab.ready')
  print(page.locator('#msg').inner_text(),flush=True)
  assert page.locator('#pair').inner_text()=='HUM-005 × HUM-002 · LOD 2',errors

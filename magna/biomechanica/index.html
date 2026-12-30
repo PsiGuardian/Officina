@@ -1,23 +1,68 @@
 <!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OFFICINA • MOTUS VII</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1520;color:#e5efee;margin:0 auto;padding:2vw;max-width:1280px;font:15px system-ui}a,b,output{color:#74ecd0}header,section{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,36px);margin:16px 0}main{display:grid;grid-template-columns:1fr 300px;gap:16px}article,aside{background:#122432;border-radius:16px;padding:15px}canvas{width:100%;height:54vh;touch-action:none}input,select,button{accent-color:#74ecd0;width:100%;margin:7px 0 14px}select,button{color:white;background:#203d50;padding:10px;border:1px solid #416174;border-radius:8px}button{cursor:pointer}small{color:#a7c3d6}p{line-height:1.55}input[type=checkbox]{width:auto}#play{width:auto}#t{flex:1}#report{white-space:pre-line;font-variant-numeric:tabular-nums}@media(max-width:800px){main{grid-template-columns:1fr}canvas{height:42vh}}
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.team label{font-size:13px}.team select{padding:7px 2px}main>*{min-width:0}#msg{display:block;min-height:20px}#report{font-size:13px}@media(min-width:801px){article{position:sticky;top:8px;align-self:start}}aside{font-size:14px}#phase{color:#74ecd0}</style>
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.team label{font-size:13px}.team select{padding:7px 2px}main>*{min-width:0}#msg{display:block;min-height:20px}#report{font-size:13px}@media(min-width:801px){article{position:sticky;top:8px;align-self:start}}aside{font-size:14px}#phase{color:#74ecd0}#eight{padding:10px;border:1px solid #407464;border-radius:10px;margin-bottom:12px}
+#eight p{margin:0 0 8px}#eight select{margin-bottom:9px}#eight small{display:block}
+#quality{font-size:14px;padding:8px 10px;border-radius:6px;background:#0a1e29;color:#8ce4ca;overflow-wrap:anywhere}#quality.warn{color:#ffbc83}
+#eight button{margin:4px 0 8px}.v8 #step,.v8 #defense{margin-bottom:8px}
+.v8 .old{display:none}#pending8{color:#ffe0a6}
+select{max-width:100%}#phase{overflow-wrap:anywhere}#view{display:block}
+@media(min-width:801px){.v8 aside{max-height:95vh;overflow:auto}}
+</style>
+<link rel="stylesheet" href="./observer9.css">
 <script type=importmap>{"imports":{"three":"../multitudo/three/build/three.module.js","three/addons/":"../multitudo/three/examples/jsm/"}}</script>
 <header><b>ARKHÉ &nbsp; / &nbsp; OFFICINA</b><a href="../index.html">Retour à MAGNA</a></header>
-<h1>MOTUS <small>VII</small></h1>
+<div class="only9 mast"><span>Étude du mouvement</span><span id=count9></span></div><h1 id="studioTitle">MOTUS <small>VII</small></h1>
 <main><article><section><b><span id=pair>Duel</span></b><small><label><input id=bones type=checkbox> Squelettes</label></small></section>
 <div class=team><label>Combattant A<select id=left></select></label><label>Partenaire B<select id=right></select></label><label>Détail<select id=lod><option value=4>4 · léger</option><option value=3>3 · réduit</option><option value=2 selected>2 · standard</option><option value=1>1 · élevé</option><option value=0>0 · maximal</option></select></label></div>
-<small role=status id=msg></small><canvas id=view></canvas><section><button id=play>Lecture</button><input id=t type=range min=0 max=32 value=16><output id=frame></output></section>
-<small id=phase></small><br><small>Glisser pour tourner · vert et or pour les deux squelettes · rouge pour les contacts · disques au sol pour les centres de masse estimés.</small><p id=report></p></article>
-<aside><b>Mouvement et contacts</b><select id=version><option value=7>VII · MOTUS</option><option value=5>V · CONTACTUS</option><option value=4>IV · AEQUILIBRIUM</option><option value=3>III · Référence</option></select><div id=controls>
-Garde<select id=style><option value=boxing>Boxe anglaise</option><option value=kick>Kick-boxing</option><option value=sanda>Sanda</option><option value=mma>MMA</option></select>
+<small role=status id=msg></small><div class="viewport"><canvas id=view aria-label="Étude en trois dimensions"></canvas>
+<div class="only9 corner"><b id=move9></b><small id=meta9></small></div>
+<div class="only9 badge"><span id=elbow9></span><b id=angle9></b></div></div><section><button class="only9 ic" id=prev9 title="Pose précédente (←)" aria-label="Pose précédente">−1</button><button id=play>Lecture</button><input id=t type=range min=0 max=32 value=16><output id=frame></output><button class="only9 ic" id=next9 title="Pose suivante (→)" aria-label="Pose suivante">+1</button></section>
+<div class="only9 marks"><button id=start9>Garde</button><button id=load9>Départ</button><button id=apex9>Extension</button><button id=return9>Retour</button></div>
+<div class="only9 transport"><select id=rate9 aria-label="Vitesse"><option value=".15">× 0,15</option><option value=".35" selected>× 0,35</option><option value=".65">× 0,65</option><option value="1">× 1</option></select>
+<label><input id=loop9 type=checkbox checked> Boucle</label><label><input id=path9 type=checkbox> Trajet</label><label><input id=advance9 type=checkbox> Défilement des 44</label></div>
+<small id=phase></small><div class="only10" id=rangeRead10 role=status></div><div id=quality role=status hidden></div><small class=before9>Glisser pour tourner · vert et or pour les deux squelettes · rouge pour les contacts · disques au sol pour les centres de masse estimés.</small><p id=report></p></article>
+<aside><div class="only9" id=study9>
+<div class="bar9"><b>Répertoire</b><span id=index9></span></div>
+<div class="select9"><button id=before9 aria-label="Étude précédente">‹</button><select id=gesture9 aria-label="Technique"></select><button id=after9 aria-label="Étude suivante">›</button></div>
+<div class=columns9><label>Côté actif<select id=side9><option value=l>Gauche</option><option value=r>Droit</option></select></label><label>Style<select id=style9></select></label></div>
+<button class="only10" id=all10>Démontrer les 44 variantes</button><div class="only10 quick10"><button id=annotate10>Valider / annoter</button><button id=save10>CSV des avis</button></div>
+<details class="only10" id=catalogue10><summary>Catalogue complet · 102 techniques</summary><small>22 candidats X ; 80 ébauches VII non qualifiées (sol, sauts, rotations compris).</small><label>Technique<select id=allMoves10></select></label><button id=openMove10>Ouvrir cette technique</button><button id=csvCatalog10>Exporter le catalogue · CSV</button></details><div class=note9><strong id=focus9></strong><p id=hint9></p><button id=best9>Angle conseillé</button><details class="only10"><summary>Références vidéo et données</summary><div id=sources10></div><label>Comparer une vidéo locale<input id=videoFile10 type=file accept="video/mp4,video/webm"></label><video id=video10 controls muted playsinline hidden preload=metadata></video><small id=videoStatus10>Facultatif · aucun envoi du fichier.</small></details></div>
+<div class=bar9><b>Caméra</b><small>Glisser pour tourner</small></div>
+<div id=views9><button data-view=front>Face</button><button data-view=three>¾</button><button data-view=profile>Profil</button><button data-view=back>Dos</button><button data-view=top>Dessus</button></div>
+<div class=zoom9><label for=zoom9>Zoom</label><input type=range id=zoom9 min=70 max=240 value=100 step=5><button id=resetZoom9>1×</button></div>
+<div class="bar9"><label><input type=checkbox id=pair9> Avec partenaire</label><small id=support9></small></div>
+<div class="only10" id=padControls10><label><input id=pad10 type=checkbox checked> Repère de portée / surface</label><label>Décalage du repère (cm) <output id=padOffsetValue10>0</output><input id=padOffset10 type=range min=-50 max=50 value=0></label><button id=fit10>Calibrer la cible théorique</button><small id=fitStatus10></small><button id=clear10 hidden>Écarter les capsules · 33 poses</button></div><div id=partner9 hidden><label>Réaction<select id=defense9><option value=brace>Protection</option><option value=slip>Esquive latérale</option><option value=back>Retrait</option></select></label>
+<label>Distance <output id=distance9></output><input id=gap9 type=range min=45 max=165 value=110></label></div>
+<details id=review9 open><summary>Mon avis sur ce geste</summary><small>Pour approuver le geste, renseigner ses six critères comme conformes.</small>
+<label>État de la revue<select id=verdict9><option>À examiner</option><option>À corriger</option><option>À revoir</option><option>Approuvé visuellement</option></select></label>
+<div class="only10" id=criteria10></div><textarea id=memo9 maxlength=800 placeholder="Pose, angle, détail à revoir…" aria-label="Notes sur le mouvement"></textarea>
+<small id=saved9></small><button id=sheet9>Exporter mes avis et la couverture · CSV</button>
+</details><button id=export9>Mesures du geste · CSV</button>
+<small class="only10">Les <b>22 gestes × 2 côtés × 8 modèles</b> sont disponibles ; les saisies et projections des anciens modes ne sont pas incluses dans cette revue. Aucun avis automatique.</small><small>Étude sans apprentissage. Les contrôles géométriques ne certifient pas la justesse du mouvement.</small>
+</div><b class=before9>Mouvement et contacts</b><select aria-label="Version du moteur" id=version><option value=10 selected>X · GEOMETRIA · Revue</option><option value=9>IX · PERFECTIO</option><option value=8>VIII · FLUIDITAS</option><option value=7>VII · MOTUS</option><option value=5>V · CONTACTUS</option><option value=4>IV · AEQUILIBRIUM</option><option value=3>III · Référence</option></select><div id=legacy9><div id=eight hidden>
+<b>Exécution de référence</b>
+<p><small>Styles libres · aucun niveau, fatigue ou gain d’expérience. Validation technique en cours.</small></p>
+<label>Style de A<select id=styleA></select></label>
+<label>Garde de A<select id=leadA><option value=l>Gauche devant</option><option value=r>Droite devant</option></select></label>
+<label>Style de B<select id=styleB></select></label>
+<label>Garde de B<select id=leadB><option value=l>Gauche devant</option><option value=r>Droite devant</option></select></label>
+<label>Exercice<select id=series><option value=chain>Série du style de A</option><option value=single>Technique isolée</option></select></label>
+<div id=isolated hidden><label>Technique<select id=tech8></select></label><label>Côté demandé<select id=side8><option value=l>Gauche</option><option value=r>Droit</option></select></label><small>Pour les directs codifiés, le rôle avant ou arrière prime sur le côté demandé.</small></div>
+<label><input id=feint8 type=checkbox> Interrompre la première frappe</label>
+<small id=seriesNote></small>
+<label>Changer de stratégie<select id=target8></select></label><button id=switch8>Enchaîner sur ce style</button>
+<small id=pending8></small><button id=csv8>Exporter le contrôle de la série</button>
+<small>Les saisies, projections et chutes restent accessibles dans les versions précédentes.</small>
+</div><div id=controls>
+<div class=old>Garde<select id=style><option value=boxing>Boxe anglaise</option><option value=kick>Kick-boxing</option><option value=sanda>Sanda</option><option value=mma>MMA</option></select></div>
 Déplacement de A<select id=step><option value=stay>Sur place</option><option value=in>Avancer</option><option value=out>Reculer</option></select>
 Défense de B<select id=defense><option value=brace>Garde et réaction</option><option value=slip>Esquive latérale</option><option value=back>Retrait</option></select>
-Enchaînement<select id=combo><option value=single>Geste sélectionné</option><option value=oneTwo>Jab · cross</option><option value=triple>Jab · cross · crochet</option><option value=mixed>Jab · cross · middle kick</option></select>
-Lecture<select id=speed><option value=".35">Ralenti × 0,35</option><option value=".65">Étude × 0,65</option><option value="1" selected>Normale</option></select>
-<small>Garde gauche en tête. Les prises et les tests de chute conservent le solveur V.</small></div><select id=boundary><option value=open>Espace libre</option><option value=wall>Grillage arrière</option><option value=rope>Trois cordes</option></select><select id=hold><option value=free>Mains libres</option><option value=grip>Prise du poignet</option><option value=under>Contrôle intérieur</option></select><select id=stress><option value=0>Geste seul</option><option value=1>Test · pas de rattrapage</option><option value=4>Test · chute et relevé</option></select>Technique<select id=f></select>Côté actif<select id=side><option value=r>Droit</option><option value=l>Gauche</option></select>
-<label><input id=release type=checkbox> Relâcher après le contact</label><button id=reach>Adapter la distance au geste</button>Distance initiale <output id=dist></output><input id=gap type=range min=45 max=165 value=84>
-<label><input id=duo type=checkbox checked> Partenaire synchronisé</label><br><label><input id=balance type=checkbox checked> Compensation du bassin</label>
-<br><br><button id=csvIV>Exporter les mesures comparées</button><button id=resident type=button>Recharger la sélection</button><details><summary>Importer le GLB de A</summary><small>Choisir le modèle et le niveau correspondants. Empreinte du catalogue exigée.</small><input id=mesh type=file accept=".glb"></details><button id=save>Exporter les CSV du geste</button>
-Comparer une capture CSV<input id=cap type=file accept=".csv"><output id=err></output><p><small>Modèle expérimental. Les gestes au sol, les rotations et les sauts sont des fragments en appui debout.</small></p></aside></main>
+<div class=old>Enchaînement<select id=combo><option value=single>Geste sélectionné</option><option value=oneTwo>Jab · cross</option><option value=triple>Jab · cross · crochet</option><option value=mixed>Jab · cross · middle kick</option></select></div>
+Lecture<select id=speed><option value=".15">Décomposition × 0,15</option><option value=".35">Ralenti × 0,35</option><option value=".65">Étude × 0,65</option><option value="1" selected>Normale</option></select>
+<small class=old>Garde gauche en tête. Les prises et les tests de chute conservent le solveur V.</small></div><select id=boundary><option value=open>Espace libre</option><option value=wall>Grillage arrière</option><option value=rope>Trois cordes</option></select><div class=old><select id=hold><option value=free>Mains libres</option><option value=grip>Prise du poignet</option><option value=under>Contrôle intérieur</option></select><select id=stress><option value=0>Geste seul</option><option value=1>Test · pas de rattrapage</option><option value=4>Test · chute et relevé</option></select>Technique<select id=f></select>Côté actif<select id=side><option value=r>Droit</option><option value=l>Gauche</option></select>
+<label><input id=release type=checkbox> Relâcher après le contact</label></div><button id=reach>Adapter la distance au geste</button>Distance initiale <output id=dist></output><input id=gap type=range min=45 max=165 value=84>
+<label><input id=duo type=checkbox checked> Partenaire synchronisé</label><br><label class=old><input id=balance type=checkbox checked> Compensation du bassin</label>
+<br><br><button class=old id=csvIV>Exporter les mesures comparées</button><button id=resident type=button>Recharger la sélection</button><details><summary>Importer le GLB de A</summary><small>Choisir le modèle et le niveau correspondants. Empreinte du catalogue exigée.</small><input id=mesh type=file accept=".glb"></details><div class=old><button id=save>Exporter les CSV du geste</button>
+Comparer une capture CSV<input id=cap type=file accept=".csv"><output id=err></output><p><small>Modèle expérimental. Les gestes au sol, les rotations et les sauts sont des fragments en appui debout.</small></p></div></div></aside></main>
 <script src="data.js"></script><script type=module src="bio.mjs"></script></html>
