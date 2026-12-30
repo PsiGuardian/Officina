@@ -175,7 +175,10 @@ function grips(players,ctx,E){
    // Reciprocal visual grip: bottom hand to opposing upper arm, top hand either posted on mat
    // or on the outer trunk. A projected target is never a new combat action.
    const nearer=['_l','_r'].sort((s,t)=>point(B,'upperarm'+side).distanceTo(point(A,'lowerarm'+s))-point(B,'upperarm'+side).distanceTo(point(A,'lowerarm'+t)))[0];
-   const g=surfaceContact(B,A,side,'lowerarm'+nearer,'hand'+nearer,.65);
+   // Choose the closest point of the forearm instead of always reaching for the wrist.
+   const start=point(A,'lowerarm'+nearer),axis=point(A,'hand'+nearer).sub(start);
+   const u=clamp(point(B,'upperarm'+side).sub(start).dot(axis)/Math.max(1e-9,axis.lengthSq()),.08,.92);
+   const g=surfaceContact(B,A,side,'lowerarm'+nearer,'hand'+nearer,u);
    items.push({A:B,side,...g,pole:point(B,'upperarm'+side).addScaledVector(L,sg*.30).add(V(0,.15,0)),label:'grip-arm'});
    if(ctx.position==='side'||ctx.position==='mount'||ctx.mode==='pass'){
     const shoulder=point(A,'upperarm'+side);const h=shoulder.clone().addScaledVector(L,-sg*.10*scale(A)).addScaledVector(F,-.08*scale(A));h.y=floor+.065*scale(A);
@@ -241,15 +244,58 @@ export class NexusPair{
    }
    for(const p of P)floorCorrect(p.a,pos(p.frame).y);
    collisionCorrect(P,ctx,E,this.iterations);
+   if(ctx.position){
+    // Share horizontal error equally. A common translation retains every relative
+    // contact, the floor height and the two authoritative gameplay origins.
+    const delta=E.center.clone().sub(point(P[0].a,'pelvis').lerp(point(P[1].a,'pelvis'),.5));
+    delta.y=0;
+    for(const p of P)translate(p.a,delta);
+   }
   }
   if(this.transition){const t=this.transition;t.elapsed+=dt;const alpha=smooth(t.elapsed/t.duration);P.forEach((p,i)=>mix(p.a,t.from[i],alpha));if(alpha>=1)this.transition=null;}
   if(ctx||this.transition)for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+  if(ctx&&this.transition&&this.iterations>0){
+   const initial=measurePair(P);
+   if(initial.penetration>before.penetration+.001){
+    const backup=P.map(p=>snap(p.a));
+    collisionCorrect(P,ctx,E,1);
+    const candidate=measurePair(P);
+    if(candidate.penetration>=initial.penetration||candidate.corePenetration>initial.corePenetration+1e-6)
+     P.forEach((p,i)=>mix(p.a,backup[i],0));
+   }
+  }
+  // Re-evaluate the moving partner AFTER collision correction and blending.
+  // Never report a lock during entry or count an unreachable wrist as a grip.
+  if(ctx)grip=grips(P,ctx,E);
   const after=ctx?measurePair(P):null;
   const errors=grip.map(g=>point(g.A,'hand'+g.side).distanceTo(g.target));
   this.metrics={active:!!ctx,mode:ctx?.mode??'standing',position:ctx?.position??null,top:ctx?.top??null,transition:!!this.transition,
-   before,after,contacts:grip.map((g,i)=>({actor:g.A.id,side:g.side,kind:g.label,residual:errors[i]})),
-   contactResidual:Math.max(0,...errors),contactsWithin50mm:errors.filter(x=>x<=.05).length,iterations:ctx?this.iterations:0,source:'procedural articulated targets; not grappling mocap'};
+   before,after,contacts:grip.map((g,i)=>({actor:g.A.id,side:g.side,kind:g.label,residual:errors[i],status:this.transition?'transition':errors[i]>.05?'miss':'near'})),
+   contactResidual:Math.max(0,...errors),contactsWithin50mm:this.transition?0:errors.filter(x=>x<=.05).length,iterations:ctx?this.iterations:0,source:'procedural articulated targets; not grappling mocap'};
   this.last=P.map(p=>snap(p.a));return this.metrics;
  }
  reset(){this.last=null;this.key='';this.transition=null;this.metrics={}}
+}
+
+// Signed clearance at the sampled pose. Never feeds back into the 120 Hz verdict.
+export function witness(players,s,event){
+ const {i,move,zone,result,actionId}=event,f=s.fighters[i],player=players[i];
+ if(!player||!players[1-i]||!actionId||actionId!==f.actionId||move!==f.move||
+    s.ground||s.clinch||s.phase!=='fight'||player.metrics.mode!=='action')return null;
+ const id=player.metrics.id,side=id.endsWith('-r')?'_r':id.endsWith('-l')?'_l':null;
+ if(!side||!['head','body','thigh'].includes(zone))return null;
+ const kick=move.endsWith('kick'),knee=move==='knee',elbow=move==='elbow';
+ const actor=player.a;
+ const start=point(actor,(knee||kick?'calf':elbow?'lowerarm':'hand')+side);
+ const end=kick?point(actor,'toe2-1'+side):knee||elbow?start:point(actor,'middle_01'+side);
+ const radius=(kick||knee||elbow) ? .055*scale(actor):s.rules.gloveRadiusM;
+ let gap=Infinity,site=null;
+ for(const c of capsules(players[1-i].a)){
+  const defense=result==='block'||result==='parry';
+  if(defense?c.type!==(zone==='thigh'?'leg':'arm'):
+    zone==='head'?c.name!=='head':zone==='body'?!['pelvis','spine_03'].includes(c.name):!c.name.startsWith('thigh'))continue;
+  const d=closest(start,end,c.a,c.b).distance-radius-c.r;
+  if(d<gap){gap=d;site=c.name}
+ }
+ return site?{actionId,move,zone,result,clip:id,site,gapM:gap,eventTick:event.tick,sampleTick:s.tick}:null;
 }

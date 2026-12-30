@@ -36,7 +36,7 @@ function newState(t){
 }
 function reset(){for(const v of views)for(const p of v.players){p.current=null;p.last=null;p.blend=null;p.anchor=[null,null];p.role='';}nx?.reset();time=0;}
 async function load(){
- const request=++gen;playing=false;loading=true;$('play').disabled=true;$('status').textContent='Chargement des quatre GLB HUMANUM…';
+ clearReview();const request=++gen;playing=false;loading=true;$('play').disabled=true;$('status').textContent='Chargement des quatre GLB HUMANUM…';
  try{
   const fresh=await Promise.all(views.map(async v=>Promise.all([$('a').value,$('b').value].map(async (id,i)=>new ArenaAnimator(await runtime.actor(id,2,new AbortController().signal),runtime.bank,i)))));
   if(request!==gen){fresh.flat().forEach(p=>{p.dispose();dispose(p.a.scene)});return;}
@@ -57,26 +57,29 @@ function render(){
  if(loading||!nx)return;
  const w=$('view').clientWidth,h=$('view').clientHeight;renderer.setSize(w,h,false);
  const ref=!!m?.ref;
- $('leftTitle').textContent=ref?'CMU · Référence synchronisée':'AVANT · XIV';$('rightTitle').textContent=ref?'CMU · Même capture':'APRÈS · XV';
+ $('leftTitle').textContent=ref?'CMU · Référence synchronisée':'SANS NEXUS';$('rightTitle').textContent=ref?'CMU · Même capture':'AVEC NEXUS · XVI-A';
  views.forEach((v,i)=>{
   const width=i===0?Math.floor(w/2):w-Math.floor(w/2),x=i===0?0:Math.floor(w/2);
   v.camera.aspect=width/h;const ground=!ref&&m?.position,center=ground?.68:.85;const r=ref?4.7:ground?4.1:3.8;
   v.camera.position.set(Math.sin(angle)*r,height+(ground?-.25:0),Math.cos(angle)*r);v.camera.lookAt(0,center,0);v.camera.updateProjectionMatrix();renderer.setViewport(x,0,width,h);renderer.setScissor(x,0,width,h);renderer.render(v.scene,v.camera);
  });
  $('time').value=time/duration();const mm=x=>Number.isFinite(x)?(x*1000).toFixed(0)+' mm':'—';
- const cells=ref?[['Référence',m.ref],['Image',m.frame],['Synchronisation','30 Hz'],['Nature','Non sportive']]:[['Position',labels[m?.mode]??'Debout'],['Chevauchement XIV',mm(m?.baseline?.penetration)],['Chevauchement XV',mm(m?.after?.penetration)],['Résidu prise XV',mm(m?.contactResidual)]];
+ const cells=ref?[['Référence',m.ref],['Image',m.frame],['Synchronisation','30 Hz'],['Nature','Non sportive']]:[['Position',labels[m?.mode]??'Debout'],['Sans NEXUS',mm(m?.baseline?.penetration)],['Avec NEXUS',mm(m?.after?.penetration)],['Écart maximal',mm(m?.contactResidual)]];
  $('metrics').replaceChildren(...cells.map(([k,v])=>{const el=document.createElement('div'),b=document.createElement('b');el.append(k,b);b.textContent=v;return el}));
- $('status').textContent=ref?m.scope:`${m?.transition?'Transition interpolée · ':''}${time.toFixed(2)} s · contacts approximatifs : ${m?.contacts?.length??0} · sol (proxy) : ${mm(m?.after?.floor)}`;
+ $('status').textContent=ref?m.scope:`${m?.transition?'Transition interpolée · ':''}${time.toFixed(2)} s · proches à 50 mm : ${m?.contactsWithin50mm??0}/${m?.contacts?.length??0} · décalage bassin : ${mm(m?.after?.visualOffset)} · sol (proxy) : ${mm(m?.after?.floor)}`;
 }
 const tick=ms=>{requestAnimationFrame(tick);if(!playing){last=ms;return;}const dt=Math.min(.05,Math.max(0,(ms-last)/1000))*Number($('speed').value);last=ms;if(loading)return;if(time+dt>duration())reset();step(time+dt,dt);render()};
 window.nexus={ready:false,seek,render,async setMode(mode){$('mode').value=mode;seek(.5);},advance(t){if(t<time)seek(t);else{while(time+1e-6<t){const dt=Math.min(.05,t-time);step(time+dt,dt);}render();}},get metrics(){return m},get duration(){return duration()},load};
-$('a').onchange=$('b').onchange=()=>load();$('mode').onchange=$('top').onchange=()=>seek(.5);
+$('a').onchange=$('b').onchange=()=>load();function clearReview(){$('verdict').value='pending';$('comment').value='';$('saved').textContent=''}
+$('mode').onchange=$('top').onchange=()=>{clearReview();seek(.5)};
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Lecture';};$('reset').onclick=()=>seek(0);
 $('time').oninput=e=>{playing=false;$('play').textContent='Lecture';seek(Number(e.target.value)*duration());};
 $('front').onclick=()=>{angle=0;render()};$('profile').onclick=()=>{angle=Math.PI/2;render()};$('three').onclick=()=>{angle=.9;render()};
 $('bones').onchange=()=>{views.forEach(v=>v.helpers.forEach(h=>h.visible=$('bones').checked));render()};
 let dragging=null;$('view').onpointerdown=e=>{dragging=e.clientX;$('view').setPointerCapture(e.pointerId)};$('view').onpointermove=e=>{if(dragging!==null){angle+=(e.clientX-dragging)*.012;dragging=e.clientX;render()}};$('view').onpointerup=$('view').onpointercancel=()=>{dragging=null};
-const key='officina.nexus.reviews.v1';let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-$('save').onclick=()=>{const row={release:'XV',a:$('a').value,b:$('b').value,mode:$('mode').value,top:$('top').value,time:time.toFixed(3),verdict:$('verdict').value,comment:$('comment').value,penetration:m?.after?.penetration??'',reference:m?.ref??'',date:new Date().toISOString()};rows.push(row);try{localStorage.setItem(key,JSON.stringify(rows));$('saved').textContent=rows.length+' avis enregistrés';}catch{$('saved').textContent='Avis conservés en mémoire uniquement : exportez-les.'}};
-$('csv').onclick=()=>{const keys=['release','a','b','mode','top','time','verdict','comment','penetration','reference','date'],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+keys.join(';')+'\n'+rows.map(r=>keys.map(k=>q(r[k])).join(';')).join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NEXUS-XV-validations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+const key='officina.nexus.reviews.xvi';let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+$('save').onclick=()=>{if(loading||!m)return;
+ if($('verdict').value==='rejected'&&!$('comment').value.trim()){$('saved').textContent='Décris le défaut avant de rejeter cette phase.';return;}
+ const row={release:'XVI-A',residualM:m.contactResidual??'',offsetM:m.after?.visualOffset??'',near:m.contactsWithin50mm??'',a:$('a').value,b:$('b').value,mode:$('mode').value,top:$('top').value,time:time.toFixed(3),verdict:$('verdict').value,comment:$('comment').value,penetration:m?.after?.penetration??'',reference:m?.ref??'',date:new Date().toISOString()};rows.push(row);try{localStorage.setItem(key,JSON.stringify(rows));$('saved').textContent=rows.length+' avis enregistrés';}catch{$('saved').textContent='Avis conservés en mémoire uniquement : exportez-les.'}};
+$('csv').onclick=()=>{const keys=['release','a','b','mode','top','time','verdict','comment','penetration','reference','date','residualM','offsetM','near'],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+keys.join(';')+'\n'+rows.map(r=>keys.map(k=>q(r[k])).join(';')).join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NEXUS-XVI-validations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 new ResizeObserver(()=>render()).observe($('view'));await load();requestAnimationFrame(tick);
