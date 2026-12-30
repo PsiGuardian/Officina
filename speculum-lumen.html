@@ -1,5 +1,63 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OFFICINA · SPECULUM LUMEN</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./speculum-lumen.css"><script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script></head><body>
-<header><h1>OFFICINA <small>SPECULUM VI · LUMEN</small></h1><nav><a href="./speculum.html">Comparateur anatomique</a><a href="./">Atelier ACTUS</a><button id="run" disabled>Comparer A / B</button><button id="export" disabled>Exporter JSON</button><button id="png" disabled>Exporter PNG</button><button id="import" disabled>Rejouer JSON</button><input id="file" type="file" accept=".json,application/json" hidden></nav></header>
-<div id="lumen-layout"><aside><h2>Matériau natif MATERIA</h2><label>Surface <select id="surface"><option value="plaster">Enduit</option><option value="stone">Pierre</option><option value="timber">Bois</option><option value="tile">Tuile</option><option value="concrete">Béton</option></select></label><label>Profil A <select id="a"><option value="low">Bas · sans normale</option><option value="high">Haut · normale</option></select></label><label>Profil B <select id="b"><option value="high">Haut · normale</option><option value="low">Bas · sans normale</option></select></label><button id="swap">Inverser A/B</button><h2>Cadrage commun verrouillé</h2><label>Vue <select id="view"><option value="front">Face oblique</option><option value="raking">Rasant</option><option value="close">Rapproché</option></select></label><label>Heure (minutes du jour) <input id="minute" type="number" min="0" max="1439" value="720"></label><label>Exposition <input id="exposure" type="number" step=".01" min=".5" max="2" value="1.22"></label><label>Tonalité <select id="tone"><option value="aces">ACES</option><option value="linear">Linéaire</option><option value="none">Aucune</option></select></label><p>Le profil ne change ici que les cartes matériau. Même volume, lumière LUX, focale et carte d'ombre. Horloge fictive, pas un lieu réel.</p><p id="status" role="status">Montage des ports Origins…</p></aside>
-<section id="lumen-stage"><div class="panels"><figure><figcaption id="caption-a">A</figcaption><canvas id="image-a" width="640" height="450"></canvas></figure><figure><figcaption id="caption-b">B</figcaption><canvas id="image-b" width="640" height="450"></canvas></figure><figure><figcaption>Différence RGB ×4</figcaption><canvas id="image-diff" width="640" height="450"></canvas></figure></div><p>Éprouvette rectangulaire du port de construction natif. Aucun GLB, aucune photo ni simulation de gameplay.</p></section>
-<aside><h2>Mesures reproductibles</h2><p>CPU : soumission renderer, hors lecture image. Les textures résidentes sont cumulées. Le GPU physique, la VRAM et les FPS du jeu ne sont pas déduits.</p><pre id="summary">—</pre><details><summary>Rapport JSON complet</summary><pre id="result">—</pre></details></aside></div><script type="module" src="./speculum-lumen.mjs"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFICINA · LUMINIS</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./speculum-lumen.css">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+ <h1>OFFICINA <small>LUMINIS · Rendu PBR</small></h1>
+ <nav><a href="./speculum.html">Anatomie</a><a href="./">Atelier ACTUS</a>
+ <button id="export" disabled>Exporter JSON</button><button id="png" disabled>Exporter PNG</button>
+ <button id="import" disabled>Rejouer JSON</button><input id="file" type="file" accept=".json,application/json" hidden></nav>
+</header>
+<div id="lumen-layout">
+ <aside>
+  <h2>Objet à comparer</h2>
+  <label>Surface MATERIA <select id="surface">
+   <option value="plaster">Enduit</option><option value="stone">Pierre</option>
+   <option value="timber">Bois</option><option value="tile">Tuile</option>
+   <option value="concrete">Béton</option><option value="soil">Terre</option>
+   <option value="grass">Herbe</option><option value="rock">Roche</option>
+  </select></label>
+  <button id="glb" disabled>Ouvrir un GLB local</button><input type="file" id="model" accept=".glb" hidden>
+  <div id="object" hidden>
+    <p id="description"></p><label>Matériau PBR<select id="material"></select></label>
+    <button id="remove">Retirer le GLB</button>
+  </div>
+  <h2>Éclairage commun</h2>
+  <label>Vue <select id="view"><option value="front">Face oblique</option><option value="full">Face entière</option><option value="portrait">Détail haut</option><option value="raking">Rasant</option><option value="close">Rapproché</option></select></label>
+  <label>Minute du jour <input id="minute" type="number" min="0" max="1439" value="720"></label>
+  <label>Exposition <input id="exposure" type="number" step=".01" min=".5" max="2" value="1.22"></label>
+  <label>Tonalité <select id="tone"><option value="aces">ACES</option><option value="linear">Linéaire</option><option value="none">Aucune</option></select></label>
+  <button id="load-hdr" disabled>Ouvrir un ciel .hdr</button><input type="file" id="hdr" accept=".hdr" hidden><p id="hdr-status">Radiance RGBE 2:1, jusqu’à 40 Mio.</p>
+  <p>Les fichiers restent sur cet appareil. Les réglages de matériau s’appliquent en mémoire aux maillages qui le partagent.</p>
+ </aside>
+ <section id="lumen-stage">
+  <div class="row"><button id="run" disabled>Comparer A / B</button><button id="swap" disabled>Inverser A / B</button><button id="demo" disabled>Ciel et cinéma en B</button><span id="status" role="status">Montage des ports Origins…</span></div>
+  <div class="panels">
+   <figure><figcaption id="caption-a">A</figcaption><canvas id="image-a" width="640" height="450"></canvas></figure>
+   <figure><figcaption id="caption-b">B</figcaption><canvas id="image-b" width="640" height="450"></canvas></figure>
+   <figure><figcaption>Différence RGB ×4</figcaption><canvas id="image-diff" width="640" height="450"></canvas></figure>
+   <div><h2>Mesures à 640 × 450</h2><pre id="summary">Lancer la comparaison pour mesurer les deux variantes.</pre></div>
+  </div>
+  <details><summary>Inspecter les textures utilisées</summary><pre id="textures">—</pre></details>
+  <details><summary>Rapport JSON complet</summary><pre id="result">—</pre></details>
+  <p>Le temps CPU mesure la soumission des commandes hors capture. Les textures résidentes sont cumulées. Ces résultats ne donnent ni les FPS du jeu ni sa consommation de VRAM.</p>
+ </section>
+ <aside>
+  <h2>Variantes</h2>
+  <div class="variants" id="variants">
+   <strong></strong><strong>A</strong><strong>B</strong>
+   <span>Normales</span>
+   <select aria-label="Normales A" id="a"><option value="low">Sans</option><option value="high">Source</option></select>
+   <select aria-label="Normales B" id="b"><option value="high">Source</option><option value="low">Sans</option></select>
+  </div>
+  <p>Les profils économiques utilisent le rendu direct. L’étalonnage, le bloom et la diffusion dépendent du profil Origins et du GPU.</p>
+  <button id="reset" disabled>Réinitialiser les variantes</button>
+ </aside>
+</div>
+<script type="module" src="./speculum-lumen.mjs"></script>
+</body></html>

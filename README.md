@@ -12,7 +12,7 @@ node serve.mjs
 
 Ouvrir [http://127.0.0.1:8780](http://127.0.0.1:8780). Le port peut être passé en argument, par exemple `node serve.mjs 8781`.
 
-**SPECULUM VI · LUMEN :** le comparateur [matériaux et profils PBR](docs/SPECULUM-VI-LUMEN.md) ouvre un banc A/B des ports MATERIA/LUX natifs d'Origins, avec différence d'image, mesures et rejeu JSON. Démarrer avec `OFFICINA_ORIGINS=/chemin/arkhe-origins node serve.mjs`, puis choisir LUMEN dans SPECULUM. Aucun actif GLB nécessaire.
+**[LUMINIS MAGNA I · Rendu PBR](docs/LUMINIS-MAGNA-I.md)** prolonge SPECULUM VI. Comparer les profils d’Origins sur un matériau MATERIA ou un GLB local avec ciel simulé ou Radiance HDR, inspection des textures, export et rejeu. Démarrer avec `OFFICINA_ORIGINS=/chemin/arkhe-origins node serve.mjs`, puis choisir **LUMINIS · Rendu PBR** dans l’accueil.
 
 **[SPECULUM II](docs/SPECULUM-II.md)**. Axes du squelette courant, projection masse/appuis explicitement proxy, alignement visuel de pas, cadrage/éclairage restaurables ; TECHNICA distingue l'impulsion N·s des forces N, avec témoin HYDROS synthétique ; PEDILUDIUM propose un banc nu du moteur natif sans chargement GLB/ville.
 
