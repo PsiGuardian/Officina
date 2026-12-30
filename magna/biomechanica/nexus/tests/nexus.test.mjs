@@ -28,3 +28,31 @@ test('XVI · écart de pose signé et rejet des actions périmées',async()=>{
  assert.ok(witness([actor(0),actor(.15)],s,e).gapM<0);
  assert.equal(witness([actor(0),actor(.15)],s,{...e,actionId:1}),null);
 });
+test('XVI-A · quatre prises GrappleMap, deux rôles et deux distances sans modifier les os',async()=>{
+ const {actor}=await import('../../cinematica/retarget.mjs');
+ const {loadRig}=await import('../../certamen/runtime.mjs');
+ const {NexusPair}=await import('../solver.mjs');
+ const rig=await loadRig(u=>readFile(u,'utf8'));
+ const players=[0,1].map(i=>{
+  const scene=new T.Group(),frame=new T.Group(),bones=[];
+  for(const [name,parent,t,q,scale] of rig){
+   const b=new T.Bone();b.name=name;b.position.fromArray(t);b.quaternion.fromArray(q);b.scale.fromArray(scale??[1,1,1]);
+   (parent<0?scene:bones[parent]).add(b);bones.push(b);
+  }
+  const a=actor({scene,bones,id:'fixture-'+i},rig);frame.add(scene);return {a,frame};
+ });
+ for(const top of [0,1])for(const mode of modes.filter(m=>m!=='rise'))for(const distance of [.68,.48]){
+  const s=state();s.nexusPreview=mode;s.clinch={owner:top};
+  players.forEach(({frame},i)=>{
+   frame.position.z=(i?-1:1)*distance/2;frame.rotation.y=i?0:Math.PI;frame.updateMatrixWorld(true);
+   Object.assign(s.fighters[i],{z:frame.position.z,stance:distance===.68?'left':'right',progress:.5});
+  });
+  const unchanged=JSON.stringify(s);
+  const m=new NexusPair(players).step(s,1/60);
+  assert.equal(JSON.stringify(s),unchanged);
+  assert.ok(m.grappleMapLine>0);assert.equal(m.contacts.length,4);
+  assert.ok(m.contactResidual<=.05,mode+' '+m.contactResidual);
+  assert.ok(m.after.floor<1e-6);
+  for(const {a} of players)for(const b of a.bones)assert.equal(b.position.distanceTo(a.rest[b.name].t),0);
+ }
+});

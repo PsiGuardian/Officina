@@ -21,7 +21,8 @@ function alignBody(A,hip,up,forward){
  update(A);translate(A,hip.clone().sub(pos(A.B.pelvis)));
 }
 function reset(A){A.bones.forEach(b=>{b.position.copy(A.rest[b.name].t);b.quaternion.copy(A.rest[b.name].local)});update(A)}
-function point(A,name){return pos(A.B[name]);}
+// Layout, aim and mix propagate world matrices before querying the pair.
+function point(A,name){const b=A.B[name];return b.matrixWorld?V().setFromMatrixPosition(b.matrixWorld):pos(b);}
 function gripFingers(A,s,weight=.65){for(const finger of ['index','middle','ring','pinky'])for(let k=1;k<=3;k++){
  const b=A.B[finger+'_0'+k+s];if(b)b.quaternion.copy(A.rest[b.name].local).multiply(Q().setFromAxisAngle(V(1,0,0),-[0,.85,1.05,.60][k]*weight));
  }update(A);}
@@ -40,7 +41,7 @@ export function solveLimb(A,s,type,target,pole,tipDirection=null){
  const mid=h.clone().addScaledVector(axis,along).addScaledVector(bend,height),end=h.clone().addScaledVector(axis,d);
  aim(a,b,mid);aim(b,c,end);
  if(tipDirection){const tip=A.B[(type==='arm'?'middle_01':'toe2-1')+s];if(tip)aim(c,tip,pos(c).add(tipDirection));}
- update(A);return {residual:pos(c).distanceTo(target),minAngle:Math.acos(clamp((l1*l1+l2*l2-d*d)/(2*l1*l2),-1,1))};
+ return {residual:pos(c).distanceTo(target),minAngle:Math.acos(clamp((l1*l1+l2*l2-d*d)/(2*l1*l2),-1,1))};
 }
 function kneePost(A,s,forward,lateral,floor){
  const [h,k,f]=chain(s,'leg').map(n=>A.B[n]),p=pos(h),l1=p.distanceTo(pos(k)),l2=pos(k).distanceTo(pos(f));
@@ -73,20 +74,56 @@ function basis(players,top){
  return {F,L,floor,center,top,bottom};
 }
 const at=(c,F,L,x,y,z)=>c.clone().addScaledVector(L,x).add(V(0,y,0)).addScaledVector(F,z);
+// GrappleMap · https://github.com/Eelis/GrappleMap/tree/032c8f91809786b7b784852abd07cf3e10c0ea35
+// GrappleMap.txt, public domain per LICENSE. Drawn poses, not measured motion.
+// [source line (1-based), top, bottom]. Each record contains spine elevation
+// and left/right elbow directions in the shoulder frame. Decode millimetres
+// per persistence.cpp, order per players.hpp. X = left minus right shoulder,
+// Y = hip midpoint to shoulder midpoint orthogonalized to X, Z = X cross Y.
+const references={
+ side:[1,[-0.002,[0.355,-0.492,0.795],[-0.26,0.034,0.965]],[-0.076,[0.619,-0.779,-0.102],[-0.556,-0.082,0.827]]],
+ back:[19,[0.931,[0.121,-0.695,0.709],[-0.416,-0.806,0.421]],[0.539,[0.232,-0.954,0.187],[-0.499,-0.522,0.692]]],
+ open:[43,[0.749,[0.265,-0.83,0.49],[-0.068,-0.9,0.43]],[-0.013,[0.651,-0.744,-0.15],[-0.766,-0.636,-0.092]]],
+ half:[61,[0.63,[0.362,-0.886,0.291],[-0.807,-0.562,0.179]],[0.604,[0.347,-0.929,-0.129],[-0.317,-0.828,0.463]]],
+ clinch:[325,[0.809,[0.609,-0.106,0.786],[-0.376,-0.578,0.724]],[0.849,[0.778,-0.134,0.614],[-0.31,-0.911,0.274]]],
+ closed:[295,[0.194,[0.922,-0.3,0.246],[-0.507,-0.193,0.84]],[-0.055,[0.139,-0.987,0.074],[-0.386,-0.92,-0.065]]],
+ pass:[211,[0.241,[-0.24,-0.964,0.115],[-0.624,-0.781,-0.017]],[-0.003,[0.023,-1.0,0.001],[-0.335,-0.877,0.345]]],
+ reverse:[217,[0.415,[0.011,-0.389,0.921],[-0.181,-0.884,0.431]],[0.967,[0.217,-0.933,0.286],[-0.064,-0.886,0.459]]],
+ sprawl:[133,[0.052,[0.592,0.374,0.714],[-0.848,-0.167,0.504]],[0.649,[-0.055,0.078,0.995],[-0.448,-0.583,0.677]]],
+ mount:[899,[0.1,[0.731,0.33,0.597],[-0.625,0.362,0.691]],[-0.072,[0.516,-0.828,-0.219],[-0.412,-0.886,-0.212]]],
+ throw:[480,[0.903,[0.363,-0.791,0.493],[-0.578,-0.439,0.688]],[0.826,[-0.124,0.192,0.974],[-0.328,-0.563,0.759]]],
+ escape:[49,[0.915,[0.238,-0.45,0.861],[-0.124,-0.638,0.76]],[0.876,[0.4,-0.45,0.799],[-0.674,-0.478,0.563]]],
+};
+const reference=ctx=>references[ctx.mode]??(ctx.mode==='sweep'?references.throw:references.clinch);
+function elbowPole(A,side,record){
+ const left=point(A,'upperarm_l'),right=point(A,'upperarm_r');
+ const x=left.clone().sub(right).normalize();
+ const up=left.clone().lerp(right,.5).sub(point(A,'thigh_l').lerp(point(A,'thigh_r'),.5));
+ const z=x.clone().cross(up).normalize(),y=z.clone().cross(x);
+ const [a,b,c]=record[side==='_l'?1:2];
+ return (side==='_l'?left:right).addScaledVector(x,a*.32).addScaledVector(y,b*.32).addScaledVector(z,c*.32);
+}
 function layout(players,ctx,state){
  const E=basis(players,ctx.top),{F,L,floor,center,top,bottom}=E,B=players[bottom].a,A=players[top].a,k=scale(B),j=scale(A),q=(k+j)*.5;
  const bottomHip=at(center,F,L,0,.17*k,-.12*q),kind=ctx.position;
  let topHip=at(bottomHip,F,L,0,.30*j,.48*q),bottomUp=F.clone().negate(),bottomFwd=Y.clone(),topUp=Y.clone().addScaledVector(F,-.65).normalize(),topFwd=F.clone().negate();
- if(kind==='half')topHip=at(bottomHip,F,L,.23*q,.27*j,.27*q);
- if(kind==='mount')topHip=at(bottomHip,F,L,0,.31*j,-.12*q);
+ if(kind==='half')topHip=at(bottomHip,F,L,.13*q,.29*j,.26*q);
+ if(kind==='mount')topHip=at(bottomHip,F,L,0,.26*j,-.05*q);
  if(kind==='side'){
-  topHip=at(bottomHip,F,L,.39*q,.20*j,-.25*q);
-  topUp=L.clone().negate().addScaledVector(Y,.22).normalize();topFwd=Y.clone().negate().addScaledVector(L,-.22).normalize();
+  topHip=at(bottomHip,F,L,.34*q,.28*j,-.35*q);
+  topUp=L.clone().negate().addScaledVector(Y,.03).normalize();topFwd=Y.clone().negate().addScaledVector(L,-.22).normalize();
  }
  if(kind==='back'){
   bottomHip.y=floor+.25*k;bottomHip.addScaledVector(F,-.15*q);
   bottomUp=Y.clone().addScaledVector(F,.16).normalize();bottomFwd=F.clone().negate();
   topHip=at(bottomHip,F,L,0,.04*j,.35*q);topUp=Y.clone().addScaledVector(F,-.17).normalize();topFwd=F.clone().negate();
+ }
+ if(kind!=='back'&&kind!=='side'){
+  // Keep the shoulder within reach of a mat post or the opposite torso.
+  const posted=kind==='mount'||ctx.mode==='pass';
+  const rise=clamp(reference(ctx)[1][0],.04,posted ? .06 : .32);
+  topUp=F.clone().multiplyScalar(-Math.sqrt(1-rise*rise)).addScaledVector(Y,rise);
+  topFwd=Y.clone().multiplyScalar(-1).addScaledVector(F,-rise).normalize();
  }
  const active=state.fighters[ctx.mode==='escape'||ctx.mode==='reverse'?bottom:top],phase=Math.sin(Math.PI*clamp(active?.progress??0,0,1));
  if(ctx.mode==='pass')topHip.addScaledVector(L,.09*q*phase);
@@ -96,8 +133,8 @@ function layout(players,ctx,state){
  reset(A);alignBody(A,topHip,topUp,topFwd);
  for(const side of S){
   const sg=side==='_l'?1:-1;let foot,pole;
-  if(kind==='closed'){foot=at(topHip,F,L,-sg*.060*q,-.12*j+(sg>0?.05:0)*k,.19*q);pole=at(bottomHip,F,L,sg*.41*k,.53*k,.23*k);}
-  else if(kind==='open'){foot=at(topHip,F,L,sg*.29*q,-.24*j,-.04*q);pole=at(bottomHip,F,L,sg*.37*k,.47*k,.12*k);}
+  if(kind==='closed'){foot=at(topHip,F,L,-sg*.060*q,-.12*j+(sg>0?.05:0)*k,.19*q);pole=at(bottomHip,F,L,sg*.52*k,.48*k,.23*k);}
+  else if(kind==='open'){foot=at(topHip,F,L,sg*.29*q,-.24*j,-.04*q);pole=at(bottomHip,F,L,sg*.55*k,.36*k,.18*k);}
   else if(kind==='half'){foot=at(bottomHip,F,L,sg*.22*k,sg>0?.14*k:-.06*k,.49*k);pole=at(bottomHip,F,L,sg*.29*k,.39*k,.12*k);}
   else if(kind==='back'){foot=at(bottomHip,F,L,-sg*.23*k,-.17*k,-.60*k);pole=at(bottomHip,F,L,-sg*.26*k,.22*k,-.25*k);}
   else{foot=at(bottomHip,F,L,sg*.24*k,-.07*k,.53*k);pole=at(bottomHip,F,L,sg*.34*k,.47*k,.18*k);}
@@ -162,15 +199,28 @@ function standingLayout(players,ctx,state,E){
 }
 function surfaceContact(own,partner,side,boneA,boneB,u=.5,offset=null){
  const a=point(partner,boneA),b=point(partner,boneB),center=a.clone().lerp(b,u),dir=offset?.clone()??point(own,'upperarm'+side).sub(center),axis=b.clone().sub(a);
- if(axis.lengthSq()>1e-8){axis.normalize();dir.addScaledVector(axis,-dir.dot(axis));}
+ // The palm lies along the target capsule. Pointing fingers down the
+ // inward normal drives the metacarpals through the partner.
+ const shoulder=point(own,'upperarm'+side);
+ if(axis.lengthSq()>1e-8){
+  axis.normalize();
+  if(!offset){
+   const t=clamp(shoulder.clone().sub(a).dot(axis),0,b.distanceTo(a));
+   center.lerp(a.clone().addScaledVector(axis,t),.45);
+   dir.copy(shoulder).sub(center);
+  }
+  dir.addScaledVector(axis,-dir.dot(axis));
+ }
  if(dir.lengthSq()<1e-7)dir.set(0,1,0);dir.normalize();
- const r=(boneA.startsWith('upperarm')?.047:boneA.startsWith('lowerarm')?.038:.115)*scale(partner);
- return {target:center.addScaledVector(dir,r+.055*scale(own)),direction:dir.negate(),partnerBone:boneA};
+ const r=(boneA.startsWith('upperarm')?.047:boneA.startsWith('lowerarm')?.038:boneA==='pelvis'?.105:.126)*scale(partner);
+ const target=center.addScaledVector(dir,r+.046*scale(own));
+ const palm=axis.dot(target.clone().sub(shoulder))<0?axis.negate():axis;
+ return {target,direction:palm,partnerBone:boneA};
 }
 function grips(players,ctx,E){
  const {F,L,floor,top,bottom}=E,A=players[top].a,B=players[bottom].a,items=[];
  for(const side of S){
-  const sg=side==='_l'?1:-1,other=side==='_l'?'_r':'_l';
+  const sg=side==='_l'?1:-1;
   if(ctx.position){
    // Reciprocal visual grip: bottom hand to opposing upper arm, top hand either posted on mat
    // or on the outer trunk. A projected target is never a new combat action.
@@ -181,10 +231,14 @@ function grips(players,ctx,E){
    const g=surfaceContact(B,A,side,'lowerarm'+nearer,'hand'+nearer,u);
    items.push({A:B,side,...g,pole:point(B,'upperarm'+side).addScaledVector(L,sg*.30).add(V(0,.15,0)),label:'grip-arm'});
    if(ctx.position==='side'||ctx.position==='mount'||ctx.mode==='pass'){
-    const shoulder=point(A,'upperarm'+side);const h=shoulder.clone().addScaledVector(L,-sg*.10*scale(A)).addScaledVector(F,-.08*scale(A));h.y=floor+.065*scale(A);
+    const shoulder=point(A,'upperarm'+side),elbow=point(A,'lowerarm'+side);
+    const reach=shoulder.distanceTo(elbow)+elbow.distanceTo(point(A,'hand'+side));
+    const y=floor+.065*scale(A);
+    const span=Math.min(.225*scale(A),Math.sqrt(Math.max(0,(reach*.98)**2-(shoulder.y-y)**2)));
+    const h=shoulder.clone().addScaledVector(L,-sg*.85*span).addScaledVector(F,-.527*span);h.y=y;
     items.push({A,side,target:h,direction:F.clone().negate(),pole:point(A,'upperarm'+side).addScaledVector(L,-sg*.28).add(V(0,.10,0)),label:'mat-post'});
    }else{
-    const g2=surfaceContact(A,B,side,'pelvis','spine_03',.48,L.clone().multiplyScalar(-sg).addScaledVector(Y,.7));
+    const g2=surfaceContact(A,B,side,'spine_03','spine_05',.38,L.clone().multiplyScalar(-sg).addScaledVector(Y,.7));
     items.push({A,side,...g2,pole:point(A,'upperarm'+side).addScaledVector(L,-sg*.24).add(V(0,-.17,0)),label:'trunk-contact'});
    }
   }else{
@@ -192,11 +246,16 @@ function grips(players,ctx,E){
    for(const [P,O,owner] of [[A,B,true],[B,A,false]]){
     const under=ctx.mode==='overhook'?!owner:ctx.mode==='underhook'?owner:(side==='_l'?owner:!owner);
     const near=['_l','_r'].sort((s,t)=>point(P,'upperarm'+side).distanceTo(point(O,'upperarm'+s))-point(P,'upperarm'+side).distanceTo(point(O,'upperarm'+t)))[0];
-    const target=ctx.mode==='throw'&&owner?surfaceContact(P,O,side,'spine_03','spine_05',.5):ctx.mode==='sprawl'&&owner?surfaceContact(P,O,side,'upperarm'+near,'lowerarm'+near,.25):surfaceContact(P,O,side,'upperarm'+near,'lowerarm'+near,under?.20:.56);
-    const elbow=point(P,'upperarm'+side).add(V(0,under?-.24:.12,0)).addScaledVector(L,sg*(owner?-1:1)*.23);
+    const target=ctx.mode==='throw'&&owner?surfaceContact(P,O,side,'spine_03','spine_05',.5):ctx.mode==='sprawl'&&owner?surfaceContact(P,O,side,'upperarm'+near,'lowerarm'+near,.25):surfaceContact(P,O,side,'upperarm'+near,'lowerarm'+near,under?.22:.48);
+    const elbow=point(P,'upperarm'+side).add(V(0,under?-.32:.29,0)).addScaledVector(L,sg*(owner?-1:1)*.23);
     items.push({A:P,side,...target,pole:elbow,label:under?'underhook':'overhook'});
    }
   }
+ }
+ const ref=reference(ctx);
+ for(const g of items){
+  const gm=elbowPole(g.A,g.side,ref[g.A===A?1:2]);
+  g.pole.lerp(gm,ctx.position ? .55 : .18);
  }
  return items;
 }
@@ -227,6 +286,39 @@ function collisionCorrect(players,ctx,E,maxIterations){
   for(const p of players)floorCorrect(p.a,pos(p.frame).y);
  }
 }
+// Deflect elbows around fixed wrists, and free the legs from arm contacts.
+// Refit moving targets after each pass. Do not trade a missed grip for a lower peak.
+function refinePair(P,ctx,E,passes){
+ const A=P[0].a,B=P[1].a;
+ for(let pass=0;pass<passes;pass++){
+  const hits=collisions(A,B);
+  if(!hits.length||hits[0].depth<.015)break;
+  const backups=P.map(p=>snap(p.a));
+  const pushes=new Map();
+  for(const hit of hits.slice(0,8)){
+   for(const [actor,seg,k] of [[A,hit.x,1],[B,hit.y,-1]]){
+    if(seg.type==='core'||(!ctx.position&&seg.type==='leg'))continue;
+    const joint=actor.B[chain(seg.side,seg.type)[1]];
+    if(!pushes.has(joint))pushes.set(joint,V());
+    pushes.get(joint).addScaledVector(hit.normal,k*hit.depth);
+   }
+  }
+  for(const actor of [A,B])for(const side of S){
+   const push=pushes.get(actor.B['calf'+side]);
+   if(push)solveLimb(actor,side,'leg',point(actor,'foot'+side),point(actor,'calf'+side).add(push.clampLength(0,.12)));
+  }
+  const poles=grips(P,ctx,E).map(({A,side})=>{
+   const elbow=A.B['lowerarm'+side],push=pushes.get(elbow);
+   return push?pos(elbow).add(push.clampLength(0,.12)):pos(elbow);
+  });
+  for(let n=0;n<(ctx.position?2:3);n++)grips(P,ctx,E).forEach((g,i)=>solveLimb(g.A,g.side,'arm',g.target,poles[i],g.direction));
+  for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+  const next=collisions(A,B);
+  if((next[0]?.depth??0)>=hits[0].depth||grips(P,ctx,E).some(g=>point(g.A,'hand'+g.side).distanceTo(g.target)>.025)){
+   P.forEach((p,i)=>mix(p.a,backups[i],0));break;
+  }
+ }
+}
 function snap(A){return {position:A.scene.position.clone(),q:A.scene.quaternion.clone(),bones:A.bones.map(b=>b.quaternion.clone())};}
 function mix(A,old,u){A.scene.position.lerpVectors(old.position,A.scene.position,u);A.scene.quaternion.copy(old.q.clone().slerp(A.scene.quaternion,u));A.bones.forEach((b,i)=>b.quaternion.copy(old.bones[i].clone().slerp(b.quaternion,u)));update(A);}
 export class NexusPair{
@@ -244,6 +336,12 @@ export class NexusPair{
    }
    for(const p of P)floorCorrect(p.a,pos(p.frame).y);
    collisionCorrect(P,ctx,E,this.iterations);
+   // The partner moved during collision resolution. Re-solve both arms in
+   // role order, then re-evaluate the actual anchors on the final skeleton.
+   for(let round=0;round<(ctx.position?2:5);round++){
+    for(const g of grips(P,ctx,E))solveLimb(g.A,g.side,'arm',g.target,g.pole,g.direction);
+   }
+   refinePair(P,ctx,E,Math.min(3,this.iterations));
    if(ctx.position){
     // Share horizontal error equally. A common translation retains every relative
     // contact, the floor height and the two authoritative gameplay origins.
@@ -270,8 +368,8 @@ export class NexusPair{
   const after=ctx?measurePair(P):null;
   const errors=grip.map(g=>point(g.A,'hand'+g.side).distanceTo(g.target));
   this.metrics={active:!!ctx,mode:ctx?.mode??'standing',position:ctx?.position??null,top:ctx?.top??null,transition:!!this.transition,
-   before,after,contacts:grip.map((g,i)=>({actor:g.A.id,side:g.side,kind:g.label,residual:errors[i],status:this.transition?'transition':errors[i]>.05?'miss':'near'})),
-   contactResidual:Math.max(0,...errors),contactsWithin50mm:this.transition?0:errors.filter(x=>x<=.05).length,iterations:ctx?this.iterations:0,source:'procedural articulated targets; not grappling mocap'};
+   before,after,grappleMapLine:ctx?reference(ctx)[0]:null,contacts:grip.map((g,i)=>({actor:g.A.id,side:g.side,kind:g.label,residual:errors[i],status:this.transition?'transition':errors[i]>.05?'miss':'near'})),
+   contactResidual:Math.max(0,...errors),contactsWithin50mm:this.transition?0:errors.filter(x=>x<=.05).length,iterations:ctx?this.iterations:0,source:'GrappleMap pose constraints + HUMANUM IK (no mocap)'};
   this.last=P.map(p=>snap(p.a));return this.metrics;
  }
  reset(){this.last=null;this.key='';this.transition=null;this.metrics={}}

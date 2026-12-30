@@ -36,10 +36,27 @@ window.qualify=async (id,other)=>{
   let m;
   for(let k=0;k<8;k++){s.fighters.forEach(f=>f.progress=k/7);players.forEach(p=>p.pose(s,.05));m=nx.step(s,.05);
    maxFloor=Math.max(maxFloor,(m.after??measurePair(players)).floor);for(const [i,p] of players.entries()){finite&&=p.capture().every(Number.isFinite);maxLength=Math.max(maxLength,...p.a.bones.map(b=>b.position.distanceTo(p.a.rest[b.name].t)));root=Math.max(root,Math.abs(p.frame.position.z-s.fighters[i].z),Math.abs(p.frame.position.x-s.fighters[i].x),Math.abs(p.frame.position.y-s.fighters[i].matY));}}
-  rows.push({id,other,mode,top,postDummy:0,pre:(m.before??measurePair(players)).penetration,post:(m.after??measurePair(players)).penetration,core:(m.after??measurePair(players)).corePenetration,preCore:(m.before??measurePair(players)).corePenetration,preTotal:(m.before??measurePair(players)).totalPenetration,postTotal:(m.after??measurePair(players)).totalPenetration,contact:m.contactResidual,maxFloor,maxLength,finite,root,offset:(m.after??measurePair(players)).visualOffset});
+  rows.push({id,other,mode,top,line:m.grappleMapLine,wrists:m.contacts.map(c=>c.residual),transition:m.transition,pre:(m.before??measurePair(players)).penetration,post:(m.after??measurePair(players)).penetration,core:(m.after??measurePair(players)).corePenetration,preCore:(m.before??measurePair(players)).corePenetration,preTotal:(m.before??measurePair(players)).totalPenetration,postTotal:(m.after??measurePair(players)).totalPenetration,contact:m.contactResidual,maxFloor,maxLength,finite,root,offset:(m.after??measurePair(players)).visualOffset});
  }
  const p=new PairCapturePlayer(players,refs),marks=[];
  for(const ref of refs.pairs){for(let k=0;k<5;k++){const m=p.sample(ref.id,k*(ref.n-1)*ref.dt/4);marks.push({id:ref.id,frame:m.frame,finite:players.every(p=>p.capture().every(Number.isFinite))});}}
  players.forEach(p=>{p.dispose();dispose(p.a.scene)});return {rows,marks,checks};
-};window.ready=true;
+};
+// Run from the qualification page. Evaluate only settled contacts, exclude
+// transition samples from any successful grip verdict.
+window.qualifyGrappleMap=async onPair=>{
+ const rows=[];
+ for(const a of ids)for(const b of ids){
+  const pair=await window.qualify(a,b);
+  for(const row of pair.rows){
+   if(row.mode==='rise')continue;
+   row.passGrip=!row.transition&&row.finite&&row.root===0&&row.maxLength===0&&
+     row.wrists.length===4&&row.wrists.every(d=>Number.isFinite(d)&&d<=.05);
+   rows.push(row);
+  }
+  onPair?.(a,b,pair.rows);
+ }
+ return {rows,failed:rows.filter(r=>!r.passGrip),maxOverlap:Math.max(...rows.map(r=>r.post))};
+};
+window.ready=true;
 </script>
