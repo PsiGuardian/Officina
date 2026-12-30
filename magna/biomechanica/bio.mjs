@@ -1,3 +1,4 @@
+import {motion,combos,duration} from './motus.mjs'
 import {studio,ids,install,sync,dispose} from './incarnatio.mjs'
 import {detect,grip,obstacle,spring} from './contactus.mjs'
 import {platform,transfer,recovery} from './equilibrium.mjs'
@@ -43,6 +44,8 @@ function solve(a,s,arm,target){
 function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  let [id,n,surf,origin,x,y,u,v]=F[+$('f').value],arm=origin=='épaule',sg=$('side').value=='r'?-1:1
  let t=Math.min(i/16,(32-i)/16),w=t*t*(3-2*t),p=partner?0:w,turn=-sg*p*(arm?.32:.54)
+ const m=ctl?.config?motion(i,arm,sg,partner,ctl.config):null
+ if(m){p=m.strike;turn=m.yaw}
  a.bones.forEach((b,j)=>b.quaternion.copy(a.q[j]))
  a.root.position.set(partner?0:($('balance').checked&&!arm?-sg*.075*p:0),-.035,partner?+$('gap').value/100:0)
  const moved=iv&&!partner&&$('balance').checked, load=moved&&!arm?transfer(t):0
@@ -50,6 +53,10 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
   a.root.position.x=-sg*load*(.177+.022*w)
   a.root.position.z=.036*load-.043*load*w+.014*p*(arm?1:0)
   a.root.position.y-=.03*load
+ }
+ if(m){
+  const k=a.shape.lower
+  a.root.position.set(m.shift*k*($('balance').checked?1:0),-(m.drop+.032)*k,partner?+$('gap').value/100-m.body-m.drive:m.body+m.drive)
  }
  if(state)a.root.position.z-=state.x
  if(ctl){
@@ -59,7 +66,22 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
    if(/^spine_0[2-5]$/.test(n))b.rotateX(.075*spring(i)*state.angle)
   }
  }
- a.D.pelvis.rotateOnWorldAxis(Y,turn)
+ a.D.pelvis.rotateOnAxis(Y.clone().applyQuaternion(a.D.pelvis.getWorldQuaternion(Q()).invert()),turn)
+ if(m){
+  // Répartir la torsion et garder les yeux vers le partenaire.
+  const rotate=(b,axis,value)=>b.rotateOnAxis(axis.applyQuaternion(b.getWorldQuaternion(Q()).invert()),value)
+  for(let j=1;j<=5;j++){
+   const b=a.D['spine_0'+j]
+   rotate(b,Y.clone(),m.shoulder/5)
+   rotate(b,V(1,0,0),(partner?-1:1)*(.13+.05*m.gather-.19*m.recoil)/5)
+   rotate(b,V(0,0,1),(-sg*.22*m.slip+(arm?0:-sg*.28*p))/5)
+  }
+  for(const name of ['neck_01','neck_02','neck_03','head']){
+   const b=a.D[name]
+   rotate(b,Y.clone(),-(turn+m.shoulder)*.24)
+   rotate(b,V(1,0,0),(partner?-1:1)*(.055-.105*m.recoil)/4)
+  }
+ }else{
  for(let j=1;j<=5;j++){
  let b=a.D['spine_0'+j];b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),-sg*p*(arm?.075:(iv?-.066:-.038)))
  }
@@ -68,6 +90,7 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
    let b=a.D['spine_0'+j],inv=b.getWorldQuaternion(Q()).invert()
    b.rotateOnAxis(V(1,0,0).applyQuaternion(inv),-.042*load*w)
   }
+ }
  }
  let stats=[]
  for(let side of [-1,1]){
@@ -81,7 +104,36 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  if(state&&!isArm&&side!==sg){anchor.z-=state.foot;anchor.y+=state.lift}
  let start=isArm?pos(a.D[base]).add(V(side*.013,.025,.27).applyQuaternion(a.root.quaternion)):anchor
  let target=start.clone()
- if(active&&arm===isArm){
+ let pivot=0
+ if(m){
+  const dir=partner?-1:1,scale=a.shape.limb
+  if(isArm){
+   const head=pos(a.D.head)
+   target.copy(head).add(V(dir*side*.108*scale,(side>0?-.022:0)-m.style.chin*scale,dir*(m.style.hand+(side>0?.065:0))*scale))
+  }else{
+   const foot=m.foot(side)
+   pivot=(active&&!arm?0:m.pivot*(arm?(active?1:.24):1))
+   target.set(dir*side*m.style.width*a.shape.lower,anchor.y-.032*a.shape.lower+foot.lift,(partner?+$('gap').value/100:0)+dir*foot.z*a.shape.lower)
+   const ball=a.R('toe2-1'+s).sub(a.R(end)).applyQuaternion(a.root.quaternion)
+   target.add(ball).sub(ball.clone().applyAxisAngle(Y,pivot))
+  }
+  if(active&&arm===isArm){
+   const o=pos(a.D[base]),L=arm?a.shape.arm:a.shape.leg
+   const high=/haut|high|hache/i.test(n),low=/bas|low|calf|balay/i.test(n)
+   const targetBone=arm?(/corps/i.test(n)?'spine_03':'head'):high?'head':low?'thigh_l':'spine_03'
+   const height=($('duo').checked?B.R(targetBone).y-B.shape.lower*m.style.knee:A.R(targetBone).y-m.drop)
+   const reach=L*(['coude','genou'].includes(surf)?.54:.97)
+   const dy=T.MathUtils.clamp(height-o.y+(arm?.025:0),-.76*reach,.83*reach)
+   const dx=T.MathUtils.clamp(-o.x,-.42*reach,.42*reach)
+   const dest=o.clone().add(V(dx,dy,Math.sqrt(Math.max(.01,reach*reach-dy*dy-dx*dx))))
+   const hook=/crochet|hook|overhand/i.test(n)
+   const arc=Math.sin(Math.PI*p)
+   target.lerp(dest,p)
+   target.x+=side*arc*(arm?(hook?.24:.019):.32*Math.max(.2,Math.abs(x)*2))*scale
+   target.y+=arc*(arm?(/uppercut/i.test(n)?-.18:hook?.07:-.022):.24)*scale
+   if(!arm)target.z+=.14*arc
+  }
+ }else if(active&&arm===isArm){
  let L=a.R(base).distanceTo(a.R(end)),O=pos(a.D[base])
  let high=/haut|High|hache/i.test(n),low=/bas|Low|calf|balay/i.test(n)
  let dest=O.add(V(-side*.10,arm?(/corps/.test(n)?-.18:.015):high?.54:low?-.52:.16,1).normalize().multiplyScalar(L*(['coude','genou'].includes(surf)?.49:.95)))
@@ -89,7 +141,7 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  let k=phase*phase*(3-2*phase)
  target.lerp(dest,k).addScaledVector(V(side*((1-k)*x+k*u),(1-k)*y+k*v,0),3*k*(1-k)*L)
  }
- if(load&&active&&!isArm)target.y+=.03*load*w
+ if(!m&&load&&active&&!isArm)target.y+=.03*load*w
  if(ctl){
   if(partner&&isArm)target.z+=ctl.guard[side<0?0:1]
   if(active&&arm===isArm){
@@ -107,14 +159,22 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
  if(isArm&&ctl&&!(active&&ctl.lock)&&$('hold').value==='free'){
   // Garde fermée. La flexion des phalanges suit les axes locaux HUMANUM.
   for(const finger of ['index','middle','ring','pinky'])for(let k=1;k<=3;k++)
-   a.D[finger+'_0'+k+s].rotateX(-[0,1.18,1.45,.92][k])
+   a.D[finger+'_0'+k+s].rotateX(-[0,1.18,1.45,.92][k]*(!m?1:.88+.12*p))
   const thumb=k=>a.D['thumb_0'+k+s]
   aim(thumb(1),thumb(2),pos(a.D['index_02'+s]))
   aim(thumb(2),thumb(3),pos(a.D['middle_02'+s]))
  }
  stats.push(...solve(a,s,isArm,target))
+ if(m&&isArm){
+  const direction=pos(a.D[end]).sub(pos(a.D['lowerarm'+s])).normalize()
+  aim(a.D[end],a.D['middle_01'+s],pos(a.D[end]).add(direction))
+ }
  if(!isArm)a.D[end].quaternion.premultiply(a.D[end].parent.getWorldQuaternion(Q()).invert().multiply(a.root.quaternion).multiply(a.D[end].parent.userData.bind))
- if(load&&!active&&!isArm){
+ if(m&&!isArm){
+  const b=a.D[end]
+  b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),pivot)
+  if(active&&!arm)b.rotateX(.55*p)
+ }else if(load&&!m&&!active&&!isArm){
   let b=a.D[end]
   b.rotateOnAxis(Y.clone().applyQuaternion(b.getWorldQuaternion(Q()).invert()),sg*.42*load*w)
  }
@@ -124,10 +184,10 @@ function pose(a,i,partner=false,iv=true,state=null,ctl=null){
   let pelvis=a.D.pelvis
   pelvis.rotateOnWorldAxis(V(1,0,0),-state.angle)
   a.root.position.y-=.75*(1-Math.cos(state.angle))
-  a.root.updateMatrixWorld(true)
+  a.root.updateWorldMatrix(true,false);a.D.pelvis.updateMatrixWorld(true)
   a.root.position.y-=Math.min(0,...a.bones.map(b=>b.matrixWorld.elements[13]-.04))
  }
- a.root.updateMatrixWorld(true)
+ a.root.updateWorldMatrix(true,false);a.D.pelvis.updateMatrixWorld(true)
  let pts=a.bones.map(b=>V().setFromMatrixPosition(b.matrixWorld)),C=V()
  let seg=masses.map(([x,y,m,r],index)=>{let l=V().setFromMatrixPosition(a.D[x].matrixWorld),h=V().setFromMatrixPosition(a.D[y].matrixWorld);C.addScaledVector(l,m/2).addScaledVector(h,m/2);return [l,h,radius(a,index,r)]})
  return {pts,C,seg,stats,scale:a.shape.limb}
@@ -167,7 +227,7 @@ function shift(actor,v,z){
  for(let [p,q] of v.seg){p.z+=z;q.z+=z}
  v.C.z+=z
 }
-function sample(i,iv=$('version').value!=='3',five=$('version').value==='5'){
+function sample(i,iv=$('version').value!=='3',five=['5','7'].includes($('version').value)){
  const stress=iv?+$('stress').value:0
  const state=stress?recovery(i,stress):null
  if(five)return resolveV(i,state)
@@ -201,11 +261,25 @@ function lockPoint(b,side){
  if(under){point.x*=.7;point.y-=.03*B.shape.limb}
  return point
 }
+let lastImpact
 function resolveV(i,state){
  const ctl={back:0,recoil:0,tangent:0,guard:[0,0],lock:null,curl:0}
  const mode=$('boundary').value,arm=F[+$('f').value][3]==='épaule',right=$('side').value==='r',duo=$('duo').checked
  const id=arm?(right?8:3):(right?10:5)
  const bSide=right?'_l':'_r',aSide=right?'_r':'_l'
+ if($('version').value==='7'&&!state&&$('hold').value==='free'){
+  const config=ctl.config={style:$('style').value,defense:$('defense').value,step:$('step').value,hit:0}
+  if(duo&&i>=16){
+   const key=[A.skin?.id,B.skin?.id,A.skin?.lod,config.style,config.defense,config.step,$('balance').checked,$('gap').value,$('f').value,right].join('/')
+   if(lastImpact?.key!==key){
+    const opponent=detailed(pose(B,16,true,true,null,ctl))
+    const attacker=detailed(pose(A,16,false,true,null,ctl))
+    const contact=detect(attacker,opponent).hits.filter(([j])=>j===id||j===id+1&& !arm||arm&&(right?j>=18&&j<24:j>=12&&j<18))
+    lastImpact={key,hit:Math.min(1,Math.max(0,...contact.map(x=>x[2]))/.046)}
+   }
+   config.hit=lastImpact.hit
+  }
+ }
  let b=pose(B,i,true,true,null,ctl)
  const releasing=$('release').checked&&i>16
  if(duo&&$('hold').value!=='free'&&!state&&arm){
@@ -227,9 +301,9 @@ function resolveV(i,state){
   a=pose(A,i,false,true,null,ctl);h=detect(detailed(a),def).hits
  }
  const active=j=>j===id||j===id-1||(!arm&&j===id+1)||(arm&&(right?j>=18&&j<24:j>=12&&j<18))
- for(let k=0;k<10&&h.length&&!state;k++){
+ for(let k=0;k<(ctl.config?5:10)&&h.length&&!state;k++){
   const depth=Math.max(0,...h.filter(([j])=>active(j)).map(x=>x[2]))
-  const step=Math.min(.085,depth*1.22+.002)
+  const step=ctl.config?Math.min(.048,depth*.72+.0005):Math.min(.085,depth*1.22+.002)
   if(depth>.0001&&!ctl.lock)ctl.back=Math.min(.34,ctl.back+step)
   // Limiteur de glissement tangent proportionnel à la correction normale.
   if(prev&&depth>0)ctl.tangent=Math.max(-.028,Math.min(.028,Math.sign(prev[id][1].x-raw[id][1].x)*Math.min(.32*ctl.back,Math.abs(prev[id][1].x-raw[id][1].x))))
@@ -263,9 +337,38 @@ function resolveV(i,state){
 }
 const polygon=new T.LineLoop(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x9fe5ff}))
 polygon.frustumCulled=false;scene.add(polygon)
+// Réutiliser les 33 poses du geste courant, sans retenir de textures ou de GLB.
+const memo=new Map()
+let signature=''
+function replay(i){
+ const key=[A.skin?.id,B.skin?.id,A.skin?.lod,...['version','style','defense','step','gap','f','side','stress','boundary','hold'].map(k=>$(k).value),...['release','duo','balance'].map(k=>$(k).checked)].join('/')
+ if(key!==signature){memo.clear();signature=key}
+ const pair=[A,B]
+ if(!memo.has(i)){
+  const result=sample(i)
+  const pose=pair.map(a=>{
+   const rotations=new Float64Array(4*a.bones.length)
+   a.bones.forEach((b,j)=>b.quaternion.toArray(rotations,j*4))
+   return {rotations,origin:a.root.position.clone()}
+  })
+  memo.set(i,{result,pose})
+  return result
+ }
+ const {result,pose}=memo.get(i)
+ pair.forEach((a,k)=>{
+  a.root.position.copy(pose[k].origin)
+  a.bones.forEach((b,j)=>b.quaternion.fromArray(pose[k].rotations,4*j))
+ })
+ return result
+}
 function draw(){
- let i=+$('t').value,{a,b,h,before,push,state,detail}=sample(i),g=+$('gap').value/100
- line(A,a);line(B,b);sync(A,true,$('bones').checked);sync(B,$('duo').checked,$('bones').checked)
+ const mot=$('version').value==='7'
+ $('controls').hidden=!mot
+ let i=+$('t').value,{a,b,h,before,push,state,detail}=replay(i),g=+$('gap').value/100
+ $('phase').textContent=F[+$('f').value][1]+' · '+(i<4?'Garde':i<10?'Transfert':i<16?'Accélération':i===16?'Extension':i<29?'Retour':'Garde')+(detail?.config?.hit?' · Contact à l’extension':'')
+ if($('bones').checked||!A.skin)line(A,a);else A.dot.position.copy(a.C).setY(.01)
+ if($('bones').checked||!B.skin)line(B,b);else B.dot.position.copy(b.C).setY(.01)
+ sync(A,true,$('bones').checked);sync(B,$('duo').checked,$('bones').checked)
 
  hits.geometry.dispose();hits.geometry=new T.BufferGeometry().setFromPoints(h.map(x=>x[3]))
  $('frame').value=i+' / 32';$('dist').value=g.toFixed(2)+' m'
@@ -350,6 +453,11 @@ $('left').value='HUM-005';$('right').value='HUM-002'
 function reach(){
  const arm=F[+$('f').value][3]==='épaule'
  const range=arm?A.shape.arm:A.shape.leg
+ if($('version').value==='7'&&$('hold').value==='free'){
+  const extra=arm?.37:.22
+  $('gap').value=Math.round(100*(range*.96+extra*B.shape.limb+($('step').value==='in'?.13:$('step').value==='out'?-.11:0)))
+  draw();return
+ }
  const contact=['coude','genou'].includes(F[+$('f').value][2])?.49:.95
  $('gap').value=Math.round(100*(range*contact+.145*B.shape.torso+A.R(arm?'upperarm_r':'thigh_r').z+B.R('spine_05').z+.06))
  draw()
@@ -365,6 +473,7 @@ async function choose(file=null,force=false){
    staged.push([actor,await load(id,lod,signal,local)])
   }
   signal.throwIfAborted()
+  memo.clear();lastImpact=null
   for(const [actor,model] of staged)install(actor,model)
   staged.length=0
   $('pair').textContent=A.skin.id+' × '+B.skin.id+' · LOD '+lod
@@ -382,13 +491,32 @@ $('mesh').onchange=()=>{const file=$('mesh').files[0];if(file)choose(file);$('me
 $('resident').onclick=()=>choose(null,true)
 $('reach').onclick=reach
 F.forEach(([id,n],i)=>$('f').add(new Option(id+' · '+n,i)))
-for(let id of ['release','bones','hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
-let timer,drag
-$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Lecture'}else{timer=setInterval(()=>{$('t').value=(+$('t').value+1)%33;draw()},90);$('play').textContent='Pause'}}
+for(let id of ['style','defense','step','release','bones','hold','boundary','version','stress','t','f','gap','side','duo','balance'])$(id).oninput=()=>{$('err').value='';draw()}
+let timer,drag,cycle=0
+function nextGesture(){
+ const combo=combos[$('combo').value]
+ if(!combo.length||$('version').value!=='7')return
+ const [index,side]=combo[cycle++%combo.length]
+ $('f').value=index;$('side').value=side
+}
+$('combo').onchange=()=>{cycle=0;nextGesture();$('t').value=0;draw()}
+$('play').onclick=()=>{
+ if(timer){cancelAnimationFrame(timer);timer=null;$('play').textContent='Lecture';return}
+ $('play').textContent='Pause'
+ let last=performance.now(),frame=+$('t').value
+ function tick(now){
+  const ms=$('version').value==='7'?duration(F[+$('f').value][3]==='épaule',+$('speed').value):2970
+  frame+=Math.min(120,now-last)*33/ms;last=now
+  if(frame>=33){frame%=33;nextGesture()}
+  if(Math.floor(frame)!==+$('t').value){$('t').value=Math.floor(frame);draw()}
+  timer=requestAnimationFrame(tick)
+ }
+ timer=requestAnimationFrame(tick)
+}
 $('view').onpointerdown=e=>{drag=e;$('view').setPointerCapture(e.pointerId)}
 $('view').onpointermove=e=>{if(drag){az+=(e.clientX-drag.clientX)*.01;el=T.MathUtils.clamp(el+(e.clientY-drag.clientY)*.008,-1,1);drag=e;draw()}}
 $('view').onpointerup=$('view').onpointercancel=()=>drag=null
-window.onresize=draw;draw();window.lab={actors:[A,B],ready:choose(),detailed,tables,sample,draw,platform,support,recovery}
+window.onresize=draw;draw();window.lab={replay,actors:[A,B],ready:choose(),detailed,tables,sample,draw,platform,support,recovery}
 $('csvIV').onclick=()=>{
  const rows=[['technique','cote','image','version','mode','marge_m','contacts_bruts','contacts_fin','separation_m','pic_initial_m','pic_final_m','main','compression_m','cisaillement_m','traversees','indetermines','barriere_m','recul_B_m','retrait_effecteur_m','a','b','lod']]
  for(let i=0;i<33;i++){

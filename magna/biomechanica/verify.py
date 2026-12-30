@@ -19,6 +19,42 @@ with sync_playwright() as pw:
  print(page.locator('#msg').inner_text(),flush=True)
  assert page.locator('#pair').inner_text()=='HUM-005 × HUM-002 · LOD 2',errors
  if os.getenv('SNAPSHOT'):page.screenshot(path=os.environ['SNAPSHOT'])
+ print('VII',page.evaluate("""()=>{
+  const el=id=>document.getElementById(id)
+  const set=(f,side,gap)=>{el('f').value=f;el('side').value=side;el('gap').value=gap}
+  const run=fn=>{const t=performance.now();for(let i=0;i<33;i++)fn(i);return (performance.now()-t)/33}
+  set(31,'r',103)
+  const before=performance.now(),cold=run(lab.replay),warm=run(lab.replay)
+  const margin=lab.platform(lab.sample(16).a).margin
+  const rest=lab.sample(0).a.pts
+  const end=lab.sample(32).a.pts
+  const drift=Math.max(...rest.map((p,j)=>p.distanceTo(end[j])))
+  if(drift>1e-5)throw Error('Retour en garde '+drift)
+  for(const style of ['boxing','kick','mma','sanda']){
+   el('style').value=style
+   for(const [f,s,step,defense] of [[0,'l','in','brace'],[1,'r','out','slip'],[31,'l','stay','back']]){
+    set(f,s,98);el('step').value=step;el('defense').value=defense
+    for(const i of [0,8,16,20,32]){
+     const fresh=lab.sample(i),stored=lab.replay(i)
+     for(const actor of ['a','b'])if(stored[actor].pts.some((p,j)=>!Number.isFinite(p.length())||p.distanceTo(fresh[actor].pts[j])>1e-6))throw Error('Pose divergente')
+    }
+   }
+  }
+  el('style').value='boxing';el('step').value='stay';el('defense').value='brace'
+  set(0,'l',165)
+  if(lab.sample(20).detail.config.hit!==0)throw Error('Impact à distance')
+  set(0,'l',84)
+  const hit=lab.sample(20).detail.config.hit
+  if(!hit)throw Error('Contact attendu')
+  set(0,'r',84)
+  return {cold,warm,drift,margin,hit}
+ }"""),flush=True)
+ page.select_option('#combo','oneTwo')
+ page.evaluate("document.getElementById('t').value=32;document.getElementById('play').click()")
+ page.wait_for_function("document.getElementById('f').value==='1'")
+ page.evaluate("document.getElementById('play').click()")
+ page.select_option('#combo','single')
+ page.evaluate("document.getElementById('f').value=0;document.getElementById('side').value='r';document.getElementById('t').value=16")
  def duel(a,b,lod):
   names=['HUM-00'+str(a),'HUM-00'+str(b)]
   page.evaluate("""([a,b,lod])=>{
@@ -40,7 +76,7 @@ with sync_playwright() as pw:
    assert row[0]==names[j] and row[1]==163 and row[2]>0 and row[3]>0 and row[4]==0 and 0.3<row[5]<1
   assert not errors,errors
  for a,b in [(1,8),(2,7),(3,6),(4,5)]:duel(a,b,2)
- page.evaluate("document.getElementById('reach').click()")
+ page.evaluate("document.getElementById('hold').value='under';document.getElementById('reach').click()")
  for mode in ['under','grip']:
   states=page.evaluate("""mode=>{
    const el=id=>document.getElementById(id)
@@ -58,7 +94,7 @@ with sync_playwright() as pw:
   el('hold').value='free'
   for(const side of ['r','l'])for(const i of [0,8,16,24,32]){
    el('side').value=side
-   for(const v of ['3','4','5']){
+   for(const v of ['3','4','5','7']){
     el('version').value=v
     const {a,b,h}=lab.sample(i)
     if(!a.pts.concat(b.pts).every(p=>Number.isFinite(p.length()))||h.some(c=>!Number.isFinite(c[2])))throw Error('Pose invalide')
