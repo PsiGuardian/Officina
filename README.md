@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.40.0
+# ARKHÉ · OFFICINA 0.41.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -144,3 +144,7 @@ Dans SPECULUM : charger deux rigs en **Coques Origins**, cocher **Semelles CALCE
 ## CADENTIA IV (0.16.0)
 
 AEQUILIBRIUM propose par défaut **Historique Origins**, qui appelle le port natif de cadence ordinaire à 0,99/1,98/3,3 m/s prescrits (adulte nominal), sans lissage du renderer ni simulation VIATOR. La marche reste Walk/Formal ; le **Rail GRESSUS** précédent reste explicitement expérimental. Le rapport v2 enregistre le régime, la cadence instantanée, les clips effectivement sélectionnés et sa provenance ; une ancienne mesure v1 se relit avec Officina 0.15.0 et ses sources exactes. Les courbes de glissement adaptent l’échelle aux mesures, sans saturer les pics. Pour le régime historique, raccorder Origins doté du port CADENTIA ; faute de port, choisir Rail, pas de substitution implicite. Voir [CADENTIA IV](docs/CADENTIA-IV.md).
+
+### KARTING MAGNA IV · PORTATIO
+
+L’atelier VELOCITAS → Équipement pilote → Portage à deux présente les gestes partagés avec Origins, avec sélection du châssis, de la tenue, du LOD et de la seconde de la manœuvre. L’écart calculé des paumes est exportable en JSON. Voir [le contrat et les limites](docs/KARTING-MAGNA-IV.md).

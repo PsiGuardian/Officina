@@ -1,0 +1,7 @@
+# KARTING MAGNA IV · PORTATIO
+
+Base OFFICINA 157cb46186dd2f92007fb7c673358220016fb50e. Le banc existant VELOCITAS → Équipement pilote comporte une vue **Portage à deux · contacts**, utilisant directement les modules de phase, pose et prévisualisation d'Origins, via le port à empreintes contrôlées. Sélectionner le châssis (5 modèles), le gabarit, les couleurs, la visière, le niveau de détail et le temps de 0 à 5 s. Le second gabarit est choisi parmi les modèles du sexe opposé dans le catalogue. Le bouton de lecture anime la séquence à vitesse normale; hors lecture, les mises à jour sont événementielles. Les quatre écarts de paumes et les quatre écarts d'appuis, en mètres, figurent dans le relevé JSON. Les contacts non verrouillés pendant la prise ou le relâchement ne sont pas présentés comme une erreur d'IK. Références POR-01 à POR-11 dans le document Origins du même nom.
+
+Le banc est un aperçu cinématique avec tenues articulées, pas un simulateur de forces de portage. La fermeture des doigts appartient au rig humain natif d’Origins; les gants du banc sont des modèles courbés existants. La seconde tenue est de couleur distincte. Les GLB du banc sont ceux du dépôt Origins, sans duplication dans OFFICINA.
+
+La visière relevée montre la peau, les yeux et la géométrie du visage du gabarit HUMANUM sélectionné. Le banc utilise les huit ressources de référence LOD4 déjà présentes dans Origins, et non un deuxième avatar générique. Les KTX2 sont décodées par le moteur Three.js existant.

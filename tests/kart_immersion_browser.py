@@ -55,11 +55,14 @@ def equipment(page, url):
     page.locator("#helmet").fill("#ab1343")
     page.locator("#visor").check()
     data = report(page)
-    assert data["humanum"] == "HUM-002" and data["visorOpen"]
+    assert data["humanum"] == "HUM-002" and data["visorOpen"] and data["nativeFace"]
     assert data["suitColor"] == "#3275c4" and data["helmetColor"] == "#ab1343"
     assert data["pose"]["steer"] > 0 and data["pose"]["throttle"] == .9
     for target in ("hands", "feet"):
         assert all(isinstance(v, (int, float)) for v in data["contactsM"][target])
+    page.locator("#driver").select_option("4")
+    expect(asset).to_contain_text("suit-m", timeout=60000)
+    assert report(page)["nativeFace"]
     for lod in ("0", "1", "2"):
         page.locator("#lod").select_option(lod)
         expect(asset).to_contain_text("LOD " + lod, timeout=30000)
@@ -67,6 +70,19 @@ def equipment(page, url):
             page.locator("#piece").select_option(piece)
             expect(asset).to_contain_text(piece)
             page.locator("[data-angle=side]").click()
+    page.locator("#lod").select_option("0")
+    page.locator("#piece").select_option("carry")
+    expect(asset).to_contain_text("Portage", timeout=60000)
+    page.locator("#carryTime").fill("2.5")
+    expect(page.locator("#carryContacts")).to_contain_text("Portage")
+    data = report(page)
+    assert data["piece"] == "carry" and data["elapsed"] == 2.5
+    assert len(data["contactsM"]["carriers"]) == 2
+    assert all(h["error"] < .035 for c in data["contactsM"]["carriers"] for h in c["hands"])
+    page.locator("#carryPlay").click()
+    expect(page.locator("#carryContacts")).to_contain_text("Terminé", timeout=12000)
+    page.locator("#piece").select_option("helmet")
+    expect(asset).to_contain_text("helmet")
     page.set_viewport_size({"width": 390, "height": 844})
     expect(page.locator("canvas")).to_be_visible()
     assert page.locator(".imm").evaluate("el=>el.scrollWidth===el.clientWidth")
