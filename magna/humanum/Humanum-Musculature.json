@@ -1,0 +1,138 @@
+{
+ "status": "Groupes à modéliser",
+ "groups": [
+  {
+   "id": "MUS-01",
+   "group": "Trapèzes",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-02",
+   "group": "Deltoïdes",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-03",
+   "group": "Pectoraux",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-04",
+   "group": "Grands dorsaux",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-05",
+   "group": "Biceps",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-06",
+   "group": "Triceps",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-07",
+   "group": "Muscles des avant-bras",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-08",
+   "group": "Muscles intrinsèques des mains",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-09",
+   "group": "Abdominaux",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-10",
+   "group": "Obliques",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-11",
+   "group": "Muscles stabilisateurs du rachis",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-12",
+   "group": "Fléchisseurs des hanches",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-13",
+   "group": "Fessiers",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-14",
+   "group": "Adducteurs",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-15",
+   "group": "Abducteurs",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-16",
+   "group": "Quadriceps",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-17",
+   "group": "Ischio-jambiers",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-18",
+   "group": "Mollets",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  },
+  {
+   "id": "MUS-19",
+   "group": "Muscles stabilisateurs des chevilles",
+   "origin": null,
+   "insertion": null,
+   "forceN": null
+  }
+ ]
+}

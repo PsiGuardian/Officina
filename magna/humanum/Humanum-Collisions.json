@@ -1,0 +1,130 @@
+{
+ "status": "proxies non calibrés",
+ "units": "m",
+ "profiles": {
+  "Masculin": [
+   {
+    "fromBone": "upperarm_l",
+    "toBone": "lowerarm_l",
+    "radius": 0.05,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "lowerarm_l",
+    "toBone": "hand_l",
+    "radius": 0.041,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "hand_l",
+    "toBone": "middle_01_l",
+    "radius": 0.032,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thigh_l",
+    "toBone": "calf_l",
+    "radius": 0.078,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "calf_l",
+    "toBone": "foot_l",
+    "radius": 0.05,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "upperarm_r",
+    "toBone": "lowerarm_r",
+    "radius": 0.05,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "lowerarm_r",
+    "toBone": "hand_r",
+    "radius": 0.041,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "hand_r",
+    "toBone": "middle_01_r",
+    "radius": 0.032,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thigh_r",
+    "toBone": "calf_r",
+    "radius": 0.078,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "calf_r",
+    "toBone": "foot_r",
+    "radius": 0.05,
+    "shape": "capsule"
+   }
+  ],
+  "Feminin": [
+   {
+    "fromBone": "upperarm_l",
+    "toBone": "lowerarm_l",
+    "radius": 0.0467,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "lowerarm_l",
+    "toBone": "hand_l",
+    "radius": 0.0383,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "hand_l",
+    "toBone": "middle_01_l",
+    "radius": 0.0299,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thigh_l",
+    "toBone": "calf_l",
+    "radius": 0.0728,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "calf_l",
+    "toBone": "foot_l",
+    "radius": 0.0467,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "upperarm_r",
+    "toBone": "lowerarm_r",
+    "radius": 0.0467,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "lowerarm_r",
+    "toBone": "hand_r",
+    "radius": 0.0383,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "hand_r",
+    "toBone": "middle_01_r",
+    "radius": 0.0299,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "thigh_r",
+    "toBone": "calf_r",
+    "radius": 0.0728,
+    "shape": "capsule"
+   },
+   {
+    "fromBone": "calf_r",
+    "toBone": "foot_r",
+    "radius": 0.0467,
+    "shape": "capsule"
+   }
+  ]
+ }
+}

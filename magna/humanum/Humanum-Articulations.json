@@ -1,0 +1,1139 @@
+{
+ "status": "Hiérarchie de déformation, axes cliniques à établir",
+ "joints": [
+  {
+   "child": "breast_l",
+   "parent": "spine_04",
+   "source": "breast.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "breast_r",
+   "parent": "spine_04",
+   "source": "breast.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "clavicle_l",
+   "parent": "spine_05",
+   "source": "clavicle.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "clavicle_r",
+   "parent": "spine_05",
+   "source": "clavicle.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "eye_l",
+   "parent": "special05_l",
+   "source": "eye.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "eye_r",
+   "parent": "special05_r",
+   "source": "eye.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thumb_01_l",
+   "parent": "hand_l",
+   "source": "finger1-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thumb_01_r",
+   "parent": "hand_r",
+   "source": "finger1-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thumb_02_l",
+   "parent": "thumb_01_l",
+   "source": "finger1-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thumb_02_r",
+   "parent": "thumb_01_r",
+   "source": "finger1-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thumb_03_l",
+   "parent": "thumb_02_l",
+   "source": "finger1-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thumb_03_r",
+   "parent": "thumb_02_r",
+   "source": "finger1-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "index_01_l",
+   "parent": "metacarpal1_l",
+   "source": "finger2-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "index_01_r",
+   "parent": "metacarpal1_r",
+   "source": "finger2-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "index_02_l",
+   "parent": "index_01_l",
+   "source": "finger2-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "index_02_r",
+   "parent": "index_01_r",
+   "source": "finger2-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "index_03_l",
+   "parent": "index_02_l",
+   "source": "finger2-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "index_03_r",
+   "parent": "index_02_r",
+   "source": "finger2-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "middle_01_l",
+   "parent": "metacarpal2_l",
+   "source": "finger3-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "middle_01_r",
+   "parent": "metacarpal2_r",
+   "source": "finger3-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "middle_02_l",
+   "parent": "middle_01_l",
+   "source": "finger3-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "middle_02_r",
+   "parent": "middle_01_r",
+   "source": "finger3-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "middle_03_l",
+   "parent": "middle_02_l",
+   "source": "finger3-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "middle_03_r",
+   "parent": "middle_02_r",
+   "source": "finger3-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "ring_01_l",
+   "parent": "metacarpal3_l",
+   "source": "finger4-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "ring_01_r",
+   "parent": "metacarpal3_r",
+   "source": "finger4-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "ring_02_l",
+   "parent": "ring_01_l",
+   "source": "finger4-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "ring_02_r",
+   "parent": "ring_01_r",
+   "source": "finger4-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "ring_03_l",
+   "parent": "ring_02_l",
+   "source": "finger4-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "ring_03_r",
+   "parent": "ring_02_r",
+   "source": "finger4-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pinky_01_l",
+   "parent": "metacarpal4_l",
+   "source": "finger5-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pinky_01_r",
+   "parent": "metacarpal4_r",
+   "source": "finger5-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pinky_02_l",
+   "parent": "pinky_01_l",
+   "source": "finger5-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pinky_02_r",
+   "parent": "pinky_01_r",
+   "source": "finger5-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pinky_03_l",
+   "parent": "pinky_02_l",
+   "source": "finger5-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pinky_03_r",
+   "parent": "pinky_02_r",
+   "source": "finger5-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "foot_l",
+   "parent": "lowerleg02_l",
+   "source": "foot.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "foot_r",
+   "parent": "lowerleg02_r",
+   "source": "foot.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "head",
+   "parent": "neck_03",
+   "source": "head",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "jaw",
+   "parent": "head",
+   "source": "jaw",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator02_l",
+   "parent": "head",
+   "source": "levator02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator02_r",
+   "parent": "head",
+   "source": "levator02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator03_l",
+   "parent": "levator02_l",
+   "source": "levator03.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator03_r",
+   "parent": "levator02_r",
+   "source": "levator03.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator04_l",
+   "parent": "levator03_l",
+   "source": "levator04.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator04_r",
+   "parent": "levator03_r",
+   "source": "levator04.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator05_l",
+   "parent": "levator04_l",
+   "source": "levator05.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator05_r",
+   "parent": "levator04_r",
+   "source": "levator05.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator06_l",
+   "parent": "special03",
+   "source": "levator06.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "levator06_r",
+   "parent": "special03",
+   "source": "levator06.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "lowerarm_l",
+   "parent": "upperarm02_l",
+   "source": "lowerarm01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "lowerarm_r",
+   "parent": "upperarm02_r",
+   "source": "lowerarm01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "lowerarm02_l",
+   "parent": "lowerarm_l",
+   "source": "lowerarm02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "lowerarm02_r",
+   "parent": "lowerarm_r",
+   "source": "lowerarm02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "calf_l",
+   "parent": "upperleg02_l",
+   "source": "lowerleg01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "calf_r",
+   "parent": "upperleg02_r",
+   "source": "lowerleg01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "lowerleg02_l",
+   "parent": "calf_l",
+   "source": "lowerleg02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "lowerleg02_r",
+   "parent": "calf_r",
+   "source": "lowerleg02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal1_l",
+   "parent": "hand_l",
+   "source": "metacarpal1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal1_r",
+   "parent": "hand_r",
+   "source": "metacarpal1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal2_l",
+   "parent": "hand_l",
+   "source": "metacarpal2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal2_r",
+   "parent": "hand_r",
+   "source": "metacarpal2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal3_l",
+   "parent": "hand_l",
+   "source": "metacarpal3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal3_r",
+   "parent": "hand_r",
+   "source": "metacarpal3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal4_l",
+   "parent": "hand_l",
+   "source": "metacarpal4.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "metacarpal4_r",
+   "parent": "hand_r",
+   "source": "metacarpal4.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "neck_01",
+   "parent": "spine_05",
+   "source": "neck01",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "neck_02",
+   "parent": "neck_01",
+   "source": "neck02",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "neck_03",
+   "parent": "neck_02",
+   "source": "neck03",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oculi01_l",
+   "parent": "oculi02_l",
+   "source": "oculi01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oculi01_r",
+   "parent": "oculi02_r",
+   "source": "oculi01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oculi02_l",
+   "parent": "temporalis01_l",
+   "source": "oculi02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oculi02_r",
+   "parent": "temporalis01_r",
+   "source": "oculi02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "orbicularis03_l",
+   "parent": "special05_l",
+   "source": "orbicularis03.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "orbicularis03_r",
+   "parent": "special05_r",
+   "source": "orbicularis03.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "orbicularis04_l",
+   "parent": "special05_l",
+   "source": "orbicularis04.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "orbicularis04_r",
+   "parent": "special05_r",
+   "source": "orbicularis04.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris01",
+   "parent": "oris02",
+   "source": "oris01",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris02",
+   "parent": "special04",
+   "source": "oris02",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris03_l",
+   "parent": "oris04_l",
+   "source": "oris03.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris03_r",
+   "parent": "oris04_r",
+   "source": "oris03.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris04_l",
+   "parent": "special01",
+   "source": "oris04.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris04_r",
+   "parent": "special01",
+   "source": "oris04.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris05",
+   "parent": "oris06",
+   "source": "oris05",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris06",
+   "parent": "special01",
+   "source": "oris06",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris06_l",
+   "parent": "special04",
+   "source": "oris06.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris06_r",
+   "parent": "special04",
+   "source": "oris06.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris07_l",
+   "parent": "oris06_l",
+   "source": "oris07.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "oris07_r",
+   "parent": "oris06_r",
+   "source": "oris07.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pelvis_l",
+   "parent": "pelvis",
+   "source": "pelvis.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "pelvis_r",
+   "parent": "pelvis",
+   "source": "pelvis.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "risorius02_l",
+   "parent": "temporalis02_l",
+   "source": "risorius02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "risorius02_r",
+   "parent": "temporalis02_r",
+   "source": "risorius02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "risorius03_l",
+   "parent": "risorius02_l",
+   "source": "risorius03.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "risorius03_r",
+   "parent": "risorius02_r",
+   "source": "risorius03.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "shoulder01_l",
+   "parent": "clavicle_l",
+   "source": "shoulder01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "shoulder01_r",
+   "parent": "clavicle_r",
+   "source": "shoulder01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "upperarm_l",
+   "parent": "shoulder01_l",
+   "source": "upperarm01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "upperarm_r",
+   "parent": "shoulder01_r",
+   "source": "upperarm01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special01",
+   "parent": "head",
+   "source": "special01",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special03",
+   "parent": "head",
+   "source": "special03",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special04",
+   "parent": "jaw",
+   "source": "special04",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special05_l",
+   "parent": "special06_l",
+   "source": "special05.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special05_r",
+   "parent": "special06_r",
+   "source": "special05.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special06_l",
+   "parent": "head",
+   "source": "special06.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "special06_r",
+   "parent": "head",
+   "source": "special06.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "spine_05",
+   "parent": "spine_04",
+   "source": "spine01",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "spine_04",
+   "parent": "spine_03",
+   "source": "spine02",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "spine_03",
+   "parent": "spine_02",
+   "source": "spine03",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "spine_02",
+   "parent": "spine_01",
+   "source": "spine04",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "spine_01",
+   "parent": "pelvis",
+   "source": "spine05",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "temporalis01_l",
+   "parent": "head",
+   "source": "temporalis01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "temporalis01_r",
+   "parent": "head",
+   "source": "temporalis01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "temporalis02_l",
+   "parent": "head",
+   "source": "temporalis02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "temporalis02_r",
+   "parent": "head",
+   "source": "temporalis02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe1-1_l",
+   "parent": "foot_l",
+   "source": "toe1-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe1-1_r",
+   "parent": "foot_r",
+   "source": "toe1-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe1-2_l",
+   "parent": "toe1-1_l",
+   "source": "toe1-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe1-2_r",
+   "parent": "toe1-1_r",
+   "source": "toe1-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe2-1_l",
+   "parent": "foot_l",
+   "source": "toe2-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe2-1_r",
+   "parent": "foot_r",
+   "source": "toe2-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe2-2_l",
+   "parent": "toe2-1_l",
+   "source": "toe2-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe2-2_r",
+   "parent": "toe2-1_r",
+   "source": "toe2-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe2-3_l",
+   "parent": "toe2-2_l",
+   "source": "toe2-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe2-3_r",
+   "parent": "toe2-2_r",
+   "source": "toe2-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe3-1_l",
+   "parent": "foot_l",
+   "source": "toe3-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe3-1_r",
+   "parent": "foot_r",
+   "source": "toe3-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe3-2_l",
+   "parent": "toe3-1_l",
+   "source": "toe3-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe3-2_r",
+   "parent": "toe3-1_r",
+   "source": "toe3-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe3-3_l",
+   "parent": "toe3-2_l",
+   "source": "toe3-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe3-3_r",
+   "parent": "toe3-2_r",
+   "source": "toe3-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe4-1_l",
+   "parent": "foot_l",
+   "source": "toe4-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe4-1_r",
+   "parent": "foot_r",
+   "source": "toe4-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe4-2_l",
+   "parent": "toe4-1_l",
+   "source": "toe4-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe4-2_r",
+   "parent": "toe4-1_r",
+   "source": "toe4-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe4-3_l",
+   "parent": "toe4-2_l",
+   "source": "toe4-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe4-3_r",
+   "parent": "toe4-2_r",
+   "source": "toe4-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe5-1_l",
+   "parent": "foot_l",
+   "source": "toe5-1.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe5-1_r",
+   "parent": "foot_r",
+   "source": "toe5-1.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe5-2_l",
+   "parent": "toe5-1_l",
+   "source": "toe5-2.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe5-2_r",
+   "parent": "toe5-1_r",
+   "source": "toe5-2.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe5-3_l",
+   "parent": "toe5-2_l",
+   "source": "toe5-3.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "toe5-3_r",
+   "parent": "toe5-2_r",
+   "source": "toe5-3.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue00",
+   "parent": "jaw",
+   "source": "tongue00",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue01",
+   "parent": "tongue00",
+   "source": "tongue01",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue02",
+   "parent": "tongue01",
+   "source": "tongue02",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue03",
+   "parent": "tongue02",
+   "source": "tongue03",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue04",
+   "parent": "tongue03",
+   "source": "tongue04",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue05_l",
+   "parent": "tongue01",
+   "source": "tongue05.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue05_r",
+   "parent": "tongue01",
+   "source": "tongue05.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue06_l",
+   "parent": "tongue02",
+   "source": "tongue06.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue06_r",
+   "parent": "tongue02",
+   "source": "tongue06.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue07_l",
+   "parent": "tongue03",
+   "source": "tongue07.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "tongue07_r",
+   "parent": "tongue03",
+   "source": "tongue07.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "upperarm02_l",
+   "parent": "upperarm_l",
+   "source": "upperarm02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "upperarm02_r",
+   "parent": "upperarm_r",
+   "source": "upperarm02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thigh_l",
+   "parent": "pelvis_l",
+   "source": "upperleg01.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "thigh_r",
+   "parent": "pelvis_r",
+   "source": "upperleg01.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "upperleg02_l",
+   "parent": "thigh_l",
+   "source": "upperleg02.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "upperleg02_r",
+   "parent": "thigh_r",
+   "source": "upperleg02.R",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "hand_l",
+   "parent": "lowerarm02_l",
+   "source": "wrist.L",
+   "limitsRad": null,
+   "torqueNm": null
+  },
+  {
+   "child": "hand_r",
+   "parent": "lowerarm02_r",
+   "source": "wrist.R",
+   "limitsRad": null,
+   "torqueNm": null
+  }
+ ]
+}

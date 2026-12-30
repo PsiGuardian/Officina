@@ -1,0 +1,418 @@
+{
+ "columns": [
+  "ID",
+  "Série",
+  "Objectif",
+  "Pilote",
+  "Dépendances minimales",
+  "Critère de qualification",
+  "État"
+ ],
+ "rows": [
+  [
+   "H-01",
+   "I · INVENTARIUM",
+   "Audit des personnages existants",
+   "Origins OFFICINA",
+   "—",
+   "Tracer tous les pilotes de personnage",
+   "En cours"
+  ],
+  [
+   "H-02",
+   "II · ANATOMIA",
+   "Nouveaux modèles féminin et masculin",
+   "Origins OFFICINA",
+   "H-01",
+   "Vérifier silhouettes et déformations en flexion",
+   "En cours"
+  ],
+  [
+   "H-03",
+   "III · OSSA",
+   "Squelette anatomique complet",
+   "MORPHOS",
+   "H-02",
+   "Localiser les 206 éléments et mesurer les écarts",
+   "À développer"
+  ],
+  [
+   "H-04",
+   "IV · ARTICULATIO",
+   "Articulations et contraintes",
+   "HYDROS",
+   "H-03",
+   "Valider axes et butées sous charge",
+   "À développer"
+  ],
+  [
+   "H-05",
+   "V · MANUS",
+   "Mains et doigts fonctionnels",
+   "HYDROS",
+   "H-04",
+   "Fermer et rouvrir chaque doigt sans intersection",
+   "À développer"
+  ],
+  [
+   "H-06",
+   "VI · CONTACTUS",
+   "Collisions anatomiques",
+   "HYDROS",
+   "H-04",
+   "Tester lit, sol, gants et cage sans traversée",
+   "À développer"
+  ],
+  [
+   "H-07",
+   "VII · AEQUILIBRIUM",
+   "Équilibre physique",
+   "HYDROS",
+   "H-06",
+   "Reprendre appui après poussée",
+   "À développer"
+  ],
+  [
+   "H-08",
+   "VIII · MUSCULUS",
+   "Musculature dynamique",
+   "HYDROS",
+   "H-04",
+   "Comparer raccourcissement et couple mesuré",
+   "À développer"
+  ],
+  [
+   "H-09",
+   "IX · TENDINUM",
+   "Tendons et ligaments",
+   "HYDROS",
+   "H-08",
+   "Limiter allongement et énergie stockée",
+   "À développer"
+  ],
+  [
+   "H-10",
+   "X · CUTIS",
+   "Peau et tissus mous",
+   "HYDROS",
+   "H-08",
+   "Éprouver compression et retour au repos",
+   "À développer"
+  ],
+  [
+   "H-11",
+   "XI · MORPHOLOGIA",
+   "Générateur morphologique",
+   "MORPHOS",
+   "H-02",
+   "Tester plusieurs tailles sans casser le rig",
+   "À développer"
+  ],
+  [
+   "H-12",
+   "XII · PHYSIOLOGIA",
+   "Simulation de l'organisme",
+   "HYDROS",
+   "H-08",
+   "Vérifier conservation des bilans et fatigue",
+   "À développer"
+  ],
+  [
+   "H-13",
+   "XIII · FACIES",
+   "Visage et expressions",
+   "MORPHOS",
+   "H-04",
+   "Synchroniser regard et parole",
+   "À développer"
+  ],
+  [
+   "H-14",
+   "XIV · VESTIARIUM",
+   "Adaptation vestimentaire",
+   "Origins",
+   "H-11",
+   "Tester dix tenues et mouvements extrêmes",
+   "À développer"
+  ],
+  [
+   "H-15",
+   "XV · LOCOMOTIO",
+   "Locomotion anatomique",
+   "HYDROS",
+   "H-07",
+   "Marcher et monter des marches sans glissement",
+   "À développer"
+  ],
+  [
+   "H-16",
+   "XVI · PUGILATUS",
+   "Intégration aux combats",
+   "Origins",
+   "H-15",
+   "Comparer garde, frappe, chute et reprise",
+   "À développer"
+  ],
+  [
+   "H-17",
+   "XVII · OFFICINA",
+   "Laboratoire anatomique",
+   "Origins OFFICINA",
+   "H-02",
+   "Inspecter les deux rigs sur écran et mobile",
+   "En cours"
+  ],
+  [
+   "H-18",
+   "XVIII · OPTIMISATIO",
+   "Optimisation matérielle",
+   "Origins OFFICINA",
+   "H-17",
+   "Comparer CPU, GPU et mémoire par niveau",
+   "À développer"
+  ],
+  [
+   "H-19",
+   "XIX · POPULATIO",
+   "Génération des habitants",
+   "Origins",
+   "H-18",
+   "Simuler une foule sans dérive de posture",
+   "À développer"
+  ],
+  [
+   "H-20",
+   "XX · CONSOLIDATIO",
+   "Qualification générale",
+   "Origins OFFICINA",
+   "H-19 + H-12/13/14/16",
+   "Valider sauvegarde, reprise et non-régression",
+   "À développer"
+  ],
+  [
+   "P-01",
+   "I · INVENTARIUM",
+   "Audit et recensement documentaire",
+   "Origins",
+   "—",
+   "Relier chaque fiche à une source et un cas de test",
+   "En cours"
+  ],
+  [
+   "P-02",
+   "II · REGISTRUM",
+   "Base de données universelle",
+   "Origins",
+   "P-01",
+   "Contrôler identifiants, schéma et liens",
+   "En cours"
+  ],
+  [
+   "P-03",
+   "III · CORPUS",
+   "Anatomie et biomécanique",
+   "Origins",
+   "P-02 + H-05",
+   "Tester compatibilité des chaînes et gants",
+   "À développer"
+  ],
+  [
+   "P-04",
+   "IV · MOTUS",
+   "Déplacements et équilibre",
+   "Origins",
+   "P-03",
+   "Changer de direction sans dérive des pieds",
+   "À développer"
+  ],
+  [
+   "P-05",
+   "V · PUGILATUS",
+   "Boxe anglaise",
+   "Origins",
+   "P-04",
+   "Vérifier distance, parade et riposte",
+   "À développer"
+  ],
+  [
+   "P-06",
+   "VI · CALCITRATIO",
+   "Kick-boxing et techniques de jambes",
+   "Origins",
+   "P-05",
+   "Contrôler hauteur, appui et blocage",
+   "À développer"
+  ],
+  [
+   "P-07",
+   "VII · SANDA",
+   "Percussions et projections chinoises",
+   "Origins",
+   "P-06",
+   "Distinguer sortie de plateforme et chute",
+   "À développer"
+  ],
+  [
+   "P-08",
+   "VIII · THAÏ",
+   "Muay-thaï",
+   "Origins",
+   "P-06",
+   "Vérifier clinch et reprise arbitrale",
+   "À développer"
+  ],
+  [
+   "P-09",
+   "IX · COMPLEXUS",
+   "Clinch et saisies",
+   "Origins",
+   "P-04",
+   "Entrer puis rompre la saisie des deux côtés",
+   "À développer"
+  ],
+  [
+   "P-10",
+   "X · INTERIOR",
+   "Underhooks, overhooks et contrôles",
+   "Origins",
+   "P-09",
+   "Tester conflit, perte et récupération de chaque bras",
+   "En cours"
+  ],
+  [
+   "P-11",
+   "XI · LUCTA",
+   "Lutte libre et gréco-romaine",
+   "Origins",
+   "P-10",
+   "Contrôler appuis avant et après amenée",
+   "À développer"
+  ],
+  [
+   "P-12",
+   "XII · PROIECTIO",
+   "Judo et projections",
+   "Origins",
+   "P-11",
+   "Mesurer déséquilibre et réception",
+   "À développer"
+  ],
+  [
+   "P-13",
+   "XIII · CONTINUUM",
+   "Moteur continu de combat au sol",
+   "Origins",
+   "P-10 + H-06",
+   "Conserver contacts et rôles pendant inversion",
+   "À développer"
+  ],
+  [
+   "P-14",
+   "XIV · CUSTODIA",
+   "Gardes et contrôles",
+   "Origins",
+   "P-13",
+   "Tester entrées et sorties de chaque garde",
+   "À développer"
+  ],
+  [
+   "P-15",
+   "XV · EVASIO",
+   "Dégagements",
+   "Origins",
+   "P-14",
+   "Rejouer les 25 sorties avec résistance",
+   "En cours"
+  ],
+  [
+   "P-16",
+   "XVI · TRANSITUS",
+   "Passages et renversements",
+   "Origins",
+   "P-15",
+   "Interrompre chaque passage dans les deux sens",
+   "À développer"
+  ],
+  [
+   "P-17",
+   "XVII · SUBMISSIO",
+   "Soumissions et défenses",
+   "Origins",
+   "P-16",
+   "Assurer abandon et arrêt immédiat",
+   "À développer"
+  ],
+  [
+   "P-18",
+   "XVIII · DOMINATIO",
+   "Ground and Pound",
+   "Origins",
+   "P-14",
+   "Interdire impact à travers une défense",
+   "À développer"
+  ],
+  [
+   "P-19",
+   "XIX · CAVEA",
+   "Cage, ring et environnement",
+   "Origins",
+   "P-13",
+   "Mesurer déflexion et retour du grillage",
+   "À développer"
+  ],
+  [
+   "P-20",
+   "XX · ANIMATIO",
+   "Réalisme des animations",
+   "Origins",
+   "P-16",
+   "Vérifier contacts sur ralenti et reprise",
+   "À développer"
+  ],
+  [
+   "P-21",
+   "XXI · INTELLIGENTIA",
+   "Intelligence artificielle",
+   "ZETA",
+   "P-16",
+   "Contrôler choix sous fatigue et information limitée",
+   "À développer"
+  ],
+  [
+   "P-22",
+   "XXII · ARBITRIUM",
+   "Arbitrage et règlements",
+   "Origins",
+   "P-02",
+   "Comparer décisions aux règlements versionnés",
+   "À développer"
+  ],
+  [
+   "P-23",
+   "XXIII · IMPERIUM",
+   "Commandes PC, manette et mobile",
+   "Origins",
+   "P-10",
+   "Rejouer séquences clavier, tactile et manette",
+   "À développer"
+  ],
+  [
+   "P-24",
+   "XXIV · OFFICINA",
+   "Laboratoire de combat",
+   "OFFICINA",
+   "P-02",
+   "Exporter puis rejouer les cas dans Origins",
+   "En cours"
+  ],
+  [
+   "P-25",
+   "XXV · CONSOLIDATIO",
+   "Optimisation et qualification générale",
+   "Origins",
+   "P-24 + P-17/18/19/20/21/22/23",
+   "Profiler deux appareils et rejouer les régressions",
+   "À développer"
+  ]
+ ]
+}

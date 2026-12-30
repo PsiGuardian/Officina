@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "profiles": {
+  "Masculin": {
+   "height": 1.81,
+   "mesh": "Humanum-Masculin.glb",
+   "ageClass": "adult",
+   "armSpanRest": 1.1914
+  },
+  "Feminin": {
+   "height": 1.69,
+   "mesh": "Humanum-Feminin.glb",
+   "ageClass": "adult",
+   "armSpanRest": 1.0318
+  }
+ }
+}

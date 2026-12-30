@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKHÉ · Anatomie et lutte</title>
+<script type="importmap">{"imports":{"three":"../three/build/three.module.js","three/addons/":"../three/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;background:#101c20;color:#eff4ed;font:16px/1.5 system-ui;padding:3vw}a,h2,small{color:#eac48b}small{letter-spacing:.13em}h2{font:30px Georgia;margin:.4em 0}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{padding:18px;border-radius:20px;background:#1a3035;min-width:0}select,button,input{color:inherit;background:#25434a;border:1px solid #587376;padding:10px;border-radius:10px;font:inherit;max-width:100%;margin:3px 1px}button:hover,button[aria-pressed=true]{background:#356e63;cursor:pointer}canvas{width:100%;height:48vh;touch-action:none;display:block;background:radial-gradient(#466369,#14262c);border-radius:14px}output{display:block;color:#a6e2d4;margin:12px 0}ul{height:230px;overflow:auto;padding:0;list-style:none}li{border-bottom:1px solid #415458;padding:6px}p,li{color:#c1d5d4}header{display:flex;justify-content:space-between;margin-bottom:18px}@media(max-width:750px){main{grid-template-columns:1fr}}
+</style></head>
+<body><header><small>ARKHÉ / LABORATOIRE 01</small><a href="../index.html">Retour à l’accueil</a></header>
+<main><section><small>HUMANUM</small><h2>Corps en mouvement</h2>
+<canvas aria-label="Modèle 3D"></canvas><output id="info">Préparation du modèle…</output>
+<select aria-label="Modèle" id="model"><option value="Feminin">Féminin</option><option>Masculin</option></select>
+<button id="bones">Squelette</button><button id="grip">Fléchir les doigts</button>
+<p>Glissez pour tourner. Utilisez la molette ou le curseur pour zoomer.</p><input type="range" min="1" max="4" value="1" step=".1" aria-label="Zoom" id="zoom">
+</section><section><small>PUGILATUS / PROTOTYPE LOGIQUE</small><h2>Sortie par underhook</h2>
+<select id="position" aria-label="Départ"><option value="SOL-19">Contrôle latéral</option><option value="SOL-03">Demi-garde</option></select><button id="reset">Recommencer</button>
+<p>A cherche à sortir. Prenez un seul contrôle avec A, gardez l’autre bras libre puis engagez la sortie. B peut la bloquer avec le bras encore libre.</p>
+<div id="hands"></div><button id="support">Appui</button><button id="contact">Contact</button>
+<output id="state" aria-live="polite"></output>
+<button id="begin">Engager</button><button id="finish">Terminer</button><button id="cancel">Interrompre</button>
+<h2>Répertoire</h2><input id="query" type="search" placeholder="Nom, alias ou identifiant" aria-label="Recherche"><output id="count"></output><ul></ul>
+</section></main>
+<script type="module" src="./lab.mjs"></script>
+<script type="module" src="./viewer.mjs"></script></body></html>

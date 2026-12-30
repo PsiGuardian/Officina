@@ -1,0 +1,1245 @@
+{
+ "status": "Référentiel adulte conventionnel, sans géométrie osseuse",
+ "sources": [
+  "https://openstax.org/books/anatomy-and-physiology/pages/7-1-divisions-of-the-skeletal-system?query=scapula",
+  "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction"
+ ],
+ "bones": [
+  {
+   "id": "OS-001",
+   "region": "Crâne",
+   "name": "Frontal",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-002",
+   "region": "Crâne",
+   "name": "Occipital",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-003",
+   "region": "Crâne",
+   "name": "Sphénoïde",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-004",
+   "region": "Crâne",
+   "name": "Ethmoïde",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-005",
+   "region": "Crâne",
+   "name": "Vomer",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-006",
+   "region": "Crâne",
+   "name": "Mandibule",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-007",
+   "region": "Crâne",
+   "name": "Pariétal",
+   "side": "G"
+  },
+  {
+   "id": "OS-008",
+   "region": "Crâne",
+   "name": "Temporal",
+   "side": "G"
+  },
+  {
+   "id": "OS-009",
+   "region": "Crâne",
+   "name": "Maxillaire",
+   "side": "G"
+  },
+  {
+   "id": "OS-010",
+   "region": "Crâne",
+   "name": "Zygomatique",
+   "side": "G"
+  },
+  {
+   "id": "OS-011",
+   "region": "Crâne",
+   "name": "Nasal",
+   "side": "G"
+  },
+  {
+   "id": "OS-012",
+   "region": "Crâne",
+   "name": "Lacrymal",
+   "side": "G"
+  },
+  {
+   "id": "OS-013",
+   "region": "Crâne",
+   "name": "Palatin",
+   "side": "G"
+  },
+  {
+   "id": "OS-014",
+   "region": "Crâne",
+   "name": "Cornet nasal inférieur",
+   "side": "G"
+  },
+  {
+   "id": "OS-015",
+   "region": "Crâne",
+   "name": "Pariétal",
+   "side": "D"
+  },
+  {
+   "id": "OS-016",
+   "region": "Crâne",
+   "name": "Temporal",
+   "side": "D"
+  },
+  {
+   "id": "OS-017",
+   "region": "Crâne",
+   "name": "Maxillaire",
+   "side": "D"
+  },
+  {
+   "id": "OS-018",
+   "region": "Crâne",
+   "name": "Zygomatique",
+   "side": "D"
+  },
+  {
+   "id": "OS-019",
+   "region": "Crâne",
+   "name": "Nasal",
+   "side": "D"
+  },
+  {
+   "id": "OS-020",
+   "region": "Crâne",
+   "name": "Lacrymal",
+   "side": "D"
+  },
+  {
+   "id": "OS-021",
+   "region": "Crâne",
+   "name": "Palatin",
+   "side": "D"
+  },
+  {
+   "id": "OS-022",
+   "region": "Crâne",
+   "name": "Cornet nasal inférieur",
+   "side": "D"
+  },
+  {
+   "id": "OS-023",
+   "region": "Oreille",
+   "name": "Marteau",
+   "side": "G"
+  },
+  {
+   "id": "OS-024",
+   "region": "Oreille",
+   "name": "Enclume",
+   "side": "G"
+  },
+  {
+   "id": "OS-025",
+   "region": "Oreille",
+   "name": "Étrier",
+   "side": "G"
+  },
+  {
+   "id": "OS-026",
+   "region": "Oreille",
+   "name": "Marteau",
+   "side": "D"
+  },
+  {
+   "id": "OS-027",
+   "region": "Oreille",
+   "name": "Enclume",
+   "side": "D"
+  },
+  {
+   "id": "OS-028",
+   "region": "Oreille",
+   "name": "Étrier",
+   "side": "D"
+  },
+  {
+   "id": "OS-029",
+   "region": "Cou",
+   "name": "Hyoïde",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-030",
+   "region": "Rachis",
+   "name": "C1",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-031",
+   "region": "Rachis",
+   "name": "C2",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-032",
+   "region": "Rachis",
+   "name": "C3",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-033",
+   "region": "Rachis",
+   "name": "C4",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-034",
+   "region": "Rachis",
+   "name": "C5",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-035",
+   "region": "Rachis",
+   "name": "C6",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-036",
+   "region": "Rachis",
+   "name": "C7",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-037",
+   "region": "Rachis",
+   "name": "T1",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-038",
+   "region": "Rachis",
+   "name": "T2",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-039",
+   "region": "Rachis",
+   "name": "T3",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-040",
+   "region": "Rachis",
+   "name": "T4",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-041",
+   "region": "Rachis",
+   "name": "T5",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-042",
+   "region": "Rachis",
+   "name": "T6",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-043",
+   "region": "Rachis",
+   "name": "T7",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-044",
+   "region": "Rachis",
+   "name": "T8",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-045",
+   "region": "Rachis",
+   "name": "T9",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-046",
+   "region": "Rachis",
+   "name": "T10",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-047",
+   "region": "Rachis",
+   "name": "T11",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-048",
+   "region": "Rachis",
+   "name": "T12",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-049",
+   "region": "Rachis",
+   "name": "L1",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-050",
+   "region": "Rachis",
+   "name": "L2",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-051",
+   "region": "Rachis",
+   "name": "L3",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-052",
+   "region": "Rachis",
+   "name": "L4",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-053",
+   "region": "Rachis",
+   "name": "L5",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-054",
+   "region": "Rachis",
+   "name": "Sacrum",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-055",
+   "region": "Rachis",
+   "name": "Coccyx",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-056",
+   "region": "Thorax",
+   "name": "Sternum",
+   "side": "Axial"
+  },
+  {
+   "id": "OS-057",
+   "region": "Thorax",
+   "name": "Côte 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-058",
+   "region": "Thorax",
+   "name": "Côte 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-059",
+   "region": "Thorax",
+   "name": "Côte 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-060",
+   "region": "Thorax",
+   "name": "Côte 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-061",
+   "region": "Thorax",
+   "name": "Côte 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-062",
+   "region": "Thorax",
+   "name": "Côte 6",
+   "side": "G"
+  },
+  {
+   "id": "OS-063",
+   "region": "Thorax",
+   "name": "Côte 7",
+   "side": "G"
+  },
+  {
+   "id": "OS-064",
+   "region": "Thorax",
+   "name": "Côte 8",
+   "side": "G"
+  },
+  {
+   "id": "OS-065",
+   "region": "Thorax",
+   "name": "Côte 9",
+   "side": "G"
+  },
+  {
+   "id": "OS-066",
+   "region": "Thorax",
+   "name": "Côte 10",
+   "side": "G"
+  },
+  {
+   "id": "OS-067",
+   "region": "Thorax",
+   "name": "Côte 11",
+   "side": "G"
+  },
+  {
+   "id": "OS-068",
+   "region": "Thorax",
+   "name": "Côte 12",
+   "side": "G"
+  },
+  {
+   "id": "OS-069",
+   "region": "Thorax",
+   "name": "Côte 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-070",
+   "region": "Thorax",
+   "name": "Côte 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-071",
+   "region": "Thorax",
+   "name": "Côte 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-072",
+   "region": "Thorax",
+   "name": "Côte 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-073",
+   "region": "Thorax",
+   "name": "Côte 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-074",
+   "region": "Thorax",
+   "name": "Côte 6",
+   "side": "D"
+  },
+  {
+   "id": "OS-075",
+   "region": "Thorax",
+   "name": "Côte 7",
+   "side": "D"
+  },
+  {
+   "id": "OS-076",
+   "region": "Thorax",
+   "name": "Côte 8",
+   "side": "D"
+  },
+  {
+   "id": "OS-077",
+   "region": "Thorax",
+   "name": "Côte 9",
+   "side": "D"
+  },
+  {
+   "id": "OS-078",
+   "region": "Thorax",
+   "name": "Côte 10",
+   "side": "D"
+  },
+  {
+   "id": "OS-079",
+   "region": "Thorax",
+   "name": "Côte 11",
+   "side": "D"
+  },
+  {
+   "id": "OS-080",
+   "region": "Thorax",
+   "name": "Côte 12",
+   "side": "D"
+  },
+  {
+   "id": "OS-081",
+   "region": "Épaule",
+   "name": "Scapula",
+   "side": "G"
+  },
+  {
+   "id": "OS-082",
+   "region": "Épaule",
+   "name": "Clavicule",
+   "side": "G"
+  },
+  {
+   "id": "OS-083",
+   "region": "Épaule",
+   "name": "Scapula",
+   "side": "D"
+  },
+  {
+   "id": "OS-084",
+   "region": "Épaule",
+   "name": "Clavicule",
+   "side": "D"
+  },
+  {
+   "id": "OS-085",
+   "region": "Membre supérieur",
+   "name": "Humérus",
+   "side": "G"
+  },
+  {
+   "id": "OS-086",
+   "region": "Membre supérieur",
+   "name": "Radius",
+   "side": "G"
+  },
+  {
+   "id": "OS-087",
+   "region": "Membre supérieur",
+   "name": "Ulna",
+   "side": "G"
+  },
+  {
+   "id": "OS-088",
+   "region": "Membre supérieur",
+   "name": "Scaphoïde",
+   "side": "G"
+  },
+  {
+   "id": "OS-089",
+   "region": "Membre supérieur",
+   "name": "Lunatum",
+   "side": "G"
+  },
+  {
+   "id": "OS-090",
+   "region": "Membre supérieur",
+   "name": "Triquétrum",
+   "side": "G"
+  },
+  {
+   "id": "OS-091",
+   "region": "Membre supérieur",
+   "name": "Pisiforme",
+   "side": "G"
+  },
+  {
+   "id": "OS-092",
+   "region": "Membre supérieur",
+   "name": "Trapèze",
+   "side": "G"
+  },
+  {
+   "id": "OS-093",
+   "region": "Membre supérieur",
+   "name": "Trapézoïde",
+   "side": "G"
+  },
+  {
+   "id": "OS-094",
+   "region": "Membre supérieur",
+   "name": "Capitatum",
+   "side": "G"
+  },
+  {
+   "id": "OS-095",
+   "region": "Membre supérieur",
+   "name": "Hamatum",
+   "side": "G"
+  },
+  {
+   "id": "OS-096",
+   "region": "Membre supérieur",
+   "name": "Humérus",
+   "side": "D"
+  },
+  {
+   "id": "OS-097",
+   "region": "Membre supérieur",
+   "name": "Radius",
+   "side": "D"
+  },
+  {
+   "id": "OS-098",
+   "region": "Membre supérieur",
+   "name": "Ulna",
+   "side": "D"
+  },
+  {
+   "id": "OS-099",
+   "region": "Membre supérieur",
+   "name": "Scaphoïde",
+   "side": "D"
+  },
+  {
+   "id": "OS-100",
+   "region": "Membre supérieur",
+   "name": "Lunatum",
+   "side": "D"
+  },
+  {
+   "id": "OS-101",
+   "region": "Membre supérieur",
+   "name": "Triquétrum",
+   "side": "D"
+  },
+  {
+   "id": "OS-102",
+   "region": "Membre supérieur",
+   "name": "Pisiforme",
+   "side": "D"
+  },
+  {
+   "id": "OS-103",
+   "region": "Membre supérieur",
+   "name": "Trapèze",
+   "side": "D"
+  },
+  {
+   "id": "OS-104",
+   "region": "Membre supérieur",
+   "name": "Trapézoïde",
+   "side": "D"
+  },
+  {
+   "id": "OS-105",
+   "region": "Membre supérieur",
+   "name": "Capitatum",
+   "side": "D"
+  },
+  {
+   "id": "OS-106",
+   "region": "Membre supérieur",
+   "name": "Hamatum",
+   "side": "D"
+  },
+  {
+   "id": "OS-107",
+   "region": "Bassin",
+   "name": "Os coxal",
+   "side": "G"
+  },
+  {
+   "id": "OS-108",
+   "region": "Bassin",
+   "name": "Os coxal",
+   "side": "D"
+  },
+  {
+   "id": "OS-109",
+   "region": "Membre inférieur",
+   "name": "Fémur",
+   "side": "G"
+  },
+  {
+   "id": "OS-110",
+   "region": "Membre inférieur",
+   "name": "Patella",
+   "side": "G"
+  },
+  {
+   "id": "OS-111",
+   "region": "Membre inférieur",
+   "name": "Tibia",
+   "side": "G"
+  },
+  {
+   "id": "OS-112",
+   "region": "Membre inférieur",
+   "name": "Fibula",
+   "side": "G"
+  },
+  {
+   "id": "OS-113",
+   "region": "Membre inférieur",
+   "name": "Talus",
+   "side": "G"
+  },
+  {
+   "id": "OS-114",
+   "region": "Membre inférieur",
+   "name": "Calcanéus",
+   "side": "G"
+  },
+  {
+   "id": "OS-115",
+   "region": "Membre inférieur",
+   "name": "Naviculaire",
+   "side": "G"
+  },
+  {
+   "id": "OS-116",
+   "region": "Membre inférieur",
+   "name": "Cuboïde",
+   "side": "G"
+  },
+  {
+   "id": "OS-117",
+   "region": "Membre inférieur",
+   "name": "Cunéiforme médial",
+   "side": "G"
+  },
+  {
+   "id": "OS-118",
+   "region": "Membre inférieur",
+   "name": "Cunéiforme intermédiaire",
+   "side": "G"
+  },
+  {
+   "id": "OS-119",
+   "region": "Membre inférieur",
+   "name": "Cunéiforme latéral",
+   "side": "G"
+  },
+  {
+   "id": "OS-120",
+   "region": "Membre inférieur",
+   "name": "Fémur",
+   "side": "D"
+  },
+  {
+   "id": "OS-121",
+   "region": "Membre inférieur",
+   "name": "Patella",
+   "side": "D"
+  },
+  {
+   "id": "OS-122",
+   "region": "Membre inférieur",
+   "name": "Tibia",
+   "side": "D"
+  },
+  {
+   "id": "OS-123",
+   "region": "Membre inférieur",
+   "name": "Fibula",
+   "side": "D"
+  },
+  {
+   "id": "OS-124",
+   "region": "Membre inférieur",
+   "name": "Talus",
+   "side": "D"
+  },
+  {
+   "id": "OS-125",
+   "region": "Membre inférieur",
+   "name": "Calcanéus",
+   "side": "D"
+  },
+  {
+   "id": "OS-126",
+   "region": "Membre inférieur",
+   "name": "Naviculaire",
+   "side": "D"
+  },
+  {
+   "id": "OS-127",
+   "region": "Membre inférieur",
+   "name": "Cuboïde",
+   "side": "D"
+  },
+  {
+   "id": "OS-128",
+   "region": "Membre inférieur",
+   "name": "Cunéiforme médial",
+   "side": "D"
+  },
+  {
+   "id": "OS-129",
+   "region": "Membre inférieur",
+   "name": "Cunéiforme intermédiaire",
+   "side": "D"
+  },
+  {
+   "id": "OS-130",
+   "region": "Membre inférieur",
+   "name": "Cunéiforme latéral",
+   "side": "D"
+  },
+  {
+   "id": "OS-131",
+   "region": "Main",
+   "name": "Métacarpien 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-132",
+   "region": "Main",
+   "name": "Phalange proximale 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-133",
+   "region": "Main",
+   "name": "Phalange distale 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-134",
+   "region": "Main",
+   "name": "Métacarpien 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-135",
+   "region": "Main",
+   "name": "Phalange proximale 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-136",
+   "region": "Main",
+   "name": "Phalange distale 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-137",
+   "region": "Main",
+   "name": "Métacarpien 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-138",
+   "region": "Main",
+   "name": "Phalange proximale 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-139",
+   "region": "Main",
+   "name": "Phalange intermédiaire 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-140",
+   "region": "Main",
+   "name": "Phalange distale 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-141",
+   "region": "Main",
+   "name": "Métacarpien 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-142",
+   "region": "Main",
+   "name": "Phalange proximale 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-143",
+   "region": "Main",
+   "name": "Phalange intermédiaire 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-144",
+   "region": "Main",
+   "name": "Phalange distale 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-145",
+   "region": "Main",
+   "name": "Métacarpien 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-146",
+   "region": "Main",
+   "name": "Phalange proximale 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-147",
+   "region": "Main",
+   "name": "Phalange intermédiaire 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-148",
+   "region": "Main",
+   "name": "Phalange distale 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-149",
+   "region": "Main",
+   "name": "Métacarpien 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-150",
+   "region": "Main",
+   "name": "Phalange proximale 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-151",
+   "region": "Main",
+   "name": "Phalange intermédiaire 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-152",
+   "region": "Main",
+   "name": "Phalange distale 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-153",
+   "region": "Main",
+   "name": "Métacarpien 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-154",
+   "region": "Main",
+   "name": "Phalange proximale 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-155",
+   "region": "Main",
+   "name": "Phalange intermédiaire 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-156",
+   "region": "Main",
+   "name": "Phalange distale 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-157",
+   "region": "Main",
+   "name": "Métacarpien 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-158",
+   "region": "Main",
+   "name": "Phalange proximale 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-159",
+   "region": "Main",
+   "name": "Phalange intermédiaire 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-160",
+   "region": "Main",
+   "name": "Phalange distale 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-161",
+   "region": "Main",
+   "name": "Métacarpien 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-162",
+   "region": "Main",
+   "name": "Phalange proximale 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-163",
+   "region": "Main",
+   "name": "Phalange intermédiaire 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-164",
+   "region": "Main",
+   "name": "Phalange distale 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-165",
+   "region": "Main",
+   "name": "Métacarpien 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-166",
+   "region": "Main",
+   "name": "Phalange proximale 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-167",
+   "region": "Main",
+   "name": "Phalange intermédiaire 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-168",
+   "region": "Main",
+   "name": "Phalange distale 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-169",
+   "region": "Pied",
+   "name": "Métatarsien 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-170",
+   "region": "Pied",
+   "name": "Phalange proximale 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-171",
+   "region": "Pied",
+   "name": "Phalange distale 1",
+   "side": "G"
+  },
+  {
+   "id": "OS-172",
+   "region": "Pied",
+   "name": "Métatarsien 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-173",
+   "region": "Pied",
+   "name": "Phalange proximale 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-174",
+   "region": "Pied",
+   "name": "Phalange distale 1",
+   "side": "D"
+  },
+  {
+   "id": "OS-175",
+   "region": "Pied",
+   "name": "Métatarsien 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-176",
+   "region": "Pied",
+   "name": "Phalange proximale 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-177",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-178",
+   "region": "Pied",
+   "name": "Phalange distale 2",
+   "side": "G"
+  },
+  {
+   "id": "OS-179",
+   "region": "Pied",
+   "name": "Métatarsien 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-180",
+   "region": "Pied",
+   "name": "Phalange proximale 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-181",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-182",
+   "region": "Pied",
+   "name": "Phalange distale 2",
+   "side": "D"
+  },
+  {
+   "id": "OS-183",
+   "region": "Pied",
+   "name": "Métatarsien 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-184",
+   "region": "Pied",
+   "name": "Phalange proximale 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-185",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-186",
+   "region": "Pied",
+   "name": "Phalange distale 3",
+   "side": "G"
+  },
+  {
+   "id": "OS-187",
+   "region": "Pied",
+   "name": "Métatarsien 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-188",
+   "region": "Pied",
+   "name": "Phalange proximale 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-189",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-190",
+   "region": "Pied",
+   "name": "Phalange distale 3",
+   "side": "D"
+  },
+  {
+   "id": "OS-191",
+   "region": "Pied",
+   "name": "Métatarsien 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-192",
+   "region": "Pied",
+   "name": "Phalange proximale 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-193",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-194",
+   "region": "Pied",
+   "name": "Phalange distale 4",
+   "side": "G"
+  },
+  {
+   "id": "OS-195",
+   "region": "Pied",
+   "name": "Métatarsien 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-196",
+   "region": "Pied",
+   "name": "Phalange proximale 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-197",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-198",
+   "region": "Pied",
+   "name": "Phalange distale 4",
+   "side": "D"
+  },
+  {
+   "id": "OS-199",
+   "region": "Pied",
+   "name": "Métatarsien 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-200",
+   "region": "Pied",
+   "name": "Phalange proximale 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-201",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-202",
+   "region": "Pied",
+   "name": "Phalange distale 5",
+   "side": "G"
+  },
+  {
+   "id": "OS-203",
+   "region": "Pied",
+   "name": "Métatarsien 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-204",
+   "region": "Pied",
+   "name": "Phalange proximale 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-205",
+   "region": "Pied",
+   "name": "Phalange intermédiaire 5",
+   "side": "D"
+  },
+  {
+   "id": "OS-206",
+   "region": "Pied",
+   "name": "Phalange distale 5",
+   "side": "D"
+  }
+ ]
+}
