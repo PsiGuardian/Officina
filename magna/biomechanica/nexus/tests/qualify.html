@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../../../multitudo/three/build/three.module.js","three/addons/":"../../../multitudo/three/examples/jsm/"}}</script><script type="module">
+import * as T from 'three';
+import {createHumanRuntime,ArenaAnimator,ids} from '../../certamen/runtime.mjs';
+import {NexusPair,measurePair,modes} from '../solver.mjs';
+import {loadPairReferences,PairCapturePlayer} from '../pair-captures.mjs';
+import {dispose} from '../../incarnatio.mjs';
+const renderer=new T.WebGLRenderer();const runtime=await createHumanRuntime(renderer),refs=await loadPairReferences();
+window.qualify=async (id,other)=>{
+ const players=await Promise.all([id,other].map(async (v,i)=>new ArenaAnimator(await runtime.actor(v,2,new AbortController().signal),runtime.bank,i)));
+ const fx=i=>({x:0,z:i===0?.34:-.34,yaw:i===0?Math.PI:0,vx:0,vz:0,matY:0,stance:'left',move:'',progress:0,guard:true});
+ const s={fighters:[fx(0),fx(1)],phase:'fight',discipline:'mma',ground:null};
+ const nx=new NexusPair(players);let rows=[];
+ for(const top of [0,1])for(const mode of modes){
+  const pos=['open','closed','half','side','mount','back'].includes(mode)?mode:mode==='pass'||mode==='reverse'?'half':mode==='escape'?'open':null;
+  s.ground=pos?{top,position:pos}:null;s.clinch=pos||mode==='rise'?null:{owner:top};s.nexusPreview=mode;
+  let maxFloor=0,maxLength=0,finite=true,root=0;
+  let m;
+  for(let k=0;k<8;k++){s.fighters.forEach(f=>f.progress=k/7);players.forEach(p=>p.pose(s,.05));m=nx.step(s,.05);
+   maxFloor=Math.max(maxFloor,(m.after??measurePair(players)).floor);for(const [i,p] of players.entries()){finite&&=p.capture().every(Number.isFinite);maxLength=Math.max(maxLength,...p.a.bones.map(b=>b.position.distanceTo(p.a.rest[b.name].t)));root=Math.max(root,Math.abs(p.frame.position.z-s.fighters[i].z),Math.abs(p.frame.position.x-s.fighters[i].x),Math.abs(p.frame.position.y-s.fighters[i].matY));}}
+  rows.push({id,other,mode,top,postDummy:0,pre:(m.before??measurePair(players)).penetration,post:(m.after??measurePair(players)).penetration,core:(m.after??measurePair(players)).corePenetration,preCore:(m.before??measurePair(players)).corePenetration,preTotal:(m.before??measurePair(players)).totalPenetration,postTotal:(m.after??measurePair(players)).totalPenetration,contact:m.contactResidual,maxFloor,maxLength,finite,root,offset:(m.after??measurePair(players)).visualOffset});
+ }
+ const p=new PairCapturePlayer(players,refs),marks=[];
+ for(const ref of refs.pairs){for(let k=0;k<5;k++){const m=p.sample(ref.id,k*(ref.n-1)*ref.dt/4);marks.push({id:ref.id,frame:m.frame,finite:players.every(p=>p.capture().every(Number.isFinite))});}}
+ players.forEach(p=>{p.dispose();dispose(p.a.scene)});return {rows,marks};
+};window.ready=true;
+</script>

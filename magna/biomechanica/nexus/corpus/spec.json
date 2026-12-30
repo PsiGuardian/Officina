@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ref-18-05",
+    "file": "18_05.bvh",
+    "label": "Traction du bras · A",
+    "action": "pair-reference",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": false,
+    "scope": "Interaction humaine synchronisée, non combat sportif."
+  },
+  {
+    "id": "ref-19-05",
+    "file": "19_05.bvh",
+    "label": "Résistance · B",
+    "action": "pair-reference",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": false,
+    "scope": "Interaction humaine synchronisée, non combat sportif."
+  },
+  {
+    "id": "ref-22-01",
+    "file": "22_01.bvh",
+    "label": "Relèvement assisté · A",
+    "action": "pair-reference",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": false,
+    "scope": "Interaction humaine synchronisée, non combat sportif."
+  },
+  {
+    "id": "ref-23-01",
+    "file": "23_01.bvh",
+    "label": "Relèvement assisté · B",
+    "action": "pair-reference",
+    "kind": "transition",
+    "side": null,
+    "profiles": [
+      "mma"
+    ],
+    "sourceGroup": "cmu",
+    "ground": false,
+    "scope": "Interaction humaine synchronisée, non combat sportif."
+  }
+]

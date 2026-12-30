@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "boxing-0",
+      "count": 4
+    }
+  ],
+  "clips": [
+    {
+      "id": "ref-18-05",
+      "file": "18_05.bvh",
+      "label": "Traction du bras · A",
+      "action": "pair-reference",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": false,
+      "scope": "Interaction humaine synchronisée, non combat sportif.",
+      "source": "CMU 18_05",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 436,
+      "n": 110,
+      "duration": 3.6333188,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 3.6333188,
+      "floor": -1.1699656458396974,
+      "sha256": "904d1599316f96cf6047dd8fd59caf84b3560c72aaa0a967fece4f48ddba341a"
+    },
+    {
+      "id": "ref-19-05",
+      "file": "19_05.bvh",
+      "label": "Résistance · B",
+      "action": "pair-reference",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": false,
+      "scope": "Interaction humaine synchronisée, non combat sportif.",
+      "source": "CMU 19_05",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 436,
+      "n": 110,
+      "duration": 3.6333188,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 3.6333188,
+      "floor": -1.1855217687785986,
+      "sha256": "194ece43c0c60da22b334bbd9ef82d342836cbdfca4a3929b333aee33dd5c4a0"
+    },
+    {
+      "id": "ref-22-01",
+      "file": "22_01.bvh",
+      "label": "Relèvement assisté · A",
+      "action": "pair-reference",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": false,
+      "scope": "Interaction humaine synchronisée, non combat sportif.",
+      "source": "CMU 22_01",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 780,
+      "n": 196,
+      "duration": 6.499974,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 6.499974,
+      "floor": -1.195738160811486,
+      "sha256": "ce19883050475c7760354ba8fe3b09ce72b335e6525abe10eae03acec42939fb"
+    },
+    {
+      "id": "ref-23-01",
+      "file": "23_01.bvh",
+      "label": "Relèvement assisté · B",
+      "action": "pair-reference",
+      "kind": "transition",
+      "side": null,
+      "profiles": [
+        "mma"
+      ],
+      "sourceGroup": "cmu",
+      "ground": false,
+      "scope": "Interaction humaine synchronisée, non combat sportif.",
+      "source": "CMU 23_01",
+      "license": "CMU terms",
+      "sourceHz": 120,
+      "dt": 0.0333332,
+      "first": 0,
+      "last": 780,
+      "n": 196,
+      "duration": 6.499974,
+      "apex": null,
+      "limb": null,
+      "entry": 0.0,
+      "entryEnd": 0.18,
+      "finish": 6.499974,
+      "floor": -0.796152292356491,
+      "sha256": "52cd2cbf3604cbb27f40b39afa88e1044f67c44757be9eb12eb1d73a138d9231"
+    }
+  ]
+}
