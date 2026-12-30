@@ -21,6 +21,24 @@ def run(browser, url, studio):
     expect(find("start")).to_be_visible(timeout=90000)
     find("count").fill("2")
     find("count").press("Tab")
+    expect(find("start")).to_be_enabled(timeout=90000)
+    find("raceName").fill("Éloïse  Martin")
+    find("raceName").press("Tab")
+    find("inspect").check()
+    find("color").fill("#1cb249")
+    find("team").locator("summary").click()
+    rival = find("liveries").locator('[data-number="2"]')
+    rival.fill("#9048ce")
+    expect(find("color")).to_have_value("#1cb249")
+    expect(rival).to_have_value("#9048ce")
+    find("inspect").uncheck()
+    find("standings").click()
+    rows = find("result").locator("tbody tr")
+    expect(rows).to_have_count(2)
+    entries = rows.evaluate_all("rows=>rows.map(r=>[Number(r.cells[1].textContent),r.cells[2].textContent])")
+    assert dict(entries)[1] == "Éloïse Martin"
+    assert sorted(n for n, _ in entries) == [1, 2] and all(name for _, name in entries)
+    find("standings").click()
     find("sound").click()
     expect(find("sound")).to_have_attribute("aria-pressed", "true", timeout=10000)
     find("sound").click()
@@ -45,6 +63,8 @@ def run(browser, url, studio):
         find("export").click()
     data = json.loads(downloaded.value.path().read_text())
     assert data["samples"] and data["rateHz"] == 20
+    assert {e["number"]: e["name"] for e in data["results"]} == dict(entries)
+    assert [e["color"] for e in data["results"]] == ["#1cb249", "#9048ce"]
     if studio:
         assert data["bench"]["brake40m"] > 0
     find("setup").click()

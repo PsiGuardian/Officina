@@ -27,7 +27,7 @@ test('VELOCITAS · liste fermée, contrôles au montage et à chaque lecture',as
  for(const {url,path} of source.identity.ports){
   const r=await read(url);
   assert.equal(String(r.body),path);
-  assert.equal(r.type,path.endsWith('.webp')?'image/webp':'text/javascript; charset=utf-8');
+  assert.equal(r.type,path.endsWith('.glb')?'model/gltf-binary':path.endsWith('.webp')?'image/webp':'text/javascript; charset=utf-8');
  }
  assert.equal((await read('/karting-source/src/app.js')).status,404);
  assert.equal((await read('/karting-manifest.json','HEAD')).body,undefined);
