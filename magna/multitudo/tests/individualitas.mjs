@@ -20,6 +20,9 @@ for(const id of ids){
   const gltf=JSON.parse(data.toString('utf8',20,20+data.readUInt32LE(12)))
   if(id!=='HUM-005'){
    assert.equal(gltf.asset.extras.identity,id)
+   assert.equal(gltf.asset.extras.revision,'V.1')
+   assert(gltf.materials.some(m=>m.name==='Derme'&&m.extras.genesis===1))
+   assert.match(row.baseSha256,/^[a-f0-9]{64}$/)
    assert.equal(gltf.asset.extras.lod,level)
    assert(gltf.materials.some(m=>m.name==='Derme'&&m.extras.templateScale>0))
    if(Number(id.at(-1))%2===0)assert(!gltf.meshes.some(m=>/^(Barbe|Moustache)/.test(m.name)))

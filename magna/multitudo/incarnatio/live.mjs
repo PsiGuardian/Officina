@@ -2,15 +2,21 @@ import {assetKey,restPalms} from './naturalitas.mjs'
 import {archive} from '../store.mjs'
 import {batch,animate} from '../batches.mjs'
 import {indexRig} from './style.mjs'
-import {Vector3} from 'three'
-import {aim,retarget} from './retarget.mjs'
+import {Vector3,Quaternion} from 'three'
+import {aim,orientFoot,retarget} from './retarget.mjs'
 
+const lateral=new Vector3(1,0,0)
 export function stride(driver,phase,speed,accent=0){
  const rig=indexRig(driver.root)
+ const base=driver.root.getWorldQuaternion(new Quaternion())
  for(const side of ['l','r']){
   const swing=Math.sin(phase)*(side==='l'?1:-1)
   rig['thigh_'+side].rotateX(swing*.41*speed)
   rig['calf_'+side].rotateX(Math.max(0,-swing)*.55*speed)
+  // OFFICINA and distant poses share one heel strike / toe-off curve.
+  const pitch=speed*swing*(swing>0?.23:.09)
+  const rotation=new Quaternion().setFromAxisAngle(lateral,pitch).premultiply(base)
+  orientFoot(driver.root,rig['foot_'+side],rotation)
   const sign=side==='l'?1:-1
   const arm=rig['upperarm_'+side],elbow=rig['lowerarm_'+side],hand=rig['hand_'+side]
   aim(arm,elbow,new Vector3(sign*.19,-1,swing*.39*speed-.12))

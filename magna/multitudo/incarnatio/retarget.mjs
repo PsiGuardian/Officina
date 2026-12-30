@@ -1,4 +1,4 @@
-import {Vector3,Quaternion} from 'three'
+import {Vector3,Quaternion,Matrix4} from 'three'
 import {sampleIdle} from '../face.mjs'
 import {expression,indexRig,signature} from './style.mjs'
 import {express,dynamics,fingers,roll} from './naturalitas.mjs'
@@ -7,6 +7,42 @@ const v=()=>new Vector3()
 const pos=b=>v().setFromMatrixPosition(b.matrixWorld)
 const ray=(a,b)=>pos(b).sub(pos(a))
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
+// UAL and HUMANUM disagree on local ankle axes. Read each skin's rest
+// rotation once, even when first seen halfway through an animation.
+const soleFrames=new WeakMap(),vertical=new Vector3(0,1,0)
+function soleFrame(root,bone){
+ if(!soleFrames.has(bone)){
+  const rig=indexRig(root)
+  root.traverse(node=>{
+   if(!node.isSkinnedMesh||soleFrames.has(bone))return
+   for(const side of ['l','r']){
+    const foot=rig['foot_'+side]
+    const i=node.skeleton.bones.indexOf(foot)
+    if(i<0)continue
+    const bind=new Quaternion().setFromRotationMatrix(new Matrix4().extractRotation(node.skeleton.boneInverses[i])).normalize().invert()
+    // The target feet splay in bind pose. Calibrate their forward bearing
+    // around the sole normal instead of inheriting this offset in swing.
+    const ball=rig['ball_'+side],second=rig['toe2-1_'+side],third=rig['toe3-1_'+side]
+    const axis=ball?.parent===foot?ball.position.clone():
+     second?.parent===foot&&third?.parent===foot?second.position.clone().lerp(third.position,.5):null
+    if(axis){
+     axis.applyQuaternion(bind)
+     bind.premultiply(new Quaternion().setFromAxisAngle(vertical,-Math.atan2(axis.x,axis.z)))
+    }
+    soleFrames.set(foot,{bind,inverse:bind.clone().invert()})
+   }
+  })
+ }
+ return soleFrames.get(bone)
+}
+// World-space sole orientation. The knee may already have turned during IK.
+export function orientFoot(root,foot,rotation){
+ const rest=soleFrame(root,foot)
+ if(!rest)return
+ const inverse=foot.parent.getWorldQuaternion(new Quaternion()).invert()
+ foot.quaternion.copy(inverse).multiply(rotation).multiply(rest.bind).normalize()
+ foot.updateWorldMatrix(false,true)
+}
 export function aim(joint,tip,wanted){
  if(!joint||!tip||wanted.lengthSq()<1e-10)return
  const d=ray(joint,tip)
@@ -101,10 +137,15 @@ export function retarget(driver,e,a,ctx){
   const wrist=from('hand'),ankle=from('foot')
   const target=goals[side]
   footError=Math.max(footError,hinge(to('thigh'),to('calf'),to('foot'),target,pos(from('calf'))))
-  if(from('ball')){
-   const dir=ray(ankle,from('ball'))
-   if(!seat&&!bed&&!vehicle)roll(dir,target,ground,a)
-   aim(to('foot'),to('toe3-1'),dir)
+  const source=soleFrame(e.root,ankle)
+  if(source){
+   // Transport the complete animated frame, including banking on slopes.
+   const rotation=ankle.getWorldQuaternion(new Quaternion()).multiply(source.inverse)
+   if(from('ball')&&!seat&&!bed&&!vehicle&&!a.traversal&&!e.gaitSupport?.valid){
+    const dir=ray(ankle,from('ball')),corrected=roll(dir.clone(),target,ground,a)
+    if(corrected.y!==dir.y)rotation.premultiply(new Quaternion().setFromUnitVectors(dir.normalize(),corrected.normalize()))
+   }
+   orientFoot(root,to('foot'),rotation)
   }
   const handGoal=pos(wrist)
   const free=!vehicle&&!seat&&!bed&&!(side==='l'?hands.left:hands.right)

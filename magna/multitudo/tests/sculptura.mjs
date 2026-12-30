@@ -16,7 +16,7 @@ assert.equal(assets[-1].sha256,'c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64
 for(let l=0;l<=4;l++){
  const row=assets[assetKey('HUM-002',l)],d=load(row)
  assert.equal(row.masterSha256,assets[-1].sha256)
- assert.equal(d.asset.extras.revision,'IV.12')
+ assert.equal(d.asset.extras.revision,'V.1')
  assert.deepEqual(joints(d),joints(master))
  assert(d.materials.find(m=>m.name==='Derme').extras.sculptura===12)
  assert(d.materials.some(m=>m.name.startsWith('Auburn')))

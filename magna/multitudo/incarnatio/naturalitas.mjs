@@ -62,8 +62,13 @@ export function roll(direction,at,ground,actor){
  if(length<.025||direction.y>length*.44)return direction
  const front=ground(at.x+direction.x,at.z+direction.z,actor)
  const rear=ground(at.x,at.z,actor),rise=front-rear
- if(Number.isFinite(rise)&&Math.abs(rise)<length*.45&&at.y-rear<.17)
-  direction.y=Math.max(direction.y,rise-.067)
+ // Only fade in extra clearance on a continuous uphill grade. The clip
+ // already owns toe-off on flat ground and the gait solver owns planted feet.
+ const grade=rise/length
+ if(grade>0&&grade<.45){
+  const weight=clamp(grade/.12,0,1)*clamp((.45-grade)/.1,0,1)*clamp((.19-(at.y-rear))/.05,0,1)
+  direction.y+=weight*Math.max(0,rise-.067-direction.y)
+ }
  return direction
 }
 

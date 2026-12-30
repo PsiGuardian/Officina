@@ -102,99 +102,113 @@
     "parts": [
       "incarnatio/models/HUM-001.glb"
     ],
-    "bytes": 2755820,
-    "sha256": "ee0f2c5747c33236e0c07f5dba6458fd03d8b09d4b582746d8fd873b08934e88",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2764396,
+    "sha256": "e4e0aa33faad67862348796a539ec679fc55b77bf5e214c96acdec7d827eeb09",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-001",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 2,
-    "triangles": 34030
+    "triangles": 34030,
+    "baseSha256": "ee0f2c5747c33236e0c07f5dba6458fd03d8b09d4b582746d8fd873b08934e88",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-002": {
     "path": "incarnatio/models/HUM-002.glb",
     "parts": [
       "incarnatio/models/HUM-002.glb"
     ],
-    "bytes": 2804740,
-    "sha256": "ffbafea2d9f52f998c802f8abf4aeaca9cd09a0720270eb151809f49b49a1dcb",
-    "version": "IV.12",
-    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
+    "bytes": 2791920,
+    "sha256": "a36cbcaaaa3f5b249e98c205302e082840aae98d605f3765506d8c6a69b5fd87",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-002",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 2,
     "triangles": 34832,
-    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87",
+    "baseSha256": "ffbafea2d9f52f998c802f8abf4aeaca9cd09a0720270eb151809f49b49a1dcb",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-003": {
     "path": "incarnatio/models/HUM-003.glb",
     "parts": [
       "incarnatio/models/HUM-003.glb"
     ],
-    "bytes": 2741508,
-    "sha256": "89d958cc4b7e176aa64a0e574505519714eabf38f75840b718deeb6e36f5b88e",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2748980,
+    "sha256": "b071460ab318a6bd4c28488387dd247622f4b105bf5a75301887ec40bd1ffdbb",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-003",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 2,
-    "triangles": 34030
+    "triangles": 34030,
+    "baseSha256": "89d958cc4b7e176aa64a0e574505519714eabf38f75840b718deeb6e36f5b88e",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-004": {
     "path": "incarnatio/models/HUM-004.glb",
     "parts": [
       "incarnatio/models/HUM-004.glb"
     ],
-    "bytes": 2726240,
-    "sha256": "fea05778cd9db2867994bf9ee10d07ddcd2ca738fd5dffe13c9af2ff3b41c70f",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2735136,
+    "sha256": "a60d6b003162602dc8e4e4183379288f76435337887de897fa84ca720d58e1d2",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-004",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 2,
-    "triangles": 34390
+    "triangles": 34390,
+    "baseSha256": "fea05778cd9db2867994bf9ee10d07ddcd2ca738fd5dffe13c9af2ff3b41c70f",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-006": {
     "path": "incarnatio/models/HUM-006.glb",
     "parts": [
       "incarnatio/models/HUM-006.glb"
     ],
-    "bytes": 2729596,
-    "sha256": "5464ff990cc7ba43f95f084a2e9d96958a04732dfb64a131f4d31fa1ee98ff0f",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2740292,
+    "sha256": "7c63dc85979a5e25715e6ee3672cbb7fa28197426426b3bbd18323e14540cf61",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-006",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Afrique de l’Ouest",
     "lod": 2,
-    "triangles": 34390
+    "triangles": 34390,
+    "baseSha256": "5464ff990cc7ba43f95f084a2e9d96958a04732dfb64a131f4d31fa1ee98ff0f",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-007": {
     "path": "incarnatio/models/HUM-007.glb",
     "parts": [
       "incarnatio/models/HUM-007.glb"
     ],
-    "bytes": 2748752,
-    "sha256": "ba46caab309738a7e92b1e8ca61099e6d0412b495fbb91bfa54f902a87b2916e",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2755320,
+    "sha256": "83471d0a9bb5fb9e6d9f65c818cee8d4f85f9bb16170797cf5d0ac9c2876668f",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-007",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 2,
-    "triangles": 34030
+    "triangles": 34030,
+    "baseSha256": "ba46caab309738a7e92b1e8ca61099e6d0412b495fbb91bfa54f902a87b2916e",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-008": {
     "path": "incarnatio/models/HUM-008.glb",
     "parts": [
       "incarnatio/models/HUM-008.glb"
     ],
-    "bytes": 2740684,
-    "sha256": "85f1e2e41adf4caa31fcc4b257b33f1ed9f0133db7c6e144ca68c1ebc5e6032d",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD2, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 2748836,
+    "sha256": "afa9cc0435ee536e1185cee16b6ccf20796de1fa68cb0b26827359fec4789cd4",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-008",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 2,
-    "triangles": 34750
+    "triangles": 34750,
+    "baseSha256": "85f1e2e41adf4caa31fcc4b257b33f1ed9f0133db7c6e144ca68c1ebc5e6032d",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-001-LOD0": {
     "path": "incarnatio/models/HUM-001-LOD0.glb",
@@ -203,14 +217,16 @@
       "incarnatio/models/HUM-001-LOD0.glb.01",
       "incarnatio/models/HUM-001-LOD0.glb.02"
     ],
-    "bytes": 16644880,
-    "sha256": "1f1f212c4cce9330bf29ec32de78c9aed96266c91012955b744fa17a38168d7e",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 17630816,
+    "sha256": "20e27099687e21febef695ec2ef772fd1832841b9d21e9a994239e037bac8198",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-001",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 0,
-    "triangles": 172614
+    "triangles": 172614,
+    "baseSha256": "1f1f212c4cce9330bf29ec32de78c9aed96266c91012955b744fa17a38168d7e",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-001-LOD1": {
     "path": "incarnatio/models/HUM-001-LOD1.glb",
@@ -218,42 +234,48 @@
       "incarnatio/models/HUM-001-LOD1.glb.00",
       "incarnatio/models/HUM-001-LOD1.glb.01"
     ],
-    "bytes": 7029992,
-    "sha256": "82c848256c202d4f007141a02a9285a1508847980cc8af7e8e4407a61c34d578",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 7338420,
+    "sha256": "70d4f06666e9edc3381e7b69650fa7612906399fe7c02ffd7b0dfea09d74a6c6",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-001",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 1,
-    "triangles": 75506
+    "triangles": 75506,
+    "baseSha256": "82c848256c202d4f007141a02a9285a1508847980cc8af7e8e4407a61c34d578",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-001-LOD3": {
     "path": "incarnatio/models/HUM-001-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-001-LOD3.glb"
     ],
-    "bytes": 704524,
-    "sha256": "1d95906708f0e3c403bb37c33c20f516772bee75db57fa0c10150cf41ccaa6f3",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 705084,
+    "sha256": "5751249475182fea2401bdcdd8854b6dc61b1b2108c4b023043b77e038c83797",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-001",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 3,
-    "triangles": 11163
+    "triangles": 11163,
+    "baseSha256": "1d95906708f0e3c403bb37c33c20f516772bee75db57fa0c10150cf41ccaa6f3",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-001-LOD4": {
     "path": "incarnatio/models/HUM-001-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-001-LOD4.glb"
     ],
-    "bytes": 256688,
-    "sha256": "82ec9bfd43e0175aaa27ba122fdcd92a7335f9f614214275ff904715dfa2439f",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 256764,
+    "sha256": "1e5e78cdbffc6053463dcae1987ea24f05f9bad695eb9fc59d67a96eea740c72",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-001",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 4,
-    "triangles": 2932
+    "triangles": 2932,
+    "baseSha256": "82ec9bfd43e0175aaa27ba122fdcd92a7335f9f614214275ff904715dfa2439f",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-002-LOD0": {
     "path": "incarnatio/models/HUM-002-LOD0.glb",
@@ -262,60 +284,68 @@
       "incarnatio/models/HUM-002-LOD0.glb.01",
       "incarnatio/models/HUM-002-LOD0.glb.02"
     ],
-    "bytes": 17618276,
-    "sha256": "254f4c322a528ca73b2154e496ab6ed9575cdb78f4c66bb423c0a60c5660a34a",
-    "version": "IV.12",
-    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
+    "bytes": 16777172,
+    "sha256": "7d6a9fab4f727d6c7a18286e408b67bd99c45573e259fcf9f788872ee6de5ea3",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-002",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 0,
     "triangles": 203448,
-    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87",
+    "baseSha256": "254f4c322a528ca73b2154e496ab6ed9575cdb78f4c66bb423c0a60c5660a34a",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-002-LOD1": {
     "path": "incarnatio/models/HUM-002-LOD1.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD1.glb"
     ],
-    "bytes": 6355764,
-    "sha256": "e3a0573c0cebbf6f676a6bed4b6d6943b379d2d45203c5f31927b1513bee1e31",
-    "version": "IV.12",
-    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
+    "bytes": 6408144,
+    "sha256": "3648aa12bacb1222700f372bd6ab756470a9cf0483cb0ab37400ac75425b1252",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-002",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 1,
     "triangles": 74520,
-    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87",
+    "baseSha256": "e3a0573c0cebbf6f676a6bed4b6d6943b379d2d45203c5f31927b1513bee1e31",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-002-LOD3": {
     "path": "incarnatio/models/HUM-002-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD3.glb"
     ],
-    "bytes": 721192,
-    "sha256": "7906ac1ca304c1afd54eaea1c55acaf59ade48cf9111e6588167ad43a687f412",
-    "version": "IV.12",
-    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
+    "bytes": 719932,
+    "sha256": "68b50f41154dfab40cac84ad8848c6b1929035d361f51d1da4e28d623e091dd1",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-002",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 3,
     "triangles": 11424,
-    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87",
+    "baseSha256": "7906ac1ca304c1afd54eaea1c55acaf59ade48cf9111e6588167ad43a687f412",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-002-LOD4": {
     "path": "incarnatio/models/HUM-002-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-002-LOD4.glb"
     ],
-    "bytes": 266016,
-    "sha256": "832b8ca4dee5b133f3b388e3c6bf9066f883f540e5f636a49c83b6b0d95a62ce",
-    "version": "IV.12",
-    "source": "ARKHÉ · HUM-005 IV.6, SCULPTURA, patron Europe et étude de profil synthétique",
+    "bytes": 265632,
+    "sha256": "3333ed7b045c6b059526dda2df62e5711b7b461eda98017376cf8bdc366fa23c",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-002",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Europe",
     "lod": 4,
     "triangles": 3092,
-    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87"
+    "masterSha256": "c45f15ece8978cb670b87731ad04e6cb19c67f0bbb496d64f22dc9e10404ae87",
+    "baseSha256": "832b8ca4dee5b133f3b388e3c6bf9066f883f540e5f636a49c83b6b0d95a62ce",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-003-LOD0": {
     "path": "incarnatio/models/HUM-003-LOD0.glb",
@@ -323,56 +353,64 @@
       "incarnatio/models/HUM-003-LOD0.glb.00",
       "incarnatio/models/HUM-003-LOD0.glb.01"
     ],
-    "bytes": 13429564,
-    "sha256": "1e9a19a72f6f1a985405773a81b6f828ceed137b47c11cc9ca9dec23d33714a1",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 14370324,
+    "sha256": "a9dc2ad2a8c2fb904cada4222458a0033255f46f7663210bf921c6d4753f76ed",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-003",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 0,
-    "triangles": 160212
+    "triangles": 160212,
+    "baseSha256": "1e9a19a72f6f1a985405773a81b6f828ceed137b47c11cc9ca9dec23d33714a1",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-003-LOD1": {
     "path": "incarnatio/models/HUM-003-LOD1.glb",
     "parts": [
       "incarnatio/models/HUM-003-LOD1.glb"
     ],
-    "bytes": 5906372,
-    "sha256": "d2b612f9d88c0eb498ac6da1419090203d37ac3d8829f49953685881b513d2e9",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 6170408,
+    "sha256": "516f1735e756aa7c6cda7a0278a91dde07496cad8c861b352c05401ae3e5facc",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-003",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 1,
-    "triangles": 71240
+    "triangles": 71240,
+    "baseSha256": "d2b612f9d88c0eb498ac6da1419090203d37ac3d8829f49953685881b513d2e9",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-003-LOD3": {
     "path": "incarnatio/models/HUM-003-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-003-LOD3.glb"
     ],
-    "bytes": 700792,
-    "sha256": "1351b24384d0ea36b03dda7d57791861564e633a9a0da47b7fcd7954cda7e4e8",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 701108,
+    "sha256": "7ddd757692ab63fbf3b7343794aa8702c0e0d6d584a50bfd5eb8bcfb00e8e6c5",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-003",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 3,
-    "triangles": 11163
+    "triangles": 11163,
+    "baseSha256": "1351b24384d0ea36b03dda7d57791861564e633a9a0da47b7fcd7954cda7e4e8",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-003-LOD4": {
     "path": "incarnatio/models/HUM-003-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-003-LOD4.glb"
     ],
-    "bytes": 255656,
-    "sha256": "78ae6e56ce29cc89bf46a20a220a3e50d9074e08e4a8dc82d542e8a7ccf5c2a9",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 255692,
+    "sha256": "edf46b48fdcb56a10a067de8b94e7c9e58c47dd961aeadf2efe37f304810b051",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-003",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 4,
-    "triangles": 2932
+    "triangles": 2932,
+    "baseSha256": "78ae6e56ce29cc89bf46a20a220a3e50d9074e08e4a8dc82d542e8a7ccf5c2a9",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-004-LOD0": {
     "path": "incarnatio/models/HUM-004-LOD0.glb",
@@ -380,56 +418,64 @@
       "incarnatio/models/HUM-004-LOD0.glb.00",
       "incarnatio/models/HUM-004-LOD0.glb.01"
     ],
-    "bytes": 13287772,
-    "sha256": "843b13a002bcf2f2f4f0321b5d737a2663263ea7eb72c46217e6d02bcf8d1d84",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 14096748,
+    "sha256": "a1ff3ae5f63e81550fd021920f0232efd6b25dc2e913da57e9332f0e6d13d7b6",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-004",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 0,
-    "triangles": 161796
+    "triangles": 161796,
+    "baseSha256": "843b13a002bcf2f2f4f0321b5d737a2663263ea7eb72c46217e6d02bcf8d1d84",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-004-LOD1": {
     "path": "incarnatio/models/HUM-004-LOD1.glb",
     "parts": [
       "incarnatio/models/HUM-004-LOD1.glb"
     ],
-    "bytes": 5883556,
-    "sha256": "ace7c16711d6895aa449f500bcb7f61e550f9f354c157c1922ae09599c13016b",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 6145108,
+    "sha256": "ccabc2a1bd27897e569ead31ba2fae9cfcde7d95a5d50dee4d68c844d0abf354",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-004",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 1,
-    "triangles": 72008
+    "triangles": 72008,
+    "baseSha256": "ace7c16711d6895aa449f500bcb7f61e550f9f354c157c1922ae09599c13016b",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-004-LOD3": {
     "path": "incarnatio/models/HUM-004-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-004-LOD3.glb"
     ],
-    "bytes": 703976,
-    "sha256": "980b61afd02863b70d849d0d900723c8d8f06986abfa27d0dd58716abbecd6e1",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 705040,
+    "sha256": "117b1735240f44c2de12990dc205ce3d1a4037d02dad9dfb132cb6971028a34f",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-004",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 3,
-    "triangles": 11307
+    "triangles": 11307,
+    "baseSha256": "980b61afd02863b70d849d0d900723c8d8f06986abfa27d0dd58716abbecd6e1",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-004-LOD4": {
     "path": "incarnatio/models/HUM-004-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-004-LOD4.glb"
     ],
-    "bytes": 258212,
-    "sha256": "ff234e4bdcf675f4b3058c4fc256a3bf7ed3b8b49129d2893c534f3305d7fc12",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 258632,
+    "sha256": "202138229451b22b4f3ba93a61750cd2df1567f1243b879c9b39fab3ee714d7e",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-004",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Asie de l’Est",
     "lod": 4,
-    "triangles": 2988
+    "triangles": 2988,
+    "baseSha256": "ff234e4bdcf675f4b3058c4fc256a3bf7ed3b8b49129d2893c534f3305d7fc12",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-006-LOD0": {
     "path": "incarnatio/models/HUM-006-LOD0.glb",
@@ -438,56 +484,64 @@
       "incarnatio/models/HUM-006-LOD0.glb.01",
       "incarnatio/models/HUM-006-LOD0.glb.02"
     ],
-    "bytes": 14091032,
-    "sha256": "01f9979855d0e3b570a0566a7a15673f5d15ab00c9534a10be03b270b04fe9de",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 14916008,
+    "sha256": "f04fe4a1c9aa24a975ae0f72f9eead59dab5118df5347307f0158c1d3ff2abda",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-006",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Afrique de l’Ouest",
     "lod": 0,
-    "triangles": 178903
+    "triangles": 178903,
+    "baseSha256": "01f9979855d0e3b570a0566a7a15673f5d15ab00c9534a10be03b270b04fe9de",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-006-LOD1": {
     "path": "incarnatio/models/HUM-006-LOD1.glb",
     "parts": [
       "incarnatio/models/HUM-006-LOD1.glb"
     ],
-    "bytes": 6108376,
-    "sha256": "7c76846f2ceb34d7d71e6fb194371c0179dd50be26cbea1259a2ac28678cf3dd",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 6369120,
+    "sha256": "8f3e25dfc3edb143c30a63a0bd7994a93658c42c99d2736028c00983c81ac13d",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-006",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Afrique de l’Ouest",
     "lod": 1,
-    "triangles": 76720
+    "triangles": 76720,
+    "baseSha256": "7c76846f2ceb34d7d71e6fb194371c0179dd50be26cbea1259a2ac28678cf3dd",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-006-LOD3": {
     "path": "incarnatio/models/HUM-006-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-006-LOD3.glb"
     ],
-    "bytes": 705000,
-    "sha256": "badef0663993c304d4be42a93b591901475e8615f8eec39bdb0f906d4830b60e",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 705892,
+    "sha256": "325a5e361a44cfe4038a1cd79ed5c1acce34514679ff21e0206e7252bbbe9949",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-006",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Afrique de l’Ouest",
     "lod": 3,
-    "triangles": 11307
+    "triangles": 11307,
+    "baseSha256": "badef0663993c304d4be42a93b591901475e8615f8eec39bdb0f906d4830b60e",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-006-LOD4": {
     "path": "incarnatio/models/HUM-006-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-006-LOD4.glb"
     ],
-    "bytes": 258452,
-    "sha256": "11dbf0ebb5dea5bae39d8344d7e57fee17676889f6d4c3189fee8684e10c76ae",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 258840,
+    "sha256": "ba956cda641177d3751b00afca2635bda657b5e5cae482101e47da68220b5d22",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-006",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Afrique de l’Ouest",
     "lod": 4,
-    "triangles": 2988
+    "triangles": 2988,
+    "baseSha256": "11dbf0ebb5dea5bae39d8344d7e57fee17676889f6d4c3189fee8684e10c76ae",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-007-LOD0": {
     "path": "incarnatio/models/HUM-007-LOD0.glb",
@@ -496,14 +550,16 @@
       "incarnatio/models/HUM-007-LOD0.glb.01",
       "incarnatio/models/HUM-007-LOD0.glb.02"
     ],
-    "bytes": 17436492,
-    "sha256": "57c18e237691a60b63ff2cbbe8eda5e0297a056eac1212b0c287bfa4c34bb09a",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 18434616,
+    "sha256": "eaf5dc1566e2b28e98690d0cc9c064a6881f1bd6d25d9f3c67f69d31f0b48e07",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-007",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 0,
-    "triangles": 189721
+    "triangles": 189721,
+    "baseSha256": "57c18e237691a60b63ff2cbbe8eda5e0297a056eac1212b0c287bfa4c34bb09a",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-007-LOD1": {
     "path": "incarnatio/models/HUM-007-LOD1.glb",
@@ -511,42 +567,48 @@
       "incarnatio/models/HUM-007-LOD1.glb.00",
       "incarnatio/models/HUM-007-LOD1.glb.01"
     ],
-    "bytes": 7243660,
-    "sha256": "277b945a86f112c95e5145592709f06a468f050534f8157840d717d12738f1c1",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 7557200,
+    "sha256": "33bc6a8436361170fc2dd32520eca9cbee4dbed59b83a9ce750b9aa9be36c846",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-007",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 1,
-    "triangles": 80218
+    "triangles": 80218,
+    "baseSha256": "277b945a86f112c95e5145592709f06a468f050534f8157840d717d12738f1c1",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-007-LOD3": {
     "path": "incarnatio/models/HUM-007-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-007-LOD3.glb"
     ],
-    "bytes": 702516,
-    "sha256": "34e04abac527e4f2c8ac1b24d8ae85ef7a3765be33ec07863dbdf78596c868e4",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 702900,
+    "sha256": "4a3a5cd5cdd8e8cf565c9985bd926f5ccb9a4220d2590b3e6899da17d8b57ae4",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-007",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 3,
-    "triangles": 11163
+    "triangles": 11163,
+    "baseSha256": "34e04abac527e4f2c8ac1b24d8ae85ef7a3765be33ec07863dbdf78596c868e4",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-007-LOD4": {
     "path": "incarnatio/models/HUM-007-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-007-LOD4.glb"
     ],
-    "bytes": 256200,
-    "sha256": "3355104d5fbd69d77b9f4d468d32a82e31b98e065a538d6b3f03490ec36ce6c4",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 256324,
+    "sha256": "4684317a4f9d16dca4b95f148a20fdf286d05e3eec89213d8a0fb2acf61a733f",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-007",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 4,
-    "triangles": 2932
+    "triangles": 2932,
+    "baseSha256": "3355104d5fbd69d77b9f4d468d32a82e31b98e065a538d6b3f03490ec36ce6c4",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-008-LOD0": {
     "path": "incarnatio/models/HUM-008-LOD0.glb",
@@ -554,55 +616,63 @@
       "incarnatio/models/HUM-008-LOD0.glb.00",
       "incarnatio/models/HUM-008-LOD0.glb.01"
     ],
-    "bytes": 13329612,
-    "sha256": "4b0f254d22ebc0ecfd79650a85c601a3bf767437254607446ebc50be265e5218",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD0, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 14181088,
+    "sha256": "38cb8de4fdde47f32bafe9fbb0f04f28d6828ed37004c1858580c0db41c1c682",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-008",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 0,
-    "triangles": 163380
+    "triangles": 163380,
+    "baseSha256": "4b0f254d22ebc0ecfd79650a85c601a3bf767437254607446ebc50be265e5218",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-008-LOD1": {
     "path": "incarnatio/models/HUM-008-LOD1.glb",
     "parts": [
       "incarnatio/models/HUM-008-LOD1.glb"
     ],
-    "bytes": 5910492,
-    "sha256": "0b104502b3859a5a30375f1b3b4b75fabc22a9def056de7eb89c8d5057868f30",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD1, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 6220104,
+    "sha256": "eeefa98873878832314f69ee0dd4392dc86751c9751accf5f3a9dbc732fbaa7f",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-008",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 1,
-    "triangles": 72776
+    "triangles": 72776,
+    "baseSha256": "0b104502b3859a5a30375f1b3b4b75fabc22a9def056de7eb89c8d5057868f30",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-008-LOD3": {
     "path": "incarnatio/models/HUM-008-LOD3.glb",
     "parts": [
       "incarnatio/models/HUM-008-LOD3.glb"
     ],
-    "bytes": 709344,
-    "sha256": "422f155277b58aed2467dd225a0243c9674fa607ff2753c5a420a9c5876052c7",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD3, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 710424,
+    "sha256": "e05ae891dfb0aff4b297bef56eab38d9eaae7326a5b93cb54b891c3891a55411",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-008",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 3,
-    "triangles": 11451
+    "triangles": 11451,
+    "baseSha256": "422f155277b58aed2467dd225a0243c9674fa607ff2753c5a420a9c5876052c7",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   },
   "HUM-008-LOD4": {
     "path": "incarnatio/models/HUM-008-LOD4.glb",
     "parts": [
       "incarnatio/models/HUM-008-LOD4.glb"
     ],
-    "bytes": 260088,
-    "sha256": "5c6f79db558b7af84816cdf2b1a624a95e9dff1bff86ff5f9ebf1fa62794f097",
-    "version": "IV.11",
-    "source": "ARKHÉ · HUM-005 IV.6 LOD4, morphologie, fibres et pigmentation IV.11 avec références synthétiques",
+    "bytes": 260564,
+    "sha256": "6668692f5d90734c1be02183a03cdeb9d4ac5b05aa3c2abbc5e728428a2d446a",
+    "version": "V.1",
+    "source": "ARKHÉ · CORPUS, tête native MakeHuman CC0, atelier OFFICINA XIII et patron HUM-008",
     "license": "Ressources du projet ARKHÉ, droits de la base conservés, aucune nouvelle licence accordée",
     "reference": "Maghreb",
     "lod": 4,
-    "triangles": 3044
+    "triangles": 3044,
+    "baseSha256": "5c6f79db558b7af84816cdf2b1a624a95e9dff1bff86ff5f9ebf1fa62794f097",
+    "provenance": "GENESIS · maillage UV et animation IV.12, corps conservé"
   }
 }

@@ -39,9 +39,9 @@ export function attachDermis(root){
  root.traverse(n=>{if(n.isMesh&&n.material)materials.add(n.material)})
  const skin=[...materials].find(m=>m.name==='Derme'&&m.userData.dermisVersion===6)
  if(!skin)return false
- const sculpt=skin.userData.sculptura===12
+ const sculpt=skin.userData.sculptura===12||skin.userData.genesis===1
  const scale=skin.userData.templateScale||1
- if(scale!==1){
+ if(scale!==1&&!skin.userData.genesis){
    skin.aoMapIntensity=sculpt?.32:.54
    skin.normalScale.set(.27,-.27)
  }

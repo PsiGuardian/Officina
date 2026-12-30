@@ -33,7 +33,7 @@ async function select(){
   if(seq!==token){next.release();return}
   actor?.release();actor=next;scene.add(actor.root)
   resident={id,sex:+id.slice(-1)%2?'M':'F',family:{}}
-  $('sculpt').hidden=id!=='HUM-002'||+$('lod').value>2
+  $('sculpt').hidden=id==='HUM-005'||+$('lod').value>2
   state={}
   $('style').value=resident.sex==='F'?'elegante':'directe'
   out.value=id+' · LOD '+$('lod').value+(+$('lod').value>2?' · visage simplifié':' · 30 phalanges')

@@ -1,3 +1,28 @@
+# HUMANUM V.1 · GENESIS
+
+Dans MAGNA, ouvrir Multitudo puis Individualitas. Le portrait, l’angle, le sourire ouvert et le clignement permettent de contrôler les sept têtes dans OFFICINA. Les canaux d’expression ne sont disponibles qu’en LOD 0, 1 et 2. Le cadrage neutre permet de comparer les visages sans mouvement de regard. Les corps de la version IV.12 et les six ressources de HUM-005 restent la référence.
+
+| Lot | Composant | Modification et contrôle |
+|---|---|---|
+| GEN-01 | Atelier et CORPUS | Anatomies natives recalées sur les UV communs, ajustement frontal individuel, raccords sur la peau existante. |
+| GEN-02 | OFFICINA | Matériaux et guides capillaires de l’étude XIII repris sur les rubans existants. L’atelier et le jeu partagent les mêmes fichiers et le même adaptateur de peau. |
+| GEN-03 | Ressources | Cinq niveaux par personnage. Comparaison exacte des positions sous le cou, des indices, poids, articulations et expressions avec IV.12. Contrôle du SHA-256 de chaque ressource réassemblée. |
+| GEN-04 | INCARNATIO | Retargeting du repère de la semelle depuis UAL après la résolution de jambe. Le studio et les poses distantes emploient la même fonction d’orientation. |
+| GEN-05 | Contrôles | Mesure des écarts de normale et de direction du pied par rapport au clip. Les angles mesurent le transfert du mouvement, sans conclure sur la biomécanique du clip, les appuis ou le glissement. |
+
+Les indices de peau, points d’attache, commandes de clignement et d’expression sont hérités. Des différences persistent entre les patronages et les rendus, notamment à la naissance des cheveux, aux paupières et aux commissures. Les études de profil sont synthétiques. Le relief de ces angles demeure interprété.
+
+Pour les vérifications, exécuter depuis la racine du dépôt les commandes suivantes.
+
+    node magna/multitudo/verify.mjs
+    node magna/multitudo/tests/individualitas.mjs
+    node magna/multitudo/tests/sculptura.mjs
+    node magna/multitudo/tests/naturalitas.mjs
+
+Dans Origins uniquement, le banc des clips exige les modèles et les animations UAL.
+
+    node tests/incarnatio-rig.mjs
+
 # HUMANUM IV.12 · SCULPTURA
 
 Dans MAGNA → Multitudo → Individualitas, sélectionner HUM-002 puis Portrait HD. Le bouton de cadrage neutre remet la tête, les paupières et la bouche au repos. Deux réglages supplémentaires permettent d’isoler le sourire ouvert et la fermeture des yeux sur les trois niveaux de proximité. Le monde libre conserve le choix automatique des niveaux.

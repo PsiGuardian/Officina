@@ -7,7 +7,7 @@ registerHooks({resolve(k,c,next){
 }})
 globalThis.self=globalThis
 globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}})
-const {Scene,Vector3}=await import('three')
+const {Scene,Vector3,Quaternion}=await import('three')
 const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
 const {bindPerformance}=await import('../preview.mjs')
 const {cast,dynamics,ids,roll,express,fingers}=await import('../incarnatio/naturalitas.mjs')
@@ -33,6 +33,18 @@ for(const id of ids){
  assert.equal(Object.keys(rig).filter(n=>/^(thumb|index|middle|ring|pinky)_0[123]_[lr]$/.test(n)).length,30)
  assert('Smile'in model.expression&&'Blink_L'in model.expression)
  for(const side of ['l','r'])model.pose[side]=Array.from({length:5},(_,i)=>fingers(signature(actor),b,i,side==='l'?1:-1))
+ // Studio and crowd must keep the same sagittal plane through the cycle.
+ const soles=[rig.foot_l,rig.foot_r].map(bone=>{
+  const local=new Vector3(0,1,0).applyQuaternion(bone.getWorldQuaternion(new Quaternion()).invert())
+  return ()=>local.clone().applyQuaternion(bone.getWorldQuaternion(new Quaternion()))
+ })
+ for(const speed of [1,1.38])for(let n=0;n<16;n++){
+  model.apply();stride(model,n*Math.PI/8,speed)
+  for(const sample of soles){
+   const axis=sample()
+   assert(Math.abs(axis.x)<.001&&axis.y>.94)
+  }
+ }
  model.apply();stride(model,1.3,1,b.accent)
  const wrist=rig.hand_r.quaternion.clone(),free=rig.index_01_l.quaternion.clone()
  express(model,actor,b,{right:true})
