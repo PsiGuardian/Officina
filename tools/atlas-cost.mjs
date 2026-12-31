@@ -10,6 +10,9 @@ const {createWorld,serialize,deserialize}=await load('world'),{ensureFatum,fatum
  {clearPosition,waterDepth,supportSurface}=await load('libertas'),{reconcileHabitare}=await load('habitare-world'),{installCite}=await load('cite-lots'),
  {planEstate}=await load('cite-construction'),{advanceLogicalInterval}=await load('simulation-phases'),{metria,rankMetria,TIME_BINS}=await load('metria');
 const now=()=>performance.now();
+const scala=process.argv.includes('--multitudo');
+const cpu=()=>{const t=process.cpuUsage();return (t.user+t.system)/1000};
+if(scala)metria.setClock(cpu);
 const reports=[];
 const sizes=(process.argv[4]||'24,100').split(',').map(Number),steps=Number(process.argv[5]||60);
 if(!Number.isSafeInteger(steps)||steps<0||sizes.some(n=>!Number.isSafeInteger(n)||n<2))throw Error('Effectifs ou durée invalides');
@@ -19,20 +22,49 @@ for(const population of sizes){
  ensureFatum(w,{fresh:true,requested:population});ensureHabitare(w,fatumHouseholds(w));initializeViator(w);ensureCommunicatio(w);ensureMobilitas(w);ensureHabitat(w);ensureFootball(w);installHousehold(w,clearPosition,waterDepth,supportSurface);reconcileHabitare(w);installCite(w);if(!w.construction?.estate)planEstate(w);
  const setupMs=now()-start,humans=w.agents.filter(a=>a.species==='human'),housed=humans.filter(a=>a.habitareAddress).length;
  console.error({setupMs,humans:humans.length,housed,homes:w.habitare.homes.length});
+ const trace=[],visits=new Map();
+ const targets=scala?new Map(w.resources.map(r=>[r.id,r])):null;
+ const meter=scala?{measure:metria.measure,world(){
+  const m=metria.world();let visited=0,actor,started,prior;
+  return {...m,beginAgent(a){
+   m.beginAgent(a);actor=a;prior=a.action;started=cpu();
+  },endAgent(){
+   const ms=cpu()-started;
+   m.endAgent();
+   const action=actor.action??prior,key=action?.id??'—';
+   const target=targets.get(action?.target??action?.catalogObject);
+   const name=JSON.stringify([actor.species,key,target?.kind??null,target?.catalogPlacement?.model??null]);
+   let rec=visits.get(name);
+   if(!rec){rec={species:actor.species,action:key,kind:target?.kind,model:target?.catalogPlacement?.model,count:0,cpuMs:0};visits.set(name,rec)}
+   rec.count++;rec.cpuMs+=ms;
+   if(++visited%400===0)console.error('Visites',visited,Math.round(cpu()));
+  }};
+ }}:metria;
  function tick(){
-  const t=now();metria.measure('simulation',()=>advanceLogicalInterval(w,.5,{meter:metria}));
+  const tCPU=scala?cpu():0;
+  const t=now();metria.measure('simulation',()=>advanceLogicalInterval(w,.5,{meter}));
   const sim=now()-t;
   for(let i=0;i<30;i++)metria.measure('drive',()=>driveStep(w,1/60,{}));
+  if(scala){
+   const cpuMs=cpu()-tCPU;
+   const actions={},digest=createHash('sha256');
+   for(const a of w.agents){
+    const id=a.action?.id??'—';actions[id]=(actions[id]??0)+1;
+    digest.update(JSON.stringify([a.id,a.x,a.z,a.action]));
+   }
+   trace.push({elapsed:w.elapsed,cpuMs,actions,digest:digest.digest('hex')});
+   console.error('Pas',w.elapsed,cpuMs);
+  }
   return sim;
  }
- metria.enable(true);for(let i=0;i<(steps===1?0:Math.min(steps,6));i++)tick();
+ metria.enable(true);for(let i=0;!scala&&i<(steps===1?0:Math.min(steps,6));i++)tick();
  metria.reset();const begin=now(),ticks=Array.from({length:steps},tick);
- const measuredMs=now()-begin,groups=metria.snapshot(),ranking=rankMetria(groups,measuredMs);
+ const wallMs=now()-begin,measuredMs=scala?trace.reduce((n,t)=>n+t.cpuMs,0):wallMs,groups=metria.snapshot(),ranking=rankMetria(groups,measuredMs);
  const snapshot=serialize(w),state=createHash('sha256').update(snapshot).digest('hex');
  const restored=deserialize(snapshot);
  if(restored.agents.length!==w.agents.length||restored.habitare.homes.length!==w.habitare.homes.length)throw Error('Effectifs modifiés à la reprise');
  console.error('Relecture OK',Buffer.byteLength(snapshot));
- const report={schema:3,steps,homes:w.habitare.homes.length,saveBytes:Buffer.byteLength(snapshot),settings:{mode:'CPU',population,animals:40,seed:427,targetFps:60},agents:w.agents.length,humans:humans.length,housed,setupMs,state,ticks,profile:{measuredMs,binsMs:TIME_BINS,groups,ranking},samples:[]};
+ const report={schema:3,...(scala?{visits:[...visits.values()].sort((a,b)=>b.cpuMs-a.cpuMs),trace,wallMs,clock:"process.cpuUsage",simSeconds:steps*.5}:{}),steps,homes:w.habitare.homes.length,saveBytes:Buffer.byteLength(snapshot),settings:{mode:'CPU',population,animals:40,seed:427,targetFps:60},agents:w.agents.length,humans:humans.length,housed,setupMs,state,ticks,profile:{measuredMs,binsMs:TIME_BINS,groups,ranking},samples:[]};
  reports.push(report);
  const sorted=ticks.slice().sort((a,b)=>a-b);
  if(steps)console.log(population,w.agents.length,setupMs,measuredMs,sorted[Math.ceil(steps*.5)-1],sorted[Math.ceil(steps*.95)-1],sorted.at(-1),state);

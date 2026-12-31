@@ -18,6 +18,36 @@ const fmt=n=>finite(n)?n.toLocaleString('fr-FR',{maximumFractionDigits:2}):'—'
 function add(parent,tag,value){
  const el=document.createElement(tag);if(value!==undefined)el.textContent=value;parent.append(el);return el;
 }
+export function frequencyRows(r){
+ if(r.clock!=='process.cpuUsage'||!finite(r.simSeconds)||r.simSeconds<=0)throw Error('Durée CPU ou horloge invalide');
+ const row=(name,count,ms)=>[name,count,count/r.simSeconds,ms,ms/count];
+ const calls=analyze(r).rows.map(([k,g])=>row(k,g.count,g.totalMs));
+ const visits=(r.visits??[]).map(v=>row([v.species,v.action,v.kind,v.model].filter(Boolean).join(' → '),v.count,v.cpuMs));
+ return {calls,visits};
+}
+function showScala(box,r){
+ const {calls,visits}=frequencyRows(r);
+ add(box,'strong',fmt(r.profile.measuredMs/1000)+' s CPU pour '+fmt(r.simSeconds)+' s simulée(s)');
+ add(box,'p',fmt(r.humans)+' humains avec les régions · '+fmt(r.homes)+' foyers · graine '+r.settings.seed+' · départ à froid, sans rendu');
+ add(box,'p','CPU par pas en secondes · '+r.trace.map(t=>fmt(t.cpuMs/1000)).join(' / '));
+ function table(rows){
+  const t=add(box,'table'),head=add(t,'tr');
+  for(const k of ['Activité','Nombre','/s simulée','CPU ms','ms/unité'])add(head,'th',k);
+  for(const [name,...values] of rows){
+   const tr=add(t,'tr');add(tr,'td',name);
+   for(const v of values)add(tr,'td',fmt(v));
+  }
+ }
+ add(box,'h3','Appels mesurés');
+ add(box,'p','Temps inclusifs du processus, postes imbriqués. Ne pas additionner les lignes.');
+ table(calls);
+ if(visits.length){
+  add(box,'h3','Passages par agent et action');
+  add(box,'p','Un passage par agent et par pas, décision et déplacement compris. Une action en cours peut revenir plusieurs fois. Cible indiquée si connue au démarrage.');
+  table(visits);
+ }else add(box,'p','Ventilation par passage indisponible sur cette campagne.');
+ add(box,'small','État final · '+r.state);
+}
 function show(root,r,name){
  const a=analyze(r),s=r.settings||{},box=add(root,'article');
  add(box,'small',(r.label||name)+(r.partial?' · partiel':''));
@@ -27,6 +57,7 @@ function show(root,r,name){
   add(box,'p',fmt(r.housed)+' habitants logés sur '+fmt(r.humans)+' · '+fmt(r.homes)+' foyers · sauvegarde relue de '+fmt(r.saveBytes/1e6)+' Mo. Sans pas de simulation.');
   return;
  }
+ if(r.clock==='process.cpuUsage')return showScala(box,r);
  if(a.ticks.length){
   add(box,'strong','Médiane '+fmt(a.median)+' ms · P95 '+fmt(a.p95)+' ms');
   add(box,'p','Création '+fmt(r.setupMs)+' ms · maximum '+fmt(a.peak)+' ms · '+a.ticks.filter(t=>t>50).length+' / '+a.ticks.length+' pas au-delà de 50 ms (orange)');
@@ -66,5 +97,6 @@ if(typeof document!=='undefined'){
  }
  el('files').onchange=e=>load([...e.target.files]);
  el('demo').onclick=()=>load([{name:'ATLAS',text:async()=>(await fetch('./metria-cpu.json')).text()}]);
- el('demo').click();
+ el('scala').onclick=()=>load([{name:'MULTITUDO',text:async()=>(await fetch('./multitudo.json')).text()}]);
+ el(new URLSearchParams(globalThis.location?.search).has('multitudo')?'scala':'demo').click();
 }

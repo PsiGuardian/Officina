@@ -1,6 +1,6 @@
-# ARKHÉ · OFFICINA 0.49.0
+# ARKHÉ · OFFICINA 0.50.0
 
-OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
+OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
 ## Démarrer
 
@@ -196,3 +196,10 @@ Importer les fichiers personnalisés avec le bouton d’import. Le calcul se fai
 - **Mesure** — CPU du processus dédié, y compris les travaux internes de Node, par lots de trois appels, cinq lots, après chauffe. La médiane décrit un coût local. Ne pas multiplier ce coût par la population sans mesurer les appels réels. Les contrôles de placement ne correspondent pas au coût de chaque image.
 
 La référence utilise le monde a7adeef6 et le port isolé de dev.130.51 identifié par son empreinte. Sur 197 fichiers, 82 modèles ont fourni 87 variantes, 37 845 scénarios de placement avec témoins et 4 785 contrôles de passage avec témoins. 42 des 45 séquences ont été confirmées. Le banc et le tabouret restent sans confirmation, le sommeil sur le lit dépasse 40 secondes simulées. L’arène et l’enclos sont placés sur la grille étendue des rencontres mais restent hors de la grille initiale d’UTILITAS. Les 115 modèles sans contrat ne sont pas assimilés à des objets gratuits.
+
+## SCALA · MULTITUDO — 0.50.0
+Depuis [METRIA](./metria.html?multitudo), consulter la comparaison incluse ou importer un rapport local. Avec Origins dev.130.52 ou ultérieur, rejouer depuis OFFICINA avec `npm run metria -- ../arkhe-origins essai.json 2400 3 --multitudo`. Le nombre 3 fixe les pas à froid. Chaque pas combine 0,5 s logique et 30 mises à jour de conduite sans rendu. Le banc instancie le monde complet dans Node.
+
+MUL-01 · CPU utilisateur et système du processus Node, instrumentation et GC inclus, hors création, empreintes et sauvegarde. Les fréquences divisent les comptes par la durée simulée. Les postes se recouvrent, notamment les requêtes de collision et les décisions. Le détail par passage ajouté après optimisation attribue tout le traitement de l’agent à son action de sortie ou à l’action précédente si elle se termine. La cible dépend du registre initial. Ce compteur ne mesure ni les interactions achevées ni le rendu du modèle.
+
+MUL-03 · Origine e77d862c avec horloge CPU puis dev.130.52, graine 427. 2 400 fondateurs, 36 humains régionaux et 40 animaux. CPU cumulé 259,72 puis 67,84 s. Premier pas 223,97 puis 63,10 s. Les 2 436 décisions du démarrage concentrent la charge. Empreintes des actions et positions égales aux trois pas et état final identique. Les campagnes standard complémentaires à 24 et 100 habitants donnent aussi le même état après 60 pas mesurés. Une seule paire de mesures à froid ne caractérise ni le régime continu ni les FPS.
