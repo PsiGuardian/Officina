@@ -44,7 +44,9 @@
  <label><input type="checkbox" id="crossing"> Piéton engagé</label>
  <p id="intersection" aria-live="polite"></p></div>
  <div class="road"><canvas id="junction" width="720" height="320" aria-label="Carrefour et passage piéton"></canvas></div>
- </section><footer>Panorama Kloofendal · Poly Haven · CC0<button type="button" id="export">Exporter les mesures</button></footer>
+ </section>
+ <section><div class="panel"><h2>Garage</h2><label>Distance avant le garage (m)<input id="approach" type="range" min="0" max="40" value="12"></label><output id="maneuver"></output></div></section>
+ <footer>Panorama Kloofendal · Poly Haven · CC0<button type="button" id="export">Exporter les mesures</button></footer>
 </div>
 </main>
 <script type="module" src="./urbis.mjs"></script>

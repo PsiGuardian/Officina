@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.43.0
+# ARKHÉ · OFFICINA 0.44.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 

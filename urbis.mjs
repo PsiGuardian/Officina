@@ -33,9 +33,15 @@ async function start(){
  const response=await fetch('./urbis-manifest.json',{cache:'no-store'}),m=await response.json();
  if(!response.ok||m.schema!=='officina-urbis/1')throw Error(m.error||'Raccord Origins indisponible');
  const port=name=>import(m.ports.find(f=>f.path==='src/'+name).url);
- const [lux,atm,skyPort,caelum,profiles,road,network,signals,lighting]=await Promise.all(
-  ['lumen/solar-light.mjs','lumen/atmosphere-sky.mjs','lumen/urbis-sky.mjs','lumen/caelum.mjs','lumen/luminis-profiles.mjs','road-passing.js','road-layout.js','urbis-traffic.js','urbis-light.js'].map(port)
+ const [lux,atm,skyPort,caelum,profiles,road,network,signals,lighting,drive]=await Promise.all(
+  ['lumen/solar-light.mjs','lumen/atmosphere-sky.mjs','lumen/urbis-sky.mjs','lumen/caelum.mjs','lumen/luminis-profiles.mjs','road-passing.js','road-layout.js','urbis-traffic.js','urbis-light.js','urbis-drive.js'].map(port)
  );
+ function maneuver(){
+  const dx=+$('approach').value;
+  const legs=drive.garagePlan({x:-dx,z:0,angle:Math.PI/2},{x:0,z:-17.5,direction:1},0);
+  $('maneuver').textContent=dx+' m · '+legs.map(l=>(l.curve?'Virage en recul':l.left<0?'Recul':'Avance')+' '+Math.abs(l.left).toFixed(1)+' m').join(' → ');
+ }
+ $('approach').oninput=maneuver;maneuver();
  const renderer=new T.WebGLRenderer({canvas:$('sky'),antialias:true});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.1,200);
  const skyUniforms={sunDir:{value:new T.Vector3()},sunVisibility:{value:0},top:{value:new T.Color()},bottom:{value:new T.Color()}};
