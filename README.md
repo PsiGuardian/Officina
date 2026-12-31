@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.44.0
+# ARKHÉ · OFFICINA 0.48.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -162,3 +162,18 @@ L’atelier et SPECULUM partagent le raccord périodique des déplacements sur p
 
 ### OFFICINA 0.47 · Raccord v2
 Les clips UAL de jogging et de sprint à échantillonnage uniforme raccordent aussi l’accélération. Pendant le fondu entre allures, les deux actions progressent de la même fraction de foulée. Le module de référence est lib/gait-loop.mjs. Le test avec OFFICINA_ORIGINS vérifie sa copie exacte dans le client autonome Origins.
+
+## 0.48.0 · METRIA
+
+Depuis l’accueil, ouvrir **METRIA · Performances**. Importer les campagnes JSON v3 du panneau Performances d’Origins sur un même parcours, avec la même résolution et les mêmes effectifs. Les intervalles entre dessins, le temps du fil principal et le GPU sont distincts. Un tiret indique une mesure absente. Les durées de sous-systèmes se recouvrent. Les barres indiquent la durée cumulée divisée par celle de la campagne.
+
+Pour rejouer le monde médiéval 427 sans navigateur, utiliser Node 24 et le dépôt Origins voisin.
+
+```sh
+npm run metria -- ../arkhe-origins atlas-cost.json 24,100 60
+npm run metria -- ../arkhe-origins accueil.json 2400 0
+```
+
+Le dernier argument indique le nombre de pas mesurés (0 pour la création et la relecture seules, 1 pour le démarrage à froid). Au-delà d’un pas, jusqu’à six pas de chauffe précèdent la mesure. Chaque pas couvre 0,5 s de simulation puis 30 mises à jour de conduite sans entrée. Le tableau des pas exclut ces mises à jour, mesurées à part. Les 40 animaux et les habitants des villages régionaux s’ajoutent au nombre saisi. Le test vérifie les effectifs à la relecture.
+
+Les deux séries embarquées isolent les optimisations de collision sur la base Origins 14a991d5, avant la migration démographique. Les profils sont condensés sans histogrammes bruts. Les chronométrages Node dépendent de la charge du système. Ils ne mesurent ni le rendu, ni le taux d’images en jeu.
