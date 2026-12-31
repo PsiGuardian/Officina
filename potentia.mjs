@@ -67,6 +67,8 @@ const names={
  vitalStep:'Besoins, santé et respiration',workClock:'Durées des activités',walkAdmission:'Admission de la marche',
  traversalStep:'Franchissement',agentIndex:'Mise à jour spatiale',actorDecision:'Décisions autonomes',
  collisionQuery:'Collisions',routePlanning:'Sondes de trajet',pedestrianRecovery:'Récupération des piétons',
+ constructionStep:'Chantiers',familyCycle:'Cycle familial',domesticCycle:'Logements et soins',
+ thermalCycle:'Thermique, fumée, ustensiles et séchage',fieldProduction:'Cultures et froid alimentaire',
  society:'Société',settlement:'Habitat et production',history:'Historique',rescue:'Secours',resources:'Ressources',
  aquatic:'Écologie',agents:'Phase des agents',deaths:'Décès'
 };
@@ -85,14 +87,22 @@ export function selectionSummary(row){
  const decisions=r=>r.ticks.reduce((n,t)=>n+(t.costs.actorDecision?.ms??0),0);
  return [population,before,after,decisions(row.before),decisions(row.after),same];
 }
-export function continuousSummary(row,warmup){
+export function continuousSummary(row,warmup,habitatio=false){
  const sum=(trial,key)=>trial.ticks.slice(warmup).reduce((n,t)=>n+(key?t.costs[key]?.ms??0:t.ms),0);
  const pair=key=>[sum(row.before,key),sum(row.after,key)];
  const peaks=[row.before,row.after].map(r=>Math.max(...r.ticks.slice(warmup).map(t=>t.ms)));
- return [row.population,...pair(),...peaks,...pair('collisionQuery'),...pair('walkAdmission'),...pair('traversalStep'),cohortSummary(row)[5]];
+ const detail=habitatio?['settlement','familyCycle','fieldProduction']:['collisionQuery','walkAdmission','traversalStep'];
+ return [row.population,...pair(),...peaks,...detail.flatMap(pair),cohortSummary(row)[5]];
+}
+export function settlementPeak(trial,warmup){
+ let index=warmup;
+ for(let i=warmup+1;i<trial.ticks.length;i++){
+  if(trial.ticks[i].costs.settlement.ms>trial.ticks[index].costs.settlement.ms)index=i;
+ }
+ return {index,ms:trial.ticks[index].costs.settlement.ms};
 }
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','transitus'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','habitatio'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -104,12 +114,16 @@ async function start(){
   $(id).append(tr);
  }
  cohorts.rows.forEach((row,i)=>{
-  tableRow('cohortRows',continuousSummary(row,cohorts.warmup));
+  tableRow('cohortRows',continuousSummary(row,cohorts.warmup,true));
   $('population').append(new Option(fmt(row.population),i));
  });
  $('population').value=0;$('instant').max=cohorts.steps;$('instant').value=1;
  function showCohorts(){
   const row=cohorts.rows[Number($('population').value)],n=Number($('instant').value);
+  const before=settlementPeak(row.before,cohorts.warmup),after=settlementPeak(row.after,cohorts.warmup);
+  const atPeak=row.after.ticks[before.index].costs.settlement.ms;
+  $('peak').textContent='Habitat et production au pas '+(before.index+1)+' · '+fmt(before.ms)+' → '+fmt(atPeak)+
+   ' ms CPU. Nouveau maximum de la phase au pas '+(after.index+1)+' · '+fmt(after.ms)+' ms.';
   const c=row.after.ticks[n-1].field.cohorts;
   const tr=row.after.ticks[n-1].field.transitus;
   $('corridors').textContent=fmt(tr.built)+' corridors construits · '+fmt(tr.hits)+' réutilisations · '+
@@ -125,7 +139,7 @@ async function start(){
   const {total,rows}=eventCosts(row.after,mode,n-1,cohorts.warmup);
   const ref=eventCosts(row.before,mode,n-1,cohorts.warmup);
   const control=new Map(ref.rows.map(r=>[r.key,r.ms]));
-  $('cpuTotal').textContent='CPU SELECTIO '+fmt(ref.total)+' ms · TRANSITUS '+fmt(total)+' ms';
+  $('cpuTotal').textContent='CPU TRANSITUS '+fmt(ref.total)+' ms · HABITATIO '+fmt(total)+' ms';
   $('cpuRows').replaceChildren();
   for(const r of rows){
    const tr=document.createElement('tr');
@@ -135,7 +149,7 @@ async function start(){
    $('cpuRows').append(tr);
   }
   $('priority').textContent=
-   fmt(c.urgent+c.observed+c.active)+' sous TRANSITUS · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+   fmt(c.urgent+c.observed+c.active)+' sous HABITATIO · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
    fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){
@@ -147,6 +161,11 @@ async function start(){
    fmt(c.due)+' échéances atteintes · '+fmt(c.analytic)+' activités analytiques · '+fmt(c.sharedWalks)+' zones partagées · '+
    fmt(c.ruleHits)+' réutilisations de règles · prochaine revue '+(c.next==null?'—':fmt(c.next)+' s');
  }
+ $('peakStep').onclick=()=>{
+  const row=cohorts.rows[Number($('population').value)];
+  $('instant').value=settlementPeak(row.before,cohorts.warmup).index+1;
+  $('windowCPU').value='tick';showCohorts();
+ };
  $('windowCPU').onchange=$('population').onchange=$('instant').oninput=showCohorts;showCohorts();
  for(const row of bench.rows)tableRow('results',summary(row));
  for(const {population,before,after} of autonomy.rows){

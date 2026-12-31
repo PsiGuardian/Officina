@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.58.0
+# ARKHÉ · OFFICINA 0.59.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -351,3 +351,33 @@ Chaque pas intermédiaire compare l’empreinte de l’état du générateur al�
 SELECTIO → TRANSITUS. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de requêtes de collision restent identiques. Le gain porte sur le coût de leur traitement.
 
 À 10 000 habitants, au pas 20, la phase Habitat et production occupe 16 842 ms sur 20 544 ms CPU. La présélection géométrique ne résout donc pas ce pic.
+
+## SCALA X · HABITATIO
+
+Le panneau permet de sélectionner le pic de la phase « Habitat et production » du témoin, de comparer le même pas et de localiser le nouveau maximum. La table présente aussi le pic de CPU total, qui peut survenir à un autre pas. Les sous-mesures sont incluses dans le total. La ligne thermique comprend fumée, retours d’ustensiles et séchage. La production mesure cultures et froid alimentaire. Les compteurs de phase incluent les vérifications d’échéance.
+
+Pour reproduire la campagne depuis OFFICINA 0.59.0 avec Origins dev.130.61, préparer un témoin dans un répertoire temporaire. Conserver les mêmes sondes WORLD et METRIA sur les deux versions et restaurer uniquement les trois modules métier de TRANSITUS. Base OFFICINA ac3609b28b8cd131522ee70630705d782e9d8137.
+
+```sh
+origins=../arkhe-origins
+base=f13996de98a5f1e37cd48eb87d3bc7e62c45c7a0889369db2fe79d315056c758
+control=$(mktemp -d)
+git -C "$origins" archive HEAD src frameworks vendor magna package.json | tar -x -C "$control"
+git -C "$origins" archive "$base" src/familia.js src/domus.js src/garment-material.js | tar -x -C "$control"
+node tools/potentia-autonomy.mjs "$control" "$control/control.json" --habitatio --control
+node tools/potentia-autonomy.mjs "$origins" habitatio.json --habitatio --reference="$control/control.json"
+node tools/habitatio-cycles.mjs "$control" "$origins"
+node --test tests/potentia.test.mjs
+```
+
+Même protocole que TRANSITUS, avec deux processus Node 24.24.0 successifs sur machine partagée. Une paire de mesures par effectif, graine 427, monde médiéval sans rendu, animaux, extensions régionales ni parc résidentiel ATLAS. Après trois pas de démarrage, 24 pas de 0,5 s mesurés en continu. Le pas 20 déclenche le premier cycle familial. La comparaison de cycles séparée utilise 12 mondes de 32 habitants avec changements de relations, indisponibilités et décès. Elle ne sert pas au chronométrage.
+
+| Habitants | Pic habitat (ms) | Cycle familial au pas 20 (ms) | Pic total (ms) | Cumul total (ms) |
+|---:|---:|---:|---:|---:|
+| 2400 | 759.27 → 90.95 | 742.61 → 49.01 | 1777.79 → 1355.85 | 23067.98 → 18925.40 |
+| 5000 | 4845.49 → 57.17 | 4800.96 → 30.53 | 6398.63 → 1894.32 | 37390.39 → 29341.29 |
+| 10000 | 20123.03 → 118.73 | 20035.26 → 60.51 | 23857.52 → 5343.32 | 97807.99 → 73475.57 |
+
+TRANSITUS → HABITATIO, temps CPU du processus hors démarrage. Le maximum de chaque colonne est indépendant. Les 81 empreintes concordent avec le témoin instrumenté et les traces TRANSITUS archivées. Les compteurs de décisions, de collisions et de sondes de trajet sont identiques. Les gains portent principalement sur la recherche familiale. Aucune accélération systématique des cultures ou du froid ne peut être déduite de ces mesures très courtes.
+
+Le scénario différentiel sur 144 cycles a produit 139 unions et 140 changements de logement, avec des mondes identiques à chaque comparaison.

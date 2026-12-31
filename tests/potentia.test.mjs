@@ -212,3 +212,28 @@ test('TRANSITUS · fenêtres continues, traces, sauvegardes et mesures physiques
   }
  }
 });
+
+import {settlementPeak} from '../potentia.mjs';
+test('SCALA X · même simulation TRANSITUS et coût maximal de la phase habitat',()=>{
+ const data=read('habitatio'),original=read('transitus');
+ assert.equal(data.schema,'habitatio/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.equal(data.steps,27);assert.equal(data.warmup,3);
+ for(const [i,row] of data.rows.entries()){
+  assert.equal(continuousSummary(row,data.warmup,true).at(-1),true);
+  assert.deepEqual(row.before.ticks.map(t=>t.digest),original.rows[i].after.ticks.map(t=>t.digest));
+  assert.equal(row.before.collisions,row.after.collisions);
+  assert.equal(row.before.segments,row.after.segments);
+  const a=settlementPeak(row.before,data.warmup),b=settlementPeak(row.after,data.warmup);
+  assert.equal(a.index,19);
+  assert.ok(b.ms<a.ms);
+  for(const trial of [row.before,row.after]){
+   for(const t of trial.ticks){
+    for(const k of ['constructionStep','familyCycle','domesticCycle','thermalCycle','fieldProduction']){
+     assert.equal(t.costs[k].count,1);
+     assert.ok(t.costs[k].ms>=0);
+    }
+   }
+  }
+ }
+});
