@@ -66,7 +66,7 @@ const names={
  eventReview:'Révision déclenchée',eventLinks:'Liens et départs',teachingSearch:'Recherche d’élèves',
  vitalStep:'Besoins, santé et respiration',workClock:'Durées des activités',walkAdmission:'Admission de la marche',
  traversalStep:'Franchissement',agentIndex:'Mise à jour spatiale',actorDecision:'Décisions autonomes',
- collisionQuery:'Collisions',routePlanning:'Sondes de trajet',pedestrianRecovery:'Récupération des piétons',
+ collisionQuery:'Requêtes de collision complètes',routePlanning:'Sondes de trajet',pedestrianRecovery:'Récupération des piétons',
  constructionStep:'Chantiers',familyCycle:'Cycle familial',domesticCycle:'Logements et soins',
  thermalCycle:'Thermique, fumée, ustensiles et séchage',fieldProduction:'Cultures et froid alimentaire',
  society:'Société',settlement:'Habitat et production',history:'Historique',rescue:'Secours',resources:'Ressources',
@@ -94,15 +94,21 @@ export function continuousSummary(row,warmup,habitatio=false){
  const detail=habitatio?['settlement','familyCycle','fieldProduction']:['collisionQuery','walkAdmission','traversalStep'];
  return [row.population,...pair(),...peaks,...detail.flatMap(pair),cohortSummary(row)[5]];
 }
-export function settlementPeak(trial,warmup){
+export function settlementPeak(trial,warmup,key='settlement'){
  let index=warmup;
  for(let i=warmup+1;i<trial.ticks.length;i++){
-  if(trial.ticks[i].costs.settlement.ms>trial.ticks[index].costs.settlement.ms)index=i;
+  if(trial.ticks[i].costs[key].ms>trial.ticks[index].costs[key].ms)index=i;
  }
- return {index,ms:trial.ticks[index].costs.settlement.ms};
+ return {index,ms:trial.ticks[index].costs[key].ms};
+}
+export function contactSummary(row,warmup){
+ const totals=continuousSummary(row,warmup);
+ const count=trial=>trial.ticks.slice(warmup).reduce((n,t)=>n+t.costs.collisionQuery.count,0);
+ const first=count(row.before),last=count(row.after);
+ return [...totals.slice(0,5),first,last,first?100*(1-last/first):0,...totals.slice(5,9),totals.at(-1)];
 }
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','habitatio'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','contactus'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -114,17 +120,23 @@ async function start(){
   $(id).append(tr);
  }
  cohorts.rows.forEach((row,i)=>{
-  tableRow('cohortRows',continuousSummary(row,cohorts.warmup,true));
+  tableRow('cohortRows',contactSummary(row,cohorts.warmup));
   $('population').append(new Option(fmt(row.population),i));
  });
  $('population').value=0;$('instant').max=cohorts.steps;$('instant').value=1;
  function showCohorts(){
   const row=cohorts.rows[Number($('population').value)],n=Number($('instant').value);
-  const before=settlementPeak(row.before,cohorts.warmup),after=settlementPeak(row.after,cohorts.warmup);
-  const atPeak=row.after.ticks[before.index].costs.settlement.ms;
-  $('peak').textContent='Habitat et production au pas '+(before.index+1)+' · '+fmt(before.ms)+' → '+fmt(atPeak)+
+  const before=settlementPeak(row.before,cohorts.warmup,'collisionQuery'),after=settlementPeak(row.after,cohorts.warmup,'collisionQuery');
+  const atPeak=row.after.ticks[before.index].costs.collisionQuery.ms;
+  $('peak').textContent='Requêtes complètes au pas '+(before.index+1)+' · '+fmt(before.ms)+' → '+fmt(atPeak)+
    ' ms CPU. Nouveau maximum de la phase au pas '+(after.index+1)+' · '+fmt(after.ms)+' ms.';
-  const c=row.after.ticks[n-1].field.cohorts;
+  const tick=row.after.ticks[n-1],stats=tick.field.contactus;
+  const initial=row.before.ticks[n-1].costs.collisionQuery.count;
+  $('certificates').textContent=fmt(initial)+' → '+fmt(tick.costs.collisionQuery.count)+' requêtes complètes · '+
+   fmt(stats.built)+' certificats construits · '+fmt(stats.shared)+' consultations par un autre habitant · '+
+   fmt(stats.clear)+' passages libres confirmés · '+fmt(stats.detours)+' détours sans seconde tentative directe · '+
+   fmt(stats.invalidated)+' invalidations du décor';
+  const c=tick.field.cohorts;
   const tr=row.after.ticks[n-1].field.transitus;
   $('corridors').textContent=fmt(tr.built)+' corridors construits · '+fmt(tr.hits)+' réutilisations · '+
    fmt(tr.collisions)+' consultations pour les collisions · '+fmt(tr.crossings)+' pour les franchissements';
@@ -139,7 +151,7 @@ async function start(){
   const {total,rows}=eventCosts(row.after,mode,n-1,cohorts.warmup);
   const ref=eventCosts(row.before,mode,n-1,cohorts.warmup);
   const control=new Map(ref.rows.map(r=>[r.key,r.ms]));
-  $('cpuTotal').textContent='CPU TRANSITUS '+fmt(ref.total)+' ms · HABITATIO '+fmt(total)+' ms';
+  $('cpuTotal').textContent='CPU HABITATIO '+fmt(ref.total)+' ms · CONTACTUS '+fmt(total)+' ms';
   $('cpuRows').replaceChildren();
   for(const r of rows){
    const tr=document.createElement('tr');
@@ -149,7 +161,7 @@ async function start(){
    $('cpuRows').append(tr);
   }
   $('priority').textContent=
-   fmt(c.urgent+c.observed+c.active)+' sous HABITATIO · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+   fmt(c.urgent+c.observed+c.active)+' sous CONTACTUS · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
    fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){
@@ -163,7 +175,7 @@ async function start(){
  }
  $('peakStep').onclick=()=>{
   const row=cohorts.rows[Number($('population').value)];
-  $('instant').value=settlementPeak(row.before,cohorts.warmup).index+1;
+  $('instant').value=settlementPeak(row.before,cohorts.warmup,'collisionQuery').index+1;
   $('windowCPU').value='tick';showCohorts();
  };
  $('windowCPU').onchange=$('population').onchange=$('instant').oninput=showCohorts;showCohorts();

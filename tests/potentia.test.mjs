@@ -237,3 +237,28 @@ test('SCALA X · même simulation TRANSITUS et coût maximal de la phase habitat
   }
  }
 });
+
+import {contactSummary} from '../potentia.mjs';
+test('SCALA XI · attestations partagées, trajectoires et volumes de requêtes',()=>{
+ const data=read('contactus'),prior=read('habitatio');
+ assert.equal(data.schema,'contactus/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.equal(data.steps,27);assert.equal(data.warmup,3);
+ for(const [i,row] of data.rows.entries()){
+  const summary=contactSummary(row,data.warmup);
+  assert.equal(summary.at(-1),true);
+  assert.equal(row.after.ticks.length,data.steps);
+  assert.deepEqual(row.before.ticks.map(t=>t.digest),prior.rows[i].after.ticks.map(t=>t.digest));
+  assert.equal(row.before.segments,row.after.segments);
+  assert.ok(summary[5]>summary[6]&&summary[7]>0);
+  let savings=0;
+  for(const [j,t] of row.after.ticks.entries()){
+   const c=t.field.contactus;
+   assert.ok(c.built>0&&c.shared>0&&c.hits>=c.shared&&c.clear>0);
+   const difference=row.before.ticks[j].costs.collisionQuery.count-t.costs.collisionQuery.count;
+   assert.ok(difference>=c.clear);
+   savings+=difference;
+  }
+  assert.equal(savings,row.before.collisions-row.after.collisions);
+ }
+});

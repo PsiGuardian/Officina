@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.59.0
+# ARKHÉ · OFFICINA 0.60.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -381,3 +381,31 @@ Même protocole que TRANSITUS, avec deux processus Node 24.24.0 successifs sur m
 TRANSITUS → HABITATIO, temps CPU du processus hors démarrage. Le maximum de chaque colonne est indépendant. Les 81 empreintes concordent avec le témoin instrumenté et les traces TRANSITUS archivées. Les compteurs de décisions, de collisions et de sondes de trajet sont identiques. Les gains portent principalement sur la recherche familiale. Aucune accélération systématique des cultures ou du froid ne peut être déduite de ces mesures très courtes.
 
 Le scénario différentiel sur 144 cycles a produit 139 unions et 140 changements de logement, avec des mondes identiques à chaque comparaison.
+
+## SCALA XI · CONTACTUS
+
+Depuis OFFICINA 0.60.0, sélectionner CONTACTUS puis une population et un pas. Le bouton de pic affiche le maximum du temps CPU des requêtes complètes du témoin après démarrage. La table distingue les requêtes de collision passant par le contrôle complet, leur coût CPU et le CPU total, qui comprend aussi la construction et la consultation des certificats. Les temps des étapes se recouvrent.
+
+- `built` compte les certificats créés pour des mailles de 2 m.
+- `hits` compte les consultations de certificats existants. `shared` en isole celles effectuées par un habitant différent du créateur.
+- `clear` compte les contrôles conclus sans lancer la requête complète. Une consultation peut encore aboutir à la vérification native.
+- `detours` compte les reprises directes évitées, chacune pouvant impliquer plusieurs échantillons de collision. Ces valeurs ne doivent pas être additionnées pour calculer le gain. Celui-ci compare les compteurs natifs.
+- `invalidated` compte les invalidations du décor, hors fin de passe et changement de tableau.
+
+Reproduction avec deux copies d’Origins, HABITATIO au commit 854729569a6f4ee8c9153f3754296cc9ccb687d2da47ceb1ae5c48cfbac9a9a5 et CONTACTUS dev.130.62. Base OFFICINA e5438ebfd2763beec09c99f39357335ce009d41a.
+
+```sh
+node tools/potentia-autonomy.mjs ../Origins-HABITATIO /tmp/contactus-control.json --contactus --control
+node tools/potentia-autonomy.mjs ../arkhe-origins contactus.json --contactus --reference=/tmp/contactus-control.json
+node --test tests/potentia.test.mjs
+```
+
+La campagne publiée exécute les deux versions successivement sur machine partagée sous Node 24.24.0. Pour chaque population, 27 pas continus de 0,5 s dont les trois premiers servent au démarrage. Monde médiéval, graine 427, observateur éloigné, visibilité vide, sans animaux, extensions régionales, parc résidentiel ATLAS ni rendu. Les traces intermédiaires couvrent le temps, le générateur aléatoire, les identifiants, les positions horizontales, les actions, la santé et les besoins. Le dernier pas compare la sauvegarde complète. Une paire de mesures donne une indication de coût et ne suffit pas à estimer les FPS.
+
+| Habitants | Requêtes complètes | Réduction | CPU des requêtes (ms) | CPU total (ms) | Pic CPU (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 2 400 | 780 394 → 270 747 | 65,31 % | 13 638 → 2 234 | 23 601 → 14 419 | 2 107 → 982 |
+| 5 000 | 1 625 568 → 561 765 | 65,44 % | 19 289 → 2 872 | 32 628 → 18 781 | 2 336 → 1 212 |
+| 10 000 | 3 229 735 → 1 112 817 | 65,54 % | 38 772 → 5 650 | 73 235 → 41 826 | 4 669 → 3 050 |
+
+HABITATIO → CONTACTUS sur les 24 pas hors démarrage. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de décisions et de sondes de trajet sont identiques. Les réductions de requêtes ne correspondent pas à des suppressions de contrôles des objets mobiles.
