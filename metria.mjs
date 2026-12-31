@@ -118,7 +118,7 @@ function show(root,r,name){
   for(const v of [g.count,g.totalMs,g.meanMs,g.p95UpperMs,g.maxMs])add(tr,'td',fmt(v));
  }
 }
-if(typeof document!=='undefined'){
+if(typeof document!=='undefined'&&document.getElementById('reports')){
  const el=id=>document.getElementById(id);
  async function load(files){
   const main=el('reports');main.replaceChildren();el('status').textContent='';
@@ -139,6 +139,7 @@ if(typeof document!=='undefined'){
  el('scala').onclick=()=>load([{name:'MULTITUDO',text:async()=>(await fetch('./multitudo.json')).text()}]);
  el('localitas').onclick=()=>load([{name:'LOCALITAS',text:async()=>(await fetch('./localitas.json')).text()}]);
  const query=new URLSearchParams(globalThis.location?.search);
- if(query.has('potentia'))load([{name:'POTENTIA',text:async()=>(await fetch('./potentia-atlas.json')).text()}]);
+ if(query.has('indeterminatio'))load([{name:'INDETERMINATIO',text:async()=>(await fetch('./indeterminatio.json')).text()}]);
+ else if(query.has('potentia'))load([{name:'POTENTIA',text:async()=>(await fetch('./potentia-atlas.json')).text()}]);
  else el(query.has('localitas')?'localitas':query.has('multitudo')?'scala':'demo').click();
 }

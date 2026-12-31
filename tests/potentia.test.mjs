@@ -76,3 +76,26 @@ test('POT-15 · rejeu croisé sans instrumentation par requête',()=>{
   assert.ok(t.before>0&&t.after>0);
  });
 });
+test('IND · conservation des traces, décisions, contrôles et sauvegarde ATLAS',()=>{
+ const [ref,r]=read('indeterminatio').reports;
+ const diff=comparison(ref,r);
+ assert.ok(diff.same&&diff.collision>0&&diff.route>0);
+ assert.equal(r.steps,24);assert.equal(r.settings.population,2400);
+ const total=k=>r.trace.reduce((n,t)=>n+t.potential[k],0);
+ assert.ok(total('deferred')>0&&total('continued')>0&&total('recoveryReused')>0);
+ const control=[...ref.startup,...ref.trace];
+ for(const [i,t] of [...r.startup,...r.trace].entries()){
+  const p=t.potential;
+  assert.equal(t.counts.actorDecision,control[i].counts.actorDecision);
+  assert.deepEqual(t.actions,control[i].actions);
+  assert.ok(p.continued<=p.deferred&&p.materialized<=p.deferred);
+  assert.ok(p.deferred<=p.certified+p.reused);
+ }
+});
+test('IND · marche espacée, deux ordres de passage et positions identiques',()=>{
+ const {spacing,rows:[lane]}=read('indeterminatio-lanes');
+ assert.equal(spacing,12);assert.equal(lane.population,2400);
+ assert.ok(summary(lane)[5]);
+ assert.ok(lane.after.collisions<lane.before.collisions);
+ assert.ok(lane.after.ticks.some(t=>t.field.continued>0));
+});

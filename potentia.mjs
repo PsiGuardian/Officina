@@ -1,3 +1,4 @@
+import {comparison} from './metria.mjs';
 export function readScene(scene){
  const finite=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x)<1e6&&Math.abs(p.z)<1e6;
  const poly=ps=>Array.isArray(ps)&&ps.length>0&&ps.length<=4096&&ps.every(finite);
@@ -51,7 +52,7 @@ function draw(row){
  $('detail').textContent='Poids indicatifs à '+row.seconds+' s, sans tirage dans le jeu · '+row.branches.map((b,i)=>(b.selected?'Trajet prévu':'Variante '+i)+' '+fmt(100*b.weight)+' %').join(' · ');
 }
 async function start(){
- const [fields,bench,atlas,autonomy,cross]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -67,6 +68,26 @@ async function start(){
   const same=before.decisions===after.decisions&&before.ticks.every((t,i)=>t.digest===after.ticks[i].digest);
   tableRow('autonomy',[population,before.decisions,before.collisions,after.collisions,before.segments,after.segments,same]);
  }
+ const lane=lanes.rows[0],values=summary(lane);
+ const deferred=lane.after.ticks.reduce((n,t)=>n+t.field.deferred,0);
+ $('lanes').textContent='Marche contrôlée à '+fmt(lanes.spacing)+' m d’écart initial · '+fmt(lane.population)+' personnes sur '+
+  fmt(lanes.dt*lanes.steps)+' s · '+fmt(deferred)+' pas différés · collisions '+fmt(values[1])+' → '+fmt(values[2])+
+  ' · CPU moyen '+fmt(values[3])+' → '+fmt(values[4])+' ms · '+(values[5]?'traces identiques':'divergence');
+ const [control,trial]=ind.reports;
+ const cmp=comparison(control,trial);
+ const sum=k=>trial.trace.reduce((n,t)=>n+t.potential[k],0);
+ $('ind').textContent=fmt(trial.settings.population)+' fondateurs · '+fmt(trial.simSeconds)+' s simulées · '+
+  fmt(sum('deferred'))+' pas différés dont '+fmt(sum('continued'))+' prolongés · '+fmt(sum('recoveryReused'))+' contrôles réutilisés.';
+ $('economies').textContent=cmp?.same?
+  'Traces et sauvegarde identiques. Variation des collisions '+fmt(-cmp.collision)+' %, des segments '+fmt(-cmp.route)+' %, du temps CPU instrumenté '+fmt(-cmp.cpu)+' %.':
+  'Comparaison non validée. Vérifier les traces.';
+ $('tick').max=trial.trace.length;
+ $('tick').oninput=()=>{
+  const i=Number($('tick').value)-1,t=trial.trace[i],p=t.potential;
+  $('pose').textContent=fmt(t.elapsed)+' s · '+fmt(p.deferred)+' pas différés · '+fmt(p.continued)+' prolongés · '+
+   fmt(p.recoveryReused)+' contrôles réutilisés · collisions '+fmt(control.trace[i].counts.collisionQuery)+' → '+fmt(t.counts.collisionQuery);
+ };
+ $('tick').value=1;$('tick').oninput();
  const ticks=cross.reports[0].ticks;
  const total=k=>fmt(ticks.reduce((n,t)=>n+t[k],0)/1000);
  $('cross').textContent='Rejeu croisé après reprise · '+ticks.length+' pas · '+total('before')+' s CPU en contrôle natif et '+total('after')+' s CPU avec POTENTIA. Ordre alterné à chaque pas, sans chronométrage individuel des requêtes.';

@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.52.0
+# ARKHÉ · OFFICINA 0.53.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -237,3 +237,19 @@ La campagne instrumentée a donné 88 102 puis 58 147 contrôles de collision et
 Sur le monde de départ, les 2 400, 5 000 et 10 000 décisions initiales correspondent dans les deux modes. À 10 000 habitants, les requêtes de segment passent de 15 923 à 9 082, les collisions de 211 680 à 213 639 sur les trois premiers pas. La certification initiale a donc un coût. Les six pas de marche imposée à 10 000 réduisent les contrôles de 99 908 à 69 490. Aucun de ces tests ne démontre une réduction de 99,9 % ou la fluidité en temps réel.
 
 Contrôle complémentaire CPU sans chronométrage par requête. Rejouer avec `npm run metria -- ../arkhe-origins potentia-cross.json 2400 24 --multitudo --warmup=3 --cross`. Deux relectures du même point de sauvegarde sont exécutées dans le même processus. Le premier mode alterne à chaque pas. Le coût inclut la visibilité synthétique et la conduite. La vérification de la sérialisation des deux mondes est hors chronomètre et interrompt le test en cas de divergence. Les 24 états correspondent. Total natif 38,083 s CPU, POTENTIA 39,899 s CPU. Les résultats restent propres à cette fenêtre, à la graine et à la charge de la machine.
+
+## SCALA IV · INDETERMINATIO
+
+Dans Trajectoires, utiliser le curseur de la section ATLAS pour voir chaque pas différé, les prolongations et les contrôles réutilisés. Le lien METRIA affiche le coût CPU et le détail des requêtes. Les sections POTENTIA précédentes gardent leurs propres mesures historiques.
+
+Reproduction avec Origins dev.130.55, graine 427, moteur logique sans rendu.
+
+```sh
+node tools/atlas-cost.mjs ../arkhe-origins indeterminatio.json 2400 24 --multitudo --warmup=3 --pair
+node tools/potentia.mjs ../arkhe-origins indeterminatio-lanes.json 2400 --isolated
+node --test tests/potentia.test.mjs
+```
+
+Le témoin utilise la simulation native sans caméra. La variante active POTENTIA et INDETERMINATIO avec un observateur à l’origine et une visibilité de 160 m. Les 3 pas de préchauffage participent au contrôle de cohérence. Seuls les 24 suivants entrent dans les variations affichées. Les requêtes comptées sont les appels complets de collision et les sondes de segment, pas les contrôles de validité ni le nombre de trajets entiers. Le temps CPU instrumenté inclut ces contrôles. Les deux passages proviennent de processus séparés sur une machine partagée. Les timings sont indicatifs.
+
+Le second banc impose des trajets espacés initialement de 12 m sur le terrain natif. Les deux ordres d’exécution comparent six pas de 0,5 s. Le test vérifie aussi la sauvegarde finale. Les distances, changements de secteur et obstacles continuent à limiter les admissions.

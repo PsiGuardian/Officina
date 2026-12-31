@@ -92,7 +92,7 @@ for(const population of sizes)for(const potential of paired?[false,true]:[usePot
   report.forecast=forecastScene(w);
  }
  if(paired){
-  report.label=potential?'POTENTIA · hors champ':'Témoin · contrôle natif';
+  report.label=potential?'INDETERMINATIO · hors champ':'Témoin · contrôle natif';
   if(potential){
    const ref=reports.at(-1);
    const other=[...ref.startup,...ref.trace];
