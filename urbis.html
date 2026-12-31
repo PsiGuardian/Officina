@@ -45,7 +45,10 @@
  <p id="intersection" aria-live="polite"></p></div>
  <div class="road"><canvas id="junction" width="720" height="320" aria-label="Carrefour et passage piéton"></canvas></div>
  </section>
- <section><div class="panel"><h2>Garage</h2><label>Distance avant le garage (m)<input id="approach" type="range" min="0" max="40" value="12"></label><output id="maneuver"></output></div></section>
+ <section><div class="panel"><h2>Garage</h2><label>Distance avant le garage (m)<input id="approach" type="range" min="0" max="40" value="12"></label><label>Écart angulaire (°)<input id="yaw" type="range" min="-25" max="25" value="10"></label>
+ <label>Décalage latéral (m)<input id="lateral" type="range" min="-3" max="3" step=".1" value="0"></label>
+ <label><input id="outbound" type="checkbox"> Sortie autonome vers une allée libre</label>
+ <output id="maneuver" aria-live="polite"></output></div></section>
  <footer>Panorama Kloofendal · Poly Haven · CC0<button type="button" id="export">Exporter les mesures</button></footer>
 </div>
 </main>

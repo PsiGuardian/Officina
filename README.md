@@ -152,3 +152,6 @@ L’atelier VELOCITAS → Équipement pilote → Portage à deux présente les g
 ### URBIS II · VIVENTIA
 
 Le banc URBIS lit les ports Origins vérifiés : phases du carrefour, passage piéton, commande de freinage et éclairage jour/nuit. Aucun moteur de circulation dupliqué.
+
+### VIVENTIA III
+Dans URBIS, le banc Garage utilise le port urbis-drive.js d’Origins dev.130.47. Régler la distance, le lacet et le décalage ou sélectionner la sortie autonome. Les segments décrivent la trajectoire théorique avant contrôle des obstacles du monde.

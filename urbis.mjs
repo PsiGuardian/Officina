@@ -38,10 +38,18 @@ async function start(){
  );
  function maneuver(){
   const dx=+$('approach').value;
-  const legs=drive.garagePlan({x:-dx,z:0,angle:Math.PI/2},{x:0,z:-17.5,direction:1},0);
-  $('maneuver').textContent=dx+' m · '+legs.map(l=>(l.curve?'Virage en recul':l.left<0?'Recul':'Avance')+' '+Math.abs(l.left).toFixed(1)+' m').join(' → ');
+  const yaw=+$('yaw').value,z=+$('lateral').value,out=$('outbound').checked;
+  $('yaw').disabled=$('lateral').disabled=out;
+  const g={x:0,z:-17.5,direction:1};
+  const legs=out?drive.streetPlan({x:0,z:-8,angle:0},g,{x:dx,z:-10.5,direction:1},0):
+    drive.garagePlan({x:-dx,z,angle:Math.PI/2+yaw*Math.PI/180},g,0);
+  const label=dx+' m'+(out?'':' · '+yaw+'° · '+z+' m');
+  $('maneuver').textContent=label+' · '+(legs?legs.map(l=>
+    (l.curve?(l.left<0?'Virage en recul':'Virage en avant'):l.left<0?'Recul':'Avance')+' '+Math.abs(l.left).toFixed(1)+' m'
+  ).join(' → '):'Approche hors limites');
  }
- $('approach').oninput=maneuver;maneuver();
+ for(const id of ['approach','yaw','lateral','outbound'])$(id).oninput=maneuver;
+ maneuver();
  const renderer=new T.WebGLRenderer({canvas:$('sky'),antialias:true});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.1,200);
  const skyUniforms={sunDir:{value:new T.Vector3()},sunVisibility:{value:0},top:{value:new T.Color()},bottom:{value:new T.Color()}};
