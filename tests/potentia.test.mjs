@@ -165,3 +165,25 @@ test('EVENTUS · CPU par mécanisme et empreintes à chaque échéance',()=>{
   }
  }
 });
+import {selectionSummary} from '../potentia.mjs';
+test('SELECTIO · choix, réservations et CPU comparés à EVENTUS',()=>{
+ const data=read('selectio'),prior=read('eventus');
+ assert.equal(data.schema,'selectio/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ for(const [i,row] of data.rows.entries()){
+  const [population,before,after,oldCost,newCost,same]=selectionSummary(row);
+  assert.ok(same&&before>=oldCost&&after>=newCost&&oldCost>0&&newCost>0);
+  assert.equal(row.after.ticks.length,6);
+  assert.equal(row.after.decisions,population);
+  for(const [j,t] of row.after.ticks.entries()){
+   assert.equal(t.digest,prior.rows[i].after.ticks[j].digest);
+   assert.deepEqual(t.actions,row.before.ticks[j].actions);
+   const s=t.field.selection;
+   assert.ok(s.compiled<=3);
+   if(j===0){
+    assert.equal(s.shared+s.compiled,population);
+    assert.ok(s.shared>0&&s.privateSkipped>0&&s.reservationQueries>0);
+   }
+  }
+ }
+});

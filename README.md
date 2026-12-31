@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.56.0
+# ARKHÉ · OFFICINA 0.57.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -307,3 +307,23 @@ Durées inclusives. La révision est comprise dans le contrôle des événements
 | 10 000 | 64 207 | 54 639 | −14,90 % | +41,19 % |
 
 Les 18 sauvegardes concordent avec le témoin natif et la campagne DISCRETIO. Sur le dernier pas à 10 000 habitants, le calendrier distribue 669 échéances. Les contrôles détectent 654 interruptions et 8 410 prévisions restent valides. La visite individuelle de simulation persiste. Le gain du premier pas ne permet pas de conclure à une amélioration continue.
+
+## SCALA VIII · SELECTIO
+
+Le panneau SELECTIO compare le profil EVENTUS d’Origins dev.130.58 et le profil SELECTIO de dev.130.59. Pour reproduire la comparaison, utiliser deux arborescences séparées. La première doit correspondre au commit 3a83d32f97f3267879cca1fe618f56a8e6e77e0317933f5ee6ddd2add9aa8c0a.
+
+```sh
+node tools/potentia-autonomy.mjs ../origins-eventus temoin-sel.json --selectio --control
+node tools/potentia-autonomy.mjs ../arkhe-origins selectio.json --selectio --reference=temoin-sel.json
+node --test tests/potentia.test.mjs
+```
+
+Six pas de 0,5 s à la graine 427, hors génération, rendu, sérialisation, animaux et extensions régionales et résidentielles. Le compteur de décisions couvre les appels autonomes à la sélection. Dans ce scénario, tous ces appels surviennent au premier pas. Les reconductions de plans concernent les profils de règles. Les exclusions sont des occurrences et les ressources classées restent soumises à la validation du trajet. Le premier tableau porte sur les six pas. Le sélecteur de fenêtre permet de distinguer le démarrage des cinq pas suivants.
+
+| Habitants | Décisions EVENTUS (ms) | Décisions SELECTIO (ms) | Variation CPU totale | Variation hors premier pas |
+|---:|---:|---:|---:|---:|
+| 2 400 | 3 150 | 2 203 | +7,09 % | +31,95 % |
+| 5 000 | 10 875 | 5 716 | −20,45 % | +3,49 % |
+| 10 000 | 29 706 | 7 445 | −43,81 % | +1,37 % |
+
+Un témoin EVENTUS et deux passages SELECTIO sur machine partagée. Le rapport retient le second passage, exécuté sans tests en parallèle. Le premier donnait respectivement 2 596, 5 725 et 8 217 ms CPU pour les décisions. Le pic à 10 424 ms au troisième pas de 10 000 habitants est redescendu à 3 188 ms lors du second passage. Les empreintes des deux campagnes concordent avec les 18 états du témoin. Aucune conclusion sur la fluidité en rendu ni sur un régime continu.

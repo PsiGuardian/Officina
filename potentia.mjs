@@ -80,8 +80,13 @@ export function eventCosts(trial,mode='all',index=0){
  }).filter(r=>r.count).sort((a,b)=>b.ms-a.ms);
  return {total,rows};
 }
+export function selectionSummary(row){
+ const [population,before,after,,,same]=cohortSummary(row);
+ const decisions=r=>r.ticks.reduce((n,t)=>n+(t.costs.actorDecision?.ms??0),0);
+ return [population,before,after,decisions(row.before),decisions(row.after),same];
+}
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,previous,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes','eventus'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,previous,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes','selectio'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -93,20 +98,25 @@ async function start(){
   $(id).append(tr);
  }
  cohorts.rows.forEach((row,i)=>{
-  tableRow('cohortRows',cohortSummary(row));
+  tableRow('cohortRows',selectionSummary(row));
   $('population').append(new Option(fmt(row.population),i));
  });
- $('population').value=0;$('instant').max=cohorts.steps;$('instant').value=2;
+ $('population').value=0;$('instant').max=cohorts.steps;$('instant').value=1;
  function showCohorts(){
   const row=cohorts.rows[Number($('population').value)],n=Number($('instant').value);
   const c=row.after.ticks[n-1].field.cohorts;
+  const selection=row.after.ticks[n-1].field.selection;
+  $('selection').textContent=fmt(selection.compiled)+' plans construits · '+fmt(selection.shared)+' réutilisations · '+
+   fmt(selection.excluded)+' actions exclues par profil · '+fmt(selection.empty)+' sans destination · '+
+   fmt(selection.privateSkipped)+' ressources privées écartées · '+fmt(selection.rejected)+' autres refus · '+
+   fmt(selection.ranked)+' ressources classées · '+fmt(selection.reservationQueries)+' consultations des réservations';
   $('events').textContent=fmt(c.due)+' échéances · '+fmt(c.interrupts)+' interruptions · '+
    fmt(c.arrivals)+' inscriptions · '+fmt(c.departures)+' départs · '+fmt(c.repairs)+' vérifications complètes du registre · '+fmt(row.after.ticks[n-1].field.lessonPruned)+' recherches d’élèves évitées';
   const mode=$('windowCPU').value;
   const {total,rows}=eventCosts(row.after,mode,n-1);
   const ref=eventCosts(row.before,mode,n-1);
   const control=new Map(ref.rows.map(r=>[r.key,r.ms]));
-  $('cpuTotal').textContent='CPU du témoin '+fmt(ref.total)+' ms · EVENTUS '+fmt(total)+' ms';
+  $('cpuTotal').textContent='CPU EVENTUS '+fmt(ref.total)+' ms · SELECTIO '+fmt(total)+' ms';
   $('cpuRows').replaceChildren();
   for(const r of rows){
    const tr=document.createElement('tr');
@@ -118,7 +128,7 @@ async function start(){
   const old=previous.rows.find(r=>r.population===row.population)?.after.ticks[n-1];
   const base=old?.digest===row.after.ticks[n-1].digest?old.field.cohorts.urgent:null;
   $('priority').textContent=(base==null?'':'Prioritaires sous COHORTES '+fmt(base)+' → ')+
-   fmt(c.urgent+c.observed+c.active)+' sous EVENTUS · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+   fmt(c.urgent+c.observed+c.active)+' sous SELECTIO · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
    fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){

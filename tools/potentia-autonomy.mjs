@@ -11,10 +11,11 @@ const {metria}=await load('metria');
 const digest=text=>createHash('sha256').update(text).digest('hex');
 const cpu=()=>{const t=process.cpuUsage();return (t.user+t.system)/1000};
 metria.setClock(cpu);
-const eventus=process.argv.includes("--eventus"),discrete=eventus||process.argv.includes('--discretio'),cohorts=discrete||process.argv.includes('--cohortes'),control=process.argv.includes('--control');
+const selectio=process.argv.includes('--selectio'),eventus=selectio||process.argv.includes("--eventus"),discrete=eventus||process.argv.includes('--discretio'),cohorts=discrete||process.argv.includes('--cohortes'),control=process.argv.includes('--control');
 const ref=process.argv.find(s=>s.startsWith('--reference='))?.slice(12);
 const reference=ref?JSON.parse(readFileSync(ref,'utf8')):null;
-const report={schema:eventus?'eventus/1':discrete?'discretio/1':cohorts?'cohortes/1':'potentia-autonomy/1',steps:cohorts?6:3,seed:427,dt:.5,observer:{x:1800,z:1000},rows:[]};
+if(selectio&&control===!!reference)throw Error('SELECTIO exige un témoin EVENTUS avec --control ou --reference=chemin');
+const report={schema:selectio?'selectio/1':eventus?'eventus/1':discrete?'discretio/1':cohorts?'cohortes/1':'potentia-autonomy/1',steps:cohorts?6:3,seed:427,dt:.5,observer:{x:1800,z:1000},rows:[]};
 if(eventus&&reference&&(reference.schema!==report.schema||reference.seed!==report.seed||reference.dt!==report.dt||reference.steps!==report.steps))throw Error('Profil témoin incompatible');
 function run(population,potential){
  const w=createWorld({population,civ:'medieval',seed:report.seed,animals:0,regional:false,habitableHomes:false});
@@ -45,11 +46,11 @@ function run(population,potential){
  return {ticks,decisions:groups.actorDecision?.count??0,collisions:groups.collisionQuery?.count??0,segments:groups.routePlanning?.count??0};
 }
 for(const population of [2400,5000,10000]){
- const before=reference?reference.rows.find(r=>r.population===population)?.before:run(population,false);
+ const before=reference?reference.rows.find(r=>r.population===population)?.before:run(population,selectio);
  if(!before||before.ticks.length!==report.steps)throw Error('Témoin incomplet');
  if(control){report.rows.push({population,before});continue}
  const after=run(population,true);
  if(before.decisions!==after.decisions||before.ticks.some((t,i)=>t.digest!==after.ticks[i].digest))throw Error('Divergence '+population);
  report.rows.push({population,before,after});
 }
-writeFileSync(process.argv[3]??(eventus?'eventus.json':discrete?'discretio.json':cohorts?'cohortes.json':'potentia-autonomy.json'),JSON.stringify(report));
+writeFileSync(process.argv[3]??(selectio?'selectio.json':eventus?'eventus.json':discrete?'discretio.json':cohorts?'cohortes.json':'potentia-autonomy.json'),JSON.stringify(report));
