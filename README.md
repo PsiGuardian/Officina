@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.42.0
+# ARKHÉ · OFFICINA 0.43.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -148,3 +148,7 @@ AEQUILIBRIUM propose par défaut **Historique Origins**, qui appelle le port nat
 ### KARTING MAGNA IV · PORTATIO
 
 L’atelier VELOCITAS → Équipement pilote → Portage à deux présente les gestes partagés avec Origins, avec sélection du châssis, de la tenue, du LOD et de la seconde de la manœuvre. L’écart calculé des paumes est exportable en JSON. Voir [le contrat et les limites](docs/KARTING-MAGNA-IV.md).
+
+### URBIS II · VIVENTIA
+
+Le banc URBIS lit les ports Origins vérifiés : phases du carrefour, passage piéton, commande de freinage et éclairage jour/nuit. Aucun moteur de circulation dupliqué.

@@ -17,7 +17,7 @@ test('URBIS · ne sert que les sources montées, vérifiées et inchangées',asy
  }
  await writeFile(join(dir,'SHA256SUMS'),sums.join('\n'));
  const mounted=await prepareUrbisSource(dir);
- assert.equal(mounted.identity.ports.length,8);
+ assert.equal(mounted.identity.ports.length,11);
  async function read(path,method='GET'){
   const output={};
   const res={writeHead(status,headers){Object.assign(output,{status,headers});return this},end(body){output.body=body}};

@@ -26,3 +26,5 @@ small{display:block;margin-top:12px;font-size:.78rem}
 #verdict[data-clear=true]{color:var(--ice)}
 footer{flex-wrap:wrap;font-size:.8rem}
 @media(max-width:730px){section{flex-direction:column}#view{min-height:260px}.panel{width:auto;padding:18px}.road{padding:10px}.overlay{padding-inline:15px}header{font-size:.66rem}}
+
+#crossing{width:auto;margin-left:auto}

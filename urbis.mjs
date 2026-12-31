@@ -33,8 +33,8 @@ async function start(){
  const response=await fetch('./urbis-manifest.json',{cache:'no-store'}),m=await response.json();
  if(!response.ok||m.schema!=='officina-urbis/1')throw Error(m.error||'Raccord Origins indisponible');
  const port=name=>import(m.ports.find(f=>f.path==='src/'+name).url);
- const [lux,atm,skyPort,caelum,profiles,road]=await Promise.all(
-  ['lumen/solar-light.mjs','lumen/atmosphere-sky.mjs','lumen/urbis-sky.mjs','lumen/caelum.mjs','lumen/luminis-profiles.mjs','road-passing.js'].map(port)
+ const [lux,atm,skyPort,caelum,profiles,road,network,signals,lighting]=await Promise.all(
+  ['lumen/solar-light.mjs','lumen/atmosphere-sky.mjs','lumen/urbis-sky.mjs','lumen/caelum.mjs','lumen/luminis-profiles.mjs','road-passing.js','road-layout.js','urbis-traffic.js','urbis-light.js'].map(port)
  );
  const renderer=new T.WebGLRenderer({canvas:$('sky'),antialias:true});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.1,200);
@@ -52,7 +52,7 @@ async function start(){
  $('weather').value='clouds';
  $('source').textContent='Origins · '+m.ports.length+' fichiers vérifiés · SHA-256 '+m.sha256.slice(0,12);
  $('bench').hidden=false;
- let reference=false,now=0,light,traffic;
+ let reference=false,now=0,light,traffic,junction;
  function draw(){
   const {clientWidth:w,clientHeight:h}=$('view');
   if(!w||!h)return;
@@ -68,7 +68,9 @@ async function start(){
   $('clock').textContent=pad(Math.floor(minute/60))+':'+pad(minute%60);
   $('label').textContent=reference?'LUX · référence':'URBIS · '+profiles.SKY_LABELS[mode];
   $('detail').textContent=reference?'Ciel procédural':info.steps?'Panorama · 6 pas volumétriques':'Panorama · couche légère';
-  light={minute,angle,mode,quality,reference,info,sun:sun.intensity,ambient:hemisphere.intensity};
+  const night=lighting.urbanNight(minute,conditions);
+  $('night').textContent='Éclairage urbain : '+Math.round(night*100)+' % · phares '+(lighting.headlightsOn({driver:'pilote'},night)?'actifs':'éteints');
+  light={minute,angle,mode,quality,reference,info,sun:sun.intensity,ambient:hemisphere.intensity,night};
  }
  function assess(){
   const key=$('case').value;
@@ -82,6 +84,22 @@ async function start(){
   plot(plan,input,road.passingOffset);
   traffic={input,plan};
  }
+ const plan={streets:[{a:{x:-95,z:0},b:{x:-75,z:0},region:'bench',width:6.6}]};
+ const j=signals.urbanJunctions(plan,'bench',network.ROAD,network.ROAD_HALF)[0];
+ function assessJunction(){
+  const elapsed=+$('phase').value-j.phase+60,phase=signals.junctionPhase(j,elapsed),cross=signals.ringCrossings(j)[0];
+  const v={x:j.x+2.55,z:cross.z-cross.hz-2.25-.65,angle:0,speed:0};
+  const agents=$('crossing').checked?[{species:'human',health:100,x:j.x,z:cross.z}]:[];
+  const command=signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25);
+  $('phaseTime').textContent=$('phase').value+' s';
+  $('intersection').textContent='Anneau : '+({red:'rouge',amber:'orange',green:'vert'}[phase.ring])+' · '+(command?'Arrêt : '+(command.reason==='pedestrian'?'piéton':'feu'):'Passage autorisé');
+  const g=$('junction').getContext('2d');g.fillStyle='#748375';g.fillRect(0,0,720,320);g.fillStyle='#394448';g.fillRect(300,0,120,320);g.fillRect(360,120,360,80);
+  const c={red:'#f5574b',amber:'#ffbb44',green:'#56d987'};g.fillStyle=c[phase.ring];g.fillRect(426,75,18,28);g.fillStyle=c[phase.side];g.fillRect(448,210,18,28);
+  g.fillStyle='#e7e4dc';for(const y of [92,211])for(let x=306;x<420;x+=15)g.fillRect(x,y,8,17);
+  g.fillStyle='#b3f4e3';g.fillRect(378,30,22,44);if(agents.length){g.fillStyle='#ffae70';g.beginPath();g.arc(353,101,8,0,2*Math.PI);g.fill();}
+  junction={phase,command,elapsed,pedestrian:!!agents.length};
+ }
+ $('phase').oninput=assessJunction;$('crossing').oninput=assessJunction;assessJunction();
  for(const id of ['minute','yaw','weather','quality'])$(id).oninput=draw;
  for(const id of ['case','distance'])$(id).oninput=assess;
  $('compare').onclick=()=>{
@@ -93,7 +111,7 @@ async function start(){
  };
  $('export').onclick=()=>{
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({sha256:m.sha256,light,traffic},null,2)],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({sha256:m.sha256,light,traffic,junction},null,2)],{type:'application/json'}));
   a.download='URBIS.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  };
  const observer=new ResizeObserver(draw);observer.observe($('view'));
