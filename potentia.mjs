@@ -70,8 +70,8 @@ const names={
  society:'Société',settlement:'Habitat et production',history:'Historique',rescue:'Secours',resources:'Ressources',
  aquatic:'Écologie',agents:'Phase des agents',deaths:'Décès'
 };
-export function eventCosts(trial,mode='all',index=0){
- const ticks=mode==='tick'?[trial.ticks[index]]:mode==='warm'?trial.ticks.slice(1):mode==='cold'?trial.ticks.slice(0,1):trial.ticks;
+export function eventCosts(trial,mode='all',index=0,warmup=1){
+ const ticks=mode==='tick'?[trial.ticks[index]]:mode==='warm'?trial.ticks.slice(warmup):mode==='cold'?trial.ticks.slice(0,warmup):trial.ticks;
  const total=ticks.reduce((n,t)=>n+t.ms,0);
  const rows=Object.entries(names).map(([key,title])=>{
   let count=0,ms=0;
@@ -85,8 +85,14 @@ export function selectionSummary(row){
  const decisions=r=>r.ticks.reduce((n,t)=>n+(t.costs.actorDecision?.ms??0),0);
  return [population,before,after,decisions(row.before),decisions(row.after),same];
 }
+export function continuousSummary(row,warmup){
+ const sum=(trial,key)=>trial.ticks.slice(warmup).reduce((n,t)=>n+(key?t.costs[key]?.ms??0:t.ms),0);
+ const pair=key=>[sum(row.before,key),sum(row.after,key)];
+ const peaks=[row.before,row.after].map(r=>Math.max(...r.ticks.slice(warmup).map(t=>t.ms)));
+ return [row.population,...pair(),...peaks,...pair('collisionQuery'),...pair('walkAdmission'),...pair('traversalStep'),cohortSummary(row)[5]];
+}
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,previous,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes','selectio'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','transitus'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -98,13 +104,16 @@ async function start(){
   $(id).append(tr);
  }
  cohorts.rows.forEach((row,i)=>{
-  tableRow('cohortRows',selectionSummary(row));
+  tableRow('cohortRows',continuousSummary(row,cohorts.warmup));
   $('population').append(new Option(fmt(row.population),i));
  });
  $('population').value=0;$('instant').max=cohorts.steps;$('instant').value=1;
  function showCohorts(){
   const row=cohorts.rows[Number($('population').value)],n=Number($('instant').value);
   const c=row.after.ticks[n-1].field.cohorts;
+  const tr=row.after.ticks[n-1].field.transitus;
+  $('corridors').textContent=fmt(tr.built)+' corridors construits · '+fmt(tr.hits)+' réutilisations · '+
+   fmt(tr.collisions)+' consultations pour les collisions · '+fmt(tr.crossings)+' pour les franchissements';
   const selection=row.after.ticks[n-1].field.selection;
   $('selection').textContent=fmt(selection.compiled)+' plans construits · '+fmt(selection.shared)+' réutilisations · '+
    fmt(selection.excluded)+' actions exclues par profil · '+fmt(selection.empty)+' sans destination · '+
@@ -113,10 +122,10 @@ async function start(){
   $('events').textContent=fmt(c.due)+' échéances · '+fmt(c.interrupts)+' interruptions · '+
    fmt(c.arrivals)+' inscriptions · '+fmt(c.departures)+' départs · '+fmt(c.repairs)+' vérifications complètes du registre · '+fmt(row.after.ticks[n-1].field.lessonPruned)+' recherches d’élèves évitées';
   const mode=$('windowCPU').value;
-  const {total,rows}=eventCosts(row.after,mode,n-1);
-  const ref=eventCosts(row.before,mode,n-1);
+  const {total,rows}=eventCosts(row.after,mode,n-1,cohorts.warmup);
+  const ref=eventCosts(row.before,mode,n-1,cohorts.warmup);
   const control=new Map(ref.rows.map(r=>[r.key,r.ms]));
-  $('cpuTotal').textContent='CPU EVENTUS '+fmt(ref.total)+' ms · SELECTIO '+fmt(total)+' ms';
+  $('cpuTotal').textContent='CPU SELECTIO '+fmt(ref.total)+' ms · TRANSITUS '+fmt(total)+' ms';
   $('cpuRows').replaceChildren();
   for(const r of rows){
    const tr=document.createElement('tr');
@@ -125,10 +134,8 @@ async function start(){
    }
    $('cpuRows').append(tr);
   }
-  const old=previous.rows.find(r=>r.population===row.population)?.after.ticks[n-1];
-  const base=old?.digest===row.after.ticks[n-1].digest?old.field.cohorts.urgent:null;
-  $('priority').textContent=(base==null?'':'Prioritaires sous COHORTES '+fmt(base)+' → ')+
-   fmt(c.urgent+c.observed+c.active)+' sous SELECTIO · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+  $('priority').textContent=
+   fmt(c.urgent+c.observed+c.active)+' sous TRANSITUS · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
    fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SELECTIO · OFFICINA</title>
+<title>TRANSITUS · OFFICINA</title>
 <style>
 *{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:3vw;background:#091619;color:#e4eeea;font:16px/1.5 system-ui}a,small,label{color:#8edfc9}h1{font:clamp(34px,6vw,72px) Georgia;margin:.25em 0;color:#ffdfa9}h2{font:28px Georgia}p{color:#b4c8c8;max-width:82ch}section{border:1px solid #335051;border-radius:16px;background:#102325;padding:18px;margin:18px 0;overflow:auto}select,input{display:block;width:100%;margin:6px 0;accent-color:#e0bb71}select{font:inherit;background:#173236;color:white;border:1px solid #466966;padding:8px;border-radius:8px}#controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}svg{display:block;width:100%;background:#0b1c20;border-radius:12px;margin:12px auto;max-height:48vh}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #334748;padding:10px}td:first-child,th:first-child{text-align:left}strong{color:#ffe5b1}#message{color:#ffc99a}
 #groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
@@ -9,17 +9,19 @@
 <body><a href="./">← OFFICINA</a> · <a href="./metria.html?potentia">Campagne ATLAS</a>
 <h1>Champ des possibles</h1>
 <p>Explorez les chemins connus depuis la dernière position certaine. Une proximité prévue ne crée ni souvenir ni échange.</p>
-<section><h2>SELECTIO · Choix autonomes</h2>
-<p>Six pas autonomes de 0,5 s à froid, sans extensions régionales, parc résidentiel ATLAS ni animaux. CPU en millisecondes, hors rendu. Chaque paire compare EVENTUS à SELECTIO.</p>
-<div style="overflow:auto"><table><thead><tr><th>Habitants</th><th>CPU EVENTUS</th><th>CPU SELECTIO</th><th>Décisions avant (ms)</th><th>Décisions après (ms)</th><th>États identiques</th></tr></thead><tbody id="cohortRows"></tbody></table></div>
+<section><h2>TRANSITUS · Corridors de marche</h2>
+<p>27 pas consécutifs de 0,5 s par population. Les colonnes comparent SELECTIO puis TRANSITUS en millisecondes CPU sur les 24 derniers pas. Monde médiéval sans rendu, animaux, extensions régionales ni parc résidentiel ATLAS.</p>
+<div style="overflow:auto"><table><thead><tr><th>Habitants</th><th colspan="2">Total</th><th colspan="2">Pic par pas</th><th colspan="2">Collisions</th><th colspan="2">Marche</th><th colspan="2">Franchissements</th><th>Traces et sauvegarde identiques</th></tr><tr><th></th><th>Avant</th><th>Après</th><th>Avant</th><th>Après</th><th>Avant</th><th>Après</th><th>Avant</th><th>Après</th><th>Avant</th><th>Après</th><th></th></tr></thead><tbody id="cohortRows"></tbody></table></div>
+<small>Les mesures se recouvrent. Les traces intermédiaires suivent le temps, le générateur aléatoire, les positions horizontales, les actions, la santé et les besoins. Le dernier pas compare la sauvegarde complète.</small>
+<p id="corridors" aria-live="polite"></p>
 <p><label>Population <select id="population"></select></label> <label>Instant <input id="instant" type="range" min="1" value="1" step="1"></label></p>
 <p id="selection" aria-live="polite"></p>
 <small>Compteurs du pas choisi. Les plans partagés rassemblent les règles communes. Les exclusions sont comptées par évaluation et peuvent concerner plusieurs fois la même ressource.</small>
 <p id="events"></p>
-<label>Fenêtre CPU <select id="windowCPU"><option value="all">Six pas</option><option value="cold">Démarrage</option><option value="warm">Pas 2 à 6</option><option value="tick">Instant choisi</option></select></label>
+<label>Fenêtre CPU <select id="windowCPU"><option value="all">27 pas</option><option value="cold">Pas 1 à 3</option><option value="warm">Pas 4 à 27</option><option value="tick">Instant choisi</option></select></label>
 <p id="cpuTotal"></p>
 <div style="overflow:auto"><table><thead><tr><th>Mécanisme</th><th>Appels essai</th><th>CPU témoin (ms)</th><th>CPU essai (ms)</th><th>µs / appel</th><th>% du CPU</th></tr></thead><tbody id="cpuRows"></tbody></table></div>
-<p><small>Mesures inclusives sur le processus Node. Les lignes se recouvrent, par exemple la révision fait partie du contrôle des événements. Un tiret indique une mesure indisponible. Les deux versions utilisent les mêmes sondes. <a href="./selectio.json" download>Exporter les compteurs JSON</a></small></p>
+<p><small>Mesures inclusives sur le processus Node. Les lignes se recouvrent, par exemple la révision fait partie du contrôle des événements. Un tiret indique une mesure indisponible. Les deux versions utilisent les mêmes sondes. <a href="./transitus.json" download>Exporter les compteurs JSON</a></small></p>
 <div id="groups"></div><p id="priority"></p><p id="agenda" aria-live="polite"></p>
 <small>La reconduction réutilise une prévision. Les besoins et les décisions individuelles restent actifs. Les échéances sont exprimées en temps de jeu. PERICULUM désigne une urgence individuelle. OBSERVATUS signale un habitant visible ou contrôlé. Le voisinage conserve ses contrôles physiques. Les activités analytiques utilisent une échéance de fin à vitesse constante.</small></section>
 <div id="message" role="status">Lecture des mesures…</div>
@@ -42,7 +44,7 @@
 <table><thead><tr><th>Habitants</th><th>Décisions</th><th>Collisions natives</th><th>Avec POTENTIA</th><th>Segments natifs</th><th>Avec POTENTIA</th><th>Identité</th></tr></thead><tbody id="autonomy"></tbody></table>
 </section>
 <section><h2>Charge de marche</h2>
-<p>Six pas de 0,5 s dans Origins sur des trajets imposés. Moyennes de deux passages dans chaque mode, ordre inversé. Le CPU couvre la boucle logique, hors rendu et génération. Les collisions sont les appels au contrôle complet.</p>
+<p>27 pas de 0,5 s dans Origins sur des trajets imposés. Moyennes de deux passages dans chaque mode, ordre inversé. Le CPU couvre la boucle logique, hors rendu et génération. Les collisions sont les appels au contrôle complet.</p>
 <table><thead><tr><th>Habitants</th><th>Collisions natives</th><th>Avec POTENTIA</th><th>CPU natif (ms)</th><th>Avec POTENTIA (ms)</th><th>État identique</th></tr></thead><tbody id="results"></tbody></table>
 <p id="atlas"></p><p id="cross"></p><a href="./metria.html?potentia">Examiner les compteurs par pas dans METRIA →</a></section>
 <script type="module" src="./potentia.mjs"></script></body></html>

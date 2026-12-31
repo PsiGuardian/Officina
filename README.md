@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.57.0
+# ARKHÉ · OFFICINA 0.58.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -310,7 +310,7 @@ Les 18 sauvegardes concordent avec le témoin natif et la campagne DISCRETIO. Su
 
 ## SCALA VIII · SELECTIO
 
-Le panneau SELECTIO compare le profil EVENTUS d’Origins dev.130.58 et le profil SELECTIO de dev.130.59. Pour reproduire la comparaison, utiliser deux arborescences séparées. La première doit correspondre au commit 3a83d32f97f3267879cca1fe618f56a8e6e77e0317933f5ee6ddd2add9aa8c0a.
+Le rapport historique `selectio.json` compare le profil EVENTUS d’Origins dev.130.58 et le profil SELECTIO de dev.130.59. Pour reproduire la comparaison, utiliser deux arborescences séparées. La première doit correspondre au commit 3a83d32f97f3267879cca1fe618f56a8e6e77e0317933f5ee6ddd2add9aa8c0a.
 
 ```sh
 node tools/potentia-autonomy.mjs ../origins-eventus temoin-sel.json --selectio --control
@@ -327,3 +327,27 @@ Six pas de 0,5 s à la graine 427, hors génération, rendu, sérialisation, ani
 | 10 000 | 29 706 | 7 445 | −43,81 % | +1,37 % |
 
 Un témoin EVENTUS et deux passages SELECTIO sur machine partagée. Le rapport retient le second passage, exécuté sans tests en parallèle. Le premier donnait respectivement 2 596, 5 725 et 8 217 ms CPU pour les décisions. Le pic à 10 424 ms au troisième pas de 10 000 habitants est redescendu à 3 188 ms lors du second passage. Les empreintes des deux campagnes concordent avec les 18 états du témoin. Aucune conclusion sur la fluidité en rendu ni sur un régime continu.
+
+## SCALA IX · TRANSITUS
+
+Dans le panneau TRANSITUS, comparer les colonnes avant et après puis choisir une population, un pas ou une fenêtre CPU. Le témoin utilise Origins dev.130.59 (212a9aef6ae457f2cc6cc43d17db50a5214d54a6e23ded50e8f53f53d0174da5), l’essai dev.130.60. Base OFFICINA bb0071b1f9792a8d2107467e7f67586e7c79ada4.
+
+```sh
+node tools/potentia-autonomy.mjs ../Origins-SELECTIO /tmp/scala-control.json --transitus --control
+node tools/potentia-autonomy.mjs ../arkhe-origins transitus.json --transitus --reference=/tmp/scala-control.json
+node --test tests/potentia.test.mjs
+```
+
+Node 24.24.0, une paire de passages successifs sur machine partagée. Chaque monde médiéval de graine 427 évolue librement pendant 27 pas consécutifs de 0,5 s. Observateur fixe éloigné, visibilité vide, sans animaux, extensions régionales, parc résidentiel ATLAS ou rendu. Les trois premiers pas restent consultables séparément. La fenêtre mesurée couvre 12 secondes de jeu. Les sondes inclusives de temps CPU du processus ont un coût et se recouvrent. Ces mesures ne prédisent ni les FPS ni la stabilité sur une session longue.
+
+Chaque pas intermédiaire compare l’empreinte de l’état du générateur aléatoire, du temps écoulé et, pour chaque habitant, de son identité, sa position horizontale, son action, sa santé et ses besoins. Seul le dernier pas sérialise le monde entier afin de ne pas matérialiser les poses différées en cours de campagne. Les réutilisations incluent les consultations successives d’un même habitant.
+
+| Habitants | CPU total (ms) | Pic (ms) | Collisions (ms) | Marche (ms) | Franchissements (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 2400 | 30079 → 21961 | 2851 → 2078 | 18731 → 12332 | 4888 → 3521 | 1900 → 880 |
+| 5000 | 62856 → 33658 | 7793 → 6412 | 37173 → 17079 | 9194 → 4815 | 3208 → 1346 |
+| 10000 | 142796 → 93065 | 21959 → 20544 | 76828 → 40514 | 18950 → 11628 | 6752 → 3122 |
+
+SELECTIO → TRANSITUS. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de requêtes de collision restent identiques. Le gain porte sur le coût de leur traitement.
+
+À 10 000 habitants, au pas 20, la phase Habitat et production occupe 16 842 ms sur 20 544 ms CPU. La présélection géométrique ne résout donc pas ce pic.

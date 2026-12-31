@@ -187,3 +187,28 @@ test('SELECTIO · choix, réservations et CPU comparés à EVENTUS',()=>{
   }
  }
 });
+
+import {continuousSummary} from '../potentia.mjs';
+test('TRANSITUS · fenêtres continues, traces, sauvegardes et mesures physiques',()=>{
+ const data=read('transitus');
+ assert.equal(data.schema,'transitus/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.equal(data.warmup,3);
+ for(const row of data.rows){
+  const summary=continuousSummary(row,data.warmup);
+  assert.equal(summary.at(-1),true);
+  assert.ok(summary.slice(1,-1).every(v=>Number.isFinite(v)&&v>0));
+  for(const [i,trial] of [row.before,row.after].entries()){
+   assert.equal(trial.ticks.length,27);
+   const cold=eventCosts(trial,'cold',0,data.warmup).total;
+   const warm=eventCosts(trial,'warm',0,data.warmup).total;
+   assert.equal(summary[i+1],warm);
+   assert.ok(Math.abs(cold+warm-eventCosts(trial).total)<1e-6);
+  }
+  assert.equal(row.before.collisions,row.after.collisions);
+  for(const tick of row.after.ticks.slice(data.warmup)){
+   const t=tick.field.transitus;
+   assert.ok(t.built>0&&t.hits>0&&t.crossings>0&&t.collisions>0);
+  }
+ }
+});
