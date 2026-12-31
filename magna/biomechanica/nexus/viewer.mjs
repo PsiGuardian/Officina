@@ -57,7 +57,7 @@ function render(){
  if(loading||!nx)return;
  const w=$('view').clientWidth,h=$('view').clientHeight;renderer.setSize(w,h,false);
  const ref=!!m?.ref;
- $('leftTitle').textContent=ref?'CMU · Référence synchronisée':'SANS NEXUS';$('rightTitle').textContent=ref?'CMU · Même capture':'AVEC NEXUS · XVI-A';
+ $('leftTitle').textContent=ref?'CMU · Référence synchronisée':'SANS NEXUS';$('rightTitle').textContent=ref?'CMU · Même capture':'AVEC NEXUS · XVI-A / GM3';
  views.forEach((v,i)=>{
   const width=i===0?Math.floor(w/2):w-Math.floor(w/2),x=i===0?0:Math.floor(w/2);
   v.camera.aspect=width/h;const ground=!ref&&m?.position,center=ground?.68:.85;const r=ref?4.7:ground?4.1:3.8;
@@ -80,6 +80,6 @@ let dragging=null;$('view').onpointerdown=e=>{dragging=e.clientX;$('view').setPo
 const key='officina.nexus.reviews.xvi.gm1';let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
 $('save').onclick=()=>{if(loading||!m)return;
  if($('verdict').value==='rejected'&&!$('comment').value.trim()){$('saved').textContent='Décris le défaut avant de rejeter cette phase.';return;}
- const row={release:'XVI-A-GM2',sourceLine:m.grappleMapLine??'',residualM:m.contactResidual??'',offsetM:m.after?.visualOffset??'',near:m.reachableContacts??'',transition:m.transition??'',a:$('a').value,b:$('b').value,mode:$('mode').value,top:$('top').value,time:time.toFixed(3),verdict:$('verdict').value,comment:$('comment').value,penetration:m?.after?.penetration??'',reference:m?.ref??'',date:new Date().toISOString()};rows.push(row);try{localStorage.setItem(key,JSON.stringify(rows));$('saved').textContent=rows.length+' avis enregistrés';}catch{$('saved').textContent='Avis conservés en mémoire uniquement : exportez-les.'}};
+ const row={release:'XVI-A-GM3',sourceLine:m.grappleMapLine??'',residualM:m.contactResidual??'',offsetM:m.after?.visualOffset??'',near:m.reachableContacts??'',transition:m.transition??'',a:$('a').value,b:$('b').value,mode:$('mode').value,top:$('top').value,time:time.toFixed(3),verdict:$('verdict').value,comment:$('comment').value,penetration:m?.after?.penetration??'',reference:m?.ref??'',date:new Date().toISOString()};rows.push(row);try{localStorage.setItem(key,JSON.stringify(rows));$('saved').textContent=rows.length+' avis enregistrés';}catch{$('saved').textContent='Avis conservés en mémoire uniquement : exportez-les.'}};
 $('csv').onclick=()=>{const keys=['release','a','b','mode','top','time','verdict','comment','penetration','reference','date','residualM','offsetM','near','transition','sourceLine'],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+keys.join(';')+'\n'+rows.map(r=>keys.map(k=>q(r[k])).join(';')).join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NEXUS-XVI-validations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 new ResizeObserver(()=>render()).observe($('view'));await load();requestAnimationFrame(tick);

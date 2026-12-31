@@ -108,7 +108,7 @@ function layout(players,ctx,state){
  const bottomHip=at(center,F,L,0,.17*k,-.12*q),kind=ctx.position;
  let topHip=at(bottomHip,F,L,0,.30*j,.48*q),bottomUp=F.clone().negate(),bottomFwd=Y.clone(),topUp=Y.clone().addScaledVector(F,-.65).normalize(),topFwd=F.clone().negate();
  if(kind==='half')topHip=at(bottomHip,F,L,.13*q,.29*j,.26*q);
- if(kind==='mount')topHip=at(bottomHip,F,L,0,.26*j,-.05*q);
+ if(kind==='mount')topHip=at(bottomHip,F,L,0,.26*j,.025*q);
  if(kind==='side'){
   topHip=at(bottomHip,F,L,.34*q,.28*j,-.35*q);
   topUp=L.clone().negate().addScaledVector(Y,.03).normalize();topFwd=Y.clone().negate().addScaledVector(L,-.22).normalize();
@@ -217,6 +217,43 @@ function surfaceContact(own,partner,side,boneA,boneB,u=.5,offset=null){
  const palm=axis.dot(target.clone().sub(shoulder))<0?axis.negate():axis;
  return {target,direction:palm,partnerBone:boneA};
 }
+// A contact can slide along the same anatomical surface while the pair moves.
+// Retain the reference anchor whenever it is reachable. If it is outside
+// the arm's reach, choose the closest point of the same ribcage capsule.
+function reachableTrunk(A,B,side,preferred){
+ const shoulder=point(A,'upperarm'+side),elbow=point(A,'lowerarm'+side);
+ const reach=shoulder.distanceTo(elbow)+elbow.distanceTo(point(A,'hand'+side));
+ if(shoulder.distanceTo(preferred.target)<=reach*.985)return preferred;
+ const a=point(B,'spine_03'),b=point(B,'spine_05'),axis=b.clone().sub(a);
+ const u=clamp(shoulder.clone().sub(a).dot(axis)/Math.max(axis.lengthSq(),1e-9),.08,.92);
+ return surfaceContact(A,B,side,'spine_03','spine_05',u);
+}
+// Choose a real mat support outside the partner's torso projection. The
+// search scores the whole shoulder-to-palm path, not just its end point.
+function matSupport(A,B,side,E){
+ const {F,L,floor}=E,sg=side==='_l'?1:-1;
+ const shoulder=point(A,'upperarm'+side),elbow=point(A,'lowerarm'+side);
+ const reach=shoulder.distanceTo(elbow)+elbow.distanceTo(point(A,'hand'+side));
+ const y=floor+.065*scale(A);
+ const maxSpan=Math.sqrt(Math.max(0,(reach*.985)**2-(shoulder.y-y)**2));
+ const span=Math.min(.225*scale(A),maxSpan),preferred=shoulder.clone().addScaledVector(L,-sg*.85*span).addScaledVector(F,-.527*span);preferred.y=y;
+ const body=capsules(B).filter(c=>c.type==='core'||c.type==='leg');
+ let best=preferred,score=Infinity;
+ for(const r of [span,Math.min(maxSpan,.34*scale(A)),maxSpan]){
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4,dir=L.clone().multiplyScalar(-sg*Math.cos(angle)).addScaledVector(F,Math.sin(angle));
+   const h=shoulder.clone().addScaledVector(dir,r);h.y=y;
+   let cost=h.distanceTo(preferred)*.15;
+   for(const c of body){
+    const d=closest(shoulder,h,c.a,c.b).distance;
+    cost+=Math.max(0,c.r+.045*scale(A)-d)*2;
+    cost+=Math.max(0,c.r+.046*scale(A)-closest(h,h,c.a,c.b).distance)*3;
+   }
+   if(cost<score){score=cost;best=h;}
+  }
+ }
+ return best;
+}
 function grips(players,ctx,E){
  const {F,L,floor,top,bottom}=E,A=players[top].a,B=players[bottom].a,items=[];
  for(const side of S){
@@ -231,14 +268,10 @@ function grips(players,ctx,E){
    const g=surfaceContact(B,A,side,'lowerarm'+nearer,'hand'+nearer,u);
    items.push({A:B,side,...g,pole:point(B,'upperarm'+side).addScaledVector(L,sg*.30).add(V(0,.15,0)),label:'grip-arm'});
    if(ctx.position==='side'||ctx.position==='mount'||ctx.mode==='pass'){
-    const shoulder=point(A,'upperarm'+side),elbow=point(A,'lowerarm'+side);
-    const reach=shoulder.distanceTo(elbow)+elbow.distanceTo(point(A,'hand'+side));
-    const y=floor+.065*scale(A);
-    const span=Math.min(.225*scale(A),Math.sqrt(Math.max(0,(reach*.98)**2-(shoulder.y-y)**2)));
-    const h=shoulder.clone().addScaledVector(L,-sg*.85*span).addScaledVector(F,-.527*span);h.y=y;
+    const h=matSupport(A,B,side,E);
     items.push({A,side,target:h,direction:F.clone().negate(),pole:point(A,'upperarm'+side).addScaledVector(L,-sg*.28).add(V(0,.10,0)),label:'mat-post'});
    }else{
-    const g2=surfaceContact(A,B,side,'spine_03','spine_05',.38,L.clone().multiplyScalar(-sg).addScaledVector(Y,.7));
+    const g2=reachableTrunk(A,B,side,surfaceContact(A,B,side,'spine_03','spine_05',.38,L.clone().multiplyScalar(-sg).addScaledVector(Y,.7)));
     items.push({A,side,...g2,pole:point(A,'upperarm'+side).addScaledVector(L,-sg*.24).add(V(0,-.17,0)),label:'trunk-contact'});
    }
   }else{
@@ -373,6 +406,44 @@ function closeReach(P,ctx,E){
   }
  }
 }
+// Recovery of the shared body geometry when a surface is still out of reach.
+// Test both translation and torso rotation about the actual pelvis. No bone
+// length changes or contact-target clamping are permitted.
+function recoverReach(P,ctx,E){
+ for(let pass=0;pass<4;pass++){
+  const initial=gripError(P,ctx,E);if(initial<=.035)break;
+  const before=measurePair(P),saved=P.map(p=>snap(p.a));
+  let best=initial,chosen=null;
+  for(const g of grips(P,ctx,E).filter(g=>point(g.A,'hand'+g.side).distanceTo(g.target)>.035)){
+   const A=g.A,B=P.find(p=>p.a!==A).a;
+   const error=g.target.clone().sub(point(A,'hand'+g.side));
+   const h=point(A,'pelvis'),shoulder=point(A,'upperarm'+g.side);
+   const from=shoulder.clone().sub(h).normalize(),to=g.target.clone().sub(h).normalize();
+   const rotation=Q().setFromUnitVectors(from,to);
+   for(const kind of [0,1,2,3]){
+    P.forEach((p,i)=>mix(p.a,saved[i],0));
+    if(kind===0||kind===1){
+     const delta=error.clone().clampLength(0,kind===0?.12:.23);
+     const horizontal=delta.clone().setY(0).multiplyScalar(.5);
+     translate(A,horizontal.clone().add(V(0,delta.y,0)));translate(B,horizontal.negate());
+    }else{
+     const q=Q().slerp(rotation,kind===2?.18:.36);
+     worldRotate(A.scene,q.multiply(A.scene.getWorldQuaternion(Q())));
+     translate(A,h.clone().sub(point(A,'pelvis')));
+    }
+    for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+    projectGrips(P,ctx,E,4);
+    for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+    const m=measurePair(P),e=gripError(P,ctx,E);
+    if(e<best-.001&&m.penetration<=Math.max(.06,before.penetration+.018)&&m.corePenetration<=Math.max(.018,before.corePenetration+.005)&&m.visualOffset<=before.visualOffset+.045){
+     best=e;chosen=P.map(p=>snap(p.a));
+    }
+   }
+  }
+  P.forEach((p,i)=>mix(p.a,(chosen??saved)[i],0));
+  if(!chosen)break;
+ }
+}
 // Search alternative knee/foot and elbow bends while preserving segment length.
 // Accept a candidate only when it reduces measured overlap and does not
 // sacrifice the current reachable grip. Capsules are conservative proxies.
@@ -406,6 +477,50 @@ function clearanceSearch(P,ctx,E,passes){
   if(!accepted)break;
  }
 }
+// A second stage resolves collisions that a single limb cannot avoid. Move
+// the paired bodies only within a bounded neighbourhood of the reference,
+// then restore the leg supports and reproject the live contact surfaces.
+function adjustGround(P,ctx,E,passes=2){
+ if(!ctx.position)return;
+ const A=P[ctx.top].a,B=P[1-ctx.top].a;
+ const quality=()=>{const m=measurePair(P);return {m,e:gripError(P,ctx,E),cost:m.penetration*2+m.totalPenetration*.25+m.corePenetration*2+m.visualOffset*.35}};
+ let best=quality();
+ for(let pass=0;pass<passes;pass++){
+  if(best.m.penetration<.035&&best.m.visualOffset<.09)break;
+  const old=P.map(p=>snap(p.a));
+  const topError=pos(P[ctx.top].frame).sub(point(A,'pelvis')).setY(0);
+  const bottomError=pos(P[1-ctx.top].frame).sub(point(B,'pelvis')).setY(0);
+  const align=topError.sub(bottomError).multiplyScalar(.5).clampLength(0,.085);
+  const hit=collisions(P[0].a,P[1].a)[0];
+  const normal=hit?hit.normal.clone().multiplyScalar(ctx.top===0?1:-1):V();
+  const candidates=[
+   [align,V()],[align.clone().multiplyScalar(.5),V()],
+   [V(),V(0,.055,0)],[V(),V(0,.105,0)],
+   [normal.clone().setY(0).clampLength(0,.055),V(0,.035,0)],
+   [normal.clone().setY(0).clampLength(0,.085),V(0,.07,0)],
+   [align.clone().multiplyScalar(.7),V(0,.065,0)]
+  ];
+  let next=best,saved=null;
+  for(const [d,vertical] of candidates){
+   if(d.lengthSq()+vertical.lengthSq()<1e-8)continue;
+   P.forEach((p,i)=>mix(p.a,old[i],0));
+   const feet=[A,B].map(a=>S.map(side=>({side,end:point(a,'foot'+side),pole:point(a,'calf'+side)})));
+   translate(A,d.clone().add(vertical));translate(B,d.clone().negate());
+   for(const [i,a] of [A,B].entries())for(const f of feet[i]){
+    solveLimb(a,f.side,'leg',f.end,f.pole);
+   }
+   for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+   projectGrips(P,ctx,E,3);
+   for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+   const v=quality();
+   if(v.e<=Math.max(.035,best.e+.002)&&v.m.penetration<=Math.max(.018,best.m.penetration+.002)&&v.m.corePenetration<=Math.max(.005,best.m.corePenetration+.002)&&v.m.visualOffset<=best.m.visualOffset+.005&&v.cost<next.cost-.002){
+    next=v;saved=P.map(p=>snap(p.a));
+   }
+  }
+  P.forEach((p,i)=>mix(p.a,(saved??old)[i],0));
+  if(!saved)break;best=next;
+ }
+}
 function snap(A){return {position:A.scene.position.clone(),hip:A.scene.parent.worldToLocal(point(A,'pelvis')),q:A.scene.quaternion.clone(),bones:A.bones.map(b=>b.quaternion.clone())};}
 function mix(A,old,u){
  // The scene origin is near the feet; blending it during a fall rotates
@@ -417,12 +532,22 @@ function mix(A,old,u){
  translate(A,A.scene.parent.localToWorld(hip).sub(point(A,'pelvis')));
 }
 export class NexusPair{
- constructor(players,{iterations=4,enabled=true}={}){if(players.length!==2||players.some(p=>!p.a?.B))throw Error('NEXUS exige deux HUMANUM');this.players=players;this.iterations=iterations;this.enabled=enabled;this.last=null;this.key='';this.transition=null;this.metrics={};}
+ constructor(players,{iterations=4,enabled=true}={}){if(players.length!==2||players.some(p=>!p.a?.B))throw Error('NEXUS exige deux HUMANUM');this.players=players;this.iterations=iterations;this.enabled=enabled;this.last=null;this.key='';this.transition=null;this.metrics={};this.cachedKey=null;}
  step(s,dt){
   dt=clamp(Number.isFinite(dt)?dt:0,0,.1);const P=this.players,ctx=this.enabled?identify(s):null;
   const key=ctx?ctx.position+'-'+ctx.mode+'-'+ctx.top:'';
   if(key!==this.key){this.transition=this.last?{from:this.last,elapsed:0,duration:ctx?.position ? .30:.19}:null;this.key=key}
   const before=ctx?measurePair(P):null;let grip=[],E=null;
+  // Static ground holds are deterministic. Reuse the local articulated pose
+  // only when the two world frames and all pose-driving inputs are identical.
+  // Never reuse a result across a transition, gameplay change or morph swap.
+  const signature=ctx?JSON.stringify([key,this.iterations,s.fighters.map(f=>[f.stance,f.progress]),P.map(p=>{p.frame.updateWorldMatrix(true,false);return p.frame.matrixWorld.elements})]):null;
+  if(ctx&&!this.transition&&this.last&&signature===this.cachedKey){
+   P.forEach((p,i)=>mix(p.a,this.last[i],0));
+   this.metrics={...this.metrics,before,after:measurePair(P),cacheHit:true};
+   return this.metrics;
+  }
+
   if(ctx){
    E=ctx.position?layout(P,ctx,s):standingLayout(P,ctx,s,basis(P,ctx.top));
    // All targets are computed from the same paired pose before either actor is corrected.
@@ -446,8 +571,13 @@ export class NexusPair{
   if(ctx&&this.transition&&this.iterations>0){
    projectGrips(P,ctx,E,5);
    closeReach(P,ctx,E);
+   recoverReach(P,ctx,E);
    clearanceSearch(P,ctx,E,Math.min(3,this.iterations));
    for(const p of P)floorCorrect(p.a,pos(p.frame).y);
+  }
+  if(ctx?.position&&this.iterations>0){
+   adjustGround(P,ctx,E,2);
+   clearanceSearch(P,ctx,E,1);
   }
   // Re-evaluate the moving partner AFTER collision correction and blending.
   // Never report a lock during entry or count an unreachable wrist as a grip.
@@ -457,9 +587,10 @@ export class NexusPair{
   this.metrics={active:!!ctx,mode:ctx?.mode??'standing',position:ctx?.position??null,top:ctx?.top??null,transition:!!this.transition,
    before,after,grappleMapLine:ctx?reference(ctx)[0]:null,contacts:grip.map((g,i)=>({actor:g.A.id,side:g.side,kind:g.label,residual:errors[i],status:this.transition?'transition':errors[i]>.05?'miss':'near'})),
    contactResidual:Math.max(0,...errors),contactsWithin50mm:this.transition?0:errors.filter(x=>x<=.05).length,reachableContacts:errors.filter(x=>x<=.05).length,iterations:ctx?this.iterations:0,source:'GrappleMap pose constraints + HUMANUM IK (no mocap)'};
+  this.cachedKey=ctx&&!this.transition?signature:null;
   this.last=P.map(p=>snap(p.a));return this.metrics;
  }
- reset(){this.last=null;this.key='';this.transition=null;this.metrics={}}
+ reset(){this.last=null;this.key='';this.transition=null;this.metrics={};this.cachedKey=null;}
 }
 
 // Signed clearance at the sampled pose. Never feeds back into the 120 Hz verdict.
