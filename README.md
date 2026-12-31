@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.48.0
+# ARKHÉ · OFFICINA 0.49.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. L’atelier n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -177,3 +177,22 @@ npm run metria -- ../arkhe-origins accueil.json 2400 0
 Le dernier argument indique le nombre de pas mesurés (0 pour la création et la relecture seules, 1 pour le démarrage à froid). Au-delà d’un pas, jusqu’à six pas de chauffe précèdent la mesure. Chaque pas couvre 0,5 s de simulation puis 30 mises à jour de conduite sans entrée. Le tableau des pas exclut ces mises à jour, mesurées à part. Les 40 animaux et les habitants des villages régionaux s’ajoutent au nombre saisi. Le test vérifie les effectifs à la relecture.
 
 Les deux séries embarquées isolent les optimisations de collision sur la base Origins 14a991d5, avant la migration démographique. Les profils sont condensés sans histogrammes bruts. Les chronométrages Node dépendent de la charge du système. Ils ne mesurent ni le rendu, ni le taux d’images en jeu.
+
+## 0.49.0 · Rencontres GLB
+
+Ouvrir **GLB · Rencontres** depuis l’accueil ou METRIA. La référence embarquée se consulte hors connexion à Origins. Pour recalculer la campagne depuis un dépôt Origins de confiance, utiliser Node 24, Origins dev.130.51 ou la version ultérieure compatible, puis choisir **Campagne locale**.
+
+```sh
+npm run encounters -- ../arkhe-origins
+DISTANCES=0,0.5,1,2,5,20 POPULATION=100 npm run encounters -- ../arkhe-origins essai.gz
+```
+
+Importer les fichiers personnalisés avec le bouton d’import. Le calcul se fait en dehors du serveur HTTP. Le fichier est remplacé uniquement en fin de campagne. Un export REGISTRUM v2 ajoute les usages et les compteurs graphiques des modèles dont le SHA-256 correspond. Le journal UTILITAS conserve les 256 dernières mesures de la session serveur, consultables pendant les essais, avec rafraîchissement toutes les trois secondes une fois ouvert. Une mesure CPU du fil trop courte pour le compteur peut être indisponible. La durée réelle est indiquée séparément.
+
+- **Source** — manifeste distribué et catalogue, puis index historique et index de coûts joints par empreinte. Les modèles absents du poste restent testables via leurs contrats de simulation. Une empreinte divergente exclut le modèle de la campagne locale. La mention de vérification binaire concerne le poste de mesure.
+- **Placement** — monde médiéval procédural, graine 427, quatre habitants sans villages supplémentaires par défaut. Chaque variante A reste fixe. B est proposé aux distances indiquées sur +X, dans le monde témoin puis avec A. Les deux sens sont indépendants. Inclut les rencontres de deux exemplaires du même modèle.
+- **Passage** — contrôle ponctuel d’un adulte, des animaux terrestres admissibles et des véhicules à 0 et 90 degrés. Un volume libre ne garantit ni un trajet continu ni la sécurité d’un déplacement dynamique.
+- **Interaction** — recherche des options humaines à distance variable sur appui admis. UTILITAS exécute en plus les actions initiales et leurs suites directes distinctes dans une scène séparée à un humain. Le chronomètre porte sur la dernière action et les pas qu’elle entraîne, hors préparation de la scène. Les actions dépendent des besoins, du stock et de la posture. Les séquences plus longues et les métiers spécialisés restent à qualifier.
+- **Mesure** — CPU du processus dédié, y compris les travaux internes de Node, par lots de trois appels, cinq lots, après chauffe. La médiane décrit un coût local. Ne pas multiplier ce coût par la population sans mesurer les appels réels. Les contrôles de placement ne correspondent pas au coût de chaque image.
+
+La référence utilise le monde a7adeef6 et le port isolé de dev.130.51 identifié par son empreinte. Sur 197 fichiers, 82 modèles ont fourni 87 variantes, 37 845 scénarios de placement avec témoins et 4 785 contrôles de passage avec témoins. 42 des 45 séquences ont été confirmées. Le banc et le tabouret restent sans confirmation, le sommeil sur le lit dépasse 40 secondes simulées. L’arène et l’enclos sont placés sur la grille étendue des rencontres mais restent hors de la grille initiale d’UTILITAS. Les 115 modèles sans contrat ne sont pas assimilés à des objets gratuits.

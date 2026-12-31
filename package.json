@@ -1,11 +1,12 @@
 {
   "name": "arkhe-officina",
-  "version": "0.48.0",
+  "version": "0.49.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node serve.mjs",
     "metria": "node tools/atlas-cost.mjs",
+    "encounters": "node tools/encounters.mjs",
     "test": "node --test tests/*.test.mjs",
     "dev": "node tools/iteration.mjs",
     "vestiarium": "node --test tests/vestiarium.test.mjs tests/draperia.test.mjs tests/pannea.test.mjs tests/coutura*.test.mjs tests/tela.test.mjs tests/adh*.test.mjs",

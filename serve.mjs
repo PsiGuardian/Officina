@@ -23,6 +23,7 @@ const lite=process.env.OFFICINA_AUTONOMIA==="1";
 const origins=process.env.OFFICINA_ORIGINS;
 const routes=new Map();let assetChecks=new Map();let speculumSource=null,baselineSource=null,lumenSource=null,kartSource=null,urbisSource=null;
 let manifest=null,footballManifest=null,originsBase=null,nativePromise=null,technicaPromise=null,technicaBusy=false,contactusPromise=null,contactusBusy=false;
+const encounterLog=[];
 const sessions=new Map(),sensorSessions=new Map();let sensoriumPromise=null;
 function installSensorium(session){const id=randomUUID();if(sensorSessions.size>=8)sensorSessions.delete(sensorSessions.keys().next().value);sensorSessions.set(id,session);return id;}
 function installSession(session,avatar){avatarId(avatar);session.avatar=avatar;const id=randomUUID();if(sessions.size>=8)sessions.delete(sessions.keys().next().value);sessions.set(id,session);return id;}
@@ -84,6 +85,10 @@ createServer(async(req,res)=>{
       return json(originsBase?200:422,{linked:!!originsBase,error:problem})
     }
     if(lite&&(!['GET','HEAD'].includes(req.method)||path==='/sensorium-manifest.json'))return json(503,{error:'Mode local AUTONOMIA'});
+    if(path==='/metria-encounters'&&req.method==='GET'){
+      if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host))return json(403,{error:'Accès local requis'})
+      return json(200,{version:manifest?.version,events:encounterLog})
+    }
     if(path==='/utilitas'&&req.method==='POST'){
       if(!utilitas)return json(503,{error:'Définir OFFICINA_ORIGINS au démarrage'})
       if(!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host)||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']!=='application/json')return json(403,{error:'Origine locale requise'})
@@ -91,6 +96,10 @@ createServer(async(req,res)=>{
         let body=''
         for await(const part of req){body+=part;if(body.length>2048)return json(413,{error:'Requête trop grande'})}
         const result=await utilitas.send(JSON.parse(body))
+        if(result.timing){
+          encounterLog.unshift(result.timing)
+          if(encounterLog.length>256)encounterLog.pop()
+        }
         return json(result.error?409:200,result)
       }catch(e){return json(400,{error:e.message})}
     }

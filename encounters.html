@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFFICINA · Rencontres GLB</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,3vw,48px);background:#10191b;color:#e9f1eb;font:15px/1.5 system-ui;max-width:1600px}
+header,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}a,summary,small{color:#8edbc3}
+h1,h2{font:normal clamp(30px,4vw,60px) Georgia;margin:18px 0 6px}h2{font-size:30px;color:#ffdf9e;overflow-wrap:anywhere}h3{font-size:16px;margin:18px 0 6px}
+p{margin:6px 0 14px;color:#b1c6c6}strong{color:#f1ce8a}input,select,button,.file{max-width:100%;padding:10px 12px;color:inherit;background:#203438;border:1px solid #446364;border-radius:8px;font:inherit}
+button,summary,select,.file{cursor:pointer}button:hover,.file:hover{background:#35504f}button[aria-pressed=true]{color:#102921;background:#9bd9be}
+main{display:grid;grid-template-columns:minmax(230px,24%) minmax(0,1fr);gap:22px;margin-top:22px}
+aside,section,details{min-width:0;background:#162528;border:1px solid #304648;border-radius:14px;padding:16px}aside{align-self:start;position:sticky;top:10px}
+aside>*{width:100%;margin-bottom:8px}#models{max-height:61vh;overflow:auto}#models button{display:block;width:100%;margin:4px 0;text-align:left;overflow-wrap:anywhere;font-size:13px}
+#models span{display:block;font-size:11px;opacity:.85}section,details{margin-bottom:14px}section h2{margin-top:0}
+.scroll{overflow:auto}table{width:100%;font-size:13px;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:left}th,td{padding:9px 6px;border-bottom:1px solid #304448;vertical-align:top}th{color:#9ed3c7;font-weight:500;white-space:nowrap}td:first-child{min-width:65px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b3cbc5}#stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}#stats div{padding:12px 18px;background:#1a3030;border-radius:10px;flex:1;min-width:140px}#stats strong{font:30px Georgia;display:block}
+#live{max-height:36vh;overflow:auto}#options input{width:96px}.warn{color:#ffb494}summary{font-weight:550}
+@media(max-width:800px){main{grid-template-columns:100%}aside{position:static}#models{max-height:156px}section{padding:12px}}
+</style></head>
+<body><header><nav><a href="./">← OFFICINA</a> · <a href="metria.html">METRIA</a></nav>
+<div class="line"><label class="file">Importer une campagne ou REGISTRUM<input id="import" type="file" accept=".gz,.json" hidden></label><button id="reset">Référence</button><button id="local">Campagne locale</button></div></header>
+<h1>Rencontres GLB</h1>
+<p>Explorez les coûts du placement, les actions accessibles et les essais exécutés. Les distances sont mesurées entre centres, en mètres.</p>
+<div id="status" role="status"></div><div id="stats"></div>
+<details open><summary>Coût par distance · toutes les paires</summary><div id="overall"></div><p>Chaque colonne regroupe des paires différentes selon la décision du moteur. Une distance plus grande peut déclencher plus de vérifications.</p></details>
+<details><summary>Journal UTILITAS · 256 derniers essais du serveur</summary><div id="live"></div></details>
+<details><summary>Protocole, limites et reproduction</summary>
+<p>Le banc place A puis interroge le moteur sur la possibilité de placer B selon l’axe +X. Le témoin teste B au même emplacement sans A. Un refus identique peut masquer une autre contrainte. Ce contrôle ne simule ni choc dynamique, ni rendu. Les modèles sans contrat restent consultables.</p>
+<p>Durées CPU du processus Node, en microsecondes par appel. Médiane et maximum des moyennes de lots après un appel de chauffe. Les écarts incluent le bruit de mesure. Les essais UTILITAS isolés utilisent un humain, sans aménagement automatique des maisons. Ils incluent les pas de simulation nécessaires à l’action. Un tiret signifie que la mesure manque.</p>
+<code>npm run encounters -- ../arkhe-origins</code><p>Une fois le calcul terminé, choisissez Campagne locale. DISTANCES et POPULATION modifient la scène de placement et de proximité. Le journal en direct conserve le contexte standard de l’atelier.</p><pre id="protocol"></pre></details>
+<main><aside><input type="search" id="search" placeholder="Nom, rôle, action…" aria-label="Rechercher un modèle">
+<select id="filter" aria-label="Filtre"><option value="">Tous les modèles</option><option value="yes">Placement mesuré</option><option value="no">Sans placement mesuré</option><option value="action">Actions exécutées</option></select>
+<small id="count"></small><div id="models"></div></aside>
+<div><section id="identity"></section>
+<section id="compare"><h3>GLB → GLB · admission de B en présence de A</h3>
+<div class="line"><label>B <select id="target"></select></label><button id="swap">Inverser A et B</button></div>
+<div id="pair"></div>
+<div class="line" id="options"><label>Distance <select id="range"></select></label><label>Appels par image <input type="number" id="calls" min="1" value="1"></label></div>
+<p id="estimate"></p><h3>Contrôles les plus coûteux pour A à cette distance</h3><div id="rank"></div></section>
+<section id="human"></section><details><summary>Paramètres du modèle et références</summary><pre id="metadata"></pre></details></div></main>
+<script type="module" src="./encounters.mjs"></script></body></html>
