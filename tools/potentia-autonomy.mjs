@@ -11,10 +11,10 @@ const {metria}=await load('metria');
 const digest=text=>createHash('sha256').update(text).digest('hex');
 const cpu=()=>{const t=process.cpuUsage();return (t.user+t.system)/1000};
 metria.setClock(cpu);
-const cohorts=process.argv.includes('--cohortes'),control=process.argv.includes('--control');
+const discrete=process.argv.includes('--discretio'),cohorts=discrete||process.argv.includes('--cohortes'),control=process.argv.includes('--control');
 const ref=process.argv.find(s=>s.startsWith('--reference='))?.slice(12);
 const reference=ref?JSON.parse(readFileSync(ref,'utf8')):null;
-const report={schema:cohorts?'cohortes/1':'potentia-autonomy/1',steps:cohorts?6:3,seed:427,dt:.5,observer:{x:1800,z:1000},rows:[]};
+const report={schema:discrete?'discretio/1':cohorts?'cohortes/1':'potentia-autonomy/1',steps:cohorts?6:3,seed:427,dt:.5,observer:{x:1800,z:1000},rows:[]};
 function run(population,potential){
  const w=createWorld({population,civ:'medieval',seed:report.seed,animals:0,regional:false,habitableHomes:false});
  if(w.agents.length!==population)throw Error('Effectif inattendu');
@@ -42,4 +42,4 @@ for(const population of [2400,5000,10000]){
  if(before.decisions!==after.decisions||before.ticks.some((t,i)=>t.digest!==after.ticks[i].digest))throw Error('Divergence '+population);
  report.rows.push({population,before,after});
 }
-writeFileSync(process.argv[3]??(cohorts?'cohortes.json':'potentia-autonomy.json'),JSON.stringify(report));
+writeFileSync(process.argv[3]??(discrete?'discretio.json':cohorts?'cohortes.json':'potentia-autonomy.json'),JSON.stringify(report));

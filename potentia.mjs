@@ -49,6 +49,8 @@ function draw(row){
  svg('circle',{cx:x(row.anchor),cy:z(row.anchor),r:7,stroke:'white','stroke-width':3,fill:'#091619'});
  const tag=row.cohort&&Number.isFinite(row.cohort.reviewAt)?row.cohort.kind+' · revue à '+fmt(row.cohort.reviewAt)+' s · ':'';
  $('info').textContent=tag+row.action+' · '+fmt(row.speed)+' m/s · portée maximale '+fmt(row.speed*t)+' m · grille '+fmt(unit)+' m';
+ const v=row.needsAtReview;
+ if(v&&[v.at,v.faim,v.soif].every(Number.isFinite))$('info').textContent+=' · prévision à '+fmt(v.at)+' s · faim '+fmt(v.faim)+' · soif '+fmt(v.soif);
  $('contact').textContent=row.encounter&&row.encounter.seconds<=t?'Proximité prévue avec '+row.encounter.id+' à '+fmt(row.encounter.seconds)+' s sur le scénario affiché.':'Aucune proximité signalée sur cet intervalle.';
  $('detail').textContent='Poids indicatifs à '+row.seconds+' s, sans tirage dans le jeu · '+row.branches.map((b,i)=>(b.selected?'Trajet prévu':'Variante '+i)+' '+fmt(100*b.weight)+' %').join(' · ');
 }
@@ -60,7 +62,7 @@ export function cohortSummary({population,before,after}){
  return [population,cpu(before),cpu(after),delta('collisions'),delta('segments'),same];
 }
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,previous,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes','discretio'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -79,6 +81,11 @@ async function start(){
  function showCohorts(){
   const row=cohorts.rows[Number($('population').value)],n=Number($('instant').value);
   const c=row.after.ticks[n-1].field.cohorts;
+  const old=previous.rows.find(r=>r.population===row.population)?.after.ticks[n-1];
+  const base=old?.digest===row.after.ticks[n-1].digest?old.field.cohorts.urgent:null;
+  $('priority').textContent=(base==null?'':'Prioritaires sous COHORTES '+fmt(base)+' → ')+
+   fmt(c.urgent+c.observed+c.active)+' sous DISCRETIO · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+   fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){
    const label=document.createElement('label'),bar=document.createElement('meter');
@@ -86,7 +93,7 @@ async function start(){
    label.append(bar);$('groups').append(label);
   }
   $('agenda').textContent=fmt(n*cohorts.dt)+' s · '+fmt(c.reviews)+' révisions · '+fmt(c.reused)+' reconductions · '+
-   fmt(c.due)+' échéances atteintes · '+fmt(c.urgent)+' prioritaires · '+fmt(c.sharedWalks)+' zones partagées · '+
+   fmt(c.due)+' échéances atteintes · '+fmt(c.analytic)+' activités analytiques · '+fmt(c.sharedWalks)+' zones partagées · '+
    fmt(c.ruleHits)+' réutilisations de règles · prochaine revue '+(c.next==null?'—':fmt(c.next)+' s');
  }
  $('population').onchange=$('instant').oninput=showCohorts;showCohorts();

@@ -120,3 +120,25 @@ test('COH-14/15 · toutes les populations et toutes les échéances',()=>{
   assert.equal(cohortSummary(divergent)[5],false);
  }
 });
+test('DISCRETIO · mêmes mondes, voisinage distinct et progression analytique',()=>{
+ const data=read('discretio'),prior=read('cohortes');
+ assert.equal(data.schema,'discretio/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ for(const [i,row] of data.rows.entries()){
+  assert.ok(cohortSummary(row)[5]);
+  assert.equal(row.after.ticks.length,6);
+  for(const [j,t] of row.after.ticks.entries()){
+   const old=prior.rows[i].after.ticks[j];
+   assert.equal(t.digest,old.digest);
+   assert.deepEqual(t.actions,row.before.ticks[j].actions);
+   const c=t.field.cohorts;
+   assert.equal(c.reviews+c.reused,row.population);
+   assert.equal(c.urgent,c.groups.PERICULUM);
+   assert.equal(c.observed,c.groups.OBSERVATUS);
+   if(j===0){assert.equal(c.proximity,0);assert.ok(c.active>0);assert.equal(c.urgent,0)}
+   else assert.ok(c.proximity>0&&c.urgent+c.observed+c.active<old.field.cohorts.urgent);
+   assert.ok(c.completed<=c.analytic&&c.anchors<=c.analytic);
+  }
+  assert.ok(row.after.ticks.some(t=>t.field.cohorts.analytic>0));
+ }
+});

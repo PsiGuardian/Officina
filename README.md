@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.54.0
+# ARKHÉ · OFFICINA 0.55.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -269,3 +269,19 @@ node --test tests/potentia.test.mjs
 Six pas à froid de 0,5 s avec la graine 427. Empreinte du monde sérialisé à chaque pas hors chronométrage. La mesure CPU comprend les sondes METRIA et exclut le rendu, la génération, les animaux et les extensions ATLAS. La première décision collective pèse fortement dans ce test. Un seul passage par mode sur machine partagée ne permet pas de déduire les performances en régime continu ni le gain propre à COHORTES.
 
 Les groupes de priorité englobent les niveaux d’activation directs et les périmètres de vigilance. À 10 000 habitants, 8 204 sujets sont prioritaires au dernier pas. Les 18 sauvegardes comparées concordent. Les variations CPU sont de −13,50 %, +4,26 % et +2,78 % par population croissante. La cible de réduction de 99,9 % des requêtes reste ouverte.
+
+## SCALA VI · DISCRETIO
+
+Dans DISCRETIO, choisir un effectif et un instant. Le total prioritaire additionne urgences individuelles, observations directes et activités sensibles, sans recouvrement. Le voisinage conserve la précision spatiale. Les anciennes priorités apparaissent uniquement si l’empreinte au même pas concorde. Le compteur analytique dénombre les activités traitées par échéance pendant ce pas et non des habitants uniques.
+
+Reproduction avec Origins dev.130.57, graine 427.
+
+```sh
+node tools/potentia-autonomy.mjs ../arkhe-origins temoin-dis.json --discretio --control
+node tools/potentia-autonomy.mjs ../arkhe-origins discretio.json --discretio --reference=temoin-dis.json
+node --test tests/potentia.test.mjs
+```
+
+Six pas à froid en processus séparés, sans rendu, extensions régionales, parc résidentiel ATLAS ni animaux. CPU instrumenté hors création et sérialisation. Les pourcentages CPU comparent le mode natif à toute la pile expérimentale. Un seul passage par mode sur machine partagée ne mesure pas un gain durable.
+
+Au dernier pas, les variations CPU cumulées sont respectivement de +0,08 %, +21,19 % et +24,19 %. À 10 000 habitants, 206 activités sensibles restent prioritaires, 7 570 voisins seuls conservent leurs contrôles physiques et 300 activités évoluent par échéance. Aucun cas d’urgence individuelle au dernier pas de cette graine. Les urgences sont testées séparément dans Origins. Les 18 empreintes correspondent au témoin et à COHORTES.
