@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.53.0
+# ARKHÉ · OFFICINA 0.54.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -253,3 +253,19 @@ node --test tests/potentia.test.mjs
 Le témoin utilise la simulation native sans caméra. La variante active POTENTIA et INDETERMINATIO avec un observateur à l’origine et une visibilité de 160 m. Les 3 pas de préchauffage participent au contrôle de cohérence. Seuls les 24 suivants entrent dans les variations affichées. Les requêtes comptées sont les appels complets de collision et les sondes de segment, pas les contrôles de validité ni le nombre de trajets entiers. Le temps CPU instrumenté inclut ces contrôles. Les deux passages proviennent de processus séparés sur une machine partagée. Les timings sont indicatifs.
 
 Le second banc impose des trajets espacés initialement de 12 m sur le terrain natif. Les deux ordres d’exécution comparent six pas de 0,5 s. Le test vérifie aussi la sauvegarde finale. Les distances, changements de secteur et obstacles continuent à limiter les admissions.
+
+## SCALA V · COHORTES
+
+Ouvrir COHORTES dans la navigation, choisir la population puis le pas. La vue compare les décisions autonomes, les requêtes et le CPU de la pile expérimentale complète au mode natif. Elle distingue une révision de prévision, sa reconduction et une décision du jeu. L’import de trajectoires présente aussi le groupe et la date de révision fournis par Origins.
+
+Reproduction avec Origins dev.130.56, Node et deux processus distincts.
+
+```sh
+node tools/potentia-autonomy.mjs ../arkhe-origins temoin.json --cohortes --control
+node tools/potentia-autonomy.mjs ../arkhe-origins cohortes.json --cohortes --reference=temoin.json
+node --test tests/potentia.test.mjs
+```
+
+Six pas à froid de 0,5 s avec la graine 427. Empreinte du monde sérialisé à chaque pas hors chronométrage. La mesure CPU comprend les sondes METRIA et exclut le rendu, la génération, les animaux et les extensions ATLAS. La première décision collective pèse fortement dans ce test. Un seul passage par mode sur machine partagée ne permet pas de déduire les performances en régime continu ni le gain propre à COHORTES.
+
+Les groupes de priorité englobent les niveaux d’activation directs et les périmètres de vigilance. À 10 000 habitants, 8 204 sujets sont prioritaires au dernier pas. Les 18 sauvegardes comparées concordent. Les variations CPU sont de −13,50 %, +4,26 % et +2,78 % par population croissante. La cible de réduction de 99,9 % des requêtes reste ouverte.

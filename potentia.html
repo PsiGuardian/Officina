@@ -3,10 +3,18 @@
 <title>POTENTIA · OFFICINA</title>
 <style>
 *{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:3vw;background:#091619;color:#e4eeea;font:16px/1.5 system-ui}a,small,label{color:#8edfc9}h1{font:clamp(34px,6vw,72px) Georgia;margin:.25em 0;color:#ffdfa9}h2{font:28px Georgia}p{color:#b4c8c8;max-width:82ch}section{border:1px solid #335051;border-radius:16px;background:#102325;padding:18px;margin:18px 0;overflow:auto}select,input{display:block;width:100%;margin:6px 0;accent-color:#e0bb71}select{font:inherit;background:#173236;color:white;border:1px solid #466966;padding:8px;border-radius:8px}#controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}svg{display:block;width:100%;background:#0b1c20;border-radius:12px;margin:12px auto;max-height:48vh}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #334748;padding:10px}td:first-child,th:first-child{text-align:left}strong{color:#ffe5b1}#message{color:#ffc99a}
+#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#groups label{display:grid;gap:4px}meter{width:100%;height:14px;accent-color:#8edfc9}
 </style></head>
 <body><a href="./">← OFFICINA</a> · <a href="./metria.html?potentia">Campagne ATLAS</a>
 <h1>Champ des possibles</h1>
 <p>Explorez les chemins connus depuis la dernière position certaine. Une proximité prévue ne crée ni souvenir ni échange.</p>
+<section><h2>COHORTES · Activités et échéances</h2>
+<p>Six pas autonomes de 0,5 s à froid, sans extensions régionales, parc résidentiel ATLAS ni animaux. CPU en millisecondes, hors rendu. Chaque paire compare le moteur natif et la pile expérimentale complète.</p>
+<div style="overflow:auto"><table><thead><tr><th>Habitants</th><th>CPU natif</th><th>CPU essai</th><th>Collisions évitées (%)</th><th>Sondes évitées (%)</th><th>États identiques</th></tr></thead><tbody id="cohortRows"></tbody></table></div>
+<p><label>Population <select id="population"></select></label> <label>Instant <input id="instant" type="range" min="1" value="2" step="1"></label></p>
+<div id="groups"></div><p id="agenda" aria-live="polite"></p>
+<small>La reconduction réutilise une prévision. Les besoins et les décisions individuelles restent actifs. Les échéances sont exprimées en temps de jeu. PERICULUM et OBSERVATUS incluent les périmètres de vigilance et les activations prioritaires.</small></section>
 <div id="message" role="status">Lecture des mesures…</div>
 <section><label>Importer une projection JSON depuis les performances d’Origins<input id="import" type="file" accept=".json,application/json"></label><div id="controls">
 <label>Scène<select id="source"><option value="fixture">Bifurcation Ari / Aya · exemple construit</option><option value="atlas">ATLAS · ville complète</option><option value="live">2 400 habitants · extrait hors ville complète</option></select></label>

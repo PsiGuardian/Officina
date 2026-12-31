@@ -99,3 +99,24 @@ test('IND · marche espacée, deux ordres de passage et positions identiques',()
  assert.ok(lane.after.collisions<lane.before.collisions);
  assert.ok(lane.after.ticks.some(t=>t.field.continued>0));
 });
+import {cohortSummary} from '../potentia.mjs';
+test('COH-14/15 · toutes les populations et toutes les échéances',()=>{
+ const data=read('cohortes');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.equal(data.steps,6);
+ for(const row of data.rows){
+  assert.ok(cohortSummary(row)[5]);
+  assert.equal(row.after.ticks.length,data.steps);
+  assert.ok(row.after.ticks.some(t=>t.field.cohorts.reused>0));
+  for(const [i,t] of row.after.ticks.entries()){
+   assert.deepEqual(t.actions,row.before.ticks[i].actions);
+   const c=t.field.cohorts;
+   assert.equal(Object.values(c.groups).reduce((a,b)=>a+b),row.population);
+   assert.equal(c.reviews+c.reused,row.population);
+   assert.ok(c.sharedWalks<=t.field.reused);
+   assert.ok(c.next===null||c.next>(i+1)*data.dt);
+  }
+  const divergent=structuredClone(row);divergent.after.ticks[1].digest='changed';
+  assert.equal(cohortSummary(divergent)[5],false);
+ }
+});
