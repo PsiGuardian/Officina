@@ -262,3 +262,24 @@ test('SCALA XI · attestations partagées, trajectoires et volumes de requêtes'
   assert.equal(savings,row.before.collisions-row.after.collisions);
  }
 });
+
+test('PERSISTENTIA · le bilan des blocages explique les requêtes économisées',()=>{
+ const data=read('persistentia'),prior=read('contactus');
+ assert.equal(data.schema,'persistentia/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.equal(data.steps,27);assert.equal(data.warmup,3);
+ for(const [i,row] of data.rows.entries()){
+  assert.equal(contactSummary(row,data.warmup).at(-1),true);
+  assert.deepEqual(row.before.ticks.map(t=>t.digest),prior.rows[i].after.ticks.map(t=>t.digest));
+  assert.equal(row.before.segments,row.after.segments);
+  let blocked=0,shared=0,retained=0,cores=0;
+  for(const [j,t] of row.after.ticks.entries()){
+   const p=t.field.persistentia;
+   if(!j)assert.equal(p.retained,0);
+   assert.ok(p.blocked>=p.sharedBlocks&&p.blocked>=p.cores);
+   blocked+=p.blocked;shared+=p.sharedBlocks;retained+=p.retained;cores+=p.cores;
+  }
+  assert.ok(shared>0&&retained>0&&cores>0);
+  assert.equal(row.before.collisions-row.after.collisions,blocked);
+ }
+});

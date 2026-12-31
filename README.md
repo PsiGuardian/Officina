@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.60.0
+# ARKHÉ · OFFICINA 0.61.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -409,3 +409,32 @@ La campagne publiée exécute les deux versions successivement sur machine parta
 | 10 000 | 3 229 735 → 1 112 817 | 65,54 % | 38 772 → 5 650 | 73 235 → 41 826 | 4 669 → 3 050 |
 
 HABITATIO → CONTACTUS sur les 24 pas hors démarrage. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de décisions et de sondes de trajet sont identiques. Les réductions de requêtes ne correspondent pas à des suppressions de contrôles des objets mobiles.
+
+## SCALA XII · PERSISTENTIA
+
+Le panneau PERSISTENTIA compare CONTACTUS à Origins dev.130.63. Le CPU total comprend les consultations et les mises à jour du cache. La colonne des requêtes complètes mesure uniquement les appels restant au solveur. Un témoin de mur peut nécessiter un nouveau test sur cette seule maison, notamment pour tenir compte d’une porte en mouvement.
+
+- `retained` compte les mailles dont la sélection fixe a été reconduite au premier accès de la passe.
+- `changed` compte les sélections fixes reconstruites localement. Les révisions du décor sont suivies séparément dans `contactus.invalidated`.
+- `blocked` compte les blocages confirmés sans nouvelle requête complète. `sharedBlocks` compte les réemplois pour un autre habitant. `cores` compte les confirmations par inclusion dans la zone de blocage. Ces deux sous-ensembles peuvent se recouvrir.
+- `evicted` compte les sorties du cache limité à 4 096 mailles par monde.
+
+Reproduction depuis OFFICINA 0.61.0 avec une copie d’Origins au commit 98ad02cd6412bdffe3ddd1a91d37db4696cb07eafd1965e76f66495620e0f57e et une copie de dev.130.63. Base OFFICINA bdeb7d5986505929419724687e67f2e39b2cb06b.
+
+```sh
+node tools/potentia-autonomy.mjs ../Origins-CONTACTUS /tmp/persistentia-control.json --persistentia --control
+node tools/potentia-autonomy.mjs ../arkhe-origins persistentia.json --persistentia --reference=/tmp/persistentia-control.json
+node --test tests/potentia.test.mjs
+```
+
+Même protocole que CONTACTUS, avec un témoin et un passage final sous Node 24.24.0 sur machine partagée. Les 27 pas continus de 0,5 s incluent trois pas de démarrage. La table porte sur les 12 secondes de jeu restantes. Monde médiéval de graine 427 sans rendu, extensions régionales, parc résidentiel ATLAS ni animaux, observateur distant et visibilité vide. Les déplacements de mobilier et les changements de porte sont testés séparément dans Origins. Les temps ne prédisent ni la cadence graphique ni le comportement sur une session longue.
+
+| Habitants | Requêtes complètes | Réduction | CPU des requêtes (ms) | CPU total (ms) | Pic CPU (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 2 400 | 270 747 → 26 242 | 90,31 % | 2 105 → 926 | 13 514 → 13 298 | 910 → 1 004 |
+| 5 000 | 561 765 → 51 168 | 90,89 % | 2 991 → 1 147 | 20 235 → 17 725 | 1 179 → 1 050 |
+| 10 000 | 1 112 817 → 102 173 | 90,82 % | 6 476 → 2 325 | 48 187 → 39 022 | 2 742 → 2 212 |
+
+CONTACTUS → PERSISTENTIA sur les 24 pas hors démarrage. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de décisions et de sondes de trajet sont identiques. Les réductions de requêtes ne correspondent pas à des suppressions de contrôles des objets mobiles.
+
+À 2 400 habitants, la faible baisse du CPU cumulé accompagne une hausse du pic de 910 à 1 004 ms. À 10 000 habitants, 891 733 des 1 010 644 blocages réutilisés concernent un autre habitant que celui ayant fourni le témoin.

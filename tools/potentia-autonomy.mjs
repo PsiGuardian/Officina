@@ -11,7 +11,7 @@ const {metria}=await load('metria');
 const digest=text=>createHash('sha256').update(text).digest('hex');
 const cpu=()=>{const t=process.cpuUsage();return (t.user+t.system)/1000};
 metria.setClock(cpu);
-const profiles=['contactus','habitatio','transitus','selectio','eventus','discretio','cohortes','potentia-autonomy'];
+const profiles=['persistentia','contactus','habitatio','transitus','selectio','eventus','discretio','cohortes','potentia-autonomy'];
 const profile=profiles.find(key=>process.argv.includes('--'+key))??profiles.at(-1);
 const includesStage=key=>profiles.indexOf(profile)<=profiles.indexOf(key);
 const transit=includesStage('transitus'),selectio=includesStage('selectio'),eventus=includesStage('eventus'),cohorts=includesStage('cohortes');
@@ -22,7 +22,7 @@ const reference=ref?JSON.parse(readFileSync(ref,'utf8')):null;
 if(transit&&reference&&(reference.warmup!==3||reference.observer?.x!==1800||reference.observer?.z!==1000))throw Error('Profil continu incompatible');
 if(selectio&&control===!!reference)throw Error(profile.toUpperCase()+' exige --control ou --reference=chemin');
 const report={schema:profile+'/1',steps:transit?27:cohorts?6:3,warmup:transit?3:0,seed:427,dt:.5,observer:{x:1800,z:1000},rows:[]};
-const archive=profile==='contactus'&&reference?.schema==='habitatio/1';
+const archive=profile==='contactus'&&reference?.schema==='habitatio/1'||profile==='persistentia'&&reference?.schema==='contactus/1';
 if(eventus&&reference&&((reference.schema!==report.schema&&!archive)||reference.seed!==report.seed||
  reference.dt!==report.dt||reference.steps!==report.steps))throw Error('Profil témoin incompatible');
 function run(population,potential){
