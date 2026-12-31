@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.61.0
+# ARKHÉ · OFFICINA 0.62.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -438,3 +438,28 @@ Même protocole que CONTACTUS, avec un témoin et un passage final sous Node 24.
 CONTACTUS → PERSISTENTIA sur les 24 pas hors démarrage. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de décisions et de sondes de trajet sont identiques. Les réductions de requêtes ne correspondent pas à des suppressions de contrôles des objets mobiles.
 
 À 2 400 habitants, la faible baisse du CPU cumulé accompagne une hausse du pic de 910 à 1 004 ms. À 10 000 habitants, 891 733 des 1 010 644 blocages réutilisés concernent un autre habitant que celui ayant fourni le témoin.
+
+## SCALA XIII · CONTINUITAS · 0.62.0
+
+Base OFFICINA 202b7aa665e83c0c4b18fb1e5e29303a718fab22. Témoin Origins PERSISTENTIA e069eb0d9317cf0d16382f7349631c112175dfe69e117e38ca25dc5bed4d91cb. La page potentia.html détaille les réemplois de trajets, les prolongations, les emprunts aux pas précédents et les consultations directes.
+
+```sh
+node tools/potentia-autonomy.mjs ../Origins-PERSISTENTIA /tmp/continuitas-control.json --continuitas --control
+node tools/potentia-autonomy.mjs ../arkhe-origins continuitas.json --continuitas --reference=/tmp/continuitas-control.json
+node tools/continuitas-lookup.mjs ../Origins-PERSISTENTIA ../arkhe-origins
+node --test tests/potentia.test.mjs
+```
+
+Même protocole continu que PERSISTENTIA sous Node 24.24.0 sur machine partagée. Chaque monde avance sans rechargement pendant 27 pas de 0,5 s. Les trois premiers pas sont exclus des temps et des compteurs ci-dessous. Monde médiéval, graine 427, observateur distant, visibilité vide, sans rendu, animaux, extensions régionales ni parc résidentiel ATLAS. Ces mesures sur 12 secondes simulées ne prédisent ni les FPS ni la stabilité sur une session longue.
+
+| Habitants | Requêtes complètes | Réduction | CPU des requêtes (ms) | CPU total (ms) | Pic CPU (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 2 400 | 26 242 → 25 544 | 2,66 % | 1 184 → 947 | 14 519 → 12 878 | 1 289 → 1 088 |
+| 5 000 | 51 168 → 49 796 | 2,68 % | 1 200 → 1 164 | 17 772 → 17 098 | 1 308 → 1 089 |
+| 10 000 | 102 173 → 99 634 | 2,49 % | 2 294 → 2 534 | 39 777 → 43 122 | 2 193 → 3 191 |
+
+PERSISTENTIA → CONTINUITAS sur les 24 pas hors démarrage. Les 81 comparaisons concordent, dont trois sauvegardes finales. Les volumes de décisions sont identiques. Les réductions de requêtes ne correspondent pas à des suppressions de contrôles des objets mobiles.
+
+À 10 000 habitants, la réduction cumulée face à HABITATIO passe de 96,84 % à 96,92 % sur les 3 229 735 requêtes de référence. Le CPU total augmente de 8,41 % et le pic de 45,53 %. Au pas 16, les décisions représentent 904 ms des 3 191 ms, les requêtes complètes 140 ms. Les sondes inclusives se recouvrent. Une passe intermédiaire avant filtrage des cibles lointaines montrait déjà une hausse du CPU total de 8,31 % à cet effectif. Aucun gain global à 10 000 habitants n’est établi.
+
+Le banc de consultation mesure séparément pedestrianClear sur les mêmes 99 habitants dont le passage libre est certifié. Après deux lots de chauffe, dix paires alternées de 101 376 appels par version donnent une médiane des moyennes de 1,671 → 1,228 µs CPU par appel (−26,51 %). Chaque position est sondée quatre fois de suite et chaque appel doit réutiliser un certificat libre. Ce cas favorable inclut les contrôles dynamiques. Il exclut les constructions, les blocages et les défauts de cache.

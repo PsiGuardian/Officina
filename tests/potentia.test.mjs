@@ -283,3 +283,17 @@ test('PERSISTENTIA · le bilan des blocages explique les requêtes économisées
   assert.equal(row.before.collisions-row.after.collisions,blocked);
  }
 });
+test('CONTINUITAS · trajectoires partagées et états conservés',()=>{
+ const data=read('continuitas'),prior=read('persistentia');
+ assert.equal(data.schema,'continuitas/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.equal(data.steps,27);assert.equal(data.warmup,3);
+ for(const [i,row] of data.rows.entries()){
+  assert.equal(contactSummary(row,data.warmup).at(-1),true);
+  assert.deepEqual(row.before.ticks.map(t=>t.digest),prior.rows[i].after.ticks.map(t=>t.digest));
+  assert.equal(row.after.ticks.length,27);
+  const counters=row.after.ticks.slice(data.warmup).map(t=>t.field.continuitas);
+  for(const key of ['routes','extensions','borrowed','fast'])assert.ok(counters.some(c=>c[key]>0));
+  for(const c of counters)assert.ok(c.legs>=c.routes&&c.short+c.optimal<=c.detours);
+ }
+});

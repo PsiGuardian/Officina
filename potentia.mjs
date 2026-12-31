@@ -108,7 +108,7 @@ export function contactSummary(row,warmup){
  return [...totals.slice(0,5),first,last,first?100*(1-last/first):0,...totals.slice(5,9),totals.at(-1)];
 }
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','persistentia'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','continuitas'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -131,6 +131,8 @@ async function start(){
   $('peak').textContent='Requêtes complètes au pas '+(before.index+1)+' · '+fmt(before.ms)+' → '+fmt(atPeak)+
    ' ms CPU. Nouveau maximum de la phase au pas '+(after.index+1)+' · '+fmt(after.ms)+' ms.';
   const tick=row.after.ticks[n-1],stats=tick.field.contactus;
+  const q=tick.field.continuitas;
+  $('continuity').textContent=fmt(q.routes)+' trajets partagés · '+fmt(q.legs)+' segments repris · '+fmt(q.extensions)+' prolongations · '+fmt(q.borrowed)+' emprunts · '+fmt(q.fast)+' consultations directes · '+fmt(q.detours)+' détours dont '+fmt(q.short)+' trop courts et '+fmt(q.optimal)+' arrêtés à l’optimum · '+fmt(q.pruned)+' visites évitées';
   const persistent=tick.field.persistentia;
   $('persistent').textContent=fmt(persistent.retained)+' mailles réutilisées · '+fmt(persistent.changed)+
    ' mises à jour locales · '+fmt(persistent.blocked)+' blocages confirmés · dont '+
@@ -156,7 +158,7 @@ async function start(){
   const {total,rows}=eventCosts(row.after,mode,n-1,cohorts.warmup);
   const ref=eventCosts(row.before,mode,n-1,cohorts.warmup);
   const control=new Map(ref.rows.map(r=>[r.key,r.ms]));
-  $('cpuTotal').textContent='CPU CONTACTUS '+fmt(ref.total)+' ms · PERSISTENTIA '+fmt(total)+' ms';
+  $('cpuTotal').textContent='CPU PERSISTENTIA '+fmt(ref.total)+' ms · CONTINUITAS '+fmt(total)+' ms';
   $('cpuRows').replaceChildren();
   for(const r of rows){
    const tr=document.createElement('tr');
@@ -166,7 +168,7 @@ async function start(){
    $('cpuRows').append(tr);
   }
   $('priority').textContent=
-   fmt(c.urgent+c.observed+c.active)+' sous PERSISTENTIA · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+   fmt(c.urgent+c.observed+c.active)+' sous CONTINUITAS · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
    fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){
