@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {summary} from '../potentia.mjs';
+import {comparison} from '../metria.mjs';
+const read=name=>JSON.parse(readFileSync(new URL('../'+name+'.json',import.meta.url)));
+test('POT-14 · exemples explicites et projections natives à portée bornée',()=>{
+ const data=read('fields');
+ assert.equal(data.fixture.rows[0].branches.length,2);
+ assert.ok(data.fixture.rows[0].encounter);
+ assert.equal(data.rows.length,120);
+ for(const row of [...data.rows,...data.fixture.rows,...read('potentia-atlas').reports[1].forecast.rows]){
+  assert.ok(row.branches[0].selected);
+  if(row.encounter)assert.ok(Number.isFinite(row.encounter.speed));
+  assert.ok(Math.abs(row.branches.reduce((s,b)=>s+b.weight,0)-1)<1e-8);
+  for(const branch of row.branches){
+   assert.deepEqual(branch.points[0],row.anchor);
+   assert.ok(branch.metres<=row.speed*row.seconds+1e-7);
+  }
+ }
+});
+test('POT-15 · les deux ordres conservent les positions et le monde',()=>{
+ const {rows}=read('potentia');
+ assert.deepEqual(rows.map(r=>r.population),[2400,5000,10000]);
+ for(const row of rows){
+  assert.ok(summary(row).at(-1));
+  assert.ok(row.after.collisions<row.before.collisions);
+  assert.equal(row.after.collisions,row.reverseAfter.collisions);
+  assert.equal(row.before.collisions,row.reverseBefore.collisions);
+  assert.equal(row.after.ticks.length,6);
+ }
+});
+test('POT-15 · monde de départ, chaque choix et chaque sauvegarde sont comparés',()=>{
+ const {rows}=read('potentia-autonomy');
+ assert.deepEqual(rows.map(r=>r.population),[2400,5000,10000]);
+ for(const {before,after} of rows){
+  assert.ok(before.decisions>0);
+  assert.equal(before.decisions,after.decisions);
+  assert.equal(after.ticks.length,3);
+  before.ticks.forEach((t,i)=>{
+   assert.equal(t.digest,after.ticks[i].digest);
+   assert.deepEqual(t.actions,after.ticks[i].actions);
+  });
+ }
+});
+test('POT-15 · ATLAS, toutes les fenêtres et la sauvegarde correspondent',()=>{
+ const [a,b]=read('potentia-atlas').reports;
+ const c=comparison(a,b);
+ assert.ok(c.same&&c.collision>0&&c.route>0);
+ assert.equal(b.agents,2476);
+ assert.equal(b.warmup,3);assert.equal(b.steps,24);
+ const ref=[...a.startup,...a.trace];
+ for(const [i,t] of [...b.startup,...b.trace].entries()){
+  assert.equal(t.counts.actorDecision,ref[i].counts.actorDecision);
+  assert.deepEqual(t.actions,ref[i].actions);
+  const p=t.potential;
+  assert.equal(p.eligible,p.native+p.certified+p.reused);
+  assert.equal(Object.values(p.levels).reduce((a,b)=>a+b),b.agents);
+ }
+});
+import {readScene} from '../potentia.mjs';
+test('POT-14 · contrôle des trajectoires importées sans substitution du monde',()=>{
+ const scene={...read('potentia-atlas').reports[1].forecast,schema:'potentia-view/1'};
+ assert.equal(readScene(scene),scene);
+ assert.throws(()=>readScene({...scene,rows:[]}));
+ scene.rows[0].branches[0].points[0].x=NaN;
+ assert.throws(()=>readScene(scene));
+});
+test('POT-15 · rejeu croisé sans instrumentation par requête',()=>{
+ const [run]=read('potentia-cross').reports;
+ assert.equal(run.agents,2476);
+ assert.equal(run.ticks.length,24);
+ run.ticks.forEach((t,i)=>{
+  assert.equal(t.elapsed,2+i*.5);
+  assert.match(t.digest,/^[0-9a-f]{64}$/);
+  assert.ok(t.before>0&&t.after>0);
+ });
+});

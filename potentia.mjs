@@ -1,0 +1,97 @@
+export function readScene(scene){
+ const finite=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x)<1e6&&Math.abs(p.z)<1e6;
+ const poly=ps=>Array.isArray(ps)&&ps.length>0&&ps.length<=4096&&ps.every(finite);
+ const speed=n=>Number.isFinite(n)&&n>=0&&n<=500;
+ if(scene?.schema!=='potentia-view/1'||!Array.isArray(scene.rows)||!scene.rows.length||
+    scene.rows.length>4096||!Number.isSafeInteger(scene.routes)||!scene.rows.every(r=>
+     finite(r.anchor)&&speed(r.speed)&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=120&&
+     Array.isArray(r.branches)&&r.branches.length>0&&r.branches.length<=8&&
+     r.branches.every(b=>poly(b.points)&&Number.isFinite(b.weight))&&
+     (!r.encounter||speed(r.encounter.speed)&&poly(r.encounter.points))))
+  throw Error('Projection POTENTIA invalide');
+ return scene;
+}
+const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+export function summary(row){
+ const all=[row.before,row.after,row.reverseAfter,row.reverseBefore];
+ return [row.population,row.before.collisions,row.after.collisions,(row.before.cpuMs+row.reverseBefore.cpuMs)/2,
+  (row.after.cpuMs+row.reverseAfter.cpuMs)/2,all.every(r=>r.state===row.before.state&&r.ticks.length===row.before.ticks.length&&
+   r.ticks.every((t,i)=>t.digest===row.before.ticks[i].digest))];
+}
+function draw(row){
+ const map=$('map'),t=Number($('horizon').value);
+ map.replaceChildren();
+ $('time').textContent=fmt(t)+' s';
+ function svg(name,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  map.append(el);return el;
+ }
+ const pts=row.branches.flatMap(b=>b.points).concat(row.encounter?.points??[]);
+ const axis=k=>[Math.min(...pts.map(p=>p[k])),Math.max(...pts.map(p=>p[k]))];
+ const [l,r]=axis('x'),[u,d]=axis('z'),scale=Math.min(770/Math.max(1,r-l),290/Math.max(1,d-u));
+ const x=p=>425+scale*(p.x-(l+r)/2),z=p=>182+scale*(p.z-(u+d)/2);
+ const unit=10**Math.floor(Math.log10(130/scale));
+ for(let k=425;k<850;k+=unit*scale)for(const i of [k,850-k])svg('line',{x1:i,x2:i,y1:0,y2:365,stroke:'#193335'});
+ for(let k=182;k<365;k+=unit*scale)for(const i of [k,364-k])svg('line',{y1:i,y2:i,x1:0,x2:850,stroke:'#193335'});
+ function route(points,color,speed){
+  const attrs={points:points.map(p=>x(p)+','+z(p)).join(' '),fill:'none',stroke:color,'stroke-linejoin':'round'};
+  svg('polyline',{...attrs,opacity:.35,'stroke-width':2,'stroke-dasharray':'4 6'});
+  const length=t*speed*scale;
+  const line=svg('polyline',{...attrs,'stroke-width':4,'stroke-dasharray':length+' 100000'});
+  const end=line.getPointAtLength(Math.min(length,line.getTotalLength()));
+  svg('circle',{cx:end.x,cy:end.y,r:5,fill:color});
+ }
+ if(row.encounter)route(row.encounter.points,'#aab8ff',row.encounter.speed);
+ for(const b of [...row.branches].reverse())route(b.points,b.selected?'#ffda8f':'#8edfc9',row.speed);
+ svg('circle',{cx:x(row.anchor),cy:z(row.anchor),r:7,stroke:'white','stroke-width':3,fill:'#091619'});
+ $('info').textContent=row.action+' · '+fmt(row.speed)+' m/s · portée maximale '+fmt(row.speed*t)+' m · grille '+fmt(unit)+' m';
+ $('contact').textContent=row.encounter&&row.encounter.seconds<=t?'Proximité prévue avec '+row.encounter.id+' à '+fmt(row.encounter.seconds)+' s sur le scénario affiché.':'Aucune proximité signalée sur cet intervalle.';
+ $('detail').textContent='Poids indicatifs à '+row.seconds+' s, sans tirage dans le jeu · '+row.branches.map((b,i)=>(b.selected?'Trajet prévu':'Variante '+i)+' '+fmt(100*b.weight)+' %').join(' · ');
+}
+async function start(){
+ const [fields,bench,atlas,autonomy,cross]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross'].map(async name=>{
+  const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
+  return response.json();
+ }));
+ function tableRow(id,values){
+  const tr=document.createElement('tr');
+  for(const n of values){
+   const td=document.createElement('td');td.textContent=typeof n==='boolean'?n?'Oui':'Non':fmt(n);tr.append(td);
+  }
+  $(id).append(tr);
+ }
+ for(const row of bench.rows)tableRow('results',summary(row));
+ for(const {population,before,after} of autonomy.rows){
+  const same=before.decisions===after.decisions&&before.ticks.every((t,i)=>t.digest===after.ticks[i].digest);
+  tableRow('autonomy',[population,before.decisions,before.collisions,after.collisions,before.segments,after.segments,same]);
+ }
+ const ticks=cross.reports[0].ticks;
+ const total=k=>fmt(ticks.reduce((n,t)=>n+t[k],0)/1000);
+ $('cross').textContent='Rejeu croisé après reprise · '+ticks.length+' pas · '+total('before')+' s CPU en contrôle natif et '+total('after')+' s CPU avec POTENTIA. Ordre alterné à chaque pas, sans chronométrage individuel des requêtes.';
+ const b=atlas.reports[1];
+ $('atlas').textContent='Ville complète · '+fmt(b.settings.population)+' fondateurs · '+fmt(b.simSeconds)+' s simulées · '+fmt(b.trace.reduce((s,t)=>s+t.potential.reused,0))+' réutilisations de zones libres.';
+ const scenes={fixture:fields.fixture,live:fields,atlas:b.forecast};
+ $('import').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   if(file.size>16*1024*1024)throw Error('Projection trop volumineuse');
+   const scene=readScene(JSON.parse(await file.text()));
+   if(!scenes.custom)$('source').append(new Option('Session importée','custom'));
+   scenes.custom=scene;$('source').value='custom';load();
+  }catch(err){$('message').textContent=err.message}
+ };
+ function load(){
+  const scene=scenes[$('source').value];
+  $('horizon').max=scene.rows[0].seconds;
+  $('horizon').value=Math.min(Number($('horizon').value),scene.rows[0].seconds);
+  $('message').textContent=scene===scenes.custom?'Session importée · '+scene.rows.length+' sujets':scene!==fields.fixture?'Extrait de '+scene.rows.length+' sujets sur '+fmt(scene.routes)+' itinéraires. Graine 427.':'Cas contrôlé de deux chemins vers la même place.';
+  $('who').replaceChildren();
+  scene.rows.forEach((row,i)=>$('who').append(new Option(row.name+' · '+row.action,i)));
+  $('horizon').oninput=$('who').onchange=()=>draw(scene.rows[Number($('who').value)]);
+  $('who').onchange();
+ }
+ $('source').onchange=load;load();
+}
+if(typeof document!=='undefined')start().catch(e=>{$('message').textContent=e.message});

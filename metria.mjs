@@ -65,6 +65,11 @@ function showScala(box,r){
    for(const v of values)add(tr,'td',fmt(v));
   }
  }
+ if(r.trace[0]?.potential){
+  const sum=k=>r.trace.reduce((s,t)=>s+t.potential[k],0);
+  add(box,'h3','POTENTIA · hors champ');
+  add(box,'p',fmt(sum('eligible'))+' passages admissibles · '+fmt(sum('certified'))+' zones validées · '+fmt(sum('reused'))+' réutilisations · '+fmt(sum('native'))+' retours au contrôle normal · '+fmt(sum('sharedSegments'))+' segments partagés.');
+ }
  add(box,'h3','Appels mesurés');
  add(box,'p','Temps inclusifs du processus, postes imbriqués. Ne pas additionner les lignes.');
  table(calls);
@@ -124,7 +129,7 @@ if(typeof document!=='undefined'){
    if(reports.length===2){
     const c=comparison(...reports);
     if(c)el('status').textContent+=c.same?
-     'Traces et état final identiques. Réductions sur la période mesurée · CPU '+fmt(c.cpu)+' % · collisions '+fmt(c.collision)+' % · segments '+fmt(c.route)+' %. ':
+     'Traces et état final identiques. Variations sur la période mesurée · CPU '+fmt(-c.cpu)+' % · collisions '+fmt(-c.collision)+' % · segments '+fmt(-c.route)+' %. ':
      'Attention, divergence des traces ou de l’état final. ';
    }
   }catch(e){el('status').textContent+=file.name+' · '+e.message+' ';}
@@ -134,5 +139,6 @@ if(typeof document!=='undefined'){
  el('scala').onclick=()=>load([{name:'MULTITUDO',text:async()=>(await fetch('./multitudo.json')).text()}]);
  el('localitas').onclick=()=>load([{name:'LOCALITAS',text:async()=>(await fetch('./localitas.json')).text()}]);
  const query=new URLSearchParams(globalThis.location?.search);
- el(query.has('localitas')?'localitas':query.has('multitudo')?'scala':'demo').click();
+ if(query.has('potentia'))load([{name:'POTENTIA',text:async()=>(await fetch('./potentia-atlas.json')).text()}]);
+ else el(query.has('localitas')?'localitas':query.has('multitudo')?'scala':'demo').click();
 }

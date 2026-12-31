@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.51.0
+# ARKHÉ · OFFICINA 0.52.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -211,3 +211,29 @@ Ouvrir [LOCALITAS](./metria.html?localitas) pour consulter les deux campagnes. D
 LOC-01 · [Rencontres](./encounters.html) affiche 197 références du manifeste et les mesures de 82 modèles avec contrat de placement, soit 87 variantes à cinq distances. Trois binaires présents localement ont été vérifiés. Les autres essais utilisent les contrats et volumes du moteur. Aucun coût de rendu n’est déduit. Comparaison avant la campagne de population sur la base 0dd22502 avec les ajustements de placement. Résultats inchangés pour 435 contrôles du monde, 37 845 placements orientés, 4 785 contacts et 45 séquences UTILITAS. Parmi elles, 42 confirmées, deux assises non confirmées et une mise au lit inachevée. Les 3 920 mesures témoins de scène immobile servent à 39 145 autres comparaisons de même position et contrat. Les scènes occupées sont remesurées et les actions avec mutation sont rejouées indépendamment.
 
 LOC-05 · Graine 427, 2 400 fondateurs, 36 humains régionaux et 40 animaux. Identité des 27 empreintes de positions et actions et du SHA-256 de la sauvegarde. Les 2 436 décisions de démarrage se concentrent sur le premier pas, passé de 102,92 à 82,27 s CPU. Les 24 décisions en continu ont pris 2,78 s contre 2,12 s auparavant. Sur les 12 secondes simulées après démarrage, 59 424 passages, CPU de 75,83 à 39,46 s, pic de 7,56 à 3,01 s. Requêtes de collision de 232 991 à 88 102 et de segment de 10 351 à 6 537. Le seuil de réduction de 99,9 % reste ouvert. Au cours de la mesure intermédiaire sans disque englobant, 232 865 requêtes de collision et 34,39 s CPU au total. Le gain en nombre de requêtes du disque est observé, son gain CPU propre reste à établir. Cette fenêtre courte ne permet pas de conclure sur une journée de jeu.
+
+## SCALA III · POTENTIA — 0.52.0
+
+Dans [POTENTIA](./potentia.html), régler l’horizon, le marcheur et la scène. Les traits pleins montrent la portée à vitesse constante, les pointillés la suite de la prévision. Le scénario Ari / Aya est une bifurcation construite pour le test. Les deux autres sélections montrent des actions d’Origins à la graine 427. Aucun croisement prévu n’est enregistré comme une rencontre effective. Les poids sont des préférences exploratoires. Les passages complexes en voiture restent sous le contrôle de VIATOR.
+
+Reproduction avec Origins dev.130.54 depuis le dossier OFFICINA
+
+```sh
+npm run metria -- ../arkhe-origins potentia-atlas.json 2400 24 --multitudo --warmup=3 --pair
+npm run fields -- ../arkhe-origins fields.json
+npm run potentia -- ../arkhe-origins potentia.json
+npm run potentia-autonomy -- ../arkhe-origins potentia-autonomy.json
+```
+
+- ATLAS complet. Comparaison séquentielle sans puis avec POTENTIA. Graine 427, caméra synthétique en (0,0), visibilité à 160 m pour le second passage. Les trois pas de démarrage sont séparés des 24 pas de 0,5 s mesurés. Trente mises à jour de conduite par pas. Le script refuse les divergences de décisions comptées, de positions, d’actions ou d’état final. METRIA affiche le détail via [la campagne](./metria.html?potentia).
+- Monde de départ. Trois pas autonomes depuis la création, sans extensions régionales, sans animaux ni parc résidentiel ATLAS. Empreinte de la sauvegarde à chaque pas. La vue complémentaire extrait 120 marcheurs parmi 2 400 habitants. Le scénario de bifurcation est livré séparément dans le même rapport.
+- Charge de marche. Six pas avec parcours imposés et adultes alignés sur le terrain natif. Ordre natif, POTENTIA, POTENTIA, natif. Les deux passages de chaque mode sont moyennés. Les tests de foule et de ville complète ne sont pas interchangeables.
+- Mesures CPU du processus Node sur une machine partagée, incluant la collecte mémoire et l’instrumentation. Les temps de rendu, le GPU et la génération des projections de diagnostic sont exclus. Les nombres de requêtes comptent les appels complets. La réutilisation continue à vérifier les éléments mobiles et les bornes locales.
+
+Dans Origins, ouvrir **Performances** en 3D et choisir **Activer POTENTIA · expérimental**. Le réglage reste limité à la session et désactivé au lancement. Le bouton **Exporter les trajectoires · OFFICINA** produit ARKHE-POTENTIA.json avec jusqu’à 200 marcheurs et les trajets motorisés projetables. Le sélecteur de fichier de POTENTIA charge les données localement. Un export contient les noms et coordonnées du jeu.
+
+La campagne instrumentée a donné 88 102 puis 58 147 contrôles de collision et 6 537 puis 1 585 requêtes de segment. Le temps CPU cumulé dans les collisions a diminué de 8,49 à 5,50 s. Le temps CPU total a augmenté de 43,32 à 52,62 s pour 12 s simulées. Les 27 empreintes des positions et actions, les comptes de décisions et l’état final correspondent. Ces durées sont sensibles à la charge de la machine partagée. Les 120 sujets de l’extrait autonome et les 80 de la ville complète n’avaient qu’une branche retenue par le filtre de compatibilité. Les variantes pondérées sont illustrées dans la scène de contrôle.
+
+Sur le monde de départ, les 2 400, 5 000 et 10 000 décisions initiales correspondent dans les deux modes. À 10 000 habitants, les requêtes de segment passent de 15 923 à 9 082, les collisions de 211 680 à 213 639 sur les trois premiers pas. La certification initiale a donc un coût. Les six pas de marche imposée à 10 000 réduisent les contrôles de 99 908 à 69 490. Aucun de ces tests ne démontre une réduction de 99,9 % ou la fluidité en temps réel.
+
+Contrôle complémentaire CPU sans chronométrage par requête. Rejouer avec `npm run metria -- ../arkhe-origins potentia-cross.json 2400 24 --multitudo --warmup=3 --cross`. Deux relectures du même point de sauvegarde sont exécutées dans le même processus. Le premier mode alterne à chaque pas. Le coût inclut la visibilité synthétique et la conduite. La vérification de la sérialisation des deux mondes est hors chronomètre et interrompt le test en cas de divergence. Les 24 états correspondent. Total natif 38,083 s CPU, POTENTIA 39,899 s CPU. Les résultats restent propres à cette fenêtre, à la graine et à la charge de la machine.

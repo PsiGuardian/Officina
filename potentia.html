@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POTENTIA · OFFICINA</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:3vw;background:#091619;color:#e4eeea;font:16px/1.5 system-ui}a,small,label{color:#8edfc9}h1{font:clamp(34px,6vw,72px) Georgia;margin:.25em 0;color:#ffdfa9}h2{font:28px Georgia}p{color:#b4c8c8;max-width:82ch}section{border:1px solid #335051;border-radius:16px;background:#102325;padding:18px;margin:18px 0;overflow:auto}select,input{display:block;width:100%;margin:6px 0;accent-color:#e0bb71}select{font:inherit;background:#173236;color:white;border:1px solid #466966;padding:8px;border-radius:8px}#controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}svg{display:block;width:100%;background:#0b1c20;border-radius:12px;margin:12px auto;max-height:48vh}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #334748;padding:10px}td:first-child,th:first-child{text-align:left}strong{color:#ffe5b1}#message{color:#ffc99a}
+</style></head>
+<body><a href="./">← OFFICINA</a> · <a href="./metria.html?potentia">Campagne ATLAS</a>
+<h1>Champ des possibles</h1>
+<p>Explorez les chemins connus depuis la dernière position certaine. Une proximité prévue ne crée ni souvenir ni échange.</p>
+<div id="message" role="status">Lecture des mesures…</div>
+<section><label>Importer une projection JSON depuis les performances d’Origins<input id="import" type="file" accept=".json,application/json"></label><div id="controls">
+<label>Scène<select id="source"><option value="fixture">Bifurcation Ari / Aya · exemple construit</option><option value="atlas">ATLAS · ville complète</option><option value="live">2 400 habitants · extrait hors ville complète</option></select></label>
+<label>Habitant<select id="who"></select></label>
+<label>Horizon · <output id="time"></output><input type="range" min="0" max="30" value="25" step=".5" id="horizon"></label></div>
+<svg id="map" viewBox="0 0 850 365" role="img" aria-label="Itinéraires projetés en mètres"></svg>
+<small>◉ Ancrage · <span style="color:#ffda8f">Or — trajet prévu</span> · Vert — possibilité · <span style="color:#aab8ff">Bleu — autre habitant</span></small>
+<p id="info"></p><strong id="contact"></strong><p id="detail"></p>
+</section>
+<section><h2>Activités choisies par les habitants</h2>
+<p>Trois pas à froid sans itinéraire imposé, dans le monde de départ sans extensions régionales, parc résidentiel ATLAS ni animaux. Les comparaisons portent sur le monde entier sérialisé à chaque pas.</p>
+<table><thead><tr><th>Habitants</th><th>Décisions</th><th>Collisions natives</th><th>Avec POTENTIA</th><th>Segments natifs</th><th>Avec POTENTIA</th><th>Identité</th></tr></thead><tbody id="autonomy"></tbody></table>
+</section>
+<section><h2>Charge de marche</h2>
+<p>Six pas de 0,5 s dans Origins sur des trajets imposés. Moyennes de deux passages dans chaque mode, ordre inversé. Le CPU couvre la boucle logique, hors rendu et génération. Les collisions sont les appels au contrôle complet.</p>
+<table><thead><tr><th>Habitants</th><th>Collisions natives</th><th>Avec POTENTIA</th><th>CPU natif (ms)</th><th>Avec POTENTIA (ms)</th><th>État identique</th></tr></thead><tbody id="results"></tbody></table>
+<p id="atlas"></p><p id="cross"></p><a href="./metria.html?potentia">Examiner les compteurs par pas dans METRIA →</a></section>
+<script type="module" src="./potentia.mjs"></script></body></html>

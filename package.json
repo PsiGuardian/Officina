@@ -1,11 +1,14 @@
 {
   "name": "arkhe-officina",
-  "version": "0.51.0",
+  "version": "0.52.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node serve.mjs",
     "metria": "node tools/atlas-cost.mjs",
+    "potentia": "node tools/potentia.mjs",
+    "fields": "node tools/potentia-fields.mjs",
+    "potentia-autonomy": "node tools/potentia-autonomy.mjs",
     "encounters": "node tools/encounters.mjs",
     "test": "node --test tests/*.test.mjs",
     "dev": "node tools/iteration.mjs",

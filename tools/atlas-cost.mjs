@@ -11,6 +11,10 @@ const {createWorld,serialize,deserialize}=await load('world'),{ensureFatum,fatum
  {planEstate}=await load('cite-construction'),{advanceLogicalInterval}=await load('simulation-phases'),{metria,rankMetria,TIME_BINS}=await load('metria');
 const now=()=>performance.now();
 const scala=process.argv.includes('--multitudo');
+const paired=process.argv.includes('--pair');
+const usePotential=paired||process.argv.includes('--potentia');
+if(usePotential&&!scala)throw Error('POTENTIA requiert --multitudo');
+const {potentialSnapshot}=usePotential?await load('potentia'):{};
 const warmup=Number(process.argv.find(arg=>arg.startsWith('--warmup='))?.split('=')[1]??0);
 if(!Number.isSafeInteger(warmup)||warmup<0||warmup&&!scala)throw Error('Préchauffage réservé à MULTITUDO');
 const cpu=()=>{const t=process.cpuUsage();return (t.user+t.system)/1000};
@@ -18,13 +22,15 @@ if(scala)metria.setClock(cpu);
 const reports=[];
 const sizes=(process.argv[4]||'24,100').split(',').map(Number),steps=Number(process.argv[5]||60);
 if(!Number.isSafeInteger(steps)||steps<0||sizes.some(n=>!Number.isSafeInteger(n)||n<2))throw Error('Effectifs ou durée invalides');
-for(const population of sizes){
+for(const population of sizes)for(const potential of paired?[false,true]:[usePotential]){
  console.error('Création',population);
  const start=now(),w=createWorld({civ:'medieval',seed:427,population:population+population%2,animals:40,regional:true,habitableHomes:false,marineAcoustics:true});
  ensureFatum(w,{fresh:true,requested:population});ensureHabitare(w,fatumHouseholds(w));initializeViator(w);ensureCommunicatio(w);ensureMobilitas(w);ensureHabitat(w);ensureFootball(w);installHousehold(w,clearPosition,waterDepth,supportSurface);reconcileHabitare(w);installCite(w);if(!w.construction?.estate)planEstate(w);
  const setupMs=now()-start,humans=w.agents.filter(a=>a.species==='human'),housed=humans.filter(a=>a.habitareAddress).length;
  console.error({setupMs,humans:humans.length,housed,homes:w.habitare.homes.length});
  const trace=[],visits=new Map();
+ // Fixed headless camera, conservative 160 m visibility, no simulated possession.
+ const observer=potential?{x:0,z:0}:null;
  const targets=scala?new Map(w.resources.map(r=>[r.id,r])):null;
  const meter=scala?{measure:metria.measure,world(){
   const m=metria.world();let actor,started,prior;
@@ -44,8 +50,9 @@ for(const population of sizes){
  }}:metria;
  function tick(){
   const prior=scala?metria.snapshot():null;
+  const visibility=potential?new Set(w.agents.filter(a=>Math.hypot(a.x,a.z)<=160).map(a=>a.id)):null;
   const tCPU=scala?cpu():0;
-  const t=now();metria.measure('simulation',()=>advanceLogicalInterval(w,.5,{meter}));
+  const t=now();metria.measure('simulation',()=>advanceLogicalInterval(w,.5,{meter,observer,visibility}));
   const sim=now()-t;
   for(let i=0;i<30;i++)metria.measure('drive',()=>driveStep(w,1/60,{}));
   if(scala){
@@ -59,13 +66,19 @@ for(const population of sizes){
    for(const name of ['actorDecision','collisionQuery','routePlanning']){
     counts[name]=(groups[name]?.count??0)-(prior[name]?.count??0);
    }
-   trace.push({elapsed:w.elapsed,cpuMs,counts,actions,digest:digest.digest('hex')});
-   console.error('Pas',w.elapsed,cpuMs);
+   trace.push({...(potential?{potential:potentialSnapshot(w)}:{}),elapsed:w.elapsed,cpuMs,counts,actions,digest:digest.digest('hex')});
+   console.error('Pas',w.elapsed,cpuMs,trace.at(-1).potential?.reused??'');
   }
   return sim;
  }
  metria.enable(true);for(let i=0;!scala&&i<(steps===1?0:Math.min(steps,6));i++)tick();
  for(let i=0;i<warmup;i++)tick();
+ if(process.argv.includes('--cross')){
+  if(!scala||paired||sizes.length!==1||!warmup||!steps)throw Error('Rejeu croisé avec une population et un préchauffage MULTITUDO requis');
+  const {crossCheck}=await import('./potentia-cross.mjs');
+  const trial=crossCheck(w,{serialize,deserialize,advanceLogicalInterval,driveStep,metria},steps);
+  reports.push({...trial,population,warmup});continue;
+ }
  const startup=trace.splice(0);visits.clear();
  metria.reset();const begin=now(),ticks=Array.from({length:steps},tick);
  const wallMs=now()-begin,measuredMs=scala?trace.reduce((n,t)=>n+t.cpuMs,0):wallMs,groups=metria.snapshot(),ranking=rankMetria(groups,measuredMs);
@@ -73,7 +86,20 @@ for(const population of sizes){
  const restored=deserialize(snapshot);
  if(restored.agents.length!==w.agents.length||restored.habitare.homes.length!==w.habitare.homes.length)throw Error('Effectifs modifiés à la reprise');
  console.error('Relecture OK',Buffer.byteLength(snapshot));
- const report={schema:3,...(scala?{warmup,startup,visits:[...visits.values()].sort((a,b)=>b.cpuMs-a.cpuMs),trace,wallMs,clock:"process.cpuUsage",simSeconds:steps*.5}:{}),steps,homes:w.habitare.homes.length,saveBytes:Buffer.byteLength(snapshot),settings:{mode:'CPU',population,animals:40,seed:427,targetFps:60},agents:w.agents.length,humans:humans.length,housed,setupMs,state,ticks,profile:{measuredMs,binsMs:TIME_BINS,groups,ranking},samples:[]};
+ const report={schema:3,...(potential?{observer,visibleRadius:160}:{}),...(scala?{warmup,startup,visits:[...visits.values()].sort((a,b)=>b.cpuMs-a.cpuMs),trace,wallMs,clock:"process.cpuUsage",simSeconds:steps*.5}:{}),steps,homes:w.habitare.homes.length,saveBytes:Buffer.byteLength(snapshot),settings:{mode:'CPU',population,animals:40,seed:427,targetFps:60},agents:w.agents.length,humans:humans.length,housed,setupMs,state,ticks,profile:{measuredMs,binsMs:TIME_BINS,groups,ranking},samples:[]};
+ if(potential){
+  const {forecastScene}=await load('potentia-view');
+  report.forecast=forecastScene(w);
+ }
+ if(paired){
+  report.label=potential?'POTENTIA · hors champ':'Témoin · contrôle natif';
+  if(potential){
+   const ref=reports.at(-1);
+   const other=[...ref.startup,...ref.trace];
+   if(ref.state!==state||[...startup,...trace].some((t,i)=>t.digest!==other[i].digest||t.counts.actorDecision!==other[i].counts.actorDecision))
+    throw Error('Divergence causale '+population);
+  }
+ }
  reports.push(report);
  const sorted=ticks.slice().sort((a,b)=>a-b);
  if(steps)console.log(population,w.agents.length,setupMs,measuredMs,sorted[Math.ceil(steps*.5)-1],sorted[Math.ceil(steps*.95)-1],sorted.at(-1),state);
