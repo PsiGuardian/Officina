@@ -61,8 +61,27 @@ export function cohortSummary({population,before,after}){
   before.ticks.every((t,i)=>t.digest&&t.digest===after.ticks[i].digest);
  return [population,cpu(before),cpu(after),delta('collisions'),delta('segments'),same];
 }
+const names={
+ activationIndex:'Activation spatiale',calendarDispatch:'Dépilage des échéances',eventGate:'Contrôle des événements',
+ eventReview:'Révision déclenchée',eventLinks:'Liens et départs',teachingSearch:'Recherche d’élèves',
+ vitalStep:'Besoins, santé et respiration',workClock:'Durées des activités',walkAdmission:'Admission de la marche',
+ traversalStep:'Franchissement',agentIndex:'Mise à jour spatiale',actorDecision:'Décisions autonomes',
+ collisionQuery:'Collisions',routePlanning:'Sondes de trajet',pedestrianRecovery:'Récupération des piétons',
+ society:'Société',settlement:'Habitat et production',history:'Historique',rescue:'Secours',resources:'Ressources',
+ aquatic:'Écologie',agents:'Phase des agents',deaths:'Décès'
+};
+export function eventCosts(trial,mode='all',index=0){
+ const ticks=mode==='tick'?[trial.ticks[index]]:mode==='warm'?trial.ticks.slice(1):mode==='cold'?trial.ticks.slice(0,1):trial.ticks;
+ const total=ticks.reduce((n,t)=>n+t.ms,0);
+ const rows=Object.entries(names).map(([key,title])=>{
+  let count=0,ms=0;
+  for(const t of ticks){const entry=t.costs[key];if(entry){count+=entry.count;ms+=entry.ms}}
+  return {key,title,count,ms};
+ }).filter(r=>r.count).sort((a,b)=>b.ms-a.ms);
+ return {total,rows};
+}
 async function start(){
- const [fields,bench,atlas,autonomy,cross,ind,lanes,previous,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes','discretio'].map(async name=>{
+ const [fields,bench,atlas,autonomy,cross,ind,lanes,previous,cohorts]=await Promise.all(['fields','potentia','potentia-atlas','potentia-autonomy','potentia-cross','indeterminatio','indeterminatio-lanes','cohortes','eventus'].map(async name=>{
   const response=await fetch('./'+name+'.json');if(!response.ok)throw Error('Rapport indisponible · '+name);
   return response.json();
  }));
@@ -81,10 +100,25 @@ async function start(){
  function showCohorts(){
   const row=cohorts.rows[Number($('population').value)],n=Number($('instant').value);
   const c=row.after.ticks[n-1].field.cohorts;
+  $('events').textContent=fmt(c.due)+' échéances · '+fmt(c.interrupts)+' interruptions · '+
+   fmt(c.arrivals)+' inscriptions · '+fmt(c.departures)+' départs · '+fmt(c.repairs)+' vérifications complètes du registre · '+fmt(row.after.ticks[n-1].field.lessonPruned)+' recherches d’élèves évitées';
+  const mode=$('windowCPU').value;
+  const {total,rows}=eventCosts(row.after,mode,n-1);
+  const ref=eventCosts(row.before,mode,n-1);
+  const control=new Map(ref.rows.map(r=>[r.key,r.ms]));
+  $('cpuTotal').textContent='CPU du témoin '+fmt(ref.total)+' ms · EVENTUS '+fmt(total)+' ms';
+  $('cpuRows').replaceChildren();
+  for(const r of rows){
+   const tr=document.createElement('tr');
+   for(const v of [r.title,fmt(r.count),control.has(r.key)?fmt(control.get(r.key)):"—",fmt(r.ms),fmt(1000*r.ms/r.count),fmt(total?100*r.ms/total:0)]){
+    const cell=document.createElement('td');cell.textContent=v;tr.append(cell);
+   }
+   $('cpuRows').append(tr);
+  }
   const old=previous.rows.find(r=>r.population===row.population)?.after.ticks[n-1];
   const base=old?.digest===row.after.ticks[n-1].digest?old.field.cohorts.urgent:null;
   $('priority').textContent=(base==null?'':'Prioritaires sous COHORTES '+fmt(base)+' → ')+
-   fmt(c.urgent+c.observed+c.active)+' sous DISCRETIO · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
+   fmt(c.urgent+c.observed+c.active)+' sous EVENTUS · '+fmt(c.urgent)+' urgences · '+fmt(c.observed)+' observés · '+
    fmt(c.active)+' activités sensibles · '+fmt(c.proximity)+' voisins seuls';
   $('groups').replaceChildren();
   for(const [name,count] of Object.entries(c.groups)){
@@ -96,7 +130,7 @@ async function start(){
    fmt(c.due)+' échéances atteintes · '+fmt(c.analytic)+' activités analytiques · '+fmt(c.sharedWalks)+' zones partagées · '+
    fmt(c.ruleHits)+' réutilisations de règles · prochaine revue '+(c.next==null?'—':fmt(c.next)+' s');
  }
- $('population').onchange=$('instant').oninput=showCohorts;showCohorts();
+ $('windowCPU').onchange=$('population').onchange=$('instant').oninput=showCohorts;showCohorts();
  for(const row of bench.rows)tableRow('results',summary(row));
  for(const {population,before,after} of autonomy.rows){
   const same=before.decisions===after.decisions&&before.ticks.every((t,i)=>t.digest===after.ticks[i].digest);

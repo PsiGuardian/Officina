@@ -142,3 +142,26 @@ test('DISCRETIO · mêmes mondes, voisinage distinct et progression analytique',
   assert.ok(row.after.ticks.some(t=>t.field.cohorts.analytic>0));
  }
 });
+import {eventCosts} from '../potentia.mjs';
+test('EVENTUS · CPU par mécanisme et empreintes à chaque échéance',()=>{
+ const data=read('eventus'),previous=read('discretio');
+ assert.equal(data.schema,'eventus/1');
+ assert.deepEqual(data.rows.map(r=>r.population),[2400,5000,10000]);
+ for(const [i,row] of data.rows.entries()){
+  assert.ok(cohortSummary(row)[5]);
+  const all=eventCosts(row.after),warm=eventCosts(row.after,'warm'),cold=eventCosts(row.after,'cold');
+  assert.ok(Math.abs(all.total-warm.total-cold.total)<1e-6);
+  for(const key of ['actorDecision','calendarDispatch','eventGate','eventReview','eventLinks','activationIndex','agentIndex','vitalStep','walkAdmission','traversalStep','teachingSearch','workClock','collisionQuery','routePlanning']){
+   const info=all.rows.find(r=>r.key===key);
+   assert.ok(info&&info.count>0&&info.ms>=0,key);
+  }
+  for(const [j,t] of row.after.ticks.entries()){
+   assert.equal(t.digest,previous.rows[i].after.ticks[j].digest);
+   assert.deepEqual(t.actions,row.before.ticks[j].actions);
+   const c=t.field.cohorts;
+   assert.equal(c.repairs,0);
+   assert.equal(c.reviews,t.costs.eventReview?.count??0);
+   assert.equal(eventCosts(row.after,'tick',j).total,t.ms);
+  }
+ }
+});

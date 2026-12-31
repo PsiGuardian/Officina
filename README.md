@@ -1,4 +1,4 @@
-# ARKHÉ · OFFICINA 0.55.0
+# ARKHÉ · OFFICINA 0.56.0
 
 OFFICINA est un atelier autonome pour préparer des ressources GLB et rejouer leurs interactions. Il démarre avec un serveur Node local et embarque Three.js et les versions utilisées des quatre frameworks. La vue GLB n’instancie aucun monde complet ; PEDILUDIUM et TECHNICA appellent les ports natifs dans des bancs isolés.
 
@@ -285,3 +285,25 @@ node --test tests/potentia.test.mjs
 Six pas à froid en processus séparés, sans rendu, extensions régionales, parc résidentiel ATLAS ni animaux. CPU instrumenté hors création et sérialisation. Les pourcentages CPU comparent le mode natif à toute la pile expérimentale. Un seul passage par mode sur machine partagée ne mesure pas un gain durable.
 
 Au dernier pas, les variations CPU cumulées sont respectivement de +0,08 %, +21,19 % et +24,19 %. À 10 000 habitants, 206 activités sensibles restent prioritaires, 7 570 voisins seuls conservent leurs contrôles physiques et 300 activités évoluent par échéance. Aucun cas d’urgence individuelle au dernier pas de cette graine. Les urgences sont testées séparément dans Origins. Les 18 empreintes correspondent au témoin et à COHORTES.
+
+## SCALA VII · EVENTUS
+
+Ouvrir EVENTUS depuis l’accueil. Choisir la population, puis les six pas, le démarrage, les cinq pas suivants ou le pas sélectionné. Les tableaux affichent les temps CPU du processus Node, les nombres d’appels, les moyennes et les parts du total. Le JSON donne aussi les sous-catégories de décisions et de collisions.
+
+```sh
+node tools/potentia-autonomy.mjs ../arkhe-origins temoin-ev.json --eventus --control
+node tools/potentia-autonomy.mjs ../arkhe-origins eventus.json --eventus --reference=temoin-ev.json
+node --test tests/potentia.test.mjs
+```
+
+Le témoin publié utilise Origins 4d185cf52351c5a660e32df1fe73533132edb16c394892f450b22e67bbf5a6fa sans option expérimentale. Le second processus utilise dev.130.58 avec observateur fixe et visibilité vide. Graine 427, six pas de 0,5 s, décisions libres, sans animaux, extensions régionales, parc résidentiel ATLAS ni rendu. Création et empreintes des sauvegardes hors chronométrage. Une exécution par variante sur machine partagée. Les sondes supplémentaires coûtent du CPU côté essai. Les cinq derniers pas ne constituent pas une mesure de longue durée.
+
+Durées inclusives. La révision est comprise dans le contrôle des événements. La recherche d’élèves peut faire partie d’une décision. Les collisions peuvent faire partie de la marche et des décisions. Ne pas additionner ces lignes. Une sonde absente ne vaut pas zéro.
+
+| Habitants | CPU natif (ms) | CPU EVENTUS (ms) | Variation des six pas | Variation hors premier pas |
+|---:|---:|---:|---:|---:|
+| 2 400 | 10 835 | 9 074 | −16,25 % | +1,56 % |
+| 5 000 | 28 522 | 23 505 | −17,59 % | +13,08 % |
+| 10 000 | 64 207 | 54 639 | −14,90 % | +41,19 % |
+
+Les 18 sauvegardes concordent avec le témoin natif et la campagne DISCRETIO. Sur le dernier pas à 10 000 habitants, le calendrier distribue 669 échéances. Les contrôles détectent 654 interruptions et 8 410 prévisions restent valides. La visite individuelle de simulation persiste. Le gain du premier pas ne permet pas de conclure à une amélioration continue.
