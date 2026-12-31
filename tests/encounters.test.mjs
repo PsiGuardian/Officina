@@ -42,3 +42,22 @@ test('Rencontres · paires orientées complètes, témoins, distances et actions
  const top=rank(r,0,1);assert.equal(top[0].us,Math.max(...r.pairs[0].map(row=>row[1][0])));
  r.pairs[0].pop();assert.throws(()=>validate(r));
 });
+test('LOCALITAS · un témoin par contrat et position dans la scène immobile',()=>{
+ const r=validate(saved());
+ const seen=new Map();
+ let cells=0;
+ function check(key,value){
+  cells++;
+  if(seen.has(key))assert.deepEqual(value,seen.get(key));
+  seen.set(key,value);
+ }
+ r.variants.forEach((v,i)=>{
+  const loc=j=>[v.point.x+r.config.distances[j],v.point.z];
+  v.world.forEach(([us,,code],j)=>check(JSON.stringify([i,...loc(j)]),[us,code]));
+  r.pairs[i].forEach((xs,k)=>xs.forEach(([,,,code,us],j)=>check(JSON.stringify([k,...loc(j)]),[us,code])));
+  v.contacts.forEach(c=>c.cells.forEach(([,,,ok,us],j)=>check(JSON.stringify([c.label,...loc(j)]),[us,ok])));
+ });
+ assert.equal(r.config.witness.measured,seen.size);
+ assert.equal(r.config.witness.reused,cells-seen.size);
+ assert.ok(r.config.witness.reused>r.config.witness.measured);
+});

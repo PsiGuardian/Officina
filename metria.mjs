@@ -25,11 +25,38 @@ export function frequencyRows(r){
  const visits=(r.visits??[]).map(v=>row([v.species,v.action,v.kind,v.model].filter(Boolean).join(' → '),v.count,v.cpuMs));
  return {calls,visits};
 }
+export function comparison(a,b){
+ if(!a?.state||a.clock!=='process.cpuUsage'||b?.clock!==a.clock||a.simSeconds!==b.simSeconds||
+    a.agents!==b.agents||a.settings.seed!==b.settings.seed||a.settings.population!==b.settings.population||
+    a.warmup!==b.warmup||a.steps!==b.steps)return null;
+ const track=r=>[...r.startup??[],...r.trace];
+ const x=track(a),y=track(b);
+ const same=a.state===b.state&&x.length===y.length&&x.every((t,i)=>t.digest&&t.digest===y[i].digest&&t.elapsed===y[i].elapsed);
+ const delta=(old,next)=>old>0&&finite(next)?100*(old-next)/old:null;
+ const requests=k=>delta(a.profile.groups[k]?.count,b.profile.groups[k]?.count??0);
+ return {same,cpu:delta(a.profile.measuredMs,b.profile.measuredMs),collision:requests('collisionQuery'),route:requests('routePlanning')};
+}
+function timeline(box,r){
+ if(!r.warmup)return;
+ add(box,'p','Démarrage hors cumul · '+fmt(r.startup.reduce((s,t)=>s+t.cpuMs,0)/1000)+' s CPU');
+ const peak=r.trace.reduce((a,t)=>a.cpuMs>=t.cpuMs?a:t);
+ add(box,'strong','Pic en continu · '+fmt(peak.cpuMs)+' ms CPU à '+fmt(peak.elapsed)+' s');
+ const pane=add(box,'details');
+ add(pane,'summary','Déroulé par pas · démarrage puis continu');
+ const t=add(pane,'table'),head=add(t,'tr');
+ for(const k of ['Temps (s)','CPU ms','Décisions','Collisions','Segments'])add(head,'th',k);
+ for(const step of [...r.startup,...r.trace]){
+  const row=add(t,'tr');
+  if(step===r.trace[0])row.style.borderTop='2px solid #ffdb97';
+  for(const n of [step.elapsed,step.cpuMs,step.counts.actorDecision,step.counts.collisionQuery,step.counts.routePlanning])add(row,'td',fmt(n));
+ }
+}
 function showScala(box,r){
  const {calls,visits}=frequencyRows(r);
  add(box,'strong',fmt(r.profile.measuredMs/1000)+' s CPU pour '+fmt(r.simSeconds)+' s simulée(s)');
- add(box,'p',fmt(r.humans)+' humains avec les régions · '+fmt(r.homes)+' foyers · graine '+r.settings.seed+' · départ à froid, sans rendu');
- add(box,'p','CPU par pas en secondes · '+r.trace.map(t=>fmt(t.cpuMs/1000)).join(' / '));
+ add(box,'p',fmt(r.humans)+' humains avec les régions · '+fmt(r.homes)+' foyers · graine '+r.settings.seed+(r.warmup?' · après '+r.warmup+' pas':' · départ à froid')+' · sans rendu');
+ timeline(box,r);
+ if(!r.warmup)add(box,'p','CPU par pas en secondes · '+r.trace.map(t=>fmt(t.cpuMs/1000)).join(' / '));
  function table(rows){
   const t=add(box,'table'),head=add(t,'tr');
   for(const k of ['Activité','Nombre','/s simulée','CPU ms','ms/unité'])add(head,'th',k);
@@ -92,11 +119,20 @@ if(typeof document!=='undefined'){
   const main=el('reports');main.replaceChildren();el('status').textContent='';
   for(const file of files)try{
    const data=JSON.parse(await file.text());
-   for(const r of data.reports??[data])show(main,r,file.name);
+   const reports=data.reports??[data];
+   for(const r of reports)show(main,r,file.name);
+   if(reports.length===2){
+    const c=comparison(...reports);
+    if(c)el('status').textContent+=c.same?
+     'Traces et état final identiques. Réductions sur la période mesurée · CPU '+fmt(c.cpu)+' % · collisions '+fmt(c.collision)+' % · segments '+fmt(c.route)+' %. ':
+     'Attention, divergence des traces ou de l’état final. ';
+   }
   }catch(e){el('status').textContent+=file.name+' · '+e.message+' ';}
  }
  el('files').onchange=e=>load([...e.target.files]);
  el('demo').onclick=()=>load([{name:'ATLAS',text:async()=>(await fetch('./metria-cpu.json')).text()}]);
  el('scala').onclick=()=>load([{name:'MULTITUDO',text:async()=>(await fetch('./multitudo.json')).text()}]);
- el(new URLSearchParams(globalThis.location?.search).has('multitudo')?'scala':'demo').click();
+ el('localitas').onclick=()=>load([{name:'LOCALITAS',text:async()=>(await fetch('./localitas.json')).text()}]);
+ const query=new URLSearchParams(globalThis.location?.search);
+ el(query.has('localitas')?'localitas':query.has('multitudo')?'scala':'demo').click();
 }

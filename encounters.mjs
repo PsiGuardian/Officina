@@ -121,6 +121,8 @@ function start(){
    const block=add($('stats'),'div');add(block,'strong',fmt(n));add(block,'span',label);
   }
   $('overall').replaceChildren();
+  const witness=r.config.witness;
+  if(witness)add($('overall'),'p',fmt(witness.measured)+' mesures témoins distinctes · '+fmt(witness.reused)+' réutilisations à position et contrat identiques. Les scènes occupées sont mesurées séparément.');
   table($('overall'),['m','Admis','Médiane µs','Refus','Médiane µs','Refus avec A seul en plus'],summary(r).map(values=>values.map(fmt)));
   $('protocol').textContent=JSON.stringify(r.config,null,2);
   $('range').replaceChildren();r.config.distances.forEach((d,i)=>add($('range'),'option',d+' m').value=i);

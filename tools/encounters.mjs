@@ -58,7 +58,20 @@ function save(){
  console.log('Rapport',models.length,variants.length,pairs.length,bytes.length);
 }
 const world=()=>createWorld({...config,habitableHomes:false});
-const control=world(),modelOf=v=>catalog.find(m=>m.id===v.id);
+const byId=new Map(catalog.map(m=>[m.id,m]));
+const control=world(),modelOf=v=>byId.get(v.id);
+// Only the unmodified witness scene is shared. Each occupied scene and
+// every stateful action still runs independently, including timing repeats.
+const controls=new Map();
+config.witness={measured:0,reused:0};
+function witness(subject,p,fn){
+ let probes=controls.get(subject);
+ if(!probes)controls.set(subject,probes=new Map());
+ const key=p.x+','+p.z;
+ if(probes.has(key)){config.witness.reused++;return probes.get(key)}
+ config.witness.measured++;
+ const cell=sample(fn);probes.set(key,cell);return cell;
+}
 function* positions(w,spec){
  const origin=organismPoint(w,spec);
  if(origin)yield origin;
@@ -75,13 +88,16 @@ for(const v of variants){
  if(!item){console.log('Non placé',v.id,v.failure);pairs.push(null);continue}
  delete v.failure;
  const {x,z}=item;v.point={x,z};v.support=supportSurface(control,v.point,false).kind;v.depth=waterDepth(control,v.point);
- v.world=distances.map(d=>sample(()=>code(placementCheck(control,m,v.variant,{x:x+d,z}))));
+ v.world=distances.map(d=>{
+  const p={x:x+d,z};
+  return witness(v,p,()=>code(placementCheck(control,m,v.variant,p)));
+ });
  const row=[];
  for(const target of variants){
   const b=modelOf(target);
   row.push(distances.map(d=>{
    const p={x:x+d,z};
-   const alone=sample(()=>code(placementCheck(control,b,target.variant,p)));
+   const alone=witness(target,p,()=>code(placementCheck(control,b,target.variant,p)));
    return [...sample(()=>code(placementCheck(w,b,target.variant,p))),alone[2],alone[0]];
   }));
  }
@@ -138,7 +154,7 @@ for(const v of variants){
  const probe=(label,test)=>{
   const cells=distances.map(d=>{
    const p={x:v.point.x+d,z:v.point.z};
-   const alone=sample(()=>test(control,p));
+   const alone=witness(label,p,()=>test(control,p));
    return [...sample(()=>test(w,p)),alone[2],alone[0]];
   });
   v.contacts.push({label,cells});

@@ -24,3 +24,26 @@ test('Fréquences par seconde de simulation et passages distincts des décisions
  assert.throws(()=>frequencyRows({...next,simSeconds:0}));
  assert.equal(frequencyRows(base).visits.length,0);
 });
+
+import {comparison} from '../metria.mjs';
+test('LOCALITAS · traces de démarrage et période continue, mêmes agents et mêmes décisions',()=>{
+ const [a,b]=JSON.parse(readFileSync(new URL('../localitas.json',import.meta.url))).reports;
+ assert.equal(a.warmup,3);
+ assert.equal(a.steps,24);
+ assert.equal(a.simSeconds,12);
+ assert.equal(a.agents,2476);
+ assert.deepEqual(a.settings,b.settings);
+ for(const r of [a,b]){
+  assert.equal(r.trace.length,r.steps);
+  assert.equal(r.startup.length,r.warmup);
+  assert.equal(r.visits.reduce((n,v)=>n+v.count,0),r.steps*r.agents);
+  for(const name of ['collisionQuery','routePlanning','actorDecision'])
+   assert.equal(r.trace.reduce((n,t)=>n+t.counts[name],0),r.profile.groups[name].count);
+ }
+ const decisions=r=>[...r.startup,...r.trace].map(t=>[t.counts.actorDecision,t.actions]);
+ assert.deepEqual(decisions(a),decisions(b));
+ const c=comparison(a,b);
+ assert.ok(c.same&&c.collision>0&&c.route>0&&c.cpu>0);
+ assert.equal(comparison(a,{...b,steps:1}),null);
+ assert.equal(comparison(a,{...b,state:'différent'}).same,false);
+});

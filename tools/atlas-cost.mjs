@@ -11,6 +11,8 @@ const {createWorld,serialize,deserialize}=await load('world'),{ensureFatum,fatum
  {planEstate}=await load('cite-construction'),{advanceLogicalInterval}=await load('simulation-phases'),{metria,rankMetria,TIME_BINS}=await load('metria');
 const now=()=>performance.now();
 const scala=process.argv.includes('--multitudo');
+const warmup=Number(process.argv.find(arg=>arg.startsWith('--warmup='))?.split('=')[1]??0);
+if(!Number.isSafeInteger(warmup)||warmup<0||warmup&&!scala)throw Error('Préchauffage réservé à MULTITUDO');
 const cpu=()=>{const t=process.cpuUsage();return (t.user+t.system)/1000};
 if(scala)metria.setClock(cpu);
 const reports=[];
@@ -25,7 +27,7 @@ for(const population of sizes){
  const trace=[],visits=new Map();
  const targets=scala?new Map(w.resources.map(r=>[r.id,r])):null;
  const meter=scala?{measure:metria.measure,world(){
-  const m=metria.world();let visited=0,actor,started,prior;
+  const m=metria.world();let actor,started,prior;
   return {...m,beginAgent(a){
    m.beginAgent(a);actor=a;prior=a.action;started=cpu();
   },endAgent(){
@@ -37,10 +39,11 @@ for(const population of sizes){
    let rec=visits.get(name);
    if(!rec){rec={species:actor.species,action:key,kind:target?.kind,model:target?.catalogPlacement?.model,count:0,cpuMs:0};visits.set(name,rec)}
    rec.count++;rec.cpuMs+=ms;
-   if(++visited%400===0)console.error('Visites',visited,Math.round(cpu()));
+
   }};
  }}:metria;
  function tick(){
+  const prior=scala?metria.snapshot():null;
   const tCPU=scala?cpu():0;
   const t=now();metria.measure('simulation',()=>advanceLogicalInterval(w,.5,{meter}));
   const sim=now()-t;
@@ -52,19 +55,25 @@ for(const population of sizes){
     const id=a.action?.id??'—';actions[id]=(actions[id]??0)+1;
     digest.update(JSON.stringify([a.id,a.x,a.z,a.action]));
    }
-   trace.push({elapsed:w.elapsed,cpuMs,actions,digest:digest.digest('hex')});
+   const groups=metria.snapshot(),counts={};
+   for(const name of ['actorDecision','collisionQuery','routePlanning']){
+    counts[name]=(groups[name]?.count??0)-(prior[name]?.count??0);
+   }
+   trace.push({elapsed:w.elapsed,cpuMs,counts,actions,digest:digest.digest('hex')});
    console.error('Pas',w.elapsed,cpuMs);
   }
   return sim;
  }
  metria.enable(true);for(let i=0;!scala&&i<(steps===1?0:Math.min(steps,6));i++)tick();
+ for(let i=0;i<warmup;i++)tick();
+ const startup=trace.splice(0);visits.clear();
  metria.reset();const begin=now(),ticks=Array.from({length:steps},tick);
  const wallMs=now()-begin,measuredMs=scala?trace.reduce((n,t)=>n+t.cpuMs,0):wallMs,groups=metria.snapshot(),ranking=rankMetria(groups,measuredMs);
  const snapshot=serialize(w),state=createHash('sha256').update(snapshot).digest('hex');
  const restored=deserialize(snapshot);
  if(restored.agents.length!==w.agents.length||restored.habitare.homes.length!==w.habitare.homes.length)throw Error('Effectifs modifiés à la reprise');
  console.error('Relecture OK',Buffer.byteLength(snapshot));
- const report={schema:3,...(scala?{visits:[...visits.values()].sort((a,b)=>b.cpuMs-a.cpuMs),trace,wallMs,clock:"process.cpuUsage",simSeconds:steps*.5}:{}),steps,homes:w.habitare.homes.length,saveBytes:Buffer.byteLength(snapshot),settings:{mode:'CPU',population,animals:40,seed:427,targetFps:60},agents:w.agents.length,humans:humans.length,housed,setupMs,state,ticks,profile:{measuredMs,binsMs:TIME_BINS,groups,ranking},samples:[]};
+ const report={schema:3,...(scala?{warmup,startup,visits:[...visits.values()].sort((a,b)=>b.cpuMs-a.cpuMs),trace,wallMs,clock:"process.cpuUsage",simSeconds:steps*.5}:{}),steps,homes:w.habitare.homes.length,saveBytes:Buffer.byteLength(snapshot),settings:{mode:'CPU',population,animals:40,seed:427,targetFps:60},agents:w.agents.length,humans:humans.length,housed,setupMs,state,ticks,profile:{measuredMs,binsMs:TIME_BINS,groups,ranking},samples:[]};
  reports.push(report);
  const sorted=ticks.slice().sort((a,b)=>a-b);
  if(steps)console.log(population,w.agents.length,setupMs,measuredMs,sorted[Math.ceil(steps*.5)-1],sorted[Math.ceil(steps*.95)-1],sorted.at(-1),state);
