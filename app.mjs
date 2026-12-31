@@ -1,4 +1,4 @@
-import {gaitLoop} from "./lib/gait-loop.mjs";
+import {gaitLoop,syncStride,isGait} from "./lib/gait-loop.mjs";
 import {dress,keyFor,recipe as clothingRecipe,originAdapter} from './lib/vestiarium.mjs'
 import {defaultsFor} from './lib/operatio.mjs'
 import {suggest} from './lib/naturalitas.mjs'
@@ -567,13 +567,22 @@ function refreshInteractionEditor(){
 
 function updateClip(o,request,hint=false,loop=false){
   const e=entries.get(o.id);if(!e)return;
-  const aliases={walk:/walk|marche/i,run:/run|sprint|course/i,idle:/idle|repos/i,jump:/jump|saut/i,swim:/swim|nage/i};
+  const aliases={walk:/walk|marche/i,run:/run|jog|sprint|course/i,idle:/idle|repos/i,jump:/jump|saut/i,swim:/swim|nage/i};
   const binding=o.locomotion?.[request];
   const native=e.native?.runtime;const clip=hint?(binding?e.clips.find(c=>c.name===binding):native?.clip(e.clips,request)??e.clips.find(c=>aliases[request]?.test(c.name))):e.clips.find(c=>c.name===request)??e.clips[Number(request)];
   const next=request&&clip?(hint&&['walk','run'].includes(request)?gaitLoop(clip,true):clip):null;
   const cadence=next&&native&&hint&&['walk','run'].includes(request)?native.rate(next.name,e.native.motion?.speed,e.native.motion?.backward):1
-  if(e.playClip===next&&e.playManaged){if(next)e.mixer.clipAction(next).timeScale=cadence;return;}
-  const previous=native&&next&&e.playManaged&&e.playClip?e.mixer.clipAction(e.playClip):null
+  if(e.playClip===next&&e.playManaged){if(next){
+      const active=e.mixer.clipAction(next);
+      active.timeScale=cadence;
+      if(e.strideFade){
+        if(e.mixer.time>=e.strideFade.until){e.strideFade.action.stop();delete e.strideFade;}
+        else syncStride(e.strideFade.action,active,cadence);
+      }
+    }
+    return;}
+  const previous=next&&e.playManaged&&e.playClip&&(native||isGait(next)&&isGait(e.playClip))?e.mixer.clipAction(e.playClip):null;
+  if(e.strideFade){e.strideFade.action.stop();delete e.strideFade;}
   e.playManaged=true;e.playClip=next;
   if(!previous)e.mixer?.stopAllAction();
   if(next){
@@ -583,7 +592,13 @@ function updateClip(o,request,hint=false,loop=false){
     action.timeScale=cadence;if(cadence<0)action.time=next.duration;
     action.setLoop(hint||loop?T.LoopRepeat:T.LoopOnce,hint||loop?Infinity:1);
     action.clampWhenFinished=!(hint||loop);action.play();
-    if(previous)action.crossFadeFrom(previous,.17,false)
+    if(previous){
+      if(isGait(next)&&isGait(previous.getClip())&&previous.getClip().duration>0){
+        action.time=previous.time/previous.getClip().duration*next.duration;
+        if(syncStride(previous,action,cadence))e.strideFade={action:previous,until:e.mixer.time+.17};
+      }
+      action.crossFadeFrom(previous,.17,false);
+    }
   }
 }
 
@@ -601,7 +616,7 @@ const play=createPlay({
       playback=null;
       for(const o of objects){
         const e=entries.get(o.id),clip=e.clip;e.playManaged=false;
-        e.mixer?.stopAllAction();
+        e.mixer?.stopAllAction();delete e.strideFade;
         if(clip!==undefined&&clip!=='')e.mixer?.clipAction(gaitLoop(e.clips[Number(clip)])).reset().setLoop(T.LoopRepeat,Infinity).play();
         helpers(o,e);
       }

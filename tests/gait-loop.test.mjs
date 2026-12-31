@@ -41,3 +41,8 @@ test('UAL · raccord des mains, pieds et bassin sur le squelette animé',{skip:!
   assert.ok(fixed.jump<1e-6&&fixed.delta<raw.delta*.1);
  }
 });
+test('Le jeu embarque exactement la version qualifiée par OFFICINA',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+ const local=await readFile(new URL('../lib/gait-loop.mjs',import.meta.url),'utf8');
+ const game=await readFile(join(process.env.OFFICINA_ORIGINS,'src/gait-loop.js'),'utf8');
+ assert.equal(game,local);
+});

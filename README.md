@@ -159,3 +159,6 @@ Dans URBIS, le banc Garage utilise le port urbis-drive.js d’Origins dev.130.47
 ### OFFICINA 0.46 · Marche et course
 
 L’atelier et SPECULUM partagent le raccord périodique des déplacements sur place. Dans SPECULUM, basculer « Raccord fluide » pour comparer au même point du cycle. Les pistes linéaires compatibles interpolent positions et rotations avec une tangente commune au raccord. Les déplacements de racine à grand écart, les gestes ponctuels et les sources GLB restent intacts. Le contrôle du sprint, du jogging et des deux marches sur le squelette UAL est reproductible avec `OFFICINA_ORIGINS=../arkhe-origins node --test tests/gait-loop.test.mjs`.
+
+### OFFICINA 0.47 · Raccord v2
+Les clips UAL de jogging et de sprint à échantillonnage uniforme raccordent aussi l’accélération. Pendant le fondu entre allures, les deux actions progressent de la même fraction de foulée. Le module de référence est lib/gait-loop.mjs. Le test avec OFFICINA_ORIGINS vérifie sa copie exacte dans le client autonome Origins.

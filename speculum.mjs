@@ -188,7 +188,7 @@ function workerScan(input,transfer){
  if(penPending)throw Error('Analyse MORPHOS déjà en cours');return new Promise((resolve,reject)=>{const id=++penSerial;penPending={id,resolve,reject};penWorker.postMessage({id,input},transfer);});
 }
 function penActors(){return actors.map(a=>({id:a.id,assetSha256:a.model?.sha256,bankSha256:a.bankSha256,source:a.source,mode:a.mode,bankMode:a.bankMode,actualClip:a.clip.name,duration:a.clip.duration,scale:a.scale,topologySha256:a.penetration?.topologySha256,geometrySha256:a.penetration?.geometrySha256}));}
-function penIdentity(){return artifactIdentity(penActors(),currentClip,($('step-align').checked?'repères visuels':'normalisée')+($('gait-loop').checked?' · raccord v1':''));}
+function penIdentity(){return artifactIdentity(penActors(),currentClip,($('step-align').checked?'repères visuels':'normalisée')+($('gait-loop').checked?' · raccord v2':''));}
 function penParameters(){const n=Number($('pen-cadence').value);return validatePenetrationParameters({pairs:[...document.querySelectorAll('#pen-pairs input:checked')].map(e=>e.value),region:$('pen-region').value,phases:n===1?[phase]:Array.from({length:n},(_,i)=>i/(n-1))});}
 function penLock(value){penBusy=value;for(const id of ['load','fixture','clip','gait-loop','aeq-native-select','play','prev','next','phase','step-align','weights','distance','motion','anatomy','report','capture','pen-cadence','pen-region','pen-scan','pen-import','pen-frame','pen-hit','pen-focus','aeq-run','aeq-import','aeq-reference','aeq-trial','aeq-side','aeq-rate'])$(id).disabled=value;for(const el of document.querySelectorAll('#pen-pairs input'))el.disabled=value;$('pen-cancel').disabled=!value;if(!value)readyControls();}
 async function penScan(params=penParameters(),expected=null){
