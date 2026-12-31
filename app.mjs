@@ -1,3 +1,4 @@
+import {gaitLoop} from "./lib/gait-loop.mjs";
 import {dress,keyFor,recipe as clothingRecipe,originAdapter} from './lib/vestiarium.mjs'
 import {defaultsFor} from './lib/operatio.mjs'
 import {suggest} from './lib/naturalitas.mjs'
@@ -234,7 +235,7 @@ function refreshInspector(){
   $('detail').append(summary);
   if(o.asset){const meta=document.createElement('p');meta.textContent=assets.get(o.asset).sha256;$('detail').append(meta);}
   if(e.clips.length)field($('detail'),'Animation',e.clip??'',{choices:[['','Arrêt'],...e.clips.map((c,i)=>[i,c.name||'Clip '+(i+1)])],change:n=>{
-    e.mixer??=new T.AnimationMixer(e.mesh);e.mixer.stopAllAction();e.clip=n;if(n!=='')e.mixer.clipAction(e.clips[Number(n)]).play();
+    e.mixer??=new T.AnimationMixer(e.mesh);e.mixer.stopAllAction();e.clip=n;if(n!=='')e.mixer.clipAction(gaitLoop(e.clips[Number(n)])).play();
   }});
 }
 const labels={overlap:'Volumes · intersection',clearance:'Passage / escalier · translation',impact:'Impact de deux sphères',anchor:'Siège / prise / poste · portée',motion:'Porte / fenêtre · pivot',support:'Appui · effort et frottement'};
@@ -569,7 +570,7 @@ function updateClip(o,request,hint=false,loop=false){
   const aliases={walk:/walk|marche/i,run:/run|sprint|course/i,idle:/idle|repos/i,jump:/jump|saut/i,swim:/swim|nage/i};
   const binding=o.locomotion?.[request];
   const native=e.native?.runtime;const clip=hint?(binding?e.clips.find(c=>c.name===binding):native?.clip(e.clips,request)??e.clips.find(c=>aliases[request]?.test(c.name))):e.clips.find(c=>c.name===request)??e.clips[Number(request)];
-  const next=request&&clip?clip:null;
+  const next=request&&clip?(hint&&['walk','run'].includes(request)?gaitLoop(clip,true):clip):null;
   const cadence=next&&native&&hint&&['walk','run'].includes(request)?native.rate(next.name,e.native.motion?.speed,e.native.motion?.backward):1
   if(e.playClip===next&&e.playManaged){if(next)e.mixer.clipAction(next).timeScale=cadence;return;}
   const previous=native&&next&&e.playManaged&&e.playClip?e.mixer.clipAction(e.playClip):null
@@ -601,7 +602,7 @@ const play=createPlay({
       for(const o of objects){
         const e=entries.get(o.id),clip=e.clip;e.playManaged=false;
         e.mixer?.stopAllAction();
-        if(clip!==undefined&&clip!=='')e.mixer?.clipAction(e.clips[Number(clip)]).reset().setLoop(T.LoopRepeat,Infinity).play();
+        if(clip!==undefined&&clip!=='')e.mixer?.clipAction(gaitLoop(e.clips[Number(clip)])).reset().setLoop(T.LoopRepeat,Infinity).play();
         helpers(o,e);
       }
       status('Mode création · la scène a retrouvé son état initial.');

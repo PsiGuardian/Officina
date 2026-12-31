@@ -155,3 +155,7 @@ Le banc URBIS lit les ports Origins vérifiés : phases du carrefour, passage pi
 
 ### VIVENTIA III
 Dans URBIS, le banc Garage utilise le port urbis-drive.js d’Origins dev.130.47. Régler la distance, le lacet et le décalage ou sélectionner la sortie autonome. Les segments décrivent la trajectoire théorique avant contrôle des obstacles du monde.
+
+### OFFICINA 0.46 · Marche et course
+
+L’atelier et SPECULUM partagent le raccord périodique des déplacements sur place. Dans SPECULUM, basculer « Raccord fluide » pour comparer au même point du cycle. Les pistes linéaires compatibles interpolent positions et rotations avec une tangente commune au raccord. Les déplacements de racine à grand écart, les gestes ponctuels et les sources GLB restent intacts. Le contrôle du sprint, du jogging et des deux marches sur le squelette UAL est reproductible avec `OFFICINA_ORIGINS=../arkhe-origins node --test tests/gait-loop.test.mjs`.
