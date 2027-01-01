@@ -20,7 +20,10 @@ function summarize(run){
   peakHeap=Math.max(peakHeap,c.heap);peakMs=Math.max(peakMs,c.ms);
  }
  assert.ok(cpuMs>0);
- return {cpuMs,firstCpuMs:run.cycles[0].cpuMs,followingCpuMs:cpuMs-run.cycles[0].cpuMs,
+ // Nearest rank over the 39 cycles after the initial decision wave.
+ const steady=run.cycles.slice(1).map(c=>c.cpuMs).sort((a,b)=>a-b);
+ const followingP95CpuMs=steady[Math.ceil(steady.length*.95)-1];
+ return {cpuMs,followingP95CpuMs,followingPeakCpuMs:steady.at(-1),firstCpuMs:run.cycles[0].cpuMs,followingCpuMs:cpuMs-run.cycles[0].cpuMs,
   collisions,collisionMs,peakHeap,peakMs,trace:hash.digest('hex')};
 }
 export function compare(runs){

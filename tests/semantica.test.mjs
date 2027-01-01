@@ -11,3 +11,13 @@ test('Rejet des traces tronquées ou divergentes',()=>{
  assert.throws(()=>compare([run(2),b]),/cycle 8/);
  b.cycles.pop();assert.throws(()=>compare([run(2),b]));
 });
+test('Les pics CPU après démarrage sont distincts du premier cycle',()=>{
+ const a=run(4),b=run(4);
+ a.cycles[0].cpuMs=3000;
+ a.cycles[1].cpuMs=160;
+ a.cycles[2].cpuMs=120;
+ const {stats}=compare([a,b]);
+ assert.equal(stats.followingPeakCpuMs.before,160);
+ assert.equal(stats.followingP95CpuMs.before,120);
+ assert.equal(stats.followingPeakCpuMs.after,4);
+});

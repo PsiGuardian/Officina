@@ -1,0 +1,111 @@
+{
+  "node": "v24.24.0",
+  "pairs": 2,
+  "trace": "7faffd5b23813ca00beb633917f268734958c697b99dae49950339d81636f8fb",
+  "stats": {
+    "cpuMs": {
+      "before": 9157,
+      "after": 6924.5,
+      "reductionPct": 24.38
+    },
+    "followingP95CpuMs": {
+      "before": 312,
+      "after": 220.5,
+      "reductionPct": 29.33
+    },
+    "followingPeakCpuMs": {
+      "before": 355,
+      "after": 232.5,
+      "reductionPct": 34.51
+    },
+    "firstCpuMs": {
+      "before": 3443.5,
+      "after": 3044,
+      "reductionPct": 11.6
+    },
+    "followingCpuMs": {
+      "before": 5713.5,
+      "after": 3880.5,
+      "reductionPct": 32.08
+    },
+    "collisions": {
+      "before": 38928,
+      "after": 38906,
+      "reductionPct": 0.06
+    },
+    "collisionMs": {
+      "before": 2720.8767044999768,
+      "after": 1837.3444890000496,
+      "reductionPct": 32.47
+    },
+    "peakHeap": {
+      "before": 105777812,
+      "after": 95894764,
+      "reductionPct": 9.34
+    },
+    "peakMs": {
+      "before": 3459.5,
+      "after": 3057.5,
+      "reductionPct": 11.62
+    }
+  },
+  "rows": [
+    {
+      "cpuMs": 9394,
+      "followingP95CpuMs": 357,
+      "followingPeakCpuMs": 396,
+      "firstCpuMs": 3780,
+      "followingCpuMs": 5614,
+      "collisions": 38928,
+      "collisionMs": 2963.6969719999483,
+      "peakHeap": 114881056,
+      "peakMs": 3786
+    },
+    {
+      "cpuMs": 7065,
+      "followingP95CpuMs": 225,
+      "followingPeakCpuMs": 227,
+      "firstCpuMs": 2964,
+      "followingCpuMs": 4101,
+      "collisions": 38906,
+      "collisionMs": 1895.5254470000646,
+      "peakHeap": 95897752,
+      "peakMs": 2975
+    },
+    {
+      "cpuMs": 8920,
+      "followingP95CpuMs": 267,
+      "followingPeakCpuMs": 314,
+      "firstCpuMs": 3107,
+      "followingCpuMs": 5813,
+      "collisions": 38928,
+      "collisionMs": 2478.0564370000056,
+      "peakHeap": 96674568,
+      "peakMs": 3133
+    },
+    {
+      "cpuMs": 6784,
+      "followingP95CpuMs": 216,
+      "followingPeakCpuMs": 238,
+      "firstCpuMs": 3124,
+      "followingCpuMs": 3660,
+      "collisions": 38906,
+      "collisionMs": 1779.1635310000347,
+      "peakHeap": 95891776,
+      "peakMs": 3140
+    }
+  ],
+  "version": 1,
+  "origins": "0.1.63-dev.130.74",
+  "base": "5e7fd499e737855eafe756e3cb9088ac39c250d8a84754bdc89cf5daece66ced",
+  "population": 240,
+  "humans": 276,
+  "cycles": 40,
+  "seed": 427,
+  "sha256": {
+    "Origins/SHA256SUMS": "81f6e65df91391c60c60a1a622d41ae1d5238475b5b218be8434ceeb8ec20cb8",
+    "tools/semantica.mjs": "4b95991d41ba9ff48850b8f5ec550931ad29e8ed4d250acc01c05bd6505a7f2f",
+    "tools/semantica-pair.mjs": "7d3e380bd3ed047e4a1fe181764501b6bbc703dbe0aa492f305e6cbdd1e9ce1d",
+    "tests/semantica.test.mjs": "2204e6bfcaa417aa1b749e42c229c6e7c33f6346477a676d2cb7280f379fc093"
+  }
+}
