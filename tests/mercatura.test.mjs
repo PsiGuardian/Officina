@@ -43,6 +43,19 @@ test('APR · bilan du trajet publié',async()=>{
  const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
  assert.equal(r.failure.totals.boot,8);assert.equal(r.failure.totals.shelf??0,0);assert.equal(r.failure.balance,0);
  assert.equal(r.balance,0);assert.ok(r.travel>130&&r.reload.speed>0);
- assert.ok(r.sold>=1&&r.consumed>=1&&r.receiptsCents>0);
- assert.equal(r.harvested,r.consumed+r.waste+Object.values(r.totals).reduce((a,b)=>a+b,0));
+ assert.ok(r.sold>=1&&r.refrigerated===1&&r.receiptsCents>0);
+ assert.equal(r.harvested,r.refrigerated+r.consumed+r.waste+Object.values(r.totals).reduce((a,b)=>a+b,0));
+});
+
+test('Courses · le même client roule, charge, décharge et range au froid',async()=>{
+ const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
+ assert.equal(r.version,2);
+ assert.ok(r.outbound>130&&r.inbound>130&&r.customerReload.speed>0);
+ assert.ok(r.deferred>0&&r.deferred<=r.reviews);
+ const food=r.fridge.portion,events=r.events.filter(e=>e.lot===food.market.id);
+ assert.deepEqual(events.map(e=>e.event),['paid','packed','collected','chilled']);
+ assert.ok(events.every(e=>e.actor===r.buyer));
+ assert.equal(events.at(-1).owner,r.fridge.id);
+ assert.equal(r.fridge.open,false);assert.ok(r.fridge.stock>0);
+ assert.ok(food.age>=events.at(-1).time-food.market.at);
 });

@@ -8,7 +8,7 @@ import {rivageFixture} from './signalis-city.mjs';
 const dir=resolve(process.env.OFFICINA_ORIGINS??'../arkhe-origins');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const manifest=await readFile(resolve(dir,'SHA256SUMS'),'utf8');
-for(const name of ['src/mercatura.js','src/mercatura-view.js','src/household-thermal.js','src/world.js','src/metria.js',
+for(const name of ['src/mercatura.js','src/mercatura-view.js','src/household-hygiene.js','src/household-thermal.js','src/world.js','src/metria.js',
  'src/mobilitas.js','src/libertas.js','src/life.js','assets/mercatura/manifest.json','assets/mercatura/Marche.glb']){
  assert.ok(manifest.split('\n').includes(hash(await readFile(resolve(dir,name)))+'  '+name),name);
 }
@@ -21,19 +21,29 @@ assert.ok(m);assert.equal(world.installMarket(w),m);
 const plot=()=>w.resources.find(r=>r.id===m.plot);
 assert.equal(plot().stock,0);assert.equal(plot().crop.stage,'growing');
 const car=()=>w.vehicles.find(v=>v.id===m.car);
-let breakdownSave,reload,travel=0,steps=0,seenReady=false,loaded=0,driving=0;
+let breakdownSave,reload,customerReload,buyer,outbound=0,inbound=0,delivery=0,travel=0,steps=0,seenReady=false,loaded=0,driving=0;
 const route=[],begin=process.cpuUsage();
 metria.reset();metria.enable(true);
-while(steps<600&&!m.consumed){
+while(steps<1550&&(!m.refrigerated||m.jobs.some(j=>j.step==='close'))){
  world.step(w,.5);steps++;
  if(plot().crop.stage==='ready'&&plot().stock===8)seenReady=true;
  const v=car();
+ const trip=m.jobs.find(j=>j.vehicle===v?.id&&['outbound','inbound'].includes(j.step));
+ if(trip&&!buyer)buyer=trip.actor;
  for(let i=0;i<5;i++){
   const start=v&&[v.x,v.z];
   viator.driveStep(w,.1);
-  if(!v||!m.lots.some(l=>l.place==='boot'&&l.owner===v.id))continue;
-  loaded++;
+  if(!v)continue;
+  const cargo=m.lots.find(l=>l.place==='boot'&&l.owner===v.id);
   const d=Math.hypot(v.x-start[0],v.z-start[1]);
+  if(d&&trip?.actor===buyer&&trip){
+   assert.equal(v.driver,buyer);
+   if(trip.step==='outbound')outbound+=d;
+   else {assert.equal(cargo?.buyer,buyer);inbound+=d;}
+  }
+  if(!cargo)continue;
+  loaded++;
+  if(!cargo.buyer)delivery+=d;
   assert.ok(d<=.700001,'Saut de véhicule');
   if(d>0){
    assert.ok(v.driver&&v.roadTrip);
@@ -44,12 +54,13 @@ while(steps<600&&!m.consumed){
  assert.equal(marketSummary(m).balance,0);
  validateMarket(w);
  if(!breakdownSave&&v&&!v.driver&&m.lots.some(l=>l.place==="boot"))breakdownSave=world.serialize(w);
- if(!reload&&travel>30&&v.speed>0){
+ if((!reload&&travel>30||!customerReload&&inbound>30)&&v.speed>0){
   const before=structuredClone(m);
-  reload={time:w.elapsed,x:v.x,z:v.z,speed:v.speed};
+  const checkpoint={time:w.elapsed,x:v.x,z:v.z,speed:v.speed};
+  if(!reload)reload=checkpoint;else customerReload=checkpoint;
   w=world.deserialize(world.serialize(w));m=w.mercatura;
   assert.deepEqual(m,before);
-  assert.deepEqual([car().x,car().z,car().speed],[reload.x,reload.z,reload.speed]);
+  assert.deepEqual([car().x,car().z,car().speed],[checkpoint.x,checkpoint.z,checkpoint.speed]);
  }
  if(m.lots.some(l=>l.place==='reserve'))assert.equal(atlas.roadParkingAt(car())?.id,'town-east');
 }
@@ -73,17 +84,29 @@ assert.equal(failure.balance,0);
 assert.equal(stopped.mercatura.sold,0);
 assert.ok(seenReady&&reload&&driving&&travel>130);
 assert.ok(timing?.count===steps);
-const batch=m.events.find(e=>e.event==='eaten')?.batch;
+const batch=m.events.find(e=>e.event==='chilled')?.batch;
 const flow=m.events.filter(e=>e.batch===batch);
-const expected=['picked','loaded','unloaded','received','restocking','displayed','paid','stored','eaten'];
+const expected=['picked','loaded','unloaded','received','restocking','displayed','paid','packed','collected','chilled'];
 let at=-1;
 for(const event of expected){
  at=flow.findIndex((e,i)=>i>at&&e.event===event);assert.ok(at>=0,event);
 }
-assert.ok(m.sold>=1&&m.till>0&&m.consumed===1);
+assert.ok(m.sold>=1&&m.till>0&&m.refrigerated===1);
 assert.equal(marketSummary(m).balance,0);
 const actors=[...new Set(flow.map(e=>e.actor))].map(id=>({id,name:w.agents.find(a=>a.id===id)?.name}));
-const report={version:1,source:manifestHash,node:process.version,seed:427,agents:w.agents.length,vehicles:w.vehicles.length,
+const cold=flow.find(e=>e.event==='chilled');
+assert.ok(outbound>130&&inbound>130&&customerReload);
+assert.equal(cold.actor,buyer);
+for(const event of ['paid','packed','collected'])assert.ok(flow.some(e=>e.event===event&&e.actor===buyer&&e.lot===cold.lot));
+const restored=world.deserialize(world.serialize(w));
+const fridge=restored.resources.find(r=>r.id===cold.owner);
+assert.equal(fridge.home,restored.agents.find(a=>a.id===buyer).family.home);
+assert.equal(fridge.open,false);assert.ok(fridge.stock>=1);
+const portion=fridge.cold.ages.find(o=>o.market?.id===cold.lot);
+assert.equal(portion.market.batch,batch);assert.ok(portion.age>=cold.time-portion.market.at);
+assert.ok(!m.lots.some(o=>o.id===cold.lot));
+const report={version:2,delivery,buyer,outbound,inbound,customerReload,refrigerated:m.refrigerated,deferred:m.deferred,
+ fridge:{id:fridge.id,stock:fridge.stock,open:fridge.open,portion},source:manifestHash,node:process.version,seed:427,agents:w.agents.length,vehicles:w.vehicles.length,
  steps,seconds:w.elapsed,loadedSubsteps:loaded,movingSubsteps:driving,travel,reload,
  processCpuMs:(cpu.user+cpu.system)/1000,marketElapsedMs:timing.totalMs,marketMeanMs:timing.meanMs,
  marketMaxMs:timing.maxMs,reviews:m.reviews,harvested:m.harvested,sold:m.sold,consumed:m.consumed,
