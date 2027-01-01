@@ -1,24 +1,26 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MERCATURA II · OFFICINA</title>
+<title>MERCATURA III · OFFICINA</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#142421;color:#f8eedb;font:16px/1.6 system-ui}a,small{color:#ebc48b}small{letter-spacing:.14em}h1,h2{font:normal clamp(34px,6vw,72px)/1.15 Georgia;margin:.4em 0}h2{font-size:30px}img{width:100%;border-radius:8px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1em;margin-block:2em}article{padding:1em;background:#213832;border-radius:8px}b{display:block;color:#ffcf80;font-size:26px}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #446056;padding:.55em 0}td:first-child{font-variant-numeric:tabular-nums}p{color:#c0d0c8}nav{display:flex;justify-content:space-between;flex-wrap:wrap}
 </style>
-<nav><a href="./">← OFFICINA</a><small>MERCATURA II · RIVAGE</small></nav>
-<h1>Du champ au réfrigérateur</h1>
+<nav><a href="./">← OFFICINA</a><small>MERCATURA III · RIVAGE</small></nav>
+<h1>Les courses du foyer</h1>
 <img src="./docs/mercatura/Rendu.png" alt="Rendu Blender du modèle Marche.glb">
 <nav>Rendu du GLB dans Blender <a href="./docs/mercatura/Etal.png">Patron de l’étal ↗</a><a href="./docs/mercatura/Produits.png">Patrons des produits et contenants ↗</a></nav>
-<section id="stats"></section>
+<p id="basket"></p><section id="stats"></section>
 <h2>Journal des transferts</h2>
 <p id="info">Lecture de l’essai enregistré…</p>
-<table><thead><tr><th>Temps</th><th>Opération</th><th>Habitant</th><th>Qté</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>Temps</th><th>Opération</th><th>Produit</th><th>Habitant</th><th>Qté</th></tr></thead><tbody></tbody></table>
 <p id="control"></p>
 <script type="module">
+const products={racines:'Carottes',legumineuses:'Pois',pommes:'Pommes'};
 const labels={picked:'Récolte',loaded:'Chargement',unloaded:'Déchargement',received:'Réception',restocking:'Sortie de réserve',displayed:'Mise en rayon',paid:'Achat',packed:'Chargement du panier',collected:'Retrait du coffre',chilled:'Rangement au froid',stored:'Rangement au foyer',eaten:'Consommation'};
 const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const info=document.querySelector('#info');
 try{
  const r=await (await fetch('./mercatura.json')).json();
+ document.querySelector('#basket').textContent=r.list.map(o=>products[o.kind]+' × '+o.n).join(' · ')+' — '+r.personal+' · '+new Set(r.portions.map(o=>o.compartment)).size+' bacs au frais';
  for(const [name,value] of [['Récolte',r.harvested],['Livraison',fmt(r.delivery)+' m'],['Aller client',fmt(r.outbound)+' m'],['Retour chargé',fmt(r.inbound)+' m'],['Rangé au frais',r.refrigerated],['En rayon',r.totals.shelf??0],['Recette',r.receiptsCents+' c'],['Pertes',r.waste]]){
   const card=document.createElement('article');
   card.textContent=name;card.appendChild(document.createElement('b')).textContent=value;
@@ -27,7 +29,7 @@ try{
  info.textContent='Essai enregistré · '+r.agents+' habitants · '+r.vehicles+' véhicules · reprise de sauvegarde à '+fmt(r.reload.time)+' s puis à '+fmt(r.customerReload.time)+' s. Porte du réfrigérateur '+(r.fridge.open?'ouverte':'fermée')+'.';
  for(const e of r.events){
   const row=document.querySelector('tbody').insertRow();
-  for(const value of [fmt(e.time)+' s',labels[e.event]??e.event,r.actors.find(a=>a.id===e.actor)?.name??e.actor,e.n])row.insertCell().textContent=value;
+  for(const value of [fmt(e.time)+' s',labels[e.event]??e.event,products[e.kind],r.actors.find(a=>a.id===e.actor)?.name??e.actor,e.n])row.insertCell().textContent=value;
  }
  document.querySelector('#control').textContent='Écart de stock de '+r.balance+' unité. Essai avec véhicule immobilisé, '+r.failure.totals.boot+' unités dans le coffre et '+(r.failure.totals.shelf??0)+' en rayon. Sur '+r.reviews+' révisions en '+r.steps+' pas, '+r.deferred+' ont évité la recherche de nouveaux candidats pendant les courses.';
 }catch{info.textContent='Rapport indisponible. Ouvrir cette page via le serveur OFFICINA et vérifier mercatura.json.'}

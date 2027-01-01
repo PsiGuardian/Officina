@@ -37,20 +37,27 @@ test('APR · géométrie du kit, patrons et visibilité du stock',{skip:!process
  const group=rootObject.children[1];assert.equal(group.children[1].count,8);
  draw();assert.equal(rootObject.children[1],group);
  m.lots=[];m.revision++;draw();assert.equal(rootObject.children.length,1);
+ w.agents=[{id:'p',x:0,z:-3,angle:0,action:{market:'pack',stage:'work',remaining:1.5}}];
+ w.vehicles=[{id:'car',x:0,z:0,speed:0,angle:0}];
+ m.jobs=[{step:'pack',vehicle:'car',actor:'p',length:4.5}];
+ draw();const hinge=rootObject.children[1],bag=rootObject.children[2];
+ assert.equal(hinge.rotation.x,1.72);assert.ok(bag.visible&&bag.position.y>1);
+ w.vehicles[0].speed=1;draw();assert.equal(hinge.visible,false);
+ m.jobs=[];draw();assert.equal(rootObject.children.length,1);
  view.clear();assert.equal(scene.children.length,0);
 });
 test('APR · bilan du trajet publié',async()=>{
  const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
  assert.equal(r.failure.totals.boot,8);assert.equal(r.failure.totals.shelf??0,0);assert.equal(r.failure.balance,0);
  assert.equal(r.balance,0);assert.ok(r.travel>130&&r.reload.speed>0);
- assert.ok(r.sold>=1&&r.refrigerated===1&&r.receiptsCents>0);
+ assert.ok(r.sold>=1&&r.refrigerated===r.sold&&r.receiptsCents>0);
  assert.equal(r.harvested,r.refrigerated+r.consumed+r.waste+Object.values(r.totals).reduce((a,b)=>a+b,0));
 });
 
 test('Courses · le même client roule, charge, décharge et range au froid',async()=>{
  const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
- assert.equal(r.version,2);
- assert.ok(r.outbound>130&&r.inbound>130&&r.customerReload.speed>0);
+ assert.equal(r.version,3);
+ assert.ok(r.outbound>60&&r.inbound>60&&r.customerReload.speed>0);
  assert.ok(r.deferred>0&&r.deferred<=r.reviews);
  const food=r.fridge.portion,events=r.events.filter(e=>e.lot===food.market.id);
  assert.deepEqual(events.map(e=>e.event),['paid','packed','collected','chilled']);
@@ -58,4 +65,24 @@ test('Courses · le même client roule, charge, décharge et range au froid',asy
  assert.equal(events.at(-1).owner,r.fridge.id);
  assert.equal(r.fridge.open,false);assert.ok(r.fridge.stock>0);
  assert.ok(food.age>=events.at(-1).time-food.market.at);
+});
+
+test('COMMERCIA · une voiture familiale, un passage en caisse et deux bacs',async()=>{
+ const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
+ assert.equal(r.personal,r.customerReload.vehicle);
+ assert.equal(r.list.length,2);
+ assert.equal(r.portions.length,r.sold);
+ assert.equal(r.receiptsCents,155);
+ assert.equal(new Set(r.portions.map(o=>o.compartment)).size,2);
+ const payments=r.events.filter(e=>e.event==='paid');
+ assert.equal(new Set(payments.map(e=>e.order)).size,1);
+ assert.equal(new Set(payments.map(e=>e.time)).size,1);
+ for(const line of r.list){
+  const events=r.events.filter(e=>e.kind===line.kind);
+  assert.deepEqual(events.map(e=>e.event),['picked','loaded','unloaded','received','restocking','displayed','paid','packed','collected','chilled']);
+  const rows=r.portions.filter(p=>p.kind===line.kind);
+  assert.equal(rows.length,line.n);
+  assert.ok(rows.every(o=>o.market.batch===events[0].batch&&o.age>=events.at(-1).time-events[0].time));
+  assert.equal(events.at(-1).n,line.n);
+ }
 });

@@ -1,4 +1,4 @@
-# MERCATURA II · Courses en voiture
+# MERCATURA III · COMMERCIA
 
 Depuis OFFICINA avec Origins à côté, exécuter `OFFICINA_ORIGINS=../arkhe-origins node tools/mercatura.mjs > essai.json && mv essai.json mercatura.json` puis `OFFICINA_ORIGINS=../arkhe-origins node --test tests/mercatura.test.mjs`. Ouvrir mercatura.html via le serveur HTTP. Le tableau affiche la dernière exécution enregistrée. Le champ source identifie le SHA-256 du manifeste SHA256SUMS d’Origins.
 
@@ -11,5 +11,7 @@ Les temps METRIA mesurent la durée écoulée de la fonction de marché, hors co
 Les deux patrons multiangles Etal.png et Produits.png précèdent la modélisation. Rendu.png montre le kit GLB importé dans Blender. Les modèles procéduraux simplifient les détails des patrons. Le générateur tools/mercatura-kit.py requiert Python, Pillow et NumPy. Le manifeste assets/mercatura/manifest.json côté Origins référence les empreintes des patrons et du modèle. Toute modification du modèle impose de requalifier le rendu et ces empreintes.
 
 ## Qualification du retour
+
+La préparation de l’essai gare la voiture du foyer a13–a19 via la commande park et les pas de manœuvre HABITARE lors de la première mise en rayon. Aucun stock ni besoin n’est modifié pour déclencher la commande. Le conducteur est sélectionné par le jeu. Le retour s’achève dans l’allée du garage pour permettre la descente et le retrait des achats. Le banc contrôle les deux cultures, l’identité de la voiture, la remise au froid de chaque ligne, la fermeture et la restauration. Le test Three.js vérifie l’angle du panneau articulé, le déplacement du sac et la suppression du montage temporaire. Aucun rendu GPU chronométré.
 
 Le banc distingue la livraison, le trajet aller du premier acheteur et le retour avec son achat au coffre. Les distances sont intégrées sur les positions de VIATOR. La mesure se termine après la fermeture de la porte. Une nouvelle restauration contrôle le foyer, la présence de la portion dans le registre thermique et son âge. La trace route conserve les coordonnées des tronçons chargés. Le cumul refrigerated mesure les entrées dans le circuit domestique indépendamment des consommations ultérieures. Aucun nouveau modèle 3D n’est requis.
