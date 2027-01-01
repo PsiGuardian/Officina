@@ -1,9 +1,11 @@
 {
   "name": "arkhe-officina",
-  "version": "0.62.1",
+  "version": "0.63.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "semantica": "node tools/semantica.mjs",
+    "semantica:pair": "node tools/semantica-pair.mjs",
     "test:consolidatio": "node --test magna/biomechanica/perfectio.test.mjs magna/biomechanica/geo*test.mjs magna/biomechanica/fluiditas.test.mjs magna/biomechanica/rigueur.test.mjs magna/biomechanica/reperes9.test.mjs magna/biomechanica/profils.test.mjs magna/biomechanica/nexus/tests/nexus.test.mjs",
     "mercatura:load": "node tools/abundantia-load.mjs",
     "mercatura": "node tools/mercatura.mjs",

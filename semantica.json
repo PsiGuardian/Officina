@@ -1,0 +1,93 @@
+{
+  "node": "v24.24.0",
+  "pairs": 2,
+  "trace": "7faffd5b23813ca00beb633917f268734958c697b99dae49950339d81636f8fb",
+  "stats": {
+    "cpuMs": {
+      "before": 18598,
+      "after": 11468.5,
+      "reductionPct": 38.33
+    },
+    "firstCpuMs": {
+      "before": 11228.5,
+      "after": 5273,
+      "reductionPct": 53.04
+    },
+    "followingCpuMs": {
+      "before": 7369.5,
+      "after": 6195.5,
+      "reductionPct": 15.93
+    },
+    "collisions": {
+      "before": 79630,
+      "after": 38928,
+      "reductionPct": 51.11
+    },
+    "collisionMs": {
+      "before": 8116.513162999901,
+      "after": 3262.233749500067,
+      "reductionPct": 59.81
+    },
+    "peakHeap": {
+      "before": 122041676,
+      "after": 99933180,
+      "reductionPct": 18.12
+    },
+    "peakMs": {
+      "before": 11289,
+      "after": 5303.5,
+      "reductionPct": 53.02
+    }
+  },
+  "rows": [
+    {
+      "cpuMs": 24713,
+      "firstCpuMs": 16868,
+      "followingCpuMs": 7845,
+      "collisions": 79630,
+      "collisionMs": 11545.688058999696,
+      "peakHeap": 131224680,
+      "peakMs": 16969
+    },
+    {
+      "cpuMs": 13686,
+      "firstCpuMs": 6981,
+      "followingCpuMs": 6705,
+      "collisions": 38928,
+      "collisionMs": 3920.7412930000996,
+      "peakHeap": 92775784,
+      "peakMs": 7039
+    },
+    {
+      "cpuMs": 12483,
+      "firstCpuMs": 5589,
+      "followingCpuMs": 6894,
+      "collisions": 79630,
+      "collisionMs": 4687.338267000107,
+      "peakHeap": 112858672,
+      "peakMs": 5609
+    },
+    {
+      "cpuMs": 9251,
+      "firstCpuMs": 3565,
+      "followingCpuMs": 5686,
+      "collisions": 38928,
+      "collisionMs": 2603.7262060000344,
+      "peakHeap": 107090576,
+      "peakMs": 3568
+    }
+  ],
+  "version": 1,
+  "origins": "0.1.63-dev.130.73",
+  "base": "c8be25a54047b6c00d900d54aa694a7612d422b3c409037da1f7a5d8f5b7dfa7",
+  "population": 240,
+  "humans": 276,
+  "cycles": 40,
+  "seed": 427,
+  "sha256": {
+    "Origins/SHA256SUMS": "e2a75da28790ae8f70c50e5743144723bcf33a82c6cb8c348206378dafd9f4a9",
+    "tools/semantica.mjs": "9185e6b97f568da1ca1fbceda7b83c20018d52f6379045812ac2238cc7fccff4",
+    "tools/semantica-pair.mjs": "7d3e380bd3ed047e4a1fe181764501b6bbc703dbe0aa492f305e6cbdd1e9ce1d",
+    "tests/semantica.test.mjs": "aca92069416cf1ab323403475d06b929731ba3709c10a844036325014261feb6"
+  }
+}
