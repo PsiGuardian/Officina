@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "origins": "0.1.63-dev.130.83",
+  "officina": "0.73.0",
+  "base": "c688a03a082b11cb315b0dc629b1c33e4f1aaafffd6377aff03f50e215d03983",
+  "officinaBase": "46539d7a5e3755538e4f7e2f54f2ac018a052574",
+  "seed": 427,
+  "pairs": [
+    {
+      "population": 240,
+      "humans": 276,
+      "runs": 12,
+      "elapsed": 6,
+      "hash": "f4bd0d6ae4505edd566abd2099a8fa56b6d250a539ec3d01164db5af1d97ab98",
+      "position": [
+        -40.10345077235252,
+        -15.882058264166123
+      ],
+      "metrics": {
+        "mainCpuMs": {
+          "before": 2154.4120000000003,
+          "after": 736.0070000000001,
+          "reductionPct": 65.84
+        },
+        "peakCityBlockMs": {
+          "before": 457.5748990000002,
+          "after": 65.11577199999988,
+          "reductionPct": 85.77
+        },
+        "processCpuMs": {
+          "before": 3955.453,
+          "after": 7656.438,
+          "reductionPct": -93.57
+        },
+        "elapsedMs": {
+          "before": 2198.5000609999997,
+          "after": 4062.194458,
+          "reductionPct": -84.77
+        }
+      }
+    }
+  ],
+  "scale": [
+    {
+      "population": 2400,
+      "humans": 2436,
+      "runs": 2,
+      "elapsed": 1,
+      "hash": "cf65f17286f821d4d5f1cb7de9cb39aabf8c8668ad432e65ca1ea2012c23fba1",
+      "position": [
+        -40.10345077235252,
+        -16.919558264166117
+      ],
+      "metrics": {
+        "mainCpuMs": {
+          "before": 2866.6489999999994,
+          "after": 1327.6769999999997,
+          "reductionPct": 53.69
+        },
+        "peakCityBlockMs": {
+          "before": 1886.8897450000013,
+          "after": 732.431861,
+          "reductionPct": 61.18
+        },
+        "processCpuMs": {
+          "before": 5957.675,
+          "after": 9724.268,
+          "reductionPct": -63.22
+        },
+        "elapsedMs": {
+          "before": 2885.8289749999994,
+          "after": 4871.8762719999995,
+          "reductionPct": -68.82
+        }
+      }
+    },
+    {
+      "population": 5000,
+      "humans": 5036,
+      "runs": 2,
+      "elapsed": 1,
+      "hash": "2efbded6d5b5d7e5c9623ebcb2c45d5d0108d36fec05e6a9859f1aa02443c4b0",
+      "position": [
+        -40.10345077235252,
+        -16.919558264166117
+      ],
+      "metrics": {
+        "mainCpuMs": {
+          "before": 3652.014000000003,
+          "after": 2251.745999999999,
+          "reductionPct": 38.34
+        },
+        "peakCityBlockMs": {
+          "before": 2379.1193710000007,
+          "after": 1138.3179560000026,
+          "reductionPct": 52.15
+        },
+        "processCpuMs": {
+          "before": 5809.133,
+          "after": 16001.601,
+          "reductionPct": -175.46
+        },
+        "elapsedMs": {
+          "before": 3683.203153999999,
+          "after": 8921.32101,
+          "reductionPct": -142.22
+        }
+      }
+    },
+    {
+      "population": 10000,
+      "humans": 10036,
+      "runs": 2,
+      "elapsed": 1,
+      "hash": "788c293ac7c5be7457def460cb9a465b8b69c20b78b3e15e7d60b6fd4e986e50",
+      "position": [
+        -40.10345077235252,
+        -16.919558264166117
+      ],
+      "metrics": {
+        "mainCpuMs": {
+          "before": 7665.767,
+          "after": 7298.741999999998,
+          "reductionPct": 4.79
+        },
+        "peakCityBlockMs": {
+          "before": 4860.450712999998,
+          "after": 3359.1118300000016,
+          "reductionPct": 30.89
+        },
+        "processCpuMs": {
+          "before": 8886.107,
+          "after": 41623.496,
+          "reductionPct": -368.41
+        },
+        "elapsedMs": {
+          "before": 7699.993095999998,
+          "after": 22427.413019999993,
+          "reductionPct": -191.27
+        }
+      }
+    }
+  ],
+  "browser": {
+    "web81": {
+      "fps": 0.1246,
+      "firstFrameMs": 11524,
+      "worstMs": 32128,
+      "spanMs": 192592,
+      "humans": "276 humains · 0 animaux",
+      "frames": 25,
+      "missing": 35,
+      "simulatedSeconds": 5.5,
+      "position": [
+        -40.10345077235252,
+        2.257601735836302
+      ],
+      "heapPeakBytes": 252224575,
+      "estimatedGraphicsPeakBytes": 138494586,
+      "meanDrawCalls": 503.44,
+      "meanTriangles": 755528.56,
+      "gpuMs": null,
+      "worker": null,
+      "instrumentedBundleBytes": 3138425
+    },
+    "web83": {
+      "fps": 0.2149,
+      "firstFrameMs": 11113,
+      "worstMs": 24544,
+      "spanMs": 111684,
+      "humans": "276 humains · 0 animaux",
+      "frames": 25,
+      "missing": 32,
+      "simulatedSeconds": 3.5,
+      "position": [
+        -40.10345077235252,
+        2.4757317358338393
+      ],
+      "heapPeakBytes": 313772542,
+      "estimatedGraphicsPeakBytes": 129802230,
+      "meanDrawCalls": 397.8,
+      "meanTriangles": 541633.28,
+      "gpuMs": null,
+      "worker": {
+        "enabled": true,
+        "active": true,
+        "pending": true,
+        "completed": 7,
+        "retries": 0,
+        "error": null,
+        "workerComputeMs": 1070.699999999255,
+        "publishMs": 21.100000001490116,
+        "sendMs": 56.29999999701977,
+        "routes": {
+          "abandoned": 0,
+          "fallbacks": 0,
+          "requested": 16,
+          "shared": 0,
+          "completed": 14,
+          "cancelled": 0,
+          "hits": 5,
+          "slices": 164,
+          "overruns": 129,
+          "totalMs": 1128.100000012666,
+          "maxMs": 51.19999999925494,
+          "steps": 20244,
+          "lastMs": 0,
+          "maxQueue": 4,
+          "waiting": 2
+        }
+      },
+      "instrumentedBundleBytes": 3150315
+    }
+  },
+  "scaleBase": "0f13c45b20b175cdf78cc7f40c6430268ba74208d5d6e7282f9e21551b88b9b7",
+  "walking": [
+    {
+      "population": 240,
+      "humans": 276,
+      "runs": 20,
+      "elapsed": 10,
+      "hash": "5df27f437ff97aa72077ab259883af74a90bc9f167544e7212d7e3fb2ebcb610",
+      "position": [
+        -40.10345077235252,
+        15.797941735833763
+      ],
+      "metrics": {
+        "mainCpuMs": {
+          "before": 8392.699999999999,
+          "after": 5467.610000000001,
+          "reductionPct": 34.85
+        },
+        "peakCityBlockMs": {
+          "before": 786.577362,
+          "after": 91.52967799999988,
+          "reductionPct": 88.36
+        },
+        "processCpuMs": {
+          "before": 13350.887,
+          "after": 22195.087,
+          "reductionPct": -66.24
+        },
+        "elapsedMs": {
+          "before": 8481.762348,
+          "after": 11404.918567,
+          "reductionPct": -34.46
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Le temps du fil principal et le CPU total ne sont pas additifs. Une paire par scénario. Le blocage mesure la plus longue section synchrone de ville, envoi ou application.",
+    "Tests 240 sur dev.130.82 et dev.130.83. Échelle sur dev.130.81 et le moteur AUTONOMIA avant intégration HOMEOSTASIS, ANIMA désactivé. Les tests de charge forcent le worker.",
+    "Navigateur Chromium SwiftShader 880 × 510, libre, commande W sur a34, ressources partielles et chargement variable. Deux scènes non équivalentes. RAM totale, allocations et VRAM matérielle non mesurées."
+  ],
+  "sha256": {
+    "tools/levitas-autonomia.mjs": "bc29beefb83fc65014d6d54859293765e409ea8e0390b80928e3fe8eab7a9a69",
+    "tests/levitas-autonomia.test.mjs": "d98980b84a3d7f806c8751108ff4ef347bc824f189d50e5e8a7f6c6a2c3e9a5f",
+    "Origins/SHA256SUMS": "2684706eb6a63a3c72100d3a691ef8d02fb5898d2d38eb85bfa7740a45b3f47a"
+  }
+}

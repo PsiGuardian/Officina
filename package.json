@@ -1,9 +1,10 @@
 {
   "name": "arkhe-officina",
-  "version": "0.72.0",
+  "version": "0.73.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "levitas:autonomia": "node tools/levitas-autonomia.mjs",
     "anima": "node tools/anima.mjs",
     "fluiditas:magna": "node tools/fluiditas-magna.mjs",
     "continuatio": "node tools/semantica-pair.mjs --continuatio",
