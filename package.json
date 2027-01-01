@@ -1,9 +1,10 @@
 {
   "name": "arkhe-officina",
-  "version": "0.67.0",
+  "version": "0.68.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "fluiditas:magna": "node tools/fluiditas-magna.mjs",
     "continuatio": "node tools/semantica-pair.mjs --continuatio",
     "continuatio:paths": "node tools/continuatio-paths.mjs",
     "fragmentatio": "node tools/semantica-pair.mjs --fragmentatio",

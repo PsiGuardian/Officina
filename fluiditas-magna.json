@@ -1,0 +1,328 @@
+{
+  "node": "v24.24.0",
+  "pairs": 2,
+  "stats": {
+    "cpuMs": {
+      "before": 6148,
+      "after": 4471,
+      "reductionPct": 27.28
+    },
+    "followingP95CpuMs": {
+      "before": 531.5,
+      "after": 351,
+      "reductionPct": 33.96
+    },
+    "followingPeakCpuMs": {
+      "before": 616,
+      "after": 417.5,
+      "reductionPct": 32.22
+    },
+    "firstCpuMs": {
+      "before": 453,
+      "after": 298.5,
+      "reductionPct": 34.11
+    },
+    "followingCpuMs": {
+      "before": 5695,
+      "after": 4172.5,
+      "reductionPct": 26.73
+    },
+    "collisions": {
+      "before": 38712,
+      "after": 21442,
+      "reductionPct": 44.61
+    },
+    "collisionMs": {
+      "before": 1629.2514640000106,
+      "after": 1071.6223254999952,
+      "reductionPct": 34.23
+    },
+    "peakHeap": {
+      "before": 91316828,
+      "after": 89659620,
+      "reductionPct": 1.81
+    },
+    "peakMs": {
+      "before": 614,
+      "after": 414,
+      "reductionPct": 32.57
+    },
+    "fallbacks": {
+      "before": 8,
+      "after": 12.5,
+      "reductionPct": -56.25
+    },
+    "queueAtEnd": {
+      "before": 0.5,
+      "after": 0.5,
+      "reductionPct": 0
+    },
+    "readyHits": {
+      "before": 12,
+      "after": 3.5,
+      "reductionPct": 70.83
+    },
+    "overruns": {
+      "before": 17,
+      "after": 15,
+      "reductionPct": 11.76
+    },
+    "peakServiceMs": {
+      "before": 10.841202499999781,
+      "after": 21.434513000000152,
+      "reductionPct": -97.71
+    },
+    "serviceMs": {
+      "before": 120.72486950000234,
+      "after": 131.39637999999923,
+      "reductionPct": -8.84
+    },
+    "maxCpuMs": {
+      "before": 616,
+      "after": 417.5,
+      "reductionPct": 32.22
+    },
+    "blockingMs": {
+      "before": 614,
+      "after": 414,
+      "reductionPct": 32.57
+    },
+    "activeAtEnd": {
+      "before": 263,
+      "after": 269,
+      "reductionPct": -2.28
+    }
+  },
+  "rows": [
+    {
+      "cpuMs": 6475,
+      "followingP95CpuMs": 590,
+      "followingPeakCpuMs": 633,
+      "firstCpuMs": 616,
+      "followingCpuMs": 5859,
+      "collisions": 38712,
+      "collisionMs": 1815.7182319999656,
+      "peakHeap": 83182032,
+      "peakMs": 633,
+      "fallbacks": 9,
+      "queueAtEnd": 0,
+      "readyHits": 11,
+      "overruns": 18,
+      "peakServiceMs": 11.779971999999816,
+      "serviceMs": 122.33756900000071,
+      "maxCpuMs": 633,
+      "blockingMs": 633,
+      "activeAtEnd": 263
+    },
+    {
+      "cpuMs": 4058,
+      "followingP95CpuMs": 324,
+      "followingPeakCpuMs": 413,
+      "firstCpuMs": 246,
+      "followingCpuMs": 3812,
+      "collisions": 21442,
+      "collisionMs": 997.7425630000016,
+      "peakHeap": 88780272,
+      "peakMs": 415,
+      "fallbacks": 11,
+      "queueAtEnd": 1,
+      "readyHits": 5,
+      "overruns": 13,
+      "peakServiceMs": 12.278637000000344,
+      "serviceMs": 115.74545200000057,
+      "maxCpuMs": 413,
+      "blockingMs": 415,
+      "activeAtEnd": 269
+    },
+    {
+      "cpuMs": 5821,
+      "followingP95CpuMs": 473,
+      "followingPeakCpuMs": 599,
+      "firstCpuMs": 290,
+      "followingCpuMs": 5531,
+      "collisions": 38712,
+      "collisionMs": 1442.7846960000556,
+      "peakHeap": 99451624,
+      "peakMs": 595,
+      "fallbacks": 7,
+      "queueAtEnd": 1,
+      "readyHits": 13,
+      "overruns": 16,
+      "peakServiceMs": 9.902432999999746,
+      "serviceMs": 119.11217000000397,
+      "maxCpuMs": 599,
+      "blockingMs": 595,
+      "activeAtEnd": 263
+    },
+    {
+      "cpuMs": 4884,
+      "followingP95CpuMs": 378,
+      "followingPeakCpuMs": 422,
+      "firstCpuMs": 351,
+      "followingCpuMs": 4533,
+      "collisions": 21442,
+      "collisionMs": 1145.5020879999888,
+      "peakHeap": 90538968,
+      "peakMs": 413,
+      "fallbacks": 14,
+      "queueAtEnd": 0,
+      "readyHits": 2,
+      "overruns": 17,
+      "peakServiceMs": 30.59038899999996,
+      "serviceMs": 147.04730799999788,
+      "maxCpuMs": 422,
+      "blockingMs": 413,
+      "activeAtEnd": 269
+    }
+  ],
+  "original": "2a545592920b9426e3ba9ff8797edfa5fbfeab903c6e3cf48353a8eca1f4dbac",
+  "expected": "12b0bc232380c1d43fe3a1fa1e61c368a7d236f28b9c5ea8b368c6bbf108bea5",
+  "budgetMs": 3,
+  "framesPerCycle": 2,
+  "services": [
+    {
+      "abandoned": 11,
+      "fallbacks": 11,
+      "requested": 29,
+      "shared": 0,
+      "completed": 18,
+      "cancelled": 11,
+      "hits": 5,
+      "slices": 35,
+      "overruns": 13,
+      "totalMs": 115.74545200000057,
+      "maxMs": 12.278637000000344,
+      "steps": 6702,
+      "lastMs": 0.04458100000010745,
+      "maxQueue": 14,
+      "waiting": 0,
+      "backlog": 1,
+      "p95Ms": 5.838909999999942
+    },
+    {
+      "abandoned": 11,
+      "fallbacks": 14,
+      "requested": 29,
+      "shared": 0,
+      "completed": 18,
+      "cancelled": 11,
+      "hits": 2,
+      "slices": 34,
+      "overruns": 17,
+      "totalMs": 147.04730799999788,
+      "maxMs": 30.59038899999996,
+      "steps": 6396,
+      "lastMs": 1.8697290000000066,
+      "maxQueue": 14,
+      "waiting": 0,
+      "backlog": 0,
+      "p95Ms": 6.8976889999999
+    }
+  ],
+  "qualification": {
+    "before": {
+      "arms": {
+        "models": 8,
+        "samples": 1280,
+        "crossed": 1280,
+        "elbowsReversed": 768,
+        "minSpanM": -0.4726915451433569,
+        "opposed": 32,
+        "movingClips": 32
+      },
+      "paths": {
+        "indoor": {
+          "checked": 70,
+          "ok": 0
+        },
+        "terrain": {
+          "checked": 74,
+          "ok": 0
+        }
+      }
+    },
+    "after": {
+      "arms": {
+        "models": 8,
+        "samples": 1280,
+        "crossed": 0,
+        "elbowsReversed": 0,
+        "minSpanM": 0.4886911870217491,
+        "opposed": 32,
+        "movingClips": 32
+      },
+      "paths": {
+        "indoor": {
+          "checked": 70,
+          "ok": 70
+        },
+        "terrain": {
+          "checked": 74,
+          "ok": 74
+        }
+      }
+    }
+  },
+  "browser": {
+    "environment": "Chromium SwiftShader 880\u00d7510 auto, copie partielle, avant stabilisation des indices de passage et d\u00e9doublonnage des compteurs",
+    "gpuHardware": null,
+    "ram": null,
+    "vram": null,
+    "allocations": null,
+    "before": {
+      "fps": 0.1169,
+      "firstFrameMs": 10464,
+      "worstMs": 32928,
+      "spanMs": 188208,
+      "humans": "276 humains \u00b7 0 animaux",
+      "frames": 23,
+      "missing": 37,
+      "armSpanM": [],
+      "elapsed": 5,
+      "heapPeakBytes": 323522863,
+      "estimatedGraphicsPeakBytes": 133365005,
+      "meanDrawCalls": 543.4347826086956,
+      "meanTriangles": 846177.4782608695,
+      "buildBytes": 3085547
+    },
+    "after": {
+      "fps": 0.1516,
+      "firstFrameMs": 10769,
+      "worstMs": 37088,
+      "spanMs": 145140,
+      "humans": "276 humains \u00b7 0 animaux",
+      "frames": 23,
+      "missing": 31,
+      "armSpanM": [
+        0.631264017852198,
+        0.600038232385093,
+        0.6215534200593206,
+        0.6049638015518549,
+        0.6280012442140769
+      ],
+      "elapsed": 5,
+      "heapPeakBytes": 248704080,
+      "estimatedGraphicsPeakBytes": 129628758,
+      "meanDrawCalls": 424.1304347826087,
+      "meanTriangles": 599503.8695652174,
+      "buildBytes": 3090491
+    }
+  },
+  "version": 1,
+  "origins": "0.1.63-dev.130.78",
+  "base": "d67f2797538cc5f03b748690bfda31c793822a17bfaf1817346b0121e375d2d2",
+  "population": 240,
+  "humans": 276,
+  "cycles": 40,
+  "seed": 427,
+  "sha256": {
+    "Origins/SHA256SUMS": "2bb50e3c97831df6140c170a2b67b936be09c55afc791bcc132be2dc339da2d1",
+    "tools/distributio.mjs": "fb8d99ac85b476e2f9d27489481b314a70bacb231cf476c1767f1e8b45d6f196",
+    "tools/semantica.mjs": "274b71d9331ca6cfb707296c4e4c6f8d0c44ed8c158a284a32274fe05f14a321",
+    "tools/semantica-pair.mjs": "bb9c2fda3c42ec1b03f12089960d606dd52757330a481aecda4bbb936dfff361",
+    "tools/fragmentatio.mjs": "e12f6f8fdb3e6598637cc3f6b2c06e83e7fc1c6c22564981e4952085d27f3774",
+    "tools/fluiditas-magna.mjs": "cb23855738a1e78b04969cc635489742c7cd2bfd0d691f726299b28ef3dbd479",
+    "tests/fixtures/fluiditas-paths.json": "703b23077b9225419d99868ff4a2aef1310948b5bf66ba1614bc277e403fd55c",
+    "tests/fragmentatio.test.mjs": "4865a74731d83db1ab79a43ac7915399be82a751fdecb56bcb2046d497c06331"
+  }
+}
