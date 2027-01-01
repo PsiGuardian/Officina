@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "source": "f99fc6204ec541221f1d61853c68a816ba56ffea38efa49e3c3f4b35d93cad42",
+  "modules": {
+    "infantia": "be15567424b0e7bd0f28d2ebd947b610a412df6a47ddfa5757a87adb6bd032cb",
+    "familia": "9a7843ca8abebe9f7a468ea1013c8003a8d09720997d05001a1cd6c8905752ff",
+    "humanitas": "0128e625daf8de776af998b2de1c799d37dc24dcb8f797390890b206718b5a63",
+    "generations": "63dade431938c22f32dcabd80f6dd3d20b90a503125d9c48d8085c0e3a8fe13b",
+    "world": "93ebd8a7e24216beb9931e6cb864c1990aac9e360d4c193c58c1cc7a828b4792",
+    "domus": "379ee457adf8d0dff9c2770c79de4d7627973232a2cf10937038b78c39eb6b15",
+    "habitare-model": "9b7434a358ff8810ff4a934398f121863d765d102636411ae51216556746eb74",
+    "lectus": "d3a2edb407ed044edf2e804c033877fd429708acf253757ab571e9251e0d3ede",
+    "render3d": "5d33e823a4c7347ffdebf47b93ea1edb68cefb83386be4a3251979ededc8e399",
+    "family-panel": "eec101e4f1dfb50d3be5611a94e302617bd0e2c63f9b2c531ae5098435b4e036",
+    "vehicle-loans": "cb6d0ad8ac71193b6fd84c2d4d56d8af49f1d1c138733030189e2dc1bffee09a",
+    "mobilitas": "8ab959f4972da976ce8456bc45ea74d27b8b677477209f70f35cc1b56076e848"
+  },
+  "population": 60,
+  "profiles": [
+    {
+      "name": "Érasme Charron",
+      "age": 9,
+      "room": "Étage · chambre 1",
+      "independence": "accompagné",
+      "cm": 130
+    },
+    {
+      "name": "Martine Charron",
+      "age": 14,
+      "room": "Étage · chambre 2",
+      "independence": "trajets autonomes",
+      "cm": 149
+    },
+    {
+      "name": "Jean-Yves Deshayes",
+      "age": 9,
+      "room": "Étage · chambre 1",
+      "independence": "accompagné",
+      "cm": 132
+    },
+    {
+      "name": "Thérèse Deshayes",
+      "age": 14,
+      "room": "Étage · chambre 2",
+      "independence": "trajets autonomes",
+      "cm": 150
+    }
+  ],
+  "school": "r89",
+  "distance": 12.575034314220268,
+  "escorted": 15.695616556788556,
+  "returning": 6,
+  "homeDistance": 161.8111623915252,
+  "passenger": {
+    "seat": 1,
+    "belt": true,
+    "raise": 0.095
+  },
+  "crib": true,
+  "newHome": "9 rue des Fontaines"
+}

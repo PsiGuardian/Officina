@@ -8,11 +8,14 @@ import {percentile} from '../signal-load.mjs';
 export async function rivageFixture(dir,population=96,generations=false){
  const manifest=await readFile(resolve(dir,'SHA256SUMS'),'utf8');
  const digest=b=>createHash('sha256').update(b).digest('hex');
- const modules=await Promise.all(['world','fatum-model','habitare-model','cite-lots','viator','rivage-plan','urbis-traffic','road-layout','libertas','local-atlas','habitare-world','household'].map(async name=>{
+ const urls=await Promise.all(['world','fatum-model','habitare-model','cite-lots','viator','rivage-plan','urbis-traffic','road-layout','libertas','local-atlas','habitare-world','household'].map(async name=>{
   const relative='src/'+name+'.js',path=resolve(dir,relative);
   assert.ok(manifest.split('\n').includes(digest(await readFile(path))+'  '+relative),relative);
-  return import(pathToFileURL(path));
+  return pathToFileURL(path);
  }));
+ // WORLD initializes LIFE before the optional adapters access the cycle.
+ const entry=await import(urls[0]);
+ const modules=[entry,...await Promise.all(urls.slice(1).map(url=>import(url)))];
  const [world,fatum,homes,cite,viator,plans,traffic,roads,drive,atlas,residential,household]=modules;
  const w=world.createWorld({civ:'medieval',seed:427,population,animals:0,regional:true});
  fatum.ensureFatum(w,{fresh:true,requested:population,generations});

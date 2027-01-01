@@ -12,7 +12,7 @@ test('CULINA · besoins, postes et sauvegarde',async()=>{
  assert.equal(report.kitchen.places,240);
  assert.equal(report.after.moved,240);
  assert.equal(report.after.market.failures,0);
- if(root)assert.equal(hash(await readFile(resolve(root,'SHA256SUMS'))),JSON.parse(await readFile(new URL('../familia.json',import.meta.url))).source);
+ if(root)assert.equal(hash(await readFile(resolve(root,'SHA256SUMS'))),JSON.parse(await readFile(new URL('../infantia.json',import.meta.url))).source);
 });
 for(const cm of [90,140])test('LECTUS · matelas, tissu, sol, LOD '+cm,async()=>{
  let triangles=Infinity;

@@ -168,3 +168,30 @@ Depuis OFFICINA avec arkhe-origins à côté, exécuter `node tools/familia.mjs`
 Contrôle Rivage à 240 habitants, graine 427. Seize enfants parmi les cent habitants centraux et seize chambres distinctes. Un témoin part du pied de l’escalier, traverse chaque segment avec levelWalk et les contrôles du sol, ouvre la porte, s’allonge dans son lit, se réveille après un bruit local et redescend. Le banc ne mesure pas un trajet depuis une autre rue. La succession simulée à part répartit 1 001 centimes et les droits d’un foyer. Les deux appels successifs vérifient l’absence de double versement.
 
 Comparatif court avec `SOMNUS_FAMILIA=1 node tools/consumptio.mjs`. Six cycles actifs et 240 habitants déplacés. Temps CPU cumulé observé de 10,58 s à 7,84 s, pic RSS de 170 216 à 171 712 Kio. Les foyers changent par conception. Ces durées isolées sur un environnement partagé ne démontrent pas un gain généralisable. Les quatre GLB pèsent toujours 862 768 octets et les matériaux PBR restent ceux de LECTUS. Les tests de la version courante vérifient familia.json, les résultats historiques demeurent dans quies.json.
+
+## FAMILIA III · INFANTIA — atelier v3
+
+Depuis OFFICINA avec Origins dans le dossier voisin arkhe-origins, lancer `node tools/infantia.mjs > infantia.json` puis `node --test tests/infantia.test.mjs`. Servir les deux dépôts sous le même serveur HTTP et ouvrir `/Officina/quies.html`. Le sélecteur affiche le berceau ou le lit double. La famille sur trois générations est un témoin distinct de la liste des élèves. Les règles et les objets 3D viennent d’Origins.
+
+Le scénario court utilise 24 habitants locaux et 36 régionaux. Départ d’un élève depuis sa position initiale à 12,58 m de la classe, accompagnateur à 15,70 m. Fin du cours accélérée puis retour à pied de 161,81 m en six points de passage avec évitement local. Le point de rencontre sert de classe. Contrôles distincts avec positions préparées pour le couchage et la montée dans la voiture parentale arrêtée. Un passage à 18 ans provoqué permet de vérifier les droits et l’attribution d’une adresse libre. Ce parcours ne couvre ni une journée continue ni un trajet motorisé complet.
+
+### LEVITAS · relevé court de développement
+
+Rivage, graine 427, 240 habitants en mouvement, SOMNUS_FAMILIA=1 node tools/consumptio.mjs. Comparaison ponctuelle avant les derniers ajustements de chargement et de garde.
+
+| Indicateur | Avant | Après |
+|---|---:|---:|
+| Initialisation Node en ms | 12 184,5 | 5 582,4 |
+| CPU cumulé sur six cycles en ms | 6 647,8 | 5 716,1 |
+| Plus long cycle en ms | 3 575,1 | 2 869,1 |
+| Pic RSS en Kio | 169 228 | 171 172 |
+| Tas JS navigateur en Mo | 67,0 | 80,3 |
+| Première image en ms | 19 223 | 18 774 |
+| Appels et triangles à la sixième image | 248 et 102 174 | 248 et 102 174 |
+| Images par seconde sur le court relevé | 0,44 | 0,38 |
+| Intervalle maximal en ms | 9 093 | 8 570 |
+| GLB de literie en octets | 862 768 | 862 768 |
+
+Chromium 880 × 510, SwiftShader, six images au démarrage sur copie partielle. Des ressources manquent, dont 39 requêtes après modification. Le premier relevé a dépassé le délai de collecte après écriture des mesures. Aucun profil matériel GPU, VRAM ou comptage des allocations. La baisse CPU de 14 % n’est pas une estimation stabilisée. La mémoire et la cadence navigateur se dégradent sur cet essai. Objectif de 60 images par seconde non validé.
+
+Index locaux, échéances et calcul des traits à la filiation limitent les parcours répétés. Le berceau mutualise 32 barreaux par instanciation. Visibilité et LOD du mobilier conservés. Aucun changement de compression, imposteurs, éclairage, audio ou rendu global sans bénéfice mesuré sur ce scénario.

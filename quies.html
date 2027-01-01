@@ -1,17 +1,26 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOMNUS I · OFFICINA</title>
+<title>INFANTIA · OFFICINA</title>
 <style>
 body{max-width:980px;margin:auto;padding:3vw;background:#142421;color:#faf0da;font:17px/1.6 system-ui}
 a,output{color:#ffcf80}h1{font:2.2em Georgia;margin:.4em 0}canvas{width:100%;height:min(50vh,480px);border-radius:16px}
-nav{display:flex;gap:1em;flex-wrap:wrap;margin:1em 0}button{background:#ffcf80;color:#142421;padding:.6em 1em;border:0;border-radius:20px;cursor:pointer}
+nav[hidden]{display:none}nav{display:flex;gap:1em;flex-wrap:wrap;margin:1em 0}button{background:#ffcf80;color:#142421;padding:.6em 1em;border:0;border-radius:20px;cursor:pointer}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.6em;border-bottom:1px solid #375752}
+section{padding:1em 0}h2{font:1.75em Georgia;color:#ffcf80}button[aria-pressed=true]{background:#e5fff1}
+#profiles{overflow:auto}#visits{color:#b4d5cc}
 </style>
 <a href="lectus.html">← LECTUS · Mesures des GLB</a>
-<h1>Somnus · Deux places indépendantes</h1>
+<h1>Familia III · Infantia</h1>
+<nav><button id="nursery" aria-pressed="false">Voir le berceau</button>
+<button id="familyTreeOpen">Famille témoin · Trois générations</button></nav>
 <p id="info"></p>
 <canvas></canvas>
 <nav><label>Gauche <input type="range" min="0" max="100" value="100" id="left"></label>
 <label>Droite <input type="range" min="0" max="100" value="0" id="right"></label>
-<button id="cover">Changer la housse</button><button id="familyTreeOpen">Famille témoin · Trois générations</button></nav>
+<button id="cover">Changer la housse</button></nav>
+<section><h2>Enfants de Rivage</h2><div id="profiles"><table><thead><tr><th>Enfant</th><th>Âge</th><th>Taille</th><th>Chambre</th><th>Trajet</th></tr></thead><tbody></tbody></table></div>
+<p id="visits"></p></section>
+<h2>Mesures précédentes · Somnus</h2>
 <output id="summary"></output><p id="heritage"></p>
 <p>Les curseurs reproduisent les appuis du couple témoin sans afficher les corps. Les deux dépôts doivent être servis côte à côte pour la vue 3D.</p>
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
@@ -20,13 +29,19 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
 const data=await (await fetch('quies.json')).json(),m=data.lookup;
+const infant=await (await fetch('infantia.json')).json();
+for(const p of infant.profiles){
+ const row=document.querySelector('tbody').insertRow();
+ for(const v of [p.name,p.age+' ans',p.cm+' cm',p.room,p.independence])row.insertCell().textContent=v;
+}
+$('visits').textContent='Parcours témoin · '+infant.distance.toFixed(1)+' m vers le cours, '+infant.homeDistance.toFixed(1)+' m au retour. Départ depuis la position initiale de l’élève. Nouveau foyer témoin au '+infant.newHome+'.';
 const family=await (await fetch('familia.json')).json();
 $('summary').textContent=data.names+' identités distinctes · '+data.places+' places · '+m.count+' accès en '+m.indexedMs.toFixed(2)+' ms contre '+m.linearMs.toFixed(2)+' ms par parcours linéaire.';
 $('heritage').textContent=family.children+' enfants · '+family.rooms+' chambres attribuées · Héritage témoin en centimes · '+family.estate.shares.map(p=>p.cents).join(' + ');
 const pair=[data.branch.focus,data.branch.partner[0]];
 $('info').textContent=pair.map(p=>p.name).join(' × ')+' · 140 × 200 cm';
 try{
- const {bedroomView}=await import('../arkhe-origins/src/lectus.js');
+ const {bedroomView,makeCrib}=await import('../arkhe-origins/src/lectus.js');
  const {bindFamilyPanel}=await import('../arkhe-origins/src/family-panel.js');
  const w={agents:pair.map((p,i)=>({...p,species:'human',family:{partner:pair[1-i].id,parents:[]},furniturePosture:{target:'b'+i}})),
  resources:pair.map((p,slot)=>({slot,kind:'bed',id:'b'+slot,owner:p.id,home:'h',rivageFixture:true}))};
@@ -41,10 +56,23 @@ try{
  const controls=new OrbitControls(camera,canvas);controls.target.y=.45;controls.update();
  const card={anchor,r:{x:1.6,z:2.61,id:'h'},home:{n:0},ground:()=>0};
  const view=bedroomView(card,false,camera.position,w);
+ const crib=makeCrib();crib.visible=false;anchor.add(crib);
+ const text=$('info').textContent;
+ $('nursery').onclick=()=>{
+  crib.visible=!crib.visible;
+  $('nursery').textContent=crib.visible?'Voir le lit double':'Voir le berceau';
+  $('nursery').setAttribute('aria-pressed',String(crib.visible));
+  $('info').textContent=crib.visible?'Berceau parental · 62 × 126 cm · 32 barreaux instanciés':text;
+  $('cover').parentElement.hidden=crib.visible;
+  camera.position.set(1.95,2.4,2.85).multiplyScalar(crib.visible?.58:1);
+  controls.update();draw();
+ };
  function draw(){
   w.agents[0].furniturePosture.progress=Number($('left').value)/100;
   w.agents[1].furniturePosture.progress=Number($('right').value)/100;
-  view.update(camera.position);renderer.render(anchor,camera);
+  view.update(camera.position);
+  for(const node of anchor.children)if(node!==crib&&node.getObjectByName('Matelas'))node.visible=!crib.visible;
+  renderer.render(anchor,camera);
  }
  const linen=w.resources[0].linen={cover:0};
  $('cover').onclick=()=>{linen.cover=1-linen.cover;draw()};
