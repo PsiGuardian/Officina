@@ -1,0 +1,249 @@
+{
+  "node": "v24.24.0",
+  "pairs": 2,
+  "stats": {
+    "cpuMs": {
+      "before": 5181,
+      "after": 5448,
+      "reductionPct": -5.15
+    },
+    "followingP95CpuMs": {
+      "before": 471.5,
+      "after": 451.5,
+      "reductionPct": 4.24
+    },
+    "followingPeakCpuMs": {
+      "before": 486.5,
+      "after": 489,
+      "reductionPct": -0.51
+    },
+    "firstCpuMs": {
+      "before": 366,
+      "after": 315.5,
+      "reductionPct": 13.8
+    },
+    "followingCpuMs": {
+      "before": 4815,
+      "after": 5132.5,
+      "reductionPct": -6.59
+    },
+    "collisions": {
+      "before": 38712,
+      "after": 38712,
+      "reductionPct": 0
+    },
+    "collisionMs": {
+      "before": 1279.7811655000517,
+      "after": 1422.6966005000927,
+      "reductionPct": -11.17
+    },
+    "peakHeap": {
+      "before": 101620128,
+      "after": 99537820,
+      "reductionPct": 2.05
+    },
+    "peakMs": {
+      "before": 487,
+      "after": 483.5,
+      "reductionPct": 0.72
+    },
+    "fallbacks": {
+      "before": 20,
+      "after": 7.5,
+      "reductionPct": 62.5
+    },
+    "queueAtEnd": {
+      "before": 4,
+      "after": 0,
+      "reductionPct": 100
+    },
+    "readyHits": {
+      "before": 0,
+      "after": 12.5,
+      "reductionPct": null
+    },
+    "overruns": {
+      "before": 16,
+      "after": 16.5,
+      "reductionPct": -3.13
+    },
+    "peakServiceMs": {
+      "before": 7.40182649999997,
+      "after": 6.730724999999893,
+      "reductionPct": 9.07
+    },
+    "serviceMs": {
+      "before": 191.77772999999956,
+      "after": 98.53334149999932,
+      "reductionPct": 48.62
+    },
+    "maxCpuMs": {
+      "before": 486.5,
+      "after": 489,
+      "reductionPct": -0.51
+    },
+    "blockingMs": {
+      "before": 487,
+      "after": 483.5,
+      "reductionPct": 0.72
+    },
+    "activeAtEnd": {
+      "before": 263,
+      "after": 263,
+      "reductionPct": 0
+    }
+  },
+  "rows": [
+    {
+      "cpuMs": 5147,
+      "followingP95CpuMs": 490,
+      "followingPeakCpuMs": 505,
+      "firstCpuMs": 467,
+      "followingCpuMs": 4680,
+      "collisions": 38712,
+      "collisionMs": 1336.8675840000687,
+      "peakHeap": 103051176,
+      "peakMs": 512,
+      "fallbacks": 20,
+      "queueAtEnd": 4,
+      "readyHits": 0,
+      "overruns": 15,
+      "peakServiceMs": 7.759557999999743,
+      "serviceMs": 191.03783100000055,
+      "maxCpuMs": 505,
+      "blockingMs": 512,
+      "activeAtEnd": 263
+    },
+    {
+      "cpuMs": 5123,
+      "followingP95CpuMs": 407,
+      "followingPeakCpuMs": 445,
+      "firstCpuMs": 325,
+      "followingCpuMs": 4798,
+      "collisions": 38712,
+      "collisionMs": 1283.3671360001263,
+      "peakHeap": 99573176,
+      "peakMs": 440,
+      "fallbacks": 7,
+      "queueAtEnd": 0,
+      "readyHits": 13,
+      "overruns": 15,
+      "peakServiceMs": 6.513977999999952,
+      "serviceMs": 94.97531899999831,
+      "maxCpuMs": 445,
+      "blockingMs": 440,
+      "activeAtEnd": 263
+    },
+    {
+      "cpuMs": 5215,
+      "followingP95CpuMs": 453,
+      "followingPeakCpuMs": 468,
+      "firstCpuMs": 265,
+      "followingCpuMs": 4950,
+      "collisions": 38712,
+      "collisionMs": 1222.6947470000346,
+      "peakHeap": 100189080,
+      "peakMs": 462,
+      "fallbacks": 20,
+      "queueAtEnd": 4,
+      "readyHits": 0,
+      "overruns": 17,
+      "peakServiceMs": 7.044095000000198,
+      "serviceMs": 192.51762899999858,
+      "maxCpuMs": 468,
+      "blockingMs": 462,
+      "activeAtEnd": 263
+    },
+    {
+      "cpuMs": 5773,
+      "followingP95CpuMs": 496,
+      "followingPeakCpuMs": 533,
+      "firstCpuMs": 306,
+      "followingCpuMs": 5467,
+      "collisions": 38712,
+      "collisionMs": 1562.0260650000591,
+      "peakHeap": 99502464,
+      "peakMs": 527,
+      "fallbacks": 8,
+      "queueAtEnd": 0,
+      "readyHits": 12,
+      "overruns": 18,
+      "peakServiceMs": 6.947471999999834,
+      "serviceMs": 102.09136400000034,
+      "maxCpuMs": 533,
+      "blockingMs": 527,
+      "activeAtEnd": 263
+    }
+  ],
+  "original": "2a545592920b9426e3ba9ff8797edfa5fbfeab903c6e3cf48353a8eca1f4dbac",
+  "expected": "2a545592920b9426e3ba9ff8797edfa5fbfeab903c6e3cf48353a8eca1f4dbac",
+  "budgetMs": 3,
+  "framesPerCycle": 2,
+  "services": [
+    {
+      "abandoned": 12,
+      "fallbacks": 7,
+      "requested": 37,
+      "shared": 0,
+      "completed": 25,
+      "cancelled": 12,
+      "hits": 13,
+      "slices": 29,
+      "overruns": 15,
+      "totalMs": 94.97531899999831,
+      "maxMs": 6.513977999999952,
+      "steps": 7518,
+      "lastMs": 1.4014890000007654,
+      "maxQueue": 18,
+      "waiting": 0,
+      "backlog": 0,
+      "p95Ms": 6.450072999999975
+    },
+    {
+      "abandoned": 12,
+      "fallbacks": 8,
+      "requested": 37,
+      "shared": 0,
+      "completed": 25,
+      "cancelled": 12,
+      "hits": 12,
+      "slices": 30,
+      "overruns": 18,
+      "totalMs": 102.09136400000034,
+      "maxMs": 6.947471999999834,
+      "steps": 7048,
+      "lastMs": 0.13540800000009767,
+      "maxQueue": 18,
+      "waiting": 0,
+      "backlog": 0,
+      "p95Ms": 6.168533999999909
+    }
+  ],
+  "routes": {
+    "hits": 144,
+    "misses": 48
+  },
+  "journey": {
+    "driver": "a34",
+    "lot": "cite-108",
+    "rode": true,
+    "activity": "parler",
+    "walk": 1
+  },
+  "version": 1,
+  "origins": "0.1.63-dev.130.77",
+  "base": "07c976f6a51a6bec6d81d4079aae27340ab1bfc7409baab9c4436e6a243e8de7",
+  "population": 240,
+  "humans": 276,
+  "cycles": 40,
+  "seed": 427,
+  "sha256": {
+    "Origins/SHA256SUMS": "18928d540821ec07d4bfee0df606cb080ea1b108b62569eac1fd2e70e4cc00cb",
+    "tools/distributio.mjs": "fb8d99ac85b476e2f9d27489481b314a70bacb231cf476c1767f1e8b45d6f196",
+    "tools/semantica.mjs": "274b71d9331ca6cfb707296c4e4c6f8d0c44ed8c158a284a32274fe05f14a321",
+    "tools/semantica-pair.mjs": "bb9c2fda3c42ec1b03f12089960d606dd52757330a481aecda4bbb936dfff361",
+    "tools/fragmentatio.mjs": "e12f6f8fdb3e6598637cc3f6b2c06e83e7fc1c6c22564981e4952085d27f3774",
+    "tools/continuatio-paths.mjs": "d840962b82aafc984f7931947a5560f14076709110f60643d9d99077a800a3af",
+    "tests/fragmentatio.test.mjs": "4865a74731d83db1ab79a43ac7915399be82a751fdecb56bcb2046d497c06331"
+  }
+}
