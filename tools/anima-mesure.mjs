@@ -4,15 +4,16 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const [root,mode,size,frames]=process.argv.slice(2);
 const load=name=>import(pathToFileURL(resolve(root,'src',name+'.js')));
-if(mode==='corps'){
+if(['corps','integral','actif'].includes(mode)){
+ const mixed=mode!=='corps',control=mode==='integral'?{detailed:true}:null;
  const {makeBody,bodyStep}=await load('anima-body');
  const bodies=Array.from({length:+size},(_,i)=>{
   const body=makeBody();
-  body.trait=(i%21)/20;body.focus.angle=i%180;body.focus.volume=(i%9)/10;
+  body.trait=(i%21)/20;if(!mixed||i%12===0){body.focus.angle=i%180;body.focus.volume=mixed ? .4 :(i%9)/10;}
   return body;
  });
  function run(n){
-  for(let j=0;j<n;j++)for(let i=0;i<bodies.length;i++)bodyStep(bodies[i],((i+j)%101)/100,.5,j%7===0);
+  for(let j=0;j<n;j++)for(let i=0;i<bodies.length;i++)bodyStep(bodies[i],((i+j)%101)/100,.5,j%7===0,control);
  }
  run(40);global.gc?.();
  const start=process.cpuUsage();run(+frames);const cpu=process.cpuUsage(start);
@@ -63,7 +64,9 @@ const delta=process.cpuUsage(since),mem=process.memoryUsage();
 const errors=runtime?runtime.balance(w):null;
 if(runtime)runtime.validateAnima(w);
 const raw=JSON.stringify(w);
-console.log(JSON.stringify({hash:hash(raw),...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
+const functional=mode==='organismus'?hash(JSON.stringify(humans.map(a=>
+ [a.id,a.x,a.z,a.action,a.needs,a.health,a.anima?.tension,a.anima?.side,a.anima?.problem,a.anima?.shocks]))):undefined;
+console.log(JSON.stringify({hash:hash(raw),functional,...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
  elapsed:w.elapsed,loadMs,cpuMs:(delta.user+delta.system)/1e3,maxMs:Math.max(...samples),heap:mem.heapUsed,rss:mem.rss,
  bytes:Buffer.byteLength(raw),balance:errors,stats:w.anima?.stats,samples}));
 }

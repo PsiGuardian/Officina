@@ -16,11 +16,12 @@ if(mode==='atelier'){
   try{res.end(readFileSync(files.get(req.url)));}catch{res.writeHead(503).end();}
  }).listen(8391,'127.0.0.1',()=>console.log('ANIMA · http://127.0.0.1:8391'));
 }else if(mode==='tests'){
- execFileSync(process.execPath,['--test','tests/anima.test.mjs'],{cwd:root,stdio:'inherit'});
-}else if(['comparer','continuite','corps'].includes(mode)){
+ execFileSync(process.execPath,['--test','tests/anima.test.mjs','tests/anima.organismus.test.mjs','tests/anima.humanum.test.mjs'],{cwd:root,stdio:'inherit'});
+}else if(['comparer','continuite','corps','organismus','circulation','extension'].includes(mode)){
  const candidate=realpathSync(other);
- if(candidate===root||![rounds,size,frames].every(n=>Number.isSafeInteger(+n)&&+n>0))throw Error('Deux copies distinctes et paramètres positifs requis');
- const pairs=[],both=mode==='continuite',solver=mode==='corps';
+ const same=mode==='circulation',world=mode==='organismus';
+ if((same?candidate!==root:candidate===root)||![rounds,size,frames].every(n=>Number.isSafeInteger(+n)&&+n>0))throw Error('Deux copies distinctes (la même pour circulation) et paramètres positifs requis');
+ const pairs=[],both=mode==='continuite',solver=mode==='corps'||same||mode==='extension';
  const run=(key,profile)=>JSON.parse(execFileSync(process.execPath,[...(solver?['--expose-gc']:[]),fileURLToPath(new URL('./anima-mesure.mjs',import.meta.url)),
   key==='avant'?root:candidate,profile,size,frames],{encoding:'utf8',maxBuffer:16777216}));
  let trace;
@@ -31,14 +32,18 @@ if(mode==='atelier'){
  }
  for(let i=0;i<+rounds;i++){
   const pair={};
-  for(const key of (i%2?['apres','avant']:['avant','apres']))pair[key]=run(key,solver?'corps':both?'apres':key);
+  for(const key of (i%2?['apres','avant']:['avant','apres']))pair[key]=run(key,same?(key==='avant'?'integral':'actif'):world?mode:solver?'corps':both?'apres':key);
   if(solver){
-   if(pair.avant.hash!==pair.apres.hash)throw Error('Écart entre solveurs sur la paire '+(i+1));
+   if(mode!=='extension'&&pair.avant.hash!==pair.apres.hash)throw Error('Écart entre solveurs sur la paire '+(i+1));
    pairs.push(pair);continue;
   }
   if(pair.avant.humans!==+size||pair.apres.humans!==+size||pair.apres.elapsed!==pair.avant.elapsed)throw Error('Population ou durée différente');
+  if(world){
+   for(const sample of Object.values(pair))if(sample.active!==+size||sample.elapsed!==+frames*.5||Math.abs(sample.balance)>1e-6)throw Error('Monde inactif ou bilan invalide');
+   if(!pair.avant.functional||pair.avant.functional!==pair.apres.functional)throw Error('Divergence des actions, positions, besoins ou événements sur la paire '+(i+1));
+  }
   if(both&&(pair.avant.hash!==pair.apres.hash||pair.apres.hash!==trace.apres.at(-1).hash))throw Error('Divergence sur la paire '+(i+1));
   pairs.push(pair);
  }
  console.log(JSON.stringify({pairs,trace}));
-}else throw Error('anima atelier|tests ORIGINS ou anima comparer|continuite|corps AVANT APRES [paires] [habitants] [cycles]');
+}else throw Error('anima atelier|tests ORIGINS ou anima comparer|continuite|corps|organismus|extension|circulation AVANT APRES [paires] [habitants] [cycles]');

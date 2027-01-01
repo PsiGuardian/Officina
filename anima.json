@@ -1,29 +1,28 @@
 {
-  "version": "0.70.0",
-  "origins": "0.1.63-dev.130.80",
-  "originsBase": "a6709f68d8bff90469899ccbc5f0d21ba3a1450a25cc800f98f13b3a26bb1756",
-  "officinaBase": "48fa6e464b11a2ad0cfc41e676ec3383840a1b6f",
+  "version": "0.71.0",
+  "origins": "0.1.63-dev.130.81",
+  "originsBase": "8da00421c12ccf8dff658237c4ba230f05c31ef3d1abfbdfe1a8ef758b6e965e",
+  "officinaBase": "227be5845d45a33b3457473ae0e857b27c7789a4",
   "status": "expérimental",
   "sha256": {
     "origins": {
-      "src/anima-body.js": "0dcff724c9606184453c8042148e094c6bdbf08bb6a3e6e2c65be51487720438",
-      "src/anima-panel.js": "9905e4941a124636deb05f77f2e5e8b13a30a360b48d105951edbace2c0537ad",
-      "src/anima-society.js": "7199d1951732108a0999d70bb788ddfcff3a41bd91e379981fe630efddcc50bb",
-      "src/anima.js": "8ce9d12320e8937778b41e98a598003070a48ffde7b475d586f7ab9cc71911f3",
-      "src/domus.js": "377873469be733083b45e8fe13a92202193b093a6606af2ba6465721dfd5ef6a",
-      "src/libertas.js": "e47c937e9e77f3686f90e54af6729ec129230cf28db4e56d19e8ada7a7090a34",
-      "src/positura.js": "762ebd2d49ecacea4b39639eddd23847857830533eecd8034e6f5bcaa5f6a5da",
-      "src/rivage-house-path.js": "a4b6a654afd40574bed3414214b54fe6d1150cbbc527989f44905c837df8d58b",
-      "src/viator.js": "bde150c3b8ae9139ab58d06eb77f24b8b4e2db1c16d4b9885b59669d1c58c798",
-      "src/world.js": "969e2d989d454203f12a05d4ee0c44ca4a16ce7313bf9896fe5321edabc22ab2",
-      "tests/anima.test.mjs": "7306b25f0a76073628a6ca03eec7842d1b988516444c3ef392d1cd88211cff42",
-      "tests/fragmentatio.test.mjs": "49bf104843e5fc6844fd7059cc760d8546b26bc84febfc911df1d3a3cf9a3e24"
+      "magna/multitudo/incarnatio/live.mjs": "0ca9d7822e59ce930290a23496ea35c4af71724ab074fc5dd56d3672614629d8",
+      "src/anima-body.js": "b19a91c06d221387c63b55e1a7942acd9800dc03902fa27f6985b938fcac75dd",
+      "src/anima-panel.js": "14169dbc2570fddf146429bc26df686d159efa7da8f5667160f5d31cc25b1c9f",
+      "src/anima-tears.js": "2c5e362a1eb2a162d99c3257f3fc54ae2317c0759843ba804c4ba20b1d240fe9",
+      "src/anima.js": "48bb86418c1b0ee03dac5863b03fe35a04e588c2ed7089097e6487c589bfc522",
+      "src/medicina.js": "e1712896b8ec019f0291146a50bab78ee6c47c52b82153b35348737e417e0f95",
+      "src/render3d.js": "5849225b9159f1bfeceb3c28bf070bf14d7025924bd7b576386a8dabe7fbfec6",
+      "src/respiratio.js": "f5cac199578391a3116cb56ed70543a90eeb261a577e532b451b2dbe5f3974ed",
+      "src/speech-face.js": "316aa63c4f95855893d93f781dca088d36421b661e1ef3b270e36fa258931d20",
+      "tests/anima.humanum.test.mjs": "c9d9c9cf137acebd50bb29f0d67d519a9076ce059732ee3d316eeafdd2474617",
+      "tests/anima.organismus.test.mjs": "dbaaaa6eaa12e6c28c3de1eb802683ba31487e473a9d5bc52150689cb5054b64"
     },
     "officina": {
-      "anima.html": "2f7787a13b6660ae03226efc9a82dbea76a492892f55cf73bce2c7f3e7205bfc",
-      "package.json": "beb092cfc6722476eeef96b17e65cfe1a975fd8253ea547523644fbc14782ecf",
-      "tools/anima-mesure.mjs": "e90cd801dad9774cfb490c28b98b19150c517e96102adddf3efc1f6430ef4157",
-      "tools/anima.mjs": "370b70cd87cf9ee44eb330043bd7613b2d319e3128dac9ec3d7adc85dbf51f74"
+      "anima.html": "47bf0f53b7a8ed0f72ea0d3bd5405caf34a665a74f806a3778af79e1276ea3a9",
+      "package.json": "7d0451b3df42d129ae72a13c21cd3ea64d691605ed9adc4a330b2c9da8dfdafa",
+      "tools/anima-mesure.mjs": "f46cb134ab7459113118b0b0284b30e252bcdca13fd58eb6c3d32d0333fffeab",
+      "tools/anima.mjs": "6f8a0572db2d1617d9dc7ac4b69dce7651ada892f7b52d20e861e0446ffdd724"
     }
   },
   "profil": {
@@ -38,794 +37,464 @@
       "après-avant",
       "avant-après",
       "après-avant",
-      "avant-après"
+      "avant-après",
+      "après-avant",
+      "avant-après",
+      "après-avant",
+      "avant-après",
+      "après-avant"
     ],
     "monde240": {
       "paires": [
         {
           "avant": {
             "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1313.626603,
-            "cpuMs": 4079.958,
-            "maxMs": 473.96962699999995,
-            "heap": 65545344,
-            "rss": 191639552,
+            "loadMs": 1100.80658,
+            "cpuMs": 3998.454,
+            "maxMs": 405.97071400000004,
+            "heap": 68731352,
+            "rss": 189120512,
             "bytes": 1677541,
             "balance": -1.7695128917694092e-08,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              402.51353399999994,
-              203.93481500000007,
-              473.96962699999995,
-              278.42743999999993,
-              144.85747700000002,
-              199.52931399999989,
-              166.12714000000005,
-              212.66798199999994,
-              55.57530900000074,
-              45.686609999999746,
-              50.931853999999475,
-              71.03973299999961,
-              52.5607600000003,
-              64.62697500000013,
-              53.452478000000156,
-              91.77646499999992
-            ]
+            }
           },
           "apres": {
-            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1028.982307,
-            "cpuMs": 4156.487,
-            "maxMs": 304.6827669999998,
-            "heap": 66037984,
-            "rss": 180498432,
-            "bytes": 1677541,
-            "balance": -1.7695128917694092e-08,
+            "loadMs": 1169.958826,
+            "cpuMs": 3447.675,
+            "maxMs": 406.4814379999998,
+            "heap": 68601072,
+            "rss": 180129792,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              300.003418,
-              160.83789699999988,
-              304.6827669999998,
-              232.925338,
-              145.71754100000044,
-              130.0794390000001,
-              121.38953699999956,
-              166.67344700000012,
-              41.33825300000035,
-              41.900714999999764,
-              49.63922000000002,
-              96.54299200000014,
-              51.13751000000002,
-              40.68541400000004,
-              34.52250200000026,
-              51.67682500000001
-            ]
+            }
           }
         },
         {
           "apres": {
-            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1319.9777720000002,
-            "cpuMs": 4441.085,
-            "maxMs": 503.6077640000003,
-            "heap": 79565352,
-            "rss": 191320064,
-            "bytes": 1677541,
-            "balance": -1.7695128917694092e-08,
+            "loadMs": 1971.537063,
+            "cpuMs": 6518.388,
+            "maxMs": 866.02072,
+            "heap": 53896992,
+            "rss": 192716800,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              435.40662299999985,
-              285.42449399999987,
-              503.6077640000003,
-              320.49157300000024,
-              166.2978350000003,
-              156.83737599999995,
-              167.81932600000027,
-              225.86879400000043,
-              64.24260500000037,
-              61.75959899999998,
-              55.305741000000125,
-              95.88925699999982,
-              66.59504900000047,
-              51.294576000000234,
-              78.31629299999986,
-              82.2727130000003
-            ]
+            }
           },
           "avant": {
             "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1513.4271330000001,
-            "cpuMs": 4602.795,
-            "maxMs": 442.06847100000005,
-            "heap": 74944368,
-            "rss": 191062016,
+            "loadMs": 1162.4698369999999,
+            "cpuMs": 4381.667,
+            "maxMs": 447.263469,
+            "heap": 67554808,
+            "rss": 177242112,
             "bytes": 1677541,
             "balance": -1.7695128917694092e-08,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              442.06847100000005,
-              169.23998600000004,
-              423.79400799999985,
-              228.97549600000002,
-              170.99538500000017,
-              212.71477900000036,
-              169.6174689999998,
-              319.1757389999998,
-              52.50623900000028,
-              41.50929499999984,
-              47.91151499999978,
-              64.06394900000032,
-              33.90879699999914,
-              38.29688400000032,
-              41.24817299999995,
-              60.83110500000021
-            ]
+            }
           }
         },
         {
           "avant": {
             "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1608.5593509999999,
-            "cpuMs": 3892.796,
-            "maxMs": 547.3065750000001,
-            "heap": 78671160,
-            "rss": 177156096,
+            "loadMs": 1962.8175110000002,
+            "cpuMs": 6091.739,
+            "maxMs": 758.5029750000003,
+            "heap": 76798984,
+            "rss": 191107072,
             "bytes": 1677541,
             "balance": -1.7695128917694092e-08,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              526.6932299999999,
-              232.44302199999993,
-              547.3065750000001,
-              242.9696399999998,
-              141.99078700000018,
-              167.42833500000006,
-              142.4858979999999,
-              218.4178039999997,
-              48.82014199999958,
-              44.25254100000075,
-              49.416965000000346,
-              87.05823400000008,
-              46.065026999999645,
-              41.69415899999967,
-              41.89712699999927,
-              84.54687899999954
-            ]
+            }
           },
           "apres": {
-            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1158.042159,
-            "cpuMs": 3705.01,
-            "maxMs": 477.7220910000001,
-            "heap": 66227512,
-            "rss": 179613696,
-            "bytes": 1677541,
-            "balance": -1.7695128917694092e-08,
+            "loadMs": 1260.663401,
+            "cpuMs": 5290.946,
+            "maxMs": 531.876612,
+            "heap": 78002760,
+            "rss": 181768192,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              366.2683420000001,
-              130.787468,
-              477.7220910000001,
-              267.2990100000002,
-              125.1589140000001,
-              151.480818,
-              123.53985000000011,
-              164.26998700000013,
-              54.78639599999997,
-              49.29981899999984,
-              46.10755199999994,
-              101.10838199999989,
-              66.34483799999998,
-              43.7626409999998,
-              46.46156000000019,
-              79.0194120000001
-            ]
+            }
           }
         },
         {
           "apres": {
-            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1274.798347,
-            "cpuMs": 3986.916,
-            "maxMs": 496.74249699999996,
-            "heap": 78369952,
-            "rss": 192180224,
-            "bytes": 1677541,
-            "balance": -1.7695128917694092e-08,
+            "loadMs": 1334.774176,
+            "cpuMs": 3475.853,
+            "maxMs": 287.4795419999996,
+            "heap": 65316680,
+            "rss": 180068352,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              496.74249699999996,
-              151.03855699999986,
-              389.84531300000026,
-              264.11152900000025,
-              129.58908699999984,
-              152.733839,
-              133.6668410000002,
-              172.92877599999974,
-              47.89591900000005,
-              54.47914600000013,
-              52.58740399999988,
-              98.3362460000003,
-              60.16006799999968,
-              41.695150999999896,
-              37.7646279999999,
-              94.96704899999986
-            ]
+            }
           },
           "avant": {
             "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1205.033348,
-            "cpuMs": 4486.01,
-            "maxMs": 570.7330340000001,
-            "heap": 76287712,
-            "rss": 192245760,
+            "loadMs": 995.5837999999999,
+            "cpuMs": 3646.971,
+            "maxMs": 396.0293250000002,
+            "heap": 53007152,
+            "rss": 189132800,
             "bytes": 1677541,
             "balance": -1.7695128917694092e-08,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              570.7330340000001,
-              188.04238399999986,
-              446.62795300000016,
-              279.05176200000005,
-              153.78172300000006,
-              196.92057300000033,
-              141.4255119999998,
-              291.85576299999957,
-              87.38387100000045,
-              76.55414699999983,
-              73.9785239999992,
-              168.35665700000027,
-              92.08707200000026,
-              54.4735469999996,
-              84.27672199999961,
-              89.91777699999966
-            ]
+            }
           }
         },
         {
           "avant": {
             "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1003.845114,
-            "cpuMs": 3575.916,
-            "maxMs": 425.186238,
-            "heap": 56276408,
-            "rss": 191741952,
+            "loadMs": 1010.033163,
+            "cpuMs": 3220.411,
+            "maxMs": 364.3880179999999,
+            "heap": 78280464,
+            "rss": 179519488,
             "bytes": 1677541,
             "balance": -1.7695128917694092e-08,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              425.186238,
-              182.94621599999982,
-              399.7169299999996,
-              252.40149900000006,
-              155.16655899999978,
-              196.7298420000002,
-              175.8330719999999,
-              178.45881899999995,
-              38.16245799999979,
-              31.081865000000107,
-              37.10919299999978,
-              67.42557999999963,
-              34.96188400000028,
-              32.90882999999985,
-              31.49984200000017,
-              70.91762000000017
-            ]
+            }
           },
           "apres": {
-            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
             "humans": 240,
             "active": 240,
             "observed": 134,
             "elapsed": 8,
-            "loadMs": 1154.294577,
-            "cpuMs": 3486.832,
-            "maxMs": 527.848794,
-            "heap": 65251200,
-            "rss": 176902144,
+            "loadMs": 871.781656,
+            "cpuMs": 4355.161,
+            "maxMs": 498.67189199999984,
+            "heap": 60388168,
+            "rss": 177963008,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          }
+        },
+        {
+          "avant": {
+            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 859.0546280000001,
+            "cpuMs": 3683.98,
+            "maxMs": 386.0523139999998,
+            "heap": 67111176,
+            "rss": 189521920,
             "bytes": 1677541,
             "balance": -1.7695128917694092e-08,
             "stats": {
               "shocks": 0,
               "received": 0,
               "ruptures": 0
-            },
-            "samples": [
-              336.033138,
-              112.64107999999987,
-              527.848794,
-              230.55829300000005,
-              120.29242599999998,
-              120.47278400000005,
-              127.68222500000002,
-              200.90252299999975,
-              46.56435599999986,
-              43.73692200000005,
-              48.04809299999988,
-              88.79534300000023,
-              44.08925099999988,
-              35.97264700000005,
-              39.40965099999994,
-              74.51883700000008
-            ]
+            }
+          },
+          "apres": {
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1123.55299,
+            "cpuMs": 3885.248,
+            "maxMs": 431.37057300000015,
+            "heap": 57305072,
+            "rss": 187752448,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          }
+        },
+        {
+          "avant": {
+            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1302.102612,
+            "cpuMs": 4041.787,
+            "maxMs": 462.9692329999998,
+            "heap": 79969296,
+            "rss": 179642368,
+            "bytes": 1677541,
+            "balance": -1.7695128917694092e-08,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          },
+          "apres": {
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1066.738374,
+            "cpuMs": 3618.234,
+            "maxMs": 332.5450689999998,
+            "heap": 56528240,
+            "rss": 179798016,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          }
+        },
+        {
+          "avant": {
+            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1144.666083,
+            "cpuMs": 4303.351,
+            "maxMs": 541.7529559999998,
+            "heap": 62706368,
+            "rss": 179458048,
+            "bytes": 1677541,
+            "balance": -1.7695128917694092e-08,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          },
+          "apres": {
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1299.7298839999999,
+            "cpuMs": 4243.351,
+            "maxMs": 537.4653699999999,
+            "heap": 70342920,
+            "rss": 193044480,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          }
+        },
+        {
+          "avant": {
+            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 859.6193780000001,
+            "cpuMs": 3460.281,
+            "maxMs": 312.11385299999984,
+            "heap": 51712608,
+            "rss": 192094208,
+            "bytes": 1677541,
+            "balance": -1.7695128917694092e-08,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          },
+          "apres": {
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1259.563353,
+            "cpuMs": 6136.842,
+            "maxMs": 692.95109,
+            "heap": 60082688,
+            "rss": 190353408,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          }
+        },
+        {
+          "avant": {
+            "hash": "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 1179.444308,
+            "cpuMs": 4326.38,
+            "maxMs": 496.02943900000014,
+            "heap": 83391880,
+            "rss": 191459328,
+            "bytes": 1677541,
+            "balance": -1.7695128917694092e-08,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
+          },
+          "apres": {
+            "hash": "e5d6aff189fc3eb2c39584d6b01333884a356f799290193f991dfa7b6c68a81a",
+            "functional": "a7108cb66df544cfbd1b3dd83ab59b86fc07c822351f809920942171f805dfa2",
+            "humans": 240,
+            "active": 240,
+            "observed": 134,
+            "elapsed": 8,
+            "loadMs": 2058.332487,
+            "cpuMs": 7677.412,
+            "maxMs": 1363.6060509999998,
+            "heap": 54037848,
+            "rss": 192688128,
+            "bytes": 1774861,
+            "balance": -1.862645149230957e-09,
+            "stats": {
+              "shocks": 0,
+              "received": 0,
+              "ruptures": 0
+            }
           }
         }
       ],
-      "empreintesParCycle": [
-        "6f586fdf572b5672b1fec8de3b08b648ac5804ec2a4744839e4fabb8e3a92969",
-        "9d142be1927b05894473f9085010a29cd43cff5948b4677c908bc700219c7098",
-        "2ecee90d8c2d3908a70c6b69ab113f7b9ed3effe855428fa64b980db694c3788",
-        "6f8e74e1718de137f8d11a70bb439d20f5864f39fd19437db642ac599a940d75",
-        "87ab3b25cac6bd445048553025397f4766adfa9315d626abecce948c07ad5c67",
-        "1e3803cf5c4703d3b49d02928bff3e0e4b2a34b02eca06ca473d0b1171fe63ef",
-        "03e262f4a2ef590bbd3aac3dca19edfb2f8882d3eb58904886496a010654d6e9",
-        "ae6f22405803dc71467c6040265bb31951a73d288e016c3897f800bdb2adae31",
-        "08236c27d34e20ed0c7be3058bd4514508cffadcdc26671c0bce6c5bb018bf07",
-        "d30f9f9384b14ca8fc46107c1d7319ffe8db6bbc8bf5b9b363dff587a70ffd32",
-        "27d1482e68ed7234be6d1921ef4898edd5aee802f12f75c8eea3b854269a4ec1",
-        "f6b71c482d196b0ee233294872f9e31a505db56514d972f18d531b45e08acf8a",
-        "3a866d1f9f4a5af1d122acc012cd2c2f370ebc64e31f2740801f7d45922a57c3",
-        "cfe55bfec471959c7eb4def124f8605bb1082b4cf0b0e9c1f1aa2d26767125cc",
-        "71509db0491015fa1d7c19626128967da4eaacc5b9f241c4537bfa3e1a53e886",
-        "6d9e93d47f8ef943d2c6e8bc57de98ff6e6499ecae2fbed671c3c4c70282ef53"
-      ],
-      "appelsParCycle": {
-        "actorDecision": {
-          "avant": [
-            8,
-            18,
-            36,
-            36,
-            35,
-            35,
-            34,
-            36,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "apres": [
-            8,
-            18,
-            36,
-            36,
-            35,
-            35,
-            34,
-            36,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ]
-        },
-        "routePlanning": {
-          "avant": [
-            790,
-            28,
-            3055,
-            387,
-            177,
-            429,
-            133,
-            516,
-            0,
-            0,
-            6,
-            3,
-            0,
-            0,
-            0,
-            0
-          ],
-          "apres": [
-            343,
-            28,
-            1930,
-            184,
-            105,
-            205,
-            84,
-            234,
-            0,
-            0,
-            6,
-            3,
-            0,
-            0,
-            0,
-            0
-          ]
-        },
-        "collisionQuery": {
-          "avant": [
-            228,
-            549,
-            897,
-            1805,
-            1119,
-            1419,
-            1558,
-            1724,
-            291,
-            290,
-            287,
-            532,
-            276,
-            256,
-            257,
-            541
-          ],
-          "apres": [
-            228,
-            549,
-            897,
-            1805,
-            1119,
-            1419,
-            1558,
-            1724,
-            291,
-            290,
-            287,
-            532,
-            276,
-            256,
-            257,
-            541
-          ]
-        }
-      }
-    },
-    "monde276": {
-      "paires": [
-        {
-          "avant": {
-            "hash": "744c7687eda4c00e3cde7ba2d721fe1d1bf7437e06e18184d42fc1b758d96082",
-            "humans": 276,
-            "active": 276,
-            "observed": 163,
-            "elapsed": 8,
-            "loadMs": 1042.628447,
-            "cpuMs": 3876.517,
-            "maxMs": 398.257071,
-            "heap": 54544648,
-            "rss": 203767808,
-            "bytes": 1922598,
-            "balance": 1.862645149230957e-09,
-            "stats": {
-              "shocks": 0,
-              "received": 0,
-              "ruptures": 0
-            },
-            "samples": [
-              398.257071,
-              289.828571,
-              178.84750299999996,
-              266.69805099999985,
-              144.0716510000002,
-              197.47037500000033,
-              138.81904799999984,
-              275.0240980000003,
-              46.74976599999991,
-              39.791819999999916,
-              40.28015500000038,
-              64.79266899999993,
-              50.8439470000003,
-              53.36281300000019,
-              55.159540000000106,
-              125.97257100000024
-            ]
-          },
-          "apres": {
-            "hash": "744c7687eda4c00e3cde7ba2d721fe1d1bf7437e06e18184d42fc1b758d96082",
-            "humans": 276,
-            "active": 276,
-            "observed": 163,
-            "elapsed": 8,
-            "loadMs": 980.5063280000002,
-            "cpuMs": 3606.542,
-            "maxMs": 327.46425499999987,
-            "heap": 78905816,
-            "rss": 203030528,
-            "bytes": 1922598,
-            "balance": 1.862645149230957e-09,
-            "stats": {
-              "shocks": 0,
-              "received": 0,
-              "ruptures": 0
-            },
-            "samples": [
-              327.46425499999987,
-              201.8463220000001,
-              147.36798599999997,
-              204.44308300000012,
-              137.3503480000004,
-              111.3369789999997,
-              139.3798700000002,
-              152.57077300000037,
-              39.63804500000015,
-              38.05850599999985,
-              59.56074200000012,
-              84.92532400000027,
-              41.80570799999987,
-              50.479677000000265,
-              50.03214399999979,
-              70.40428800000018
-            ]
-          }
-        }
-      ],
-      "empreintesParCycle": [
-        "bac0bc951b8e80b875527eeb1aba8775eede99bb4f878c34add34bfc8b4e5ef5",
-        "9c1befde98e9682a7cfb24d85dfefe219ab9d7d375884b7ccf9b1403d266183c",
-        "8b89b27baf839c269c764338b79ac7876d4ba19b06857003610c27d9e93baf75",
-        "b7a212d29b4b37fec90ce8ec54240fce9abde76f0cf5efed4e0c1302e8162257",
-        "bdd1f52883435a0dec1a876d8664b67182d513968c2d308db095fe017c2c16fb",
-        "00cbcfa31445b4ecfb6f5a8b41a454c5e9ccd919515fc0f609f1d8e9deda63ca",
-        "bc6f951d8daa5f390fb008c6c39fa984c7eff672e49cdd488aae64e9921a1be1",
-        "b6cf63437d8d4cf498f93b8f86a9fd8bff4b51fe28492abe85a704a790a9fdcc",
-        "9fc74f902c8d6782d791d80fef4f891489047180df53e2ad6d68df092d68a499",
-        "646a586983b4210cb610437e7b7260022150424d72a40572b68c736961bcf404",
-        "023bbc1f2789c863bed2c4fe04f31c3478b6c8566357dcfb1a80b53dbc98bdbf",
-        "bb5bbdf751468ceeae0f62edf663b15f7c3c62f7d15644c7f22960afaef40625",
-        "1d1506dfac75d481b8ef29a28ecc0e4e0164f8f059268429756f4e026cdc7a39",
-        "ed091c89340bfe9960c099aef8bd941b768b3621a4075b4cf03b1ffa27a86d32",
-        "e1690a31f46b5d36d97a8dbd1a770fbe0449deb1468285baa133f45884dc2900",
-        "744c7687eda4c00e3cde7ba2d721fe1d1bf7437e06e18184d42fc1b758d96082"
-      ],
-      "appelsParCycle": {
-        "actorDecision": {
-          "avant": [
-            10,
-            21,
-            41,
-            40,
-            41,
-            41,
-            40,
-            41,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "apres": [
-            10,
-            21,
-            41,
-            40,
-            41,
-            41,
-            40,
-            41,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ]
-        },
-        "routePlanning": {
-          "avant": [
-            1571,
-            2639,
-            344,
-            771,
-            151,
-            423,
-            154,
-            915,
-            0,
-            0,
-            0,
-            2,
-            0,
-            0,
-            0,
-            0
-          ],
-          "apres": [
-            653,
-            1517,
-            221,
-            343,
-            102,
-            207,
-            102,
-            402,
-            0,
-            0,
-            0,
-            2,
-            0,
-            0,
-            0,
-            0
-          ]
-        },
-        "collisionQuery": {
-          "avant": [
-            209,
-            624,
-            1171,
-            1791,
-            1298,
-            1494,
-            1679,
-            1832,
-            338,
-            338,
-            313,
-            564,
-            297,
-            273,
-            327,
-            603
-          ],
-          "apres": [
-            209,
-            624,
-            1171,
-            1791,
-            1298,
-            1494,
-            1679,
-            1832,
-            338,
-            338,
-            313,
-            564,
-            297,
-            273,
-            327,
-            603
-          ]
-        }
-      }
+      "functional": "SHA-256 final des identifiants, positions, actions, besoins, santé, tension, polarité, problème et nombre de chocs des 240 humains"
     },
     "corps240": [
       {
         "avant": {
           "bodies": 240,
           "frames": 200,
-          "cpuMs": 314.549,
+          "cpuMs": 114.784,
           "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
         },
         "apres": {
           "bodies": 240,
           "frames": 200,
-          "cpuMs": 134.421,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
+          "cpuMs": 607.774,
+          "hash": "47ba85922d14d774ddd927cd32020812304981f91e43f2aa513da3b83432fb86"
         }
       },
       {
         "apres": {
           "bodies": 240,
           "frames": 200,
-          "cpuMs": 113.802,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
+          "cpuMs": 837.501,
+          "hash": "47ba85922d14d774ddd927cd32020812304981f91e43f2aa513da3b83432fb86"
         },
         "avant": {
           "bodies": 240,
           "frames": 200,
-          "cpuMs": 336.817,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
-        }
-      },
-      {
-        "avant": {
-          "bodies": 240,
-          "frames": 200,
-          "cpuMs": 320.471,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
-        },
-        "apres": {
-          "bodies": 240,
-          "frames": 200,
-          "cpuMs": 116.884,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
-        }
-      },
-      {
-        "apres": {
-          "bodies": 240,
-          "frames": 200,
-          "cpuMs": 121.735,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
-        },
-        "avant": {
-          "bodies": 240,
-          "frames": 200,
-          "cpuMs": 312.138,
+          "cpuMs": 136.128,
           "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
         }
       },
@@ -833,16 +502,113 @@
         "avant": {
           "bodies": 240,
           "frames": 200,
-          "cpuMs": 323.863,
+          "cpuMs": 224.14,
           "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
         },
         "apres": {
           "bodies": 240,
           "frames": 200,
-          "cpuMs": 95.553,
-          "hash": "f1a0f0f3ded852b8d12a10514c9ecd57cb6c966340cd6cad1ebaef689f5def4f"
+          "cpuMs": 493.508,
+          "hash": "47ba85922d14d774ddd927cd32020812304981f91e43f2aa513da3b83432fb86"
         }
       }
+    ],
+    "circulation240": [
+      {
+        "avant": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 434.187,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        },
+        "apres": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 435.406,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        }
+      },
+      {
+        "apres": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 412.285,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        },
+        "avant": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 472.945,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        }
+      },
+      {
+        "avant": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 481.607,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        },
+        "apres": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 433.59,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        }
+      },
+      {
+        "apres": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 378.479,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        },
+        "avant": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 420.8,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        }
+      },
+      {
+        "avant": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 579.897,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        },
+        "apres": {
+          "bodies": 240,
+          "frames": 400,
+          "cpuMs": 555.381,
+          "hash": "680960a1057933cb5b9542af89580306dd6a5fafd092cf7f30c07d90cfc6729c"
+        }
+      }
+    ],
+    "comparaison": "corps240 mesure le passage de six à seize régions en charge dense. circulation240 compare à géométrie identique le calcul intégral et le chemin optimisé sur vingt foyers initiaux. Ordre alterné avant puis après sur la première paire. Chauffe de 40 cycles.",
+    "buildBytes": [
+      3115668,
+      3130018
     ]
+  },
+  "rendu": {
+    "mode": "Chromium logiciel, HUM-001 texturé isolé avec expression identique, sans puis avec deux gouttes",
+    "triangles": [
+      32161,
+      32441
+    ],
+    "appels": [
+      25,
+      26
+    ],
+    "gpuMs": null,
+    "fps": null,
+    "vram": null
+  },
+  "tests": {
+    "anima": 41,
+    "reussis": 117,
+    "total": 118,
+    "echecCommun": "HUMANITAS · ubc-brows-female.glb absent de la copie de test et de la référence"
   }
 }

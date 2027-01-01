@@ -9,39 +9,94 @@ main,.row{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}main section{flex:1
 button,input,select{max-width:100%;font:inherit;accent-color:#83edc4}button,select{cursor:pointer;background:#c0f1df;color:#13212a;border:0;border-radius:6px;padding:7px 11px}button:disabled{opacity:.5}
 canvas{width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto}label{display:block}
 td,th{padding:5px;text-align:left;border-bottom:1px solid #38505d}table{width:100%}summary{cursor:pointer}#info{color:#ffd58b}
+fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#deeceb}
+#view{cursor:pointer}details{overflow:auto}#reading{display:block;margin:10px 0}
 </style></head>
-<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>Observer une décision et ses effets</h1>
+<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>ORGANISMUS · Corps et décisions</h1>
 <p>Dans Origins, ouvrir la fiche individuelle puis « ANIMA » et exporter une trace locale. Les manipulations ci-dessous restent dans une copie.</p>
 <div class="row"><label>Trace de référence <input id="source" type="file" accept=".json"></label><label>Comparer avec <input id="other" type="file" accept=".json"></label></div>
 <p role="status" id="info"></p><output id="summary"></output>
 <main><section><h2>Circulation régionale</h2>
-<canvas id="view" width="640" height="335" aria-label="Ellipses des six régions et positions dans leur cycle"></canvas>
-<table><thead><tr><th>Région</th><th>Solde</th><th>Écart</th><th>Marquée</th></tr></thead><tbody id="rows"></tbody></table>
+<canvas id="view" width="640" height="585" aria-label="Régions corporelles vues de face. Les liaisons interrompues sont en pointillés."></canvas>
+<details><summary>Soldes et comparaison par région</summary><table><thead><tr><th>Région</th><th>Solde</th><th>Écart</th><th>Marquée</th></tr></thead><tbody id="rows"></tbody></table></details>
 <p id="balance"></p>
 </section>
-<section><h2>Chronologie et motifs</h2><label>Événement <input type="range" min="0" max="0" value="0" id="frame"></label>
-<output id="lineage"></output><pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
-<details open><summary>Objectif, pistes et tentatives</summary><pre id="plans"></pre></details>
-<details><summary>Influence et preuves de rupture</summary><pre id="cause"></pre></details>
-<details><summary>Croyances et décisions collectives</summary><pre id="group"></pre></details></section></main>
 <section><h2>Expérience sur le corps isolé</h2>
 <small>La copie démarre au dernier état exporté, ou sur le profil neutre. L’expérience utilise le solveur d’Origins. Le curseur de la chronologie lit le journal sans reconstruire le passé.</small>
 <div id="lab" hidden>
-<div class="row"><label>Sollicitation <input id="force" type="range" min="0" max="100" value="60"><output id="f"></output></label>
-<label>Orientation rénale <input type="range" min="0" max="180" id="angle" value="0"><output id="deg"></output></label>
+<fieldset id="commands"><div class="row"><label>Région <select id="organ"></select></label>
+<label>Voie <select id="link"></select></label><button id="gate">Fermer la voie</button></div>
+<div class="row"><label><input id="hold" type="checkbox"> Maintenir l’angle choisi</label>
+<label><input id="feedback" type="checkbox" checked> Rétroaction du volume</label></div>
+<div class="row"><label>Sollicitation <input id="force" type="range" min="0" max="100" value="0"><output id="f"></output></label>
+<label>Angle local <input type="range" min="0" max="180" id="angle" value="0"><output id="deg"></output></label>
 <label><input id="absolute" type="checkbox"> Suspendre le couplage affectif</label></div>
-<div class="row"><button id="step">Avancer de 0,5 s</button><button id="run">Lecture</button><button id="hour">Exposition locale +1 h</button><button id="reset">Revenir à la référence</button><button id="save">Exporter l’expérience</button></div>
-<output id="reading"></output></div><p id="how">Pour activer l’expérience depuis OFFICINA, exécuter <code>npm run anima -- atelier ../arkhe-origins</code> puis ouvrir http://127.0.0.1:8391.</p></section>
+<div class="row"><button id="step">Avancer de 0,5 s</button><button id="run">Lecture</button><button id="minute">Simuler 1 min</button><button id="hour">Simuler 1 h</button><button id="reset">Revenir à la référence</button><button id="save">Exporter l’expérience</button></div>
+</fieldset><output id="reading"></output></div><p id="how">Pour activer l’expérience depuis OFFICINA, exécuter <code>npm run anima -- atelier ../arkhe-origins</code> puis ouvrir http://127.0.0.1:8391.</p>
+<pre id="probe"></pre>
+<small>Heures et durées en temps de simulation depuis l’activation du corps. Le seuil de trois territoires armés pendant une heure sert uniquement à l’observation. Les pointillés indiquent une voie fermée. Le rouge signale un foyer armé.</small>
+</section></main><section><h2>Chronologie et motifs</h2><label>Événement <input type="range" min="0" max="0" value="0" id="frame"></label>
+<output id="lineage"></output><pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
+<details open><summary>Objectif, pistes et tentatives</summary><pre id="plans"></pre></details>
+<details><summary>Influence et preuves de rupture</summary><pre id="cause"></pre></details>
+<details><summary>Croyances et décisions collectives</summary><pre id="group"></pre></details></section>
 <script type="module">
 const el=id=>document.getElementById(id),pretty=x=>JSON.stringify(x,null,2)??'Aucune donnée';
 let core,base,comparison,body,elapsed=0,timer=null,inputs=[];
 const ctx=el('view').getContext('2d');
-const names=['Tronc','Gorge','Crâne','Œil G','Œil D','Rein'];
+const fallback=['tronc','gorge','crâne','œil G','œil D','rein G','cœur','poumon G','poumon D','foie','rein D','cerveau','bras G','bras D','jambe G','jambe D'];
+const layout=[[319,351],[319,204],[319,110],[445,105],[192,105],[424,431],[319,280],[452,269],[187,269],[210,357],[198,431],[319,30],[568,317],[69,317],[394,532],[244,532]];
+const organ=()=>+el('organ').value;
+const focus=(b,i)=>i===5?b.focus:b.sites?.[i];
 function stop(){clearInterval(timer);timer=null;el('run').textContent='Lecture'}
+function map(b){
+ const names=core.regions;
+ ctx.textAlign='center';ctx.font='17px system-ui';
+ for(const [k,[i,j]] of core.links.entries()){
+  const off=b.closed&(1<<k);
+  ctx.strokeStyle=off?'#fd9383':k===+el('link').value?'#fbd991':'#5d7d87';
+  ctx.setLineDash(off?[4,6]:[]);ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(...layout[i]);ctx.lineTo(...layout[j]);ctx.stroke();
+ }
+ ctx.setLineDash([]);
+ for(const [i,t] of b.nodes.entries()){
+  const e=core.ellipse(b,i),[x,y]=layout[i];
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#13242d';ctx.beginPath();ctx.arc(0,0,26,0,Math.PI*2);ctx.fill();
+  ctx.lineWidth=i===organ()?4:2;
+  ctx.strokeStyle=focus(b,i)?.armed?'#ff8e7c':i===organ()?'#fdd981':'#77d7c8';
+  ctx.beginPath();ctx.ellipse(0,0,20*e.a,Math.max(1,20*e.b*Math.abs(e.normal[2])),0,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle=e.z<0?'#99afcf':'#fdd981';ctx.beginPath();ctx.arc(20*e.x,20*e.y,4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#13242d';ctx.fillRect(-47,24,94,21);
+  ctx.fillStyle='#deefec';ctx.fillText(names[i],0,40);ctx.restore();
+ }
+}
+function details(b){
+ const i=organ(),f=focus(b,i),names=core.regions,r=b.response;
+ const path=[],seen=new Set();
+ for(let k=i;k!=null&&!seen.has(k);k=focus(b,k)?.via){path.unshift(names[k]);seen.add(k);}
+ const at=v=>v==null?'—':v.toFixed(2)+' s';
+ const pct=x=>Math.round(x*100)+' %';
+ const rows=core.anatomy(b);
+ el('probe').textContent=[
+  names[i]+' · '+(f?.angle??0).toFixed(1)+'° · '+(f?.armed?'armé':'au repos')+' · '+(f?.dose??0).toFixed(4)+' h équivalentes · volume '+(f?.volume??0).toFixed(4),
+  'Premier apport à '+at(f?.first)+' · pic par transfert '+(f?.peak??0).toFixed(6)+' U',
+  'Chemin des premiers apports · '+path.join(' → '),
+  'Temps armé '+at(f?.duration??0)+' · dernier désarmement '+at(f?.recovered),
+  'Territoires armés · '+(rows.filter(x=>x.active).map(x=>x.name).join(', ')||'aucun'),
+  'Recouvrement à trois · '+at(b.overlap)+' / 3 600 s · première généralisation '+at(b.general),
+  'Marquage aux foyers '+b.marked.toFixed(4)+' U · atténuation interne '+b.dissipated.toFixed(4)+' U',
+  'Souffle '+pct(r.breath)+' · pulsation '+pct(r.pulse)+' · gorge '+pct(r.throat),
+  'Tension des bras G / D · '+pct(r.gripL)+' / '+pct(r.gripR),
+  ...b.eyes.map((e,j)=>'Œil '+(j?'D':'G')+' · production '+at(e.started)+' · débordement '+at(e.overflow)+' · écoulé '+e.total.toFixed(3))
+ ].join('\n');
+ el('gate').textContent=b.closed&(1<<+el('link').value)?'Rouvrir la voie':'Fermer la voie';
+}
 function draw(){
  const b=body??base?.mind?.body;
- el('rows').replaceChildren();ctx.clearRect(0,0,640,335);
+ el('rows').replaceChildren();ctx.clearRect(0,0,640,585);
  if(!b){el('balance').textContent='Aucune région active dans cette trace.';return;}
+ const names=core?.regions??fallback;
  let total=0;
  for(const [i,t] of b.nodes.entries()){
   total+=t.q;
@@ -51,20 +106,18 @@ function draw(){
    const td=document.createElement('td');td.textContent=x;tr.append(td);
   }
   el('rows').append(tr);
-  if(!core)continue;
-  const e=core.ellipse(b,i);
-  ctx.save();ctx.translate(105+(i%3)*210,76+Math.floor(i/3)*165);
-  ctx.fillStyle='#cee5e9';ctx.font='20px system-ui';ctx.textAlign='center';ctx.fillText(names[i],0,75);
-  ctx.rotate(e.angle*Math.PI/180);ctx.lineWidth=3;ctx.strokeStyle='#70bfbf';ctx.beginPath();
-  ctx.ellipse(0,0,44*e.a,44*e.b,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffce80';ctx.beginPath();ctx.arc(44*e.x,44*e.y,7,0,Math.PI*2);ctx.fill();ctx.restore();
  }
+ if(core){map(b);details(b);}
  el('balance').textContent='Bilan du corps · '+total.toFixed(7)+' U';
- el('reading').textContent=elapsed.toFixed(1)+' s de circulation · exposition '+b.focus.dose.toFixed(3)+' h · volume '+b.focus.volume.toFixed(4)+' · fluide G/D '+b.eyes.map(t=>t.fluid.toFixed(3)).join(' / ');
+ el('reading').textContent=elapsed.toFixed(1)+' s de circulation · fluide G/D '+b.eyes.map(t=>t.fluid.toFixed(3)).join(' / ');
 }
 function reset(){
  stop();body=structuredClone(base?.mind?.body??core?.makeBody());elapsed=0;inputs=[];
- el('angle').value=body?.focus.angle??0;controls();draw();
+ el('angle').value=body?focus(body,organ())?.angle??0:0;
+ el('absolute').checked=!!base?.mind?.absolute;
+ controls();draw();
 }
+
 function select(){
  const i=+el('frame').value;
  const event=base?.log?.[i];
@@ -83,19 +136,25 @@ function select(){
  el('lineage').textContent=path.reverse().join(' → ');
 }
 function controls(){el('f').textContent=el('force').value+' %';el('deg').textContent=el('angle').value+'°'}
-el('force').oninput=el('angle').oninput=controls;
+el('force').oninput=controls;
+el('angle').oninput=()=>{el('hold').checked=true;controls()};
 el('frame').oninput=select;
 async function read(id){
  try{
   const file=el(id).files[0];if(!file)return;
   if(file.size>5000000)throw Error('Trace trop volumineuse');
   const data=JSON.parse(await file.text());
-  if(data.schema!=='anima/1'||!Array.isArray(data.log)||data.mind?.body&&(!Array.isArray(data.mind.body.nodes)||data.mind.body.nodes.length!==6))throw Error('Format ANIMA attendu');
+  if(data.schema!=='anima/1'||!Array.isArray(data.log)||data.mind?.body&&(!Array.isArray(data.mind.body.nodes)||![6,16].includes(data.mind.body.nodes.length)))throw Error('Format ANIMA attendu');
   if(data.anchors!=null&&!Array.isArray(data.anchors))throw Error('Références invalides');
   for(const entry of [...data.log,...(data.anchors??[]),data.mind?.lastShock]){
    for(const e of [entry,entry?.cause,entry?.origin])if(e?.type==='Magnota')e.type='Magnotta';
   }
-  if(data.mind?.body&&core)core.checkBody(data.mind.body);
+  if(data.mind?.body){
+   const b=data.mind.body;
+   if(core){core.upgradeBody(b);core.checkBody(b);}
+   else if(!Array.isArray(b.eyes)||b.eyes.length!==2||b.eyes.some(e=>!Number.isFinite(e?.fluid))||
+    b.nodes.some(t=>!Number.isFinite(t?.q)||!Number.isFinite(t.mark)))throw Error('Corps invalide');
+  }
   if(id==='source'){
    base=data;comparison=null;
    el('summary').textContent='Individu '+data.who+' · graine '+data.seed+' · '+data.at+' s';
@@ -108,6 +167,7 @@ async function read(id){
    reset();
   }else{
    if(!base||base.seed!==data.seed||base.who!==data.who)throw Error('Même habitant et même graine requis');
+   if(!core&&base.mind?.body?.nodes.length!==data.mind?.body?.nodes.length)throw Error('Ouvrir l’atelier pour comparer ces deux topologies');
    comparison=data;const i=base.log.findIndex((e,i)=>pretty(e)!==pretty(data.log[i]));
    el('info').textContent='Écart calculé par rapport à la seconde trace. '+(i>=0?'Premier écart de journal au rang '+(i+1):data.log.length!==base.log.length?'Journal prolongé':'Journaux identiques');
    draw();
@@ -115,19 +175,53 @@ async function read(id){
  }catch(e){stop();el('info').textContent=e.message}
 }
 for(const id of ['source','other'])el(id).onchange=()=>read(id);
-function tick(hour=false){
- const angle=+el('angle').value,force=+el('force').value/100,absolute=el('absolute').checked;
- inputs.push({at:elapsed,angle,force,absolute,hour});
- if(hour){core.advanceFocus(body.focus,angle,3600);}
- else{body.focus.angle=angle;core.bodyStep(body,force,.5,absolute);elapsed+=.5;}
- draw();
+function tick(seconds=.5){
+ const force=+el('force').value/100,absolute=el('absolute').checked;
+ const control={feedback:el('feedback').checked};
+ if(el('hold').checked){control.organ=organ();control.angle=+el('angle').value;}
+ inputs.push({at:elapsed,seconds,force,absolute,closed:body.closed,...control});
+ if(seconds<=60){core.bodyStep(body,force,seconds,absolute,control);elapsed+=seconds;draw();return;}
+ // Les longues expositions conservent les mêmes sous-pas. Une seule
+ // simulation à la fois, sans bloquer la page pendant une heure de jeu.
+ stop();el('commands').disabled=true;el('source').disabled=el('other').disabled=true;
+ function chunk(){
+  const start=performance.now();
+  do{
+   const h=Math.min(seconds,30);core.bodyStep(body,force,h,absolute,control);elapsed+=h;seconds-=h;
+  }while(seconds&&performance.now()-start<9);
+  el('reading').textContent='Circulation · '+seconds+' s restantes';
+  if(seconds){setTimeout(chunk,0);return;}
+  el('commands').disabled=false;el('source').disabled=el('other').disabled=false;draw();
+ }
+ chunk();
 }
-el('reset').onclick=reset;el('step').onclick=()=>tick();el('hour').onclick=()=>tick(true);
+el('reset').onclick=reset;el('step').onclick=()=>tick();el('hour').onclick=()=>tick(3600);
+el('minute').onclick=()=>tick(60);
+el('organ').onchange=()=>{
+ el('angle').value=focus(body,organ())?.angle??0;el('hold').checked=false;controls();draw();
+};
+el('link').onchange=draw;
+el('gate').onclick=()=>{
+ const k=+el('link').value;
+ core.setLink(body,k,!!(body.closed&(1<<k)));
+ inputs.push({at:elapsed,closed:body.closed});draw();
+};
+el('view').onclick=e=>{
+ if(!core||el('commands').disabled)return;
+ const rect=el('view').getBoundingClientRect();
+ const i=layout.findIndex(([x,y])=>Math.hypot(x-e.offsetX*640/rect.width,y-e.offsetY*585/rect.height)<30);
+ if(i>=0){el('organ').value=i;el('organ').onchange();}
+};
 el('run').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>tick(),250);el('run').textContent='Pause'}};
 el('save').onclick=()=>{
  const link=document.createElement('a');link.download='anima-experience.json';
  link.href=URL.createObjectURL(new Blob([pretty({schema:'anima/1',seed:base?.seed??0,who:base?.who??'témoin',at:(base?.at??0)+elapsed,log:inputs,mind:{body}})],{type:'application/json'}));
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
-if(location.port!=='8391')el('view').hidden=true;else try{core=await import('./anima-body.js');el('lab').hidden=false;el('how').hidden=true;reset()}catch{el('view').hidden=true}
+if(location.port!=='8391')el('view').hidden=true;else try{core=await import('./anima-body.js');
+ if(!core.upgradeBody)throw Error('Origins ORGANISMUS requis');
+ core.regions.forEach((name,i)=>el('organ').add(new Option(name,i)));
+ core.links.forEach(([a,b],k)=>el('link').add(new Option(core.regions[a]+' ↔ '+core.regions[b],k)));
+ el('organ').value=5;el('link').value=4;
+ el('lab').hidden=false;el('how').hidden=true;reset()}catch(e){core=null;el('info').textContent=e.message;el('view').hidden=true}
 </script></body></html>
