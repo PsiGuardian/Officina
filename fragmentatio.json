@@ -1,0 +1,178 @@
+{
+  "node": "v24.24.0",
+  "pairs": 2,
+  "stats": {
+    "cpuMs": {
+      "before": 7706.5,
+      "after": 6543.5,
+      "reductionPct": 15.09
+    },
+    "followingP95CpuMs": {
+      "before": 519.5,
+      "after": 608,
+      "reductionPct": -17.04
+    },
+    "followingPeakCpuMs": {
+      "before": 847,
+      "after": 910,
+      "reductionPct": -7.44
+    },
+    "firstCpuMs": {
+      "before": 995,
+      "after": 457.5,
+      "reductionPct": 54.02
+    },
+    "followingCpuMs": {
+      "before": 6711.5,
+      "after": 6086,
+      "reductionPct": 9.32
+    },
+    "collisions": {
+      "before": 35667,
+      "after": 38712,
+      "reductionPct": -8.54
+    },
+    "collisionMs": {
+      "before": 1752.380404000071,
+      "after": 1524.895563000009,
+      "reductionPct": 12.98
+    },
+    "peakHeap": {
+      "before": 94379860,
+      "after": 105309940,
+      "reductionPct": -11.58
+    },
+    "peakMs": {
+      "before": 1040,
+      "after": 759,
+      "reductionPct": 27.02
+    },
+    "maxCpuMs": {
+      "before": 1025.5,
+      "after": 910,
+      "reductionPct": 11.26
+    },
+    "blockingMs": {
+      "before": 1040,
+      "after": 759,
+      "reductionPct": 27.02
+    },
+    "activeAtEnd": {
+      "before": 267,
+      "after": 263,
+      "reductionPct": 1.5
+    }
+  },
+  "rows": [
+    {
+      "cpuMs": 7515,
+      "followingP95CpuMs": 418,
+      "followingPeakCpuMs": 742,
+      "firstCpuMs": 1099,
+      "followingCpuMs": 6416,
+      "collisions": 35667,
+      "collisionMs": 1673.4992520001797,
+      "peakHeap": 94333968,
+      "peakMs": 1106,
+      "maxCpuMs": 1099,
+      "blockingMs": 1106,
+      "activeAtEnd": 267
+    },
+    {
+      "cpuMs": 5577,
+      "followingP95CpuMs": 517,
+      "followingPeakCpuMs": 899,
+      "firstCpuMs": 465,
+      "followingCpuMs": 5112,
+      "collisions": 38712,
+      "collisionMs": 1371.4647509999145,
+      "peakHeap": 104947608,
+      "peakMs": 742,
+      "maxCpuMs": 899,
+      "blockingMs": 742,
+      "activeAtEnd": 263
+    },
+    {
+      "cpuMs": 7898,
+      "followingP95CpuMs": 621,
+      "followingPeakCpuMs": 952,
+      "firstCpuMs": 891,
+      "followingCpuMs": 7007,
+      "collisions": 35667,
+      "collisionMs": 1831.2615559999622,
+      "peakHeap": 94425752,
+      "peakMs": 974,
+      "maxCpuMs": 952,
+      "blockingMs": 974,
+      "activeAtEnd": 267
+    },
+    {
+      "cpuMs": 7510,
+      "followingP95CpuMs": 699,
+      "followingPeakCpuMs": 921,
+      "firstCpuMs": 450,
+      "followingCpuMs": 7060,
+      "collisions": 38712,
+      "collisionMs": 1678.3263750001033,
+      "peakHeap": 105672272,
+      "peakMs": 776,
+      "maxCpuMs": 921,
+      "blockingMs": 776,
+      "activeAtEnd": 263
+    }
+  ],
+  "original": "6635eb3184a3321a9d1b64b6d7da46c0bd90d92712dd0aba9410e878701b6257",
+  "expected": "2a545592920b9426e3ba9ff8797edfa5fbfeab903c6e3cf48353a8eca1f4dbac",
+  "budgetMs": 3,
+  "services": [
+    {
+      "fallbacks": 1,
+      "requested": 37,
+      "shared": 0,
+      "completed": 37,
+      "cancelled": 0,
+      "hits": 19,
+      "slices": 185,
+      "overruns": 51,
+      "totalMs": 616.7336659999914,
+      "maxMs": 48.471974999999475,
+      "steps": 91137,
+      "lastMs": 0.432650000000649,
+      "maxQueue": 19,
+      "waiting": 0,
+      "p95Ms": 6.377649000000019
+    },
+    {
+      "fallbacks": 1,
+      "requested": 37,
+      "shared": 0,
+      "completed": 37,
+      "cancelled": 0,
+      "hits": 19,
+      "slices": 206,
+      "overruns": 58,
+      "totalMs": 787.4425069999961,
+      "maxMs": 89.61121099999991,
+      "steps": 92950,
+      "lastMs": 0.1948690000008355,
+      "maxQueue": 17,
+      "waiting": 0,
+      "p95Ms": 6.895663000000241
+    }
+  ],
+  "version": 1,
+  "origins": "0.1.63-dev.130.76",
+  "base": "078dffb7fc405db5ebae275c294ba12ca0ab9d44145559d26742cb9e1ed8d75a",
+  "population": 240,
+  "humans": 276,
+  "cycles": 40,
+  "seed": 427,
+  "sha256": {
+    "Origins/SHA256SUMS": "a6a3f425779e9bd56eab823c9f18d9b6cbe25597c1c41858c511067f7e506ccc",
+    "tools/distributio.mjs": "fb8d99ac85b476e2f9d27489481b314a70bacb231cf476c1767f1e8b45d6f196",
+    "tools/semantica.mjs": "274b71d9331ca6cfb707296c4e4c6f8d0c44ed8c158a284a32274fe05f14a321",
+    "tools/semantica-pair.mjs": "4deb55d663cec07618f8953c1c9112023f0b7552e247cc33b2ded2621ab433a0",
+    "tools/fragmentatio.mjs": "873dfcf6701d55a5d05a33a9ab405491d9ccd3d0f116064130460fdc6f0cbe7e",
+    "tests/fragmentatio.test.mjs": "a76d472043226d5e247689de0d208890e70d638127484875e9577f766c487207"
+  }
+}

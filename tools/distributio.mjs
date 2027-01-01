@@ -4,7 +4,7 @@ import {summarize,pairedMetrics} from './semantica.mjs';
 
 // Compare distinct calendars only after a strict replay in the old engine.
 // The normal SEMANTICA comparator still rejects all changes in state.
-function trace(run){
+export function trace(run){
  const hash=createHash('sha256');
  for(const c of run.cycles){
   for(const key of ['state','society']){

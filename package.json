@@ -1,9 +1,10 @@
 {
   "name": "arkhe-officina",
-  "version": "0.65.0",
+  "version": "0.66.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "fragmentatio": "node tools/semantica-pair.mjs --fragmentatio",
     "distributio": "node tools/semantica-pair.mjs --distributio",
     "semantica": "node tools/semantica.mjs",
     "semantica:pair": "node tools/semantica-pair.mjs",
