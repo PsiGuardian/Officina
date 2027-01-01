@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 
-function summarize(run){
+export function summarize(run){
  assert.equal(run.population,240);
  assert.equal(run.humans,276);
  assert.equal(run.cycles.length,40);
@@ -33,6 +33,9 @@ export function compare(runs){
   const at=runs[i].cycles.findIndex((c,j)=>c.state!==runs[0].cycles[j].state);
   throw Error('Divergence série '+(i+1)+', cycle '+(at+1));
  }
+ return {...pairedMetrics(rows),trace:rows[0].trace};
+}
+export function pairedMetrics(rows){
  const median=a=>{
   a.sort((a,b)=>a-b);
   return (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2;
@@ -43,7 +46,7 @@ export function compare(runs){
   const before=side(0),after=side(1);
   stats[k]={before,after,reductionPct:before?+(100*(1-after/before)).toFixed(2):null};
  }
- return {pairs:rows.length/2,trace:rows[0].trace,stats,rows:rows.map(({trace,...r})=>r)};
+ return {pairs:rows.length/2,stats,rows:rows.map(({trace,...r})=>r)};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  console.log(JSON.stringify(compare(process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')))),null,2));

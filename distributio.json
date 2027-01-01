@@ -1,0 +1,191 @@
+{
+  "node": "v24.24.0",
+  "pairs": 2,
+  "stats": {
+    "cpuMs": {
+      "before": 7174,
+      "after": 4882.5,
+      "reductionPct": 31.94
+    },
+    "followingP95CpuMs": {
+      "before": 219.5,
+      "after": 293,
+      "reductionPct": -33.49
+    },
+    "followingPeakCpuMs": {
+      "before": 267.5,
+      "after": 507.5,
+      "reductionPct": -89.72
+    },
+    "firstCpuMs": {
+      "before": 3184,
+      "after": 652,
+      "reductionPct": 79.52
+    },
+    "followingCpuMs": {
+      "before": 3990,
+      "after": 4230.5,
+      "reductionPct": -6.03
+    },
+    "collisions": {
+      "before": 38906,
+      "after": 35667,
+      "reductionPct": 8.33
+    },
+    "collisionMs": {
+      "before": 1822.6623074999247,
+      "after": 1102.222042999983,
+      "reductionPct": 39.53
+    },
+    "peakHeap": {
+      "before": 83438460,
+      "after": 94106712,
+      "reductionPct": -12.79
+    },
+    "peakMs": {
+      "before": 3200,
+      "after": 657,
+      "reductionPct": 79.47
+    },
+    "settledPeakCpuMs": {
+      "before": 265.5,
+      "after": 158,
+      "reductionPct": 40.49
+    },
+    "settledCpuMs": {
+      "before": 3213,
+      "after": 2230.5,
+      "reductionPct": 30.58
+    },
+    "maxCpuMs": {
+      "before": 3184,
+      "after": 652,
+      "reductionPct": 79.52
+    },
+    "launchCpuMs": {
+      "before": 3961,
+      "after": 2652,
+      "reductionPct": 33.05
+    },
+    "firstDecisions": {
+      "before": 275,
+      "after": 10,
+      "reductionPct": 96.36
+    },
+    "maxDecisions": {
+      "before": 275,
+      "after": 41,
+      "reductionPct": 85.09
+    },
+    "activeAtEnd": {
+      "before": 270,
+      "after": 267,
+      "reductionPct": 1.11
+    }
+  },
+  "rows": [
+    {
+      "cpuMs": 7785,
+      "followingP95CpuMs": 226,
+      "followingPeakCpuMs": 318,
+      "firstCpuMs": 3453,
+      "followingCpuMs": 4332,
+      "collisions": 38906,
+      "collisionMs": 1982.6801409999366,
+      "peakHeap": 76594776,
+      "peakMs": 3462,
+      "settledPeakCpuMs": 318,
+      "settledCpuMs": 3561,
+      "maxCpuMs": 3453,
+      "launchCpuMs": 4224,
+      "firstDecisions": 275,
+      "maxDecisions": 275,
+      "activeAtEnd": 270
+    },
+    {
+      "cpuMs": 4504,
+      "followingP95CpuMs": 284,
+      "followingPeakCpuMs": 487,
+      "firstCpuMs": 630,
+      "followingCpuMs": 3874,
+      "collisions": 35667,
+      "collisionMs": 988.9835609999852,
+      "peakHeap": 96208480,
+      "peakMs": 639,
+      "settledPeakCpuMs": 146,
+      "settledCpuMs": 1958,
+      "maxCpuMs": 630,
+      "launchCpuMs": 2546,
+      "firstDecisions": 10,
+      "maxDecisions": 41,
+      "activeAtEnd": 267
+    },
+    {
+      "cpuMs": 6563,
+      "followingP95CpuMs": 213,
+      "followingPeakCpuMs": 217,
+      "firstCpuMs": 2915,
+      "followingCpuMs": 3648,
+      "collisions": 38906,
+      "collisionMs": 1662.6444739999129,
+      "peakHeap": 90282144,
+      "peakMs": 2938,
+      "settledPeakCpuMs": 213,
+      "settledCpuMs": 2865,
+      "maxCpuMs": 2915,
+      "launchCpuMs": 3698,
+      "firstDecisions": 275,
+      "maxDecisions": 275,
+      "activeAtEnd": 270
+    },
+    {
+      "cpuMs": 5261,
+      "followingP95CpuMs": 302,
+      "followingPeakCpuMs": 528,
+      "firstCpuMs": 674,
+      "followingCpuMs": 4587,
+      "collisions": 35667,
+      "collisionMs": 1215.4605249999809,
+      "peakHeap": 92004944,
+      "peakMs": 675,
+      "settledPeakCpuMs": 170,
+      "settledCpuMs": 2503,
+      "maxCpuMs": 674,
+      "launchCpuMs": 2758,
+      "firstDecisions": 10,
+      "maxDecisions": 41,
+      "activeAtEnd": 267
+    }
+  ],
+  "initial": "b26e20b953b9edfd2e87d01700ce984567074318f321c04881e9c38aaf145c66",
+  "traces": [
+    "3c96eea386acaf47237e92d99245ff54ec0b66d2538e828149466c30396f127b",
+    "6635eb3184a3321a9d1b64b6d7da46c0bd90d92712dd0aba9410e878701b6257"
+  ],
+  "replayedCycles": 40,
+  "launchSeconds": 4,
+  "decisions": [
+    10,
+    21,
+    41,
+    40,
+    41,
+    39,
+    40,
+    40
+  ],
+  "version": 1,
+  "origins": "0.1.63-dev.130.75",
+  "base": "80826460c12bc75e0f8acf04a2ebdcc726d1cb034dcbaaf2d2fdee32fda0b162",
+  "population": 240,
+  "humans": 276,
+  "cycles": 40,
+  "seed": 427,
+  "sha256": {
+    "Origins/SHA256SUMS": "588332648f1e2bbcb083e53547b495852b6de873ac9308d6173c6e373c83d3e9",
+    "tools/semantica.mjs": "274b71d9331ca6cfb707296c4e4c6f8d0c44ed8c158a284a32274fe05f14a321",
+    "tools/semantica-pair.mjs": "0f5402000ebdd2787a116a97f9f12fc2f708ce12c441460bd69db11b40ce6ada",
+    "tools/distributio.mjs": "68f07b64f9d90eb937e94aa7437cb580ae0cae80e5260676a4dc466aa714be04",
+    "tests/distributio.test.mjs": "81ab85e30f8c7274daf81d34c4c19b49dc9cbab55eaaccd5e7e0f6473737b3a2"
+  }
+}
