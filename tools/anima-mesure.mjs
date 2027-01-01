@@ -1,4 +1,5 @@
 // Même initialisation urbaine que le banc HABITATIO, hors rendu.
+import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -44,6 +45,16 @@ reconcileHabitare(w);installCite(w);installMarket(w);
 if(!w.construction?.estate)planEstate(w);
 const loadMs=performance.now()-start;
 const humans=w.agents.filter(a=>a.species==='human'&&a.health>0);
+// Même cliché initial pour les deux versions. Le débit du sol et le
+// trait de chaque individu restent gérés par Origins.
+if(mode==='crise'){
+ const snapshot=readFileSync(0,'utf8'),core=await load('anima-body');
+ for(const a of humans){
+  const b=runtime.activateBody(w,a);
+  Object.assign(b,core.upgradeBody(JSON.parse(snapshot)),{trait:a.anima.trait});
+ }
+ runtime.validateAnima(w);
+}
 // Diagnostic séparé pour que le coût du hachage et du profilage ne pollue pas la comparaison.
 const trace=mode==='trace',checkpoints=[],meter=trace?(await load('metria')).metria:null;
 const samples=[],since=process.cpuUsage();
@@ -64,9 +75,10 @@ const delta=process.cpuUsage(since),mem=process.memoryUsage();
 const errors=runtime?runtime.balance(w):null;
 if(runtime)runtime.validateAnima(w);
 const raw=JSON.stringify(w);
-const functional=mode==='organismus'?hash(JSON.stringify(humans.map(a=>
+const generalized=mode==='crise'?humans.filter(a=>a.anima?.body?.overlap>=3600).length:undefined;
+const functional=mode==='organismus'||mode==='crise'?hash(JSON.stringify(humans.map(a=>
  [a.id,a.x,a.z,a.action,a.needs,a.health,a.anima?.tension,a.anima?.side,a.anima?.problem,a.anima?.shocks]))):undefined;
-console.log(JSON.stringify({hash:hash(raw),functional,...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
+console.log(JSON.stringify({hash:hash(raw),functional,generalized,...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
  elapsed:w.elapsed,loadMs,cpuMs:(delta.user+delta.system)/1e3,maxMs:Math.max(...samples),heap:mem.heapUsed,rss:mem.rss,
  bytes:Buffer.byteLength(raw),balance:errors,stats:w.anima?.stats,samples}));
 }

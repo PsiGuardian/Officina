@@ -11,8 +11,11 @@ canvas{width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;ma
 td,th{padding:5px;text-align:left;border-bottom:1px solid #38505d}table{width:100%}summary{cursor:pointer}#info{color:#ffd58b}
 fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#deeceb}
 #view{cursor:pointer}details{overflow:auto}#reading{display:block;margin:10px 0}
+#status{color:#ffd58b}#levels label{display:grid;grid-template-columns:7em 1fr 4em;align-items:center;gap:8px;margin:.3em 0}
+#levels meter{width:100%;height:1.35em}#levels span{text-align:right;font-variant-numeric:tabular-nums}
+#recovery,#twin{font:14px/1.6 system-ui}#twin{color:#8deac6}
 </style></head>
-<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>ORGANISMUS · Corps et décisions</h1>
+<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>HOMEOSTASIS · Régulation et récupération</h1>
 <p>Dans Origins, ouvrir la fiche individuelle puis « ANIMA » et exporter une trace locale. Les manipulations ci-dessous restent dans une copie.</p>
 <div class="row"><label>Trace de référence <input id="source" type="file" accept=".json"></label><label>Comparer avec <input id="other" type="file" accept=".json"></label></div>
 <p role="status" id="info"></p><output id="summary"></output>
@@ -20,11 +23,22 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 <canvas id="view" width="640" height="585" aria-label="Régions corporelles vues de face. Les liaisons interrompues sont en pointillés."></canvas>
 <details><summary>Soldes et comparaison par région</summary><table><thead><tr><th>Région</th><th>Solde</th><th>Écart</th><th>Marquée</th></tr></thead><tbody id="rows"></tbody></table></details>
 <p id="balance"></p>
+<div id="homeBlock" hidden><h2>Régulation corporelle</h2>
+<p id="status" role="status"></p><div id="levels"></div>
+<small>La réserve mesure la capacité de récupération. Les poumons et les reins peuvent dépasser 100 % lorsque leur homologue fonctionne moins bien.</small>
+<pre id="recovery"></pre></div>
 </section>
 <section><h2>Expérience sur le corps isolé</h2>
 <small>La copie démarre au dernier état exporté, ou sur le profil neutre. L’expérience utilise le solveur d’Origins. Le curseur de la chronologie lit le journal sans reconstruire le passé.</small>
 <div id="lab" hidden>
-<fieldset id="commands"><div class="row"><label>Région <select id="organ"></select></label>
+<fieldset id="commands"><div class="row">
+<label><input id="regulation" type="checkbox" checked> Autorégulation</label>
+<label><input id="expression" type="checkbox" checked> Rétroaction des larmes</label>
+<label>Soutien disponible <input id="supply" type="range" min="0" max="100" value="100"> <output id="s">100 %</output></label></div>
+<details><summary>Essai comparatif de récupération</summary>
+<p>Remplacer la copie par un corps témoin. Maintenir le rein gauche à 120° et son volume initial à 0,80 pendant 4 000 s. Retirer la contrainte et comparer pendant une heure avec la même copie sans régulation. Le soutien choisi s’applique après le retrait.</p>
+<button id="experiment">Comparer la récupération</button></details>
+<pre id="twin"></pre><div class="row"><label>Région <select id="organ"></select></label>
 <label>Voie <select id="link"></select></label><button id="gate">Fermer la voie</button></div>
 <div class="row"><label><input id="hold" type="checkbox"> Maintenir l’angle choisi</label>
 <label><input id="feedback" type="checkbox" checked> Rétroaction du volume</label></div>
@@ -42,7 +56,31 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 <details><summary>Croyances et décisions collectives</summary><pre id="group"></pre></details></section>
 <script type="module">
 const el=id=>document.getElementById(id),pretty=x=>JSON.stringify(x,null,2)??'Aucune donnée';
-let core,base,comparison,body,elapsed=0,timer=null,inputs=[];
+let core,base,comparison,body,elapsed=0,timer=null,inputs=[],trial=false;
+const metrics=[['reserve','Réserve'],['pump','Cœur'],['lungL','Poumon G'],['lungR','Poumon D'],
+ ['renalL','Rein G'],['renalR','Rein D'],['liver','Foie'],['relief','Apaisement']];
+function levels(){
+ for(const [key,name] of metrics){
+  const row=document.createElement('label'),bar=document.createElement('meter'),value=document.createElement('span');
+  bar.id='bar-'+key;bar.max=/lung|renal/.test(key)?1.35:1;value.id='value-'+key;
+  row.append(name,bar,value);el('levels').append(row);
+ }
+}
+const at=v=>v==null?'—':v.toFixed(2)+' s';
+const pct=x=>Math.round(x*100)+' %';
+function home(b,i){
+ const r=b.home;
+ for(const [key] of metrics){el('bar-'+key).value=r[key];el('value-'+key).textContent=pct(r[key]);}
+ el('status').textContent=r.generalized!=null?'Dérèglement généralisé':r.since!=null?
+  (r.quiet?'Stabilisation · '+r.quiet.toFixed(1)+' / 30 s':'Perturbation en cours'):
+  r.recovered!=null?'Équilibre retrouvé':'Aucun épisode armé';
+ el('recovery').textContent=[
+  'Épisodes · '+r.episodes+' · début en cours '+at(r.since),
+  'Fin de généralisation '+at(r.ended)+' · dernière récupération '+at(r.recovered),
+  'Marquage filtré · '+r.cleared.toFixed(5)+' U'+(i==null?'':' · protection locale '+pct(r.shield?.[i]??0)),
+  'Débuts de production G / D · '+r.starts.join(' / ')
+ ].join('\n');
+}
 const ctx=el('view').getContext('2d');
 const fallback=['tronc','gorge','crâne','œil G','œil D','rein G','cœur','poumon G','poumon D','foie','rein D','cerveau','bras G','bras D','jambe G','jambe D'];
 const layout=[[319,351],[319,204],[319,110],[445,105],[192,105],[424,431],[319,280],[452,269],[187,269],[210,357],[198,431],[319,30],[568,317],[69,317],[394,532],[244,532]];
@@ -75,8 +113,6 @@ function details(b){
  const i=organ(),f=focus(b,i),names=core.regions,r=b.response;
  const path=[],seen=new Set();
  for(let k=i;k!=null&&!seen.has(k);k=focus(b,k)?.via){path.unshift(names[k]);seen.add(k);}
- const at=v=>v==null?'—':v.toFixed(2)+' s';
- const pct=x=>Math.round(x*100)+' %';
  const rows=core.anatomy(b);
  el('probe').textContent=[
   names[i]+' · '+(f?.angle??0).toFixed(1)+'° · '+(f?.armed?'armé':'au repos')+' · '+(f?.dose??0).toFixed(4)+' h équivalentes · volume '+(f?.volume??0).toFixed(4),
@@ -85,7 +121,7 @@ function details(b){
   'Temps armé '+at(f?.duration??0)+' · dernier désarmement '+at(f?.recovered),
   'Territoires armés · '+(rows.filter(x=>x.active).map(x=>x.name).join(', ')||'aucun'),
   'Recouvrement à trois · '+at(b.overlap)+' / 3 600 s · première généralisation '+at(b.general),
-  'Marquage aux foyers '+b.marked.toFixed(4)+' U · atténuation interne '+b.dissipated.toFixed(4)+' U',
+  'Marquage aux foyers '+b.marked.toFixed(4)+' U · atténuation cumulée '+b.dissipated.toFixed(4)+' U',
   'Souffle '+pct(r.breath)+' · pulsation '+pct(r.pulse)+' · gorge '+pct(r.throat),
   'Tension des bras G / D · '+pct(r.gripL)+' / '+pct(r.gripR),
   ...b.eyes.map((e,j)=>'Œil '+(j?'D':'G')+' · production '+at(e.started)+' · débordement '+at(e.overflow)+' · écoulé '+e.total.toFixed(3))
@@ -95,12 +131,14 @@ function details(b){
 function draw(){
  const b=body??base?.mind?.body;
  el('rows').replaceChildren();ctx.clearRect(0,0,640,585);
+ el('homeBlock').hidden=!b?.home;
+ if(b?.home)home(b,core?organ():null);
  if(!b){el('balance').textContent='Aucune région active dans cette trace.';return;}
  const names=core?.regions??fallback;
  let total=0;
  for(const [i,t] of b.nodes.entries()){
   total+=t.q;
-  const ref=comparison?.mind?.body?.nodes[i]??base?.mind?.body?.nodes[i];
+  const ref=trial?null:comparison?.mind?.body?.nodes[i]??base?.mind?.body?.nodes[i];
   const tr=document.createElement('tr');
   for(const x of [names[i],t.q.toFixed(5),ref?(t.q-ref.q).toFixed(5):'—',t.mark.toFixed(4)]){
    const td=document.createElement('td');td.textContent=x;tr.append(td);
@@ -112,7 +150,10 @@ function draw(){
  el('reading').textContent=elapsed.toFixed(1)+' s de circulation · fluide G/D '+b.eyes.map(t=>t.fluid.toFixed(3)).join(' / ');
 }
 function reset(){
- stop();body=structuredClone(base?.mind?.body??core?.makeBody());elapsed=0;inputs=[];
+ stop();trial=false;el('twin').textContent='';
+ el('hold').checked=false;el('regulation').checked=el('expression').checked=el('feedback').checked=true;
+ el('force').value=0;el('supply').value=100;
+ body=structuredClone(base?.mind?.body??core?.makeBody());elapsed=0;inputs=[];
  el('angle').value=body?focus(body,organ())?.angle??0:0;
  el('absolute').checked=!!base?.mind?.absolute;
  controls();draw();
@@ -135,8 +176,8 @@ function select(){
  if(event?.origin&&!seen.has(event.origin.id))path.push('origine #'+event.origin.id+' '+event.origin.type);
  el('lineage').textContent=path.reverse().join(' → ');
 }
-function controls(){el('f').textContent=el('force').value+' %';el('deg').textContent=el('angle').value+'°'}
-el('force').oninput=controls;
+function controls(){el('s').textContent=el('supply').value+' %';el('f').textContent=el('force').value+' %';el('deg').textContent=el('angle').value+'°'}
+el('force').oninput=el('supply').oninput=controls;
 el('angle').oninput=()=>{el('hold').checked=true;controls()};
 el('frame').oninput=select;
 async function read(id){
@@ -155,6 +196,13 @@ async function read(id){
    else if(!Array.isArray(b.eyes)||b.eyes.length!==2||b.eyes.some(e=>!Number.isFinite(e?.fluid))||
     b.nodes.some(t=>!Number.isFinite(t?.q)||!Number.isFinite(t.mark)))throw Error('Corps invalide');
   }
+  const r=data.mind?.body?.home;
+  if(!core&&r!=null&&(
+    metrics.some(([key])=>!Number.isFinite(r[key]))||
+    ![r.cleared,r.episodes,r.quiet].every(Number.isFinite)||
+    [r.since,r.ended,r.recovered,r.generalized].some(t=>t!==null&&!Number.isFinite(t))||
+    !Array.isArray(r.starts)||r.starts.length!==2||!r.starts.every(Number.isFinite)
+  ))throw Error('Régulation invalide');
   if(id==='source'){
    base=data;comparison=null;
    el('summary').textContent='Individu '+data.who+' · graine '+data.seed+' · '+data.at+' s';
@@ -175,26 +223,54 @@ async function read(id){
  }catch(e){stop();el('info').textContent=e.message}
 }
 for(const id of ['source','other'])el(id).onchange=()=>read(id);
-function tick(seconds=.5){
- const force=+el('force').value/100,absolute=el('absolute').checked;
- const control={feedback:el('feedback').checked};
- if(el('hold').checked){control.organ=organ();control.angle=+el('angle').value;}
- inputs.push({at:elapsed,seconds,force,absolute,closed:body.closed,...control});
- if(seconds<=60){core.bodyStep(body,force,seconds,absolute,control);elapsed+=seconds;draw();return;}
- // Les longues expositions conservent les mêmes sous-pas. Une seule
- // simulation à la fois, sans bloquer la page pendant une heure de jeu.
+function batch(seconds,step,done){
  stop();el('commands').disabled=true;el('source').disabled=el('other').disabled=true;
  function chunk(){
   const start=performance.now();
   do{
-   const h=Math.min(seconds,30);core.bodyStep(body,force,h,absolute,control);elapsed+=h;seconds-=h;
+   const h=Math.min(seconds,30);step(h);seconds-=h;
   }while(seconds&&performance.now()-start<9);
   el('reading').textContent='Circulation · '+seconds+' s restantes';
   if(seconds){setTimeout(chunk,0);return;}
-  el('commands').disabled=false;el('source').disabled=el('other').disabled=false;draw();
+  el('commands').disabled=false;el('source').disabled=el('other').disabled=false;
+  done();
  }
  chunk();
 }
+function tick(seconds=.5){
+ const force=+el('force').value/100,absolute=el('absolute').checked,supply=+el('supply').value/100;
+ const control={feedback:el('feedback').checked,regulation:el('regulation').checked,expression:el('expression').checked};
+ if(el('hold').checked){control.organ=organ();control.angle=+el('angle').value;}
+ inputs.push({at:elapsed,seconds,force,absolute,supply,closed:body.closed,...control});
+ const step=h=>{core.bodyStep(body,force,h,absolute,control,supply);elapsed+=h;};
+ if(seconds<=60){step(seconds);draw();return;}
+ batch(seconds,step,draw);
+}
+el('experiment').onclick=()=>{
+ const supply=+el('supply').value/100;
+ stop();trial=true;body=core.makeBody();body.focus.volume=.8;elapsed=0;
+ el('organ').value=5;el('angle').value=0;el('force').value=0;
+ el('hold').checked=el('absolute').checked=false;
+ el('regulation').checked=el('feedback').checked=el('expression').checked=true;
+ el('twin').textContent='Préparation du foyer…';controls();
+ inputs=[{at:0,volume:.8,organ:5,angle:120,seconds:4000,supply:1},{at:4000,seconds:3600,supply,comparaison:true}];
+ batch(4000,h=>core.bodyStep(body,0,h,false,{organ:5,angle:120}),()=>{
+  const witness=structuredClone(body),off={regulation:false};
+  el('twin').textContent='Contrainte retirée · comparaison en cours…';
+  batch(3600,h=>{
+   core.bodyStep(body,0,h,false,null,supply);
+   core.bodyStep(witness,0,h,false,off,supply);
+  },()=>{
+   elapsed=7600;
+   const duration=b=>b.home.recovered==null?'non observée en 1 h':(b.home.recovered-4000).toFixed(1)+' s';
+   const mark=b=>b.nodes.reduce((v,t)=>v+t.mark,0).toFixed(3)+' U marquées';
+   el('twin').textContent='À 7 600 s · soutien '+pctInput(supply)+'\nAvec régulation · récupération '+duration(body)+' · '+mark(body)+
+    '\nSans régulation · récupération '+duration(witness)+' · '+mark(witness);
+   draw();
+  });
+ });
+};
+function pctInput(supply){return Math.round(100*supply)+' %';}
 el('reset').onclick=reset;el('step').onclick=()=>tick();el('hour').onclick=()=>tick(3600);
 el('minute').onclick=()=>tick(60);
 el('organ').onchange=()=>{
@@ -215,11 +291,13 @@ el('view').onclick=e=>{
 el('run').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>tick(),250);el('run').textContent='Pause'}};
 el('save').onclick=()=>{
  const link=document.createElement('a');link.download='anima-experience.json';
- link.href=URL.createObjectURL(new Blob([pretty({schema:'anima/1',seed:base?.seed??0,who:base?.who??'témoin',at:(base?.at??0)+elapsed,log:inputs,mind:{body}})],{type:'application/json'}));
+ link.href=URL.createObjectURL(new Blob([pretty({schema:'anima/1',seed:trial?0:base?.seed??0,who:trial?'essai-rénal':base?.who??'témoin',at:(trial?0:base?.at??0)+elapsed,log:inputs,mind:{body}})],{type:'application/json'}));
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
+levels();
 if(location.port!=='8391')el('view').hidden=true;else try{core=await import('./anima-body.js');
- if(!core.upgradeBody)throw Error('Origins ORGANISMUS requis');
+ if(!core.makeBody().home)throw Error('Origins HOMEOSTASIS requis');
+
  core.regions.forEach((name,i)=>el('organ').add(new Option(name,i)));
  core.links.forEach(([a,b],k)=>el('link').add(new Option(core.regions[a]+' ↔ '+core.regions[b],k)));
  el('organ').value=5;el('link').value=4;
