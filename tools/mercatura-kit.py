@@ -72,59 +72,6 @@ def box(m,p,size,rx=0,rz=0):
    tex=[(0,start),(.99,start),(.99,start+.57),(0,start+.57)]
    if np.linalg.norm(h)>np.linalg.norm(l):tex=[tex[k] for k in [0,3,2,1]]
    patch(m,[o-s*l-h,o+s*l-h,o+s*l+h,o-s*l+h],[0,1,2,2,3,0],tex)
-for sign in [-1,1]:
- for side in [-1,1]:
-  box(wood,[1.49*sign,1.12,.8*side],[.105,2.24,.105])
-  box(wood,[1.49*sign,2.03,.62*side],[.08,.54,.07],side*.77)
-  box(brass,[1.49*sign,1.99,.86*side],[.033,.033,.014])
- box(wood,[0,2.21,sign*.8],[3.1,.09,.085])
- for i in range(13):
-  x=(i-6)*.26;m=green if i%2==0 else linen
-  box(m,[x,2.42,sign*.515],[.2601,.027,1.144],sign*.45)
-  z=sign*1.03
-  edge=[(x+.13*cos(t),2.16-.11*sin(t),z) for t in np.linspace(0,pi,13)]
-  patch(m,[(x,2.186,z),*edge],[k for j in range(1,13) for k in [0,j,j+1]],[(0,0)]*14)
-  z0,z1=(i-6.5)*2.06/13,(i-5.5)*2.06/13
-  top=lambda z:2.667-abs(z)*.483
-  x0=1.688*sign
-  edge=[(x0,(top(z0)+top(z1))*.5-.014,(z0+z1)/2)]
-  for t in np.linspace(0,pi,13):
-   z=(z0+z1)/2+(z1-z0)*cos(t)/2
-   edge.append((x0,top(z)-.14-.067*sin(t),z))
-  # A vertical skirt follows the roof continuously, including its ridge.
-  for a,b in zip(edge[1:-1],edge[2:]):
-   patch(m,[a,b,(x0,top(b[2]),b[2]),(x0,top(a[2]),a[2])],[0,1,2,2,3,0])
- box(wood,[sign*1.44,.49,.33],[.07,.98,1.08])
-for i in range(21):box(wood,[(i-10)*.135,.49,.835],[.131,.91,.055])
-for i in range(8):box(wood,[0,.962+i*.022,.82-i*.14],[2.86,.05,.137],.156)
-box(green,[0,.098,.87],[3.08,.17,.052])
-box(brass,[0,.53,.88],[1.09,.55,.022])
-box(slate,[0,.53,.895],[1.045,.502,.018])
-for sign in [-1,1]:
- for side in [-1,1]:
-  box(brass,[.49*sign,.53+.207*side,.91],[.023,.023,.016])
-  box(wood,[1.49*sign,2.38,.415*side],[.089,.087,.96],.45*side)
-for y0 in [.16,.55,.91]:box(wood,[0,y0,-.52],[2.87,.046,.64])
-for x0 in [-1.4,0,1.4]:box(wood,[x0,.5,-.51],[.048,.86,.61])
-finish('Etal',[0,0,0])
-for i in range(5):box(pine,[0,.01,(i-2)*.078],[.6,.02,.075])
-for s in [-1,1]:
- for n in [-1,1]:box(pine,[s*.257,.128,n*.157],[.042,.25,.043])
- for k in range(3):
-  box(pine,[0,.054+.073*k,s*.19],[.6,.063,.018])
-  box(pine,[s*.29,.054+.073*k,0],[.018,.063,.36])
-  for n in [-1,1]:box(slate,[n*.257,.054+.073*k,s*.2],[.005,.005,.003])
-finish('Cagette',[-.7,1.08,.33])
-box(green,[0,.006,0],[.4,.012,.27])
-for s in [-1,1]:
- for y0 in [.02,.084,.148,.213]:
-  box(green,[0,y0,s*.135],[.41,.016,.014])
-  box(green,[s*.2,y0,0],[.016,.016,.27])
- for i in range(-9,10):box(green,[i*.021,.11,s*.135],[.011,.2,.01])
- for i in range(-6,7):box(green,[s*.2,.11,i*.021],[.01,.2,.011])
- for n in [-1,1]:box(slate,[n*.049,.28,s*.146],[.014,.18,.011],0,n*.39)
- box(slate,[s*.015,.362,0],[.018,.015,.305])
-finish('Panier',[.85,1.07,.28])
 def lathe(material,profile,horizontal=False,scale=1):
  pts=[];norm=[];uv=[];idx=[];steps=24
  for i,(y,r) in enumerate(profile):
@@ -140,17 +87,73 @@ def lathe(material,profile,horizontal=False,scale=1):
     face=[j,l,l+1,j,l+1,j+1]
     idx.extend(face[::-1] if horizontal else face)
  patch(material,pts,idx,uv,norm)
-lathe(apple,[(.008,.0001),(.001,.013),(.003,.022),(.014,.032),(.032,.039),(.051,.042),(.065,.039),(.074,.029),(.076,.02),(.072,.01),(.064,.0001)])
-box(wood,[.002,.077,0],[.003,.026,.003],0,-.23)
-finish('Pomme',[0,1.08,.26])
-lathe(orange,[(i*.01-.09,.00025+.022*(i/17)**.72) for i in range(18)]+[(.088,.016),(.09,.0001)],True)
-for i in [-1,0,1]:box(leaf,[.101,.021+i*.005,0],[.03,.004,.004],0,i*.16)
-finish('Carotte',[.2,1.08,.26])
-lathe(leaf,[(i*.006-.054,.00015+.014*sin(pi*i/18)**.65) for i in range(19)],True,.63)
-box(leaf,[.058,.023,0],[.014,.003,.003],0,.3)
-finish('Pois',[.43,1.08,.26])
-while len(data)%4:data.append(0)
-g['buffers']=[dict(byteLength=len(data))]
-doc=json.dumps(g,separators=(',',':'),allow_nan=False).encode()
-doc+=b' '*(-len(doc)%4)
-Path(sys.argv[1]).write_bytes(struct.pack('<4sIIII',b'glTF',2,len(doc)+len(data)+28,len(doc),0x4e4f534a)+doc+struct.pack('<II',len(data),0x004e4942)+data)
+def write(path):
+ while len(data)%4:data.append(0)
+ g['buffers']=[dict(byteLength=len(data))]
+ doc=json.dumps(g,separators=(',',':'),allow_nan=False).encode()
+ doc+=b' '*(-len(doc)%4)
+ Path(path).write_bytes(struct.pack('<4sIIII',b'glTF',2,len(doc)+len(data)+28,len(doc),0x4e4f534a)+doc+struct.pack('<II',len(data),0x004e4942)+data)
+if __name__=='__main__':
+ for sign in [-1,1]:
+  for side in [-1,1]:
+   box(wood,[1.49*sign,1.12,.8*side],[.105,2.24,.105])
+   box(wood,[1.49*sign,2.03,.62*side],[.08,.54,.07],side*.77)
+   box(brass,[1.49*sign,1.99,.86*side],[.033,.033,.014])
+  box(wood,[0,2.21,sign*.8],[3.1,.09,.085])
+  for i in range(13):
+   x=(i-6)*.26;m=green if i%2==0 else linen
+   box(m,[x,2.42,sign*.515],[.2601,.027,1.144],sign*.45)
+   z=sign*1.03
+   edge=[(x+.13*cos(t),2.16-.11*sin(t),z) for t in np.linspace(0,pi,13)]
+   patch(m,[(x,2.186,z),*edge],[k for j in range(1,13) for k in [0,j,j+1]],[(0,0)]*14)
+   z0,z1=(i-6.5)*2.06/13,(i-5.5)*2.06/13
+   top=lambda z:2.667-abs(z)*.483
+   x0=1.688*sign
+   edge=[(x0,(top(z0)+top(z1))*.5-.014,(z0+z1)/2)]
+   for t in np.linspace(0,pi,13):
+    z=(z0+z1)/2+(z1-z0)*cos(t)/2
+    edge.append((x0,top(z)-.14-.067*sin(t),z))
+   # A vertical skirt follows the roof continuously, including its ridge.
+   for a,b in zip(edge[1:-1],edge[2:]):
+    patch(m,[a,b,(x0,top(b[2]),b[2]),(x0,top(a[2]),a[2])],[0,1,2,2,3,0])
+  box(wood,[sign*1.44,.49,.33],[.07,.98,1.08])
+ for i in range(21):box(wood,[(i-10)*.135,.49,.835],[.131,.91,.055])
+ for i in range(8):box(wood,[0,.962+i*.022,.82-i*.14],[2.86,.05,.137],.156)
+ box(green,[0,.098,.87],[3.08,.17,.052])
+ box(brass,[0,.53,.88],[1.09,.55,.022])
+ box(slate,[0,.53,.895],[1.045,.502,.018])
+ for sign in [-1,1]:
+  for side in [-1,1]:
+   box(brass,[.49*sign,.53+.207*side,.91],[.023,.023,.016])
+   box(wood,[1.49*sign,2.38,.415*side],[.089,.087,.96],.45*side)
+ for y0 in [.16,.55,.91]:box(wood,[0,y0,-.52],[2.87,.046,.64])
+ for x0 in [-1.4,0,1.4]:box(wood,[x0,.5,-.51],[.048,.86,.61])
+ finish('Etal',[0,0,0])
+ for i in range(5):box(pine,[0,.01,(i-2)*.078],[.6,.02,.075])
+ for s in [-1,1]:
+  for n in [-1,1]:box(pine,[s*.257,.128,n*.157],[.042,.25,.043])
+  for k in range(3):
+   box(pine,[0,.054+.073*k,s*.19],[.6,.063,.018])
+   box(pine,[s*.29,.054+.073*k,0],[.018,.063,.36])
+   for n in [-1,1]:box(slate,[n*.257,.054+.073*k,s*.2],[.005,.005,.003])
+ finish('Cagette',[-.7,1.08,.33])
+ box(green,[0,.006,0],[.4,.012,.27])
+ for s in [-1,1]:
+  for y0 in [.02,.084,.148,.213]:
+   box(green,[0,y0,s*.135],[.41,.016,.014])
+   box(green,[s*.2,y0,0],[.016,.016,.27])
+  for i in range(-9,10):box(green,[i*.021,.11,s*.135],[.011,.2,.01])
+  for i in range(-6,7):box(green,[s*.2,.11,i*.021],[.01,.2,.011])
+  for n in [-1,1]:box(slate,[n*.049,.28,s*.146],[.014,.18,.011],0,n*.39)
+  box(slate,[s*.015,.362,0],[.018,.015,.305])
+ finish('Panier',[.85,1.07,.28])
+ lathe(apple,[(.008,.0001),(.001,.013),(.003,.022),(.014,.032),(.032,.039),(.051,.042),(.065,.039),(.074,.029),(.076,.02),(.072,.01),(.064,.0001)])
+ box(wood,[.002,.077,0],[.003,.026,.003],0,-.23)
+ finish('Pomme',[0,1.08,.26])
+ lathe(orange,[(i*.01-.09,.00025+.022*(i/17)**.72) for i in range(18)]+[(.088,.016),(.09,.0001)],True)
+ for i in [-1,0,1]:box(leaf,[.101,.021+i*.005,0],[.03,.004,.004],0,i*.16)
+ finish('Carotte',[.2,1.08,.26])
+ lathe(leaf,[(i*.006-.054,.00015+.014*sin(pi*i/18)**.65) for i in range(19)],True,.63)
+ box(leaf,[.058,.023,0],[.014,.003,.003],0,.3)
+ finish('Pois',[.43,1.08,.26])
+ write(sys.argv[1])

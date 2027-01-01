@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "mercatura:load": "node tools/abundantia-load.mjs",
     "mercatura": "node tools/mercatura.mjs",
     "start": "node serve.mjs",
     "metria": "node tools/atlas-cost.mjs",

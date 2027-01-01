@@ -9,10 +9,10 @@ const dir=resolve(process.env.OFFICINA_ORIGINS??'../arkhe-origins');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const manifest=await readFile(resolve(dir,'SHA256SUMS'),'utf8');
 for(const name of ['src/urbis-assist.js','src/mercatura.js','src/mercatura-view.js','src/household-hygiene.js','src/household-thermal.js','src/world.js','src/metria.js',
- 'src/mobilitas.js','src/libertas.js','src/life.js','assets/mercatura/manifest.json','assets/mercatura/Marche.glb']){
+ 'src/mobilitas.js','src/libertas.js','src/life.js','assets/mercatura/manifest.json','assets/mercatura/Marche.glb','assets/mercatura/Abundantia.glb']){
  assert.ok(manifest.split('\n').includes(hash(await readFile(resolve(dir,name)))+'  '+name),name);
 }
-const {world,viator,w:initial,atlas,manifestHash}=await rivageFixture(dir,24);
+const {world,viator,w:initial,atlas,drive,manifestHash}=await rivageFixture(dir,24);
 const moduleAt=name=>import(pathToFileURL(resolve(dir,'src/'+name+'.js')));
 const {marketSummary,validateMarket,cargoPose}=await moduleAt('mercatura');
 const {stepHome,command,GARAGE}=await moduleAt('habitare-model');
@@ -20,6 +20,11 @@ const {reconcileHabitare}=await moduleAt('habitare-world');
 const {metria}=await moduleAt('metria');
 let w=initial,m=world.installMarket(w);
 assert.ok(m);assert.equal(world.installMarket(w),m);
+const shop=w.resources.find(r=>r.id===m.stall);
+const clear=(x,z)=>drive.clearPosition(w,{x:shop.x+x,z:shop.z+z},.28);
+assert.ok(clear(0,3.45)&&clear(0,-3.45)&&clear(0,1.55));
+assert.ok(!clear(-3.45,0)&&!clear(2.4,-3.45)&&!clear(1.48,1.65));
+assert.equal(m.fields.length,7);
 const plot=()=>w.resources.find(r=>r.id===m.plot);
 assert.equal(plot().stock,0);assert.equal(plot().crop.stage,'growing');
 const car=()=>w.vehicles.find(v=>v.id===m.car);
@@ -138,7 +143,11 @@ assert.equal(list.reduce((n,x)=>n+x.n,0),m.sold);
 const garage=restored.resources.find(o=>o.id===restored.habitare.homes.find(h=>h.shelterId===family).garageId);
 const returned=restored.vehicles.find(o=>o.id===personal);
 assert.ok(Math.abs(returned.x-garage.x)<.01&&Math.abs(returned.z-garage.z)<7.1&&!returned.driver);
-const report={version:3,personal,family,list,hinge,transfers,portions,delivery,buyer,outbound,inbound,customerReload,refrigerated:m.refrigerated,deferred:m.deferred,
+assert.equal(m.store.deliveries,1);
+assert.ok(m.store.wages>0&&m.store.wages<=m.till);
+assert.equal(m.store.ledger[0].customer,buyer);
+assert.deepEqual(restored.mercatura.store,m.store);
+const report={version:4,store:m.store,netCents:m.till-m.store.wages,personal,family,list,hinge,transfers,portions,delivery,buyer,outbound,inbound,customerReload,refrigerated:m.refrigerated,deferred:m.deferred,
  fridge:{id:fridge.id,stock:fridge.stock,open:fridge.open,portion},source:manifestHash,node:process.version,seed:427,agents:w.agents.length,vehicles:w.vehicles.length,
  steps,seconds:w.elapsed,loadedSubsteps:loaded,movingSubsteps:driving,travel,reload,
  processCpuMs:(cpu.user+cpu.system)/1000,marketElapsedMs:timing.totalMs,marketMeanMs:timing.meanMs,
