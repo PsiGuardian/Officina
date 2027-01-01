@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>URBIS · OFFICINA</title>
 <link rel="stylesheet" href="./urbis.css">
-<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
 </head>
 <body>
 <header><a href="./">← OFFICINA</a><span>ARKHÉ ORIGINS</span></header>
 <main>
 <h1>URBIS <span>/</span> Ciel et circulation</h1>
 <p id="source" role="status">Vérification du raccord à Origins…</p>
+<section aria-label="Carrefour">
+ <div class="panel"><h2>SIGNALIS IV · Carrefour</h2>
+ <label>Temps de cycle <output id="phaseTime"></output><input type="range" min="0" max="59" value="10" id="phase"></label>
+ <label><input type="checkbox" id="crossing"> Piéton engagé</label>
+ <label>Situation <select id="flow"><option value="normal">Ordinaire</option><option value="queue">File en rue secondaire</option><option value="block">Sortie encombrée</option><option value="rescue">Secours en rue secondaire</option><option value="fault">Panne</option></select></label>
+ <label>Vue <select id="range"><option value="6">Proche</option><option value="26">Intermédiaire</option><option value="68">Lointaine</option></select></label>
+ <label><input id="dark" type="checkbox"> Nuit</label>
+ <p id="intersection" aria-live="polite"></p></div>
+ <div class="road"><canvas id="signalView" width="720" height="420" aria-label="Feux 3D Origins"></canvas><canvas id="junction" width="720" height="320" aria-label="Carrefour et passage piéton"></canvas></div>
+ </section>
 <div id="bench" hidden>
 <section aria-label="Atmosphère">
  <div id="view"><canvas id="sky" aria-label="Vue du ciel"></canvas>
@@ -38,13 +48,7 @@
  <small>Vue de dessus · obstacle à 21 m · vitesse de référence de 6 m/s</small>
  </div>
 </section>
-<section aria-label="Carrefour">
- <div class="panel"><h2>Carrefour · VIVENTIA</h2>
- <label>Temps de cycle <output id="phaseTime"></output><input type="range" min="0" max="59" value="10" id="phase"></label>
- <label><input type="checkbox" id="crossing"> Piéton engagé</label>
- <p id="intersection" aria-live="polite"></p></div>
- <div class="road"><canvas id="junction" width="720" height="320" aria-label="Carrefour et passage piéton"></canvas></div>
- </section>
+
  <section><div class="panel"><h2>Garage</h2><label>Distance avant le garage (m)<input id="approach" type="range" min="0" max="40" value="12"></label><label>Écart angulaire (°)<input id="yaw" type="range" min="-25" max="25" value="10"></label>
  <label>Décalage latéral (m)<input id="lateral" type="range" min="-3" max="3" step=".1" value="0"></label>
  <label><input id="outbound" type="checkbox"> Sortie autonome vers une allée libre</label>

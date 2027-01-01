@@ -33,8 +33,8 @@ async function start(){
  const response=await fetch('./urbis-manifest.json',{cache:'no-store'}),m=await response.json();
  if(!response.ok||m.schema!=='officina-urbis/1')throw Error(m.error||'Raccord Origins indisponible');
  const port=name=>import(m.ports.find(f=>f.path==='src/'+name).url);
- const [lux,atm,skyPort,caelum,profiles,road,network,signals,lighting,drive]=await Promise.all(
-  ['lumen/solar-light.mjs','lumen/atmosphere-sky.mjs','lumen/urbis-sky.mjs','lumen/caelum.mjs','lumen/luminis-profiles.mjs','road-passing.js','road-layout.js','urbis-traffic.js','urbis-light.js','urbis-drive.js'].map(port)
+ const [lux,atm,skyPort,caelum,profiles,road,lighting,drive]=await Promise.all(
+  ['lumen/solar-light.mjs','lumen/atmosphere-sky.mjs','lumen/urbis-sky.mjs','lumen/caelum.mjs','lumen/luminis-profiles.mjs','road-passing.js','urbis-light.js','urbis-drive.js'].map(port)
  );
  function maneuver(){
   const dx=+$('approach').value;
@@ -66,7 +66,7 @@ async function start(){
  $('weather').value='clouds';
  $('source').textContent='Origins · '+m.ports.length+' fichiers vérifiés · SHA-256 '+m.sha256.slice(0,12);
  $('bench').hidden=false;
- let reference=false,now=0,light,traffic,junction;
+ let reference=false,now=0,light,traffic;
  function draw(){
   const {clientWidth:w,clientHeight:h}=$('view');
   if(!w||!h)return;
@@ -98,22 +98,6 @@ async function start(){
   plot(plan,input,road.passingOffset);
   traffic={input,plan};
  }
- const plan={streets:[{a:{x:-95,z:0},b:{x:-75,z:0},region:'bench',width:6.6}]};
- const j=signals.urbanJunctions(plan,'bench',network.ROAD,network.ROAD_HALF)[0];
- function assessJunction(){
-  const elapsed=+$('phase').value-j.phase+60,phase=signals.junctionPhase(j,elapsed),cross=signals.ringCrossings(j)[0];
-  const v={x:j.x+2.55,z:cross.z-cross.hz-2.25-.65,angle:0,speed:0};
-  const agents=$('crossing').checked?[{species:'human',health:100,x:j.x,z:cross.z}]:[];
-  const command=signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25);
-  $('phaseTime').textContent=$('phase').value+' s';
-  $('intersection').textContent='Anneau : '+({red:'rouge',amber:'orange',green:'vert'}[phase.ring])+' · '+(command?'Arrêt : '+(command.reason==='pedestrian'?'piéton':'feu'):'Passage autorisé');
-  const g=$('junction').getContext('2d');g.fillStyle='#748375';g.fillRect(0,0,720,320);g.fillStyle='#394448';g.fillRect(300,0,120,320);g.fillRect(360,120,360,80);
-  const c={red:'#f5574b',amber:'#ffbb44',green:'#56d987'};g.fillStyle=c[phase.ring];g.fillRect(426,75,18,28);g.fillStyle=c[phase.side];g.fillRect(448,210,18,28);
-  g.fillStyle='#e7e4dc';for(const y of [92,211])for(let x=306;x<420;x+=15)g.fillRect(x,y,8,17);
-  g.fillStyle='#b3f4e3';g.fillRect(378,30,22,44);if(agents.length){g.fillStyle='#ffae70';g.beginPath();g.arc(353,101,8,0,2*Math.PI);g.fill();}
-  junction={phase,command,elapsed,pedestrian:!!agents.length};
- }
- $('phase').oninput=assessJunction;$('crossing').oninput=assessJunction;assessJunction();
  for(const id of ['minute','yaw','weather','quality'])$(id).oninput=draw;
  for(const id of ['case','distance'])$(id).oninput=assess;
  $('compare').onclick=()=>{
@@ -136,3 +120,58 @@ async function start(){
  });
 }
 start().catch(e=>{$('source').textContent='Vérifiez le dossier Origins raccordé à OFFICINA. '+e.message;});
+
+let junction;
+async function signalBench(){
+ const m=await (await fetch('./signalis-manifest.json')).json();
+ if(m.schema!=='officina-signalis/1')throw Error(m.error||'SIGNALIS indisponible');
+ const [signals,network,view]=await Promise.all(['urbis-traffic','road-layout','urbis-presentation'].map(
+  name=>import(m.ports.find(p=>p.path==='src/'+name+'.js').url)));
+ const renderer=new T.WebGLRenderer({canvas:$('signalView'),antialias:true});
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,720/420,.1,120);
+ const hemi=new T.HemisphereLight(0xffffff,0x697175,2);scene.add(hemi);
+ const floor=new T.Mesh(new T.PlaneGeometry(90,90),new T.MeshStandardMaterial({color:0x354145}));
+ floor.rotation.x=-Math.PI/2;floor.position.x=-95;scene.add(floor);
+ let paint;
+ const presentation=view.createUrbanPresentation(T,scene,network.ROAD,network.ROAD_HALF,()=>paint?.());
+ const plan={streets:[{a:{x:-95,z:0},b:{x:-75,z:0},region:'bench',width:6.6}]};
+ const j=signals.urbanJunctions(plan,'bench',network.ROAD,network.ROAD_HALF)[0];
+ function assessJunction(){
+  const elapsed=+$('phase').value-j.phase+60,cross=signals.ringCrossings(j)[0];
+  const mode=$('flow').value;
+  const vehicles=mode==='block'?[{x:j.x+2.55,z:10,speed:0,angle:0}]:
+   Array.from({length:mode==='queue'?3:mode==='rescue'?1:0},(_,i)=>({
+    driver:'D'+i,x:j.x+13+6*i,z:1.55,angle:-Math.PI/2,emergencyActive:mode==='rescue'}));
+  const w={vehicles,civ:'bench',cite:{},elapsed:76-j.phase,time:$('dark').checked?0:720};
+  if(+$('phase').value>=16)signals.regulate(w,[j]);
+  w.elapsed=elapsed;
+  if(mode==='fault')signals.setSignalFailure(w,j,true);
+  const phase=signals.phaseFor(w,j);
+  const v={x:j.x+2.55,z:cross.z-cross.hz-2.25-.65,angle:0,speed:0};
+  const agents=$('crossing').checked?[{species:'human',health:100,x:j.x,z:cross.z}]:[];
+  const command=signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25,w);w.agents=agents;
+  $('phaseTime').textContent=$('phase').value+' s';
+  const fr={red:'rouge',amber:'orange',green:'vert'};
+  const reason={blocked:'sortie encombrée',queue:'file',pedestrian:'piéton',failure:'panne',signal:'signal'};
+  $('intersection').textContent='Anneau '+fr[phase.ring]+' · Rue '+fr[phase.side]+' · Piétons '+(phase.walk?'autorisés':'en attente')+' · '+(command?'Arrêt pour '+reason[command.reason]:'Passage autorisé');
+  const range=+$('range').value,post=signals.posts(j)[0];
+  camera.position.set(post.x+range*.32,2.45,post.z-range);
+  camera.lookAt(post.x,2,post.z);camera.fov=range===6?35:range===26?9:3.5;camera.updateProjectionMatrix();
+  hemi.intensity=w.time?2:.22;scene.background.set(w.time?0xabc7da:0x101c32);
+  paint=()=>{presentation.update({w,plan,camera,ground:()=>0,quality:'high',mobile:false,now:performance.now()});renderer.render(scene,camera);};
+  paint();
+  const g=$('junction').getContext('2d');g.fillStyle='#748375';g.fillRect(0,0,720,320);g.fillStyle='#394448';g.fillRect(300,0,120,320);g.fillRect(360,120,360,80);
+  const c={red:'#f5574b',amber:'#ffbb44',green:'#56d987'};g.fillStyle=c[phase.ring];g.fillRect(426,75,18,28);g.fillStyle=c[phase.side];g.fillRect(448,210,18,28);
+  g.fillStyle='#e7e4dc';for(const y of [92,211])for(let x=306;x<420;x+=15)g.fillRect(x,y,8,17);
+  g.fillStyle='#b3f4e3';g.fillRect(378,30,22,44);if(agents.length){g.fillStyle='#ffae70';g.beginPath();g.arc(353,101,8,0,2*Math.PI);g.fill();}
+  junction={source:m.sha256,mode,range,phase,command,elapsed,pedestrian:!!agents.length};
+ }
+ for(const id of ['phase','crossing','flow','range','dark'])$(id).oninput=assessJunction;
+ assessJunction();
+
+ addEventListener('pagehide',e=>{
+  if(e.persisted)return;
+  paint=null;presentation.dispose();floor.geometry.dispose();floor.material.dispose();renderer.dispose();
+ });
+}
+signalBench().catch(e=>{$('intersection').textContent=e.message;});
