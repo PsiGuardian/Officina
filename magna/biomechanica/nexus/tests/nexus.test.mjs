@@ -70,6 +70,7 @@ test('XVI-A · quatre prises GrappleMap, deux rôles et deux distances sans modi
     assert.ok(m.after.floor<1e-6);
     assert.ok(m.after.visualOffset<.45,mode+' pelvis '+m.after.visualOffset);
     assert.ok(m.contactResidual<=.05,mode+' contact '+m.contactResidual);
+    assert.equal(m.contactsWithin50mm,m.transition?0:m.reachableContacts);
     assert.equal(m.reachableContacts,m.contacts.filter(c=>c.residual<=.05).length);
     if(frame===5){assert.equal(m.transition,false);assert.ok(m.contactResidual<=.05,mode+' settled '+m.contactResidual);const cached=nx.step(s,.05);assert.equal(cached.cacheHit,true);assert.ok(Math.abs(cached.after.visualOffset-m.after.visualOffset)<1e-8);assert.ok(Math.abs(cached.after.penetration-m.after.penetration)<1e-8);}
     for(const {a} of players)for(const b of a.bones)assert.equal(b.position.distanceTo(a.rest[b.name].t),0);

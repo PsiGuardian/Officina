@@ -1,0 +1,24 @@
+{
+  "repository": "PsiGuardian/Officina",
+  "base": "09a6a1b8e0ebfdc606fdae790710e76de707d943",
+  "branches": [
+    {
+      "name": "pugilatus/xvi-correctio",
+      "sha": "2cdb8b0f6c8c3a115ba46d4fb5ccc755fb59fed2",
+      "ancestor": "3757688ca4f118190551bdb081f060d3ddfb8e6c",
+      "ahead": 2,
+      "decision": "retain-GM3",
+      "files": 7,
+      "identical": 3
+    },
+    {
+      "name": "pugilatus-ix-perfectio",
+      "sha": "c31938cbeeacfe62b515a38fe7134d951f2567e4",
+      "ancestor": "7f62272b148f750531ae68b7bc6308256caa3894",
+      "ahead": 1,
+      "decision": "annotation-filter",
+      "files": 21,
+      "identical": 15
+    }
+  ]
+}

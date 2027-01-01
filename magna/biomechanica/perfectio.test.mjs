@@ -58,3 +58,12 @@ test('IX · trajet du membre continu aux deux extrémités, aller et rappel dist
   for(let i=.25;i<=32;i+=.25)assert.ok(at(i).distanceTo(at(i-.25))<.10,code)
  }
 })
+
+import {annotationCount} from './observer9.mjs'
+test('PERFECTIO et GEOMETRIA comptent une seule fois les avis renseignés',()=>{
+ const row={a:'HUM-005',code:codes[0],side:'l',memo:' ',state:'À examiner'}
+ const rows=[row,{...row,side:'r',memo:'appui'},{...row,side:'r',state:'À revoir'},
+  {...row,version:'10',criteria:{garde:{memo:'main'}}},{...row,version:'10',side:'r'},
+  {...row,a:'HUM-002',memo:'test'},{...row,code:'obsolete',memo:'test'}]
+ for(const version of ['9','10'])assert.equal(annotationCount(rows,row.a,version,codes),1)
+})

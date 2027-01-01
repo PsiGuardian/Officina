@@ -10,6 +10,16 @@ const safe=x=>'"'+(/^[\s]*[=+@-]/.test(String(x))?"'":'')+String(x).replaceAll('
 
 // Un avis est une annotation du spectateur. Il n'est jamais lu par le solveur.
 const criteria=[['appui','Appuis / équilibre'],['bassin','Bassin / rotation'],['trajet','Trajectoire / angles'],['distance','Distance / surface visible'],['garde','Garde / rappel'],['fluidite','Fluidité / continuité']]
+export function annotationCount(rows,actor,version,codes){
+ const filled=v=>v?.memo?.trim()||(v?.state&&v.state!=='À examiner')
+ const viewed=new Set()
+ for(const r of rows){
+  if(!actor||r.a!==actor||(r.version||'9')!==version||!codes.includes(r.code)||!['l','r'].includes(r.side))continue
+  if(filled(r)||(version==='10'&&Object.values(r.criteria||{}).some(filled)))viewed.add(r.code+r.side)
+ }
+ return viewed.size
+}
+
 function notebook($,A,B,names,codes,is10){
  const panel=$('criteria10')
  for(const [id,title] of criteria){
@@ -30,8 +40,9 @@ function notebook($,A,B,names,codes,is10){
   }
  }catch{session=true}
  function count(){
-  const viewed=new Set([...rows.values()].filter(r=>r.a===A.skin?.id&&(r.version||'9')===(is10()?'10':'9')).map(r=>r.code+r.side))
-  $('count9').textContent=(A.skin?.id||'Chargement')+'   /   '+viewed.size+' sur 44 annotées'
+  const count=annotationCount(rows.values(),A.skin?.id,is10()?'10':'9',codes)
+  $('count9').textContent=(A.skin?.id||'Chargement')+'   /   '+count+' sur '+(codes.length*2)+' annotées'
+
   $('saved9').textContent=session?'Session temporaire · exporter avant de fermer':'Avis enregistrés dans ce navigateur'
  }
  function open(g,style){
