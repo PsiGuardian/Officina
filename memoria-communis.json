@@ -1,0 +1,400 @@
+{
+  "origins": "0.1.63-dev.130.84",
+  "base": "df092caa1dcd9f18db52675e2d6ebbecd330c5cc42a7f9ac16bb84e50358aa81",
+  "officina": "0.74.0",
+  "officinaBase": "cd895a9a8c66c6290754343977a361494e3cd594",
+  "seed": 427,
+  "walk": {
+    "population": 240,
+    "humans": 276,
+    "runs": 20,
+    "hash": "5df27f437ff97aa72077ab259883af74a90bc9f167544e7212d7e3fb2ebcb610",
+    "elapsed": 10,
+    "position": [
+      -40.10345077235252,
+      15.797941735833763
+    ],
+    "metrics": {
+      "totalCpuMs": {
+        "before": 13419.764,
+        "after": 9914.953,
+        "reductionPct": 26.12
+      },
+      "mainCpuMs": {
+        "before": 3486.293,
+        "after": 1730.7379999999998,
+        "reductionPct": 50.36
+      },
+      "syncMs": {
+        "before": 820.8604420000006,
+        "after": 598.9073850000013,
+        "reductionPct": 27.04
+      },
+      "peakMs": {
+        "before": 62.07936800000016,
+        "after": 63.751719999999295,
+        "reductionPct": -2.69
+      },
+      "wallMs": {
+        "before": 6526.742182,
+        "after": 4602.820412,
+        "reductionPct": 29.48
+      }
+    },
+    "raw": [
+      [
+        {
+          "totalCpuMs": 15623.203,
+          "mainCpuMs": 3429.995,
+          "syncMs": 575.0107489999978,
+          "peakMs": 62.07936800000016,
+          "wallMs": 7530.784699
+        },
+        {
+          "totalCpuMs": 9858.754,
+          "mainCpuMs": 1589.959,
+          "syncMs": 552.8423750000006,
+          "peakMs": 109.6351279999999,
+          "wallMs": 4282.182895
+        }
+      ],
+      [
+        {
+          "totalCpuMs": 13419.764,
+          "mainCpuMs": 3990.02,
+          "syncMs": 820.8604420000006,
+          "peakMs": 61.319098999999824,
+          "wallMs": 6526.742182
+        },
+        {
+          "totalCpuMs": 11976.62,
+          "mainCpuMs": 1864.769,
+          "syncMs": 636.1567489999993,
+          "peakMs": 63.751719999999295,
+          "wallMs": 5939.241844
+        }
+      ],
+      [
+        {
+          "totalCpuMs": 12489.121,
+          "mainCpuMs": 3486.293,
+          "syncMs": 881.9973530000011,
+          "peakMs": 209.85457300000007,
+          "wallMs": 5827.362578
+        },
+        {
+          "totalCpuMs": 9914.953,
+          "mainCpuMs": 1730.7379999999998,
+          "syncMs": 598.9073850000013,
+          "peakMs": 57.391028000000006,
+          "wallMs": 4602.820412
+        }
+      ]
+    ]
+  },
+  "scale": [
+    {
+      "population": 2400,
+      "humans": 2436,
+      "runs": 2,
+      "hash": "cf65f17286f821d4d5f1cb7de9cb39aabf8c8668ad432e65ca1ea2012c23fba1",
+      "elapsed": 1,
+      "position": [
+        -40.10345077235252,
+        -16.919558264166117
+      ],
+      "metrics": {
+        "totalCpuMs": {
+          "before": 13282.222,
+          "after": 10421.932,
+          "reductionPct": 21.53
+        },
+        "mainCpuMs": {
+          "before": 1380.0699999999997,
+          "after": 903.0099999999993,
+          "reductionPct": 34.57
+        },
+        "syncMs": {
+          "before": 1115.2063959999996,
+          "after": 826.5357260000001,
+          "reductionPct": 25.88
+        },
+        "peakMs": {
+          "before": 598.4134030000005,
+          "after": 548.4172170000002,
+          "reductionPct": 8.35
+        },
+        "wallMs": {
+          "before": 6869.313015000001,
+          "after": 5908.516755,
+          "reductionPct": 13.99
+        }
+      },
+      "raw": [
+        [
+          {
+            "totalCpuMs": 13282.222,
+            "mainCpuMs": 1380.0699999999997,
+            "syncMs": 1115.2063959999996,
+            "peakMs": 598.4134030000005,
+            "wallMs": 6869.313015000001
+          },
+          {
+            "totalCpuMs": 10421.932,
+            "mainCpuMs": 903.0099999999993,
+            "syncMs": 826.5357260000001,
+            "peakMs": 548.4172170000002,
+            "wallMs": 5908.516755
+          }
+        ]
+      ]
+    },
+    {
+      "population": 5000,
+      "humans": 5036,
+      "runs": 2,
+      "hash": "2efbded6d5b5d7e5c9623ebcb2c45d5d0108d36fec05e6a9859f1aa02443c4b0",
+      "elapsed": 1,
+      "position": [
+        -40.10345077235252,
+        -16.919558264166117
+      ],
+      "metrics": {
+        "totalCpuMs": {
+          "before": 17110.209,
+          "after": 14090.614,
+          "reductionPct": 17.65
+        },
+        "mainCpuMs": {
+          "before": 2840.245999999999,
+          "after": 1946.9950000000008,
+          "reductionPct": 31.45
+        },
+        "syncMs": {
+          "before": 2221.4136389999985,
+          "after": 1780.4189579999947,
+          "reductionPct": 19.85
+        },
+        "peakMs": {
+          "before": 1434.408201000002,
+          "after": 1395.028288999998,
+          "reductionPct": 2.75
+        },
+        "wallMs": {
+          "before": 9651.802577999999,
+          "after": 8458.735886999999,
+          "reductionPct": 12.36
+        }
+      },
+      "raw": [
+        [
+          {
+            "totalCpuMs": 17110.209,
+            "mainCpuMs": 2840.245999999999,
+            "syncMs": 2221.4136389999985,
+            "peakMs": 1434.408201000002,
+            "wallMs": 9651.802577999999
+          },
+          {
+            "totalCpuMs": 14090.614,
+            "mainCpuMs": 1946.9950000000008,
+            "syncMs": 1780.4189579999947,
+            "peakMs": 1395.028288999998,
+            "wallMs": 8458.735886999999
+          }
+        ]
+      ]
+    },
+    {
+      "population": 10000,
+      "humans": 10036,
+      "runs": 2,
+      "hash": "788c293ac7c5be7457def460cb9a465b8b69c20b78b3e15e7d60b6fd4e986e50",
+      "elapsed": 1,
+      "position": [
+        -40.10345077235252,
+        -16.919558264166117
+      ],
+      "metrics": {
+        "totalCpuMs": {
+          "before": 41067.214,
+          "after": 33258.792,
+          "reductionPct": 19.01
+        },
+        "mainCpuMs": {
+          "before": 7139.099000000002,
+          "after": 5070.799999999996,
+          "reductionPct": 28.97
+        },
+        "syncMs": {
+          "before": 5617.045118000002,
+          "after": 3927.0208580000035,
+          "reductionPct": 30.09
+        },
+        "peakMs": {
+          "before": 3827.244596999997,
+          "after": 2633.4504089999973,
+          "reductionPct": 31.19
+        },
+        "wallMs": {
+          "before": 24368.266344000003,
+          "after": 21140.047668999992,
+          "reductionPct": 13.25
+        }
+      },
+      "raw": [
+        [
+          {
+            "totalCpuMs": 41067.214,
+            "mainCpuMs": 7139.099000000002,
+            "syncMs": 5617.045118000002,
+            "peakMs": 3827.244596999997,
+            "wallMs": 24368.266344000003
+          },
+          {
+            "totalCpuMs": 33258.792,
+            "mainCpuMs": 5070.799999999996,
+            "syncMs": 3927.0208580000035,
+            "peakMs": 2633.4504089999973,
+            "wallMs": 21140.047668999992
+          }
+        ]
+      ]
+    }
+  ],
+  "transfer": {
+    "before": {
+      "initial": 1,
+      "initialBytes": 1384281,
+      "updates": 39,
+      "cloneBytes": 4278388,
+      "bufferBytes": 0,
+      "packed": 0,
+      "edits": 122274,
+      "detached": 0
+    },
+    "after": {
+      "initial": 1,
+      "initialBytes": 1384281,
+      "updates": 39,
+      "cloneBytes": 455490,
+      "bufferBytes": 4980736,
+      "packed": 109327,
+      "edits": 12937,
+      "detached": 19
+    }
+  },
+  "browser": {
+    "before": {
+      "fps": 0.2149,
+      "firstFrameMs": 11113,
+      "worstMs": 24544,
+      "spanMs": 111684,
+      "humans": "276 humains · 0 animaux",
+      "frames": 25,
+      "missing": 32,
+      "simulatedSeconds": 3.5,
+      "worker": {
+        "enabled": true,
+        "active": true,
+        "pending": true,
+        "completed": 7,
+        "retries": 0,
+        "error": null,
+        "workerComputeMs": 1070.699999999255,
+        "publishMs": 21.100000001490116,
+        "sendMs": 56.29999999701977,
+        "routes": {
+          "abandoned": 0,
+          "fallbacks": 0,
+          "requested": 16,
+          "shared": 0,
+          "completed": 14,
+          "cancelled": 0,
+          "hits": 5,
+          "slices": 164,
+          "overruns": 129,
+          "totalMs": 1128.100000012666,
+          "maxMs": 51.19999999925494,
+          "steps": 20244,
+          "lastMs": 0,
+          "maxQueue": 4,
+          "waiting": 2
+        }
+      },
+      "heapPeakBytes": 313772542,
+      "estimatedGraphicsPeakBytes": 129802230,
+      "meanDrawCalls": 397.8,
+      "meanTriangles": 541633.28,
+      "gpuMs": null,
+      "workerBytes": 975343,
+      "instrumentedBundleBytes": 3150315
+    },
+    "after": {
+      "fps": 0.1337,
+      "firstFrameMs": 11576,
+      "worstMs": 35235,
+      "spanMs": 179506,
+      "humans": "276 humains · 0 animaux",
+      "frames": 25,
+      "missing": 35,
+      "simulatedSeconds": 3.5,
+      "worker": {
+        "enabled": true,
+        "active": true,
+        "pending": false,
+        "completed": 7,
+        "retries": 0,
+        "error": null,
+        "workerComputeMs": 237.89999999850988,
+        "publishMs": 15.600000001490116,
+        "sendMs": 48,
+        "routes": {
+          "abandoned": 0,
+          "fallbacks": 0,
+          "requested": 17,
+          "shared": 0,
+          "completed": 15,
+          "cancelled": 0,
+          "hits": 5,
+          "slices": 176,
+          "overruns": 116,
+          "totalMs": 1111.1000000052154,
+          "maxMs": 45.5,
+          "steps": 22012,
+          "lastMs": 0,
+          "maxQueue": 4,
+          "waiting": 2
+        }
+      },
+      "heapPeakBytes": 162814672,
+      "estimatedGraphicsPeakBytes": 73732649,
+      "meanDrawCalls": 523,
+      "meanTriangles": 746369.8,
+      "gpuMs": null,
+      "workerBytes": 977441,
+      "instrumentedBundleBytes": 3153022
+    }
+  },
+  "compaction": {
+    "hash": "a53ed670061d73d02ae08ecc32f7e0e07e6f4819c2e11242ae6f822b155ee0f1",
+    "runs": 66,
+    "elapsed": 33,
+    "population": 240,
+    "position": [
+      -40.10345077235252,
+      -9.942058264166153
+    ]
+  },
+  "notes": [
+    "Le CPU total inclut le fil principal. Durées de synchronisation cumulées, envoi et application côté principal. Trois paires alternées pour la marche, une paire pour les deux cycles à chaque grande population. Modes parallèles dans les deux versions.",
+    "Transferts observés séparément avec memoria-transfer.mjs. cloneBytes mesure les métadonnées sérialisées par V8 hors premier monde et tampons transférés. bufferBytes cumule les capacités confiées au destinataire, pas des copies.",
+    "Navigateur Chromium SwiftShader 880 × 510, marche en monde libre, ressources partielles et chargement variable. Les deux scènes ne sont pas strictement équivalentes. Allocations, RAM totale, VRAM et GPU matériels non mesurés."
+  ],
+  "sha256": {
+    "tools/memoria-communis.mjs": "e8c94e93f7a3e33dfcba1d847c2d9969e1cd8dd79cdbccd79461a2b96b70945b",
+    "tools/memoria-transfer.mjs": "bfeb80677c00eba7a3216bef6639e67f66180db59c1edd9d340648824e4093de",
+    "tests/memoria-communis.test.mjs": "5db4ddbcea974a1e768dd7e1ba666f289ed1d8bd8db6c78dd037e5fa5c212fd8",
+    "Origins/SHA256SUMS": "0c7723f5174e53489a705790200785661ca86dc8c75c31c4ffb1a12b9fcf9566"
+  }
+}
