@@ -16,7 +16,7 @@ export function makeLoad(api,count,indexed=true){
  }
  if(indexed===true)Object.freeze(rows);
  const w={vehicles,cite:{},elapsed:0,agents:[]};
- const counters={builds:0,hits:0,skipped:0,phaseHits:0,candidates:0,saturated:0};
+ const counters={builds:0,hits:0,skipped:0,phaseHits:0,candidates:0,saturated:0,invalidations:0,files:0,free:0,held:0};
  const stats={trace:0,arrivals:0,stopped:0,approaches:0,violations:0,minClearance:Infinity,brakeEvents:0,restarts:0};
  function tick(){
   const scope=indexed==='reference'?api.spatialScope():indexed?trafficScope(w,counters):null;

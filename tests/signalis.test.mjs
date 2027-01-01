@@ -73,3 +73,22 @@ test('CON-09 · parité complète par pas, index partagé et référence',{skip:
  }
  assert.ok(live.counters.hits>live.counters.builds&&live.counters.skipped>0);
 });
+
+test('PAR-10/11 · intrusion, reprise, référence intégrale et montage courant',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+ const {pathToFileURL}=await import('node:url');
+ const {makeLoad}=await import('../signal-load.mjs');
+ const api=await import(pathToFileURL(resolve(process.env.OFFICINA_ORIGINS,'src/urbis-traffic.js')));
+ const ref=makeLoad(api,600,false),live=makeLoad(api,600);
+ for(let i=0;i<32;i++){
+  for(const load of [ref,live]){
+   const [first,,,,intruder]=load.vehicles;
+   if(i===5)Object.assign(intruder,{x:first.x+15,z:0,angle:-Math.PI/2,emergencyActive:true});
+   if(i===10)Object.assign(intruder,{x:first.x+128,z:-10,angle:0,emergencyActive:false});
+  }
+  ref.tick();live.tick();
+  assert.deepEqual(live.vehicles,ref.vehicles);
+  assert.deepEqual(live.stats,ref.stats);
+ }
+ assert.equal(live.counters.invalidations,2);
+ assert.ok(live.counters.files>0);
+});
