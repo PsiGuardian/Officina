@@ -1,4 +1,38 @@
-# MERCATURA IV · ABUNDANTIA
+# MERCATURA V · ECONOMIA
+
+La page mercatura.html lit les campagnes enregistrées. Aucun moteur commercial n'est recopié dans OFFICINA. Les rapports contrôlent les empreintes des modules Origins.
+
+## Reproduction
+
+Depuis OFFICINA, avec la version associée d'Origins et Node 24, exécuter les commandes suivantes. Les fichiers de travail peuvent être placés dans un répertoire temporaire.
+
+```sh
+set -e
+export OFFICINA_ORIGINS=../arkhe-origins
+d=$(mktemp -d)
+node tools/mercatura.mjs > "$d/normal.json"
+node tools/mercatura.mjs --rival > "$d/rival.json"
+node tools/abundantia-load.mjs > "$d/load.json"
+node tools/economia.mjs 2400 > "$d/small.json"
+node tools/economia.mjs 5000 > "$d/medium.json"
+node tools/economia.mjs 10000 > "$d/large.json"
+node tools/economia.mjs 2400 150 > "$d/extended.json"
+node tools/economia.mjs --report "$d/rival.json" "$d/small.json" "$d/medium.json" "$d/large.json" "$d/extended.json" > "$d/economia.json"
+cp "$d/normal.json" mercatura.json
+cp "$d/load.json" abundantia.json
+cp "$d/economia.json" economia.json
+node --test tests/mercatura.test.mjs
+```
+
+## Étendue des essais
+
+- ECO-01 à ECO-08 · Rivage utilise 60 habitants et 32 véhicules. Dans un deuxième monde indépendant, la trésorerie du premier magasin est initialisée à zéro. Le concurrent reçoit la commande. Les deux scénarios contrôlent la somme des portefeuilles, des caisses et de l'exploitation à chaque pas, les rechargements, la panne, les quatre rémunérations et le rangement des achats. Le producteur, le livreur et l'employé de rayon peuvent être le même habitant. Les fonds de départ diffèrent entre les deux scénarios.
+- ECO-09 · À population exacte, createWorld utilise la graine 427 sans habitat régional ni animaux. L’activation de CITE et des deux véhicules suffit au marché de test. L’observateur se trouve près du magasin avec une visibilité vide. Le moteur WORLD avance de 1 s, suivi de dix sous-pas VIATOR de 0,1 s. La mesure commune dure au plus 78 s, ou jusqu'à réception. Un deuxième essai à 2 400 prolonge la fenêtre jusqu’à 150 s. Les positions observées permettent de compter les habitants déplacés au moins une fois. Ce nombre ne mesure ni clients ni piétons simultanés.
+- La première vérification exigeait plus de 130 m en 78 s. Cet objectif n’a pas été atteint sur les trois scènes denses. Le rapport sépare le critère de livraison, visible dans routeComplete, des contrôles de conservation et de déplacement. La prolongation à 2 400 obtient la réception à 102 s. À 5 000 et 10 000, les lots restent dans le coffre en fin de fenêtre. La livraison dans ces conditions reste à qualifier. Les essais ne désactivent aucun obstacle et n'accordent aucun paiement de réception à distance.
+- Les durées de WORLD et VIATOR incluent METRIA, sans WebGL. cpuMs désigne le CPU du processus avec les contrôles du banc. medianMs et p95Ms sont les durées murales des pas. timing couvre seulement l'appel à marketStep. Des essais ont tourné en parallèle, donc les durées ne constituent pas une comparaison de machines ou de FPS.
+- La campagne abundantia.json reste un test de caisse isolé. Pour la comparaison des budgets, les mêmes 128 acheteurs sans liquidités dépendent d'un autre adulte. Chaque variante inclut la revue des besoins. La première recherche les cohabitants client par client, la seconde cumule leurs fonds pendant la revue. Les réponses doivent être identiques. Quatre mesures alternées suivent le préchauffage. Les gains sont propres à ce scénario de paiement partagé.
+
+## Historique de MERCATURA IV · ABUNDANTIA
 
 Depuis OFFICINA avec Origins à côté, exécuter `OFFICINA_ORIGINS=../arkhe-origins node tools/mercatura.mjs > essai.json && mv essai.json mercatura.json` puis `OFFICINA_ORIGINS=../arkhe-origins node tools/abundantia-load.mjs > charge.json && mv charge.json abundantia.json` et `OFFICINA_ORIGINS=../arkhe-origins node --test tests/mercatura.test.mjs`. Ouvrir mercatura.html via le serveur HTTP. Le tableau affiche la dernière exécution enregistrée. Le champ source identifie le SHA-256 du manifeste SHA256SUMS d’Origins.
 

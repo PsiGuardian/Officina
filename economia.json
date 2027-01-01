@@ -1,0 +1,2017 @@
+{
+  "version": 5,
+  "node": "v24.24.0",
+  "seed": 427,
+  "rows": [
+    {
+      "sources": {
+        "world": "012190be9967baf909d12c1c990af2b49d505cf818e500c7061fb86e300125f3",
+        "viator": "9e346e04baad71eeb6a561b48b056eb94e6582664e95ef79036220e6cabde6ba",
+        "mercatura": "143464fe414b5e8e0a18d4bff91c733abe9039ffe600e953bdae783d4da8c876",
+        "economia": "402c5941a1aa768b335fbd259fd04919ce6dbd79d2cd2aa888667044549a7c4e",
+        "household-thermal": "f29de62da4d7b4a0a5010f3aff1c374c635ab60e80852c2c66a057fd1eeca630"
+      },
+      "population": 2400,
+      "moved": 2372,
+      "steps": 78,
+      "substeps": 780,
+      "seconds": 78,
+      "vehicles": 2,
+      "distance": 83.94952893836081,
+      "crates": 2,
+      "loadedSteps": 229,
+      "peak": 0.7000000000000127,
+      "deliveries": 0,
+      "events": [
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        }
+      ],
+      "coldStart": 6790.047744,
+      "medianMs": 618.4419980000002,
+      "p95Ms": 2964.8645539999998,
+      "cpuMs": 94859.59,
+      "timing": {
+        "count": 78,
+        "totalMs": 104.48330999999598,
+        "meanMs": 1.339529615384564,
+        "maxMs": 39.959460000000036,
+        "failures": 0,
+        "hist": [
+          67,
+          5,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 8,
+        "p99UpperMs": 39.959460000000036,
+        "over16_67ms": 3,
+        "over16_67Share": 0.038461538461538464,
+        "over33_34ms": 1,
+        "over50ms": 0
+      },
+      "totals": {
+        "boot": 8
+      },
+      "balance": 0,
+      "routeComplete": false
+    },
+    {
+      "sources": {
+        "world": "012190be9967baf909d12c1c990af2b49d505cf818e500c7061fb86e300125f3",
+        "viator": "9e346e04baad71eeb6a561b48b056eb94e6582664e95ef79036220e6cabde6ba",
+        "mercatura": "143464fe414b5e8e0a18d4bff91c733abe9039ffe600e953bdae783d4da8c876",
+        "economia": "402c5941a1aa768b335fbd259fd04919ce6dbd79d2cd2aa888667044549a7c4e",
+        "household-thermal": "f29de62da4d7b4a0a5010f3aff1c374c635ab60e80852c2c66a057fd1eeca630"
+      },
+      "population": 5000,
+      "moved": 4956,
+      "steps": 78,
+      "substeps": 780,
+      "seconds": 78,
+      "vehicles": 2,
+      "distance": 1.3229398891065969,
+      "crates": 2,
+      "loadedSteps": 12,
+      "peak": 0.24799999990389282,
+      "deliveries": 0,
+      "events": [
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        }
+      ],
+      "coldStart": 5551.6495540000005,
+      "medianMs": 1644.350602999999,
+      "p95Ms": 5551.6495540000005,
+      "cpuMs": 245243.435,
+      "timing": {
+        "count": 78,
+        "totalMs": 102.46204700009775,
+        "meanMs": 1.3136159871807405,
+        "maxMs": 19.095744000005652,
+        "failures": 0,
+        "hist": [
+          59,
+          4,
+          4,
+          0,
+          1,
+          1,
+          3,
+          3,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 12,
+        "p99UpperMs": 19.095744000005652,
+        "over16_67ms": 1,
+        "over16_67Share": 0.01282051282051282,
+        "over33_34ms": 0,
+        "over50ms": 0
+      },
+      "totals": {
+        "boot": 8
+      },
+      "balance": 0,
+      "routeComplete": false
+    },
+    {
+      "sources": {
+        "world": "012190be9967baf909d12c1c990af2b49d505cf818e500c7061fb86e300125f3",
+        "viator": "9e346e04baad71eeb6a561b48b056eb94e6582664e95ef79036220e6cabde6ba",
+        "mercatura": "143464fe414b5e8e0a18d4bff91c733abe9039ffe600e953bdae783d4da8c876",
+        "economia": "402c5941a1aa768b335fbd259fd04919ce6dbd79d2cd2aa888667044549a7c4e",
+        "household-thermal": "f29de62da4d7b4a0a5010f3aff1c374c635ab60e80852c2c66a057fd1eeca630"
+      },
+      "population": 10000,
+      "moved": 9917,
+      "steps": 78,
+      "substeps": 780,
+      "seconds": 78,
+      "vehicles": 2,
+      "distance": 17.335829324328234,
+      "crates": 2,
+      "loadedSteps": 74,
+      "peak": 0.7000000000000025,
+      "deliveries": 0,
+      "events": [
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        }
+      ],
+      "coldStart": 11979.360861000001,
+      "medianMs": 4526.80144499999,
+      "p95Ms": 12030.453777999996,
+      "cpuMs": 580340.546,
+      "timing": {
+        "count": 78,
+        "totalMs": 272.775977000054,
+        "meanMs": 3.497127910257103,
+        "maxMs": 97.3754450000124,
+        "failures": 0,
+        "hist": [
+          61,
+          4,
+          3,
+          1,
+          1,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 33.34,
+        "p99UpperMs": 97.3754450000124,
+        "over16_67ms": 4,
+        "over16_67Share": 0.05128205128205128,
+        "over33_34ms": 2,
+        "over50ms": 2
+      },
+      "totals": {
+        "boot": 8
+      },
+      "balance": 0,
+      "routeComplete": false
+    }
+  ],
+  "extensions": [
+    {
+      "sources": {
+        "world": "012190be9967baf909d12c1c990af2b49d505cf818e500c7061fb86e300125f3",
+        "viator": "9e346e04baad71eeb6a561b48b056eb94e6582664e95ef79036220e6cabde6ba",
+        "mercatura": "143464fe414b5e8e0a18d4bff91c733abe9039ffe600e953bdae783d4da8c876",
+        "economia": "402c5941a1aa768b335fbd259fd04919ce6dbd79d2cd2aa888667044549a7c4e",
+        "household-thermal": "f29de62da4d7b4a0a5010f3aff1c374c635ab60e80852c2c66a057fd1eeca630"
+      },
+      "population": 2400,
+      "moved": 2372,
+      "steps": 102,
+      "substeps": 1020,
+      "seconds": 102,
+      "vehicles": 2,
+      "distance": 135.19552406118115,
+      "crates": 2,
+      "loadedSteps": 312,
+      "peak": 0.7000000000000128,
+      "deliveries": 1,
+      "events": [
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 17,
+          "event": "picked",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "a0",
+          "x": -84,
+          "z": -69,
+          "place": "carry"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        },
+        {
+          "time": 22,
+          "event": "loaded",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "v1",
+          "x": -87.7,
+          "z": -68,
+          "place": "boot"
+        },
+        {
+          "time": 95,
+          "event": "unloaded",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "a0",
+          "x": -92.24783455850275,
+          "z": 66.71261157347534,
+          "place": "carry"
+        },
+        {
+          "time": 95,
+          "event": "unloaded",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "a0",
+          "x": -92.24783455850275,
+          "z": 66.71261157347534,
+          "place": "carry"
+        },
+        {
+          "time": 102,
+          "event": "received",
+          "actor": "a0",
+          "lot": 1,
+          "crate": 1,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 1,
+          "kind": "racines",
+          "n": 4,
+          "owner": "apr-shop",
+          "x": -86,
+          "z": 68.45,
+          "place": "reserve"
+        },
+        {
+          "time": 102,
+          "event": "received",
+          "actor": "a0",
+          "lot": 2,
+          "crate": 2,
+          "supply": 1,
+          "shop": "apr-shop",
+          "batch": 2,
+          "kind": "legumineuses",
+          "n": 4,
+          "owner": "apr-shop",
+          "x": -86,
+          "z": 68.45,
+          "place": "reserve"
+        }
+      ],
+      "coldStart": 4375.4165809999995,
+      "medianMs": 694.699357999998,
+      "p95Ms": 2278.8559300000015,
+      "cpuMs": 112111.853,
+      "timing": {
+        "count": 102,
+        "totalMs": 95.45742199996812,
+        "meanMs": 0.93585707843106,
+        "maxMs": 60.36425999999983,
+        "failures": 0,
+        "hist": [
+          84,
+          11,
+          1,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 1,
+        "p99UpperMs": 12,
+        "over16_67ms": 1,
+        "over16_67Share": 0.00980392156862745,
+        "over33_34ms": 1,
+        "over50ms": 1
+      },
+      "totals": {
+        "reserve": 8
+      },
+      "balance": 0,
+      "routeComplete": true
+    }
+  ],
+  "rival": {
+    "version": 5,
+    "outlet": "apr-shop-2",
+    "initialCents": 33000,
+    "finalCents": 33000,
+    "cashChange": 49,
+    "economy": {
+      "sequence": 1,
+      "orders": [
+        {
+          "id": 1,
+          "shop": "apr-shop-2",
+          "field": "apr-plot",
+          "capacity": 8,
+          "at": 0.5,
+          "state": "received",
+          "quantity": 8,
+          "producer": "a0",
+          "paid": 68,
+          "delivered": 64,
+          "crates": [
+            1,
+            2
+          ]
+        }
+      ],
+      "farm": 1052,
+      "payroll": [
+        {
+          "actor": "a0",
+          "role": "farmer",
+          "shop": "apr-shop-2",
+          "rate": 200,
+          "start": 480.2,
+          "end": 1200,
+          "at": 16.5,
+          "cents": 16,
+          "units": 8
+        },
+        {
+          "actor": "a0",
+          "role": "driver",
+          "shop": "apr-shop-2",
+          "rate": 100,
+          "start": 486.5999999999996,
+          "end": 1200,
+          "at": 64,
+          "cents": 8,
+          "units": 8
+        },
+        {
+          "actor": "a0",
+          "role": "clerk",
+          "shop": "apr-shop-2",
+          "rate": 100,
+          "start": 505.59999999999854,
+          "end": 1200,
+          "at": 74.5,
+          "cents": 8,
+          "units": 8
+        },
+        {
+          "actor": "a22",
+          "role": "cashier",
+          "shop": "apr-shop-2",
+          "rate": 10,
+          "start": 520.2,
+          "end": 1200,
+          "at": 181,
+          "cents": 14,
+          "units": 147
+        }
+      ],
+      "loss": 0,
+      "shops": [
+        {
+          "id": "apr-shop",
+          "cash": 0,
+          "margin": 0,
+          "demand": {},
+          "received": 0,
+          "revenue": 0,
+          "loss": 0,
+          "cooler": {
+            "stock": 0,
+            "max": 0
+          },
+          "last": 265.5
+        },
+        {
+          "id": "apr-shop-2",
+          "cash": 2049,
+          "margin": -5,
+          "demand": {
+            "racines": 6,
+            "legumineuses": 2
+          },
+          "received": 8,
+          "revenue": 147,
+          "loss": 0,
+          "cooler": {
+            "stock": 0,
+            "max": 0,
+            "cold": {
+              "temperatureK": 277.15,
+              "energyJ": 3594882.5591673516,
+              "spentJ": 5117.44083265512,
+              "rejectedHeatJ": 10234.88166531024,
+              "ambientHeatJ": 5117.44083265369,
+              "waste": 0,
+              "ages": [],
+              "version": 2,
+              "initialJ": 3600000,
+              "coolingSpentJ": 5117.44083265512,
+              "lampSpentJ": 0,
+              "ambientMode": "reference",
+              "ambientTemperatureK": 293.15
+            }
+          },
+          "last": 265.5
+        }
+      ]
+    },
+    "store": {
+      "ticket": 1,
+      "wages": 14,
+      "ledger": [
+        {
+          "at": 181,
+          "employee": "a22",
+          "customer": "a19",
+          "ticket": 1,
+          "shop": "apr-shop-2",
+          "payments": [
+            {
+              "id": "a19",
+              "cents": 147
+            }
+          ],
+          "price": 147,
+          "wage": 14
+        }
+      ],
+      "deliveries": 1,
+      "shortages": 1,
+      "cursor": 2,
+      "openSince": null,
+      "lastDelivery": 0
+    },
+    "afterCommission": 133,
+    "personal": "veh-foyer-a13-a19",
+    "family": "maison-foyer-a13-a19",
+    "list": [
+      {
+        "id": 1,
+        "kind": "racines",
+        "n": 3
+      },
+      {
+        "id": 2,
+        "kind": "legumineuses",
+        "n": 1
+      }
+    ],
+    "hinge": 1.72,
+    "transfers": 2,
+    "portions": [
+      {
+        "age": 540.465646986661,
+        "kind": "racines",
+        "compartment": "roots",
+        "market": {
+          "id": 3,
+          "batch": 1,
+          "source": "apr-plot",
+          "kind": "racines",
+          "at": 16.5
+        }
+      },
+      {
+        "age": 540.465646986661,
+        "kind": "racines",
+        "compartment": "roots",
+        "market": {
+          "id": 3,
+          "batch": 1,
+          "source": "apr-plot",
+          "kind": "racines",
+          "at": 16.5
+        }
+      },
+      {
+        "age": 540.465646986661,
+        "kind": "racines",
+        "compartment": "roots",
+        "market": {
+          "id": 3,
+          "batch": 1,
+          "source": "apr-plot",
+          "kind": "racines",
+          "at": 16.5
+        }
+      },
+      {
+        "age": 544.5171573306535,
+        "kind": "legumineuses",
+        "compartment": "greens",
+        "market": {
+          "id": 4,
+          "batch": 2,
+          "source": "apr-peas",
+          "kind": "legumineuses",
+          "at": 16.5
+        }
+      }
+    ],
+    "delivery": 135.21212580818835,
+    "buyer": "a19",
+    "outbound": 99.49321505950508,
+    "inbound": 92.49341315938565,
+    "customerReload": {
+      "vehicle": "veh-foyer-a13-a19",
+      "time": 216,
+      "x": -89.34995138888537,
+      "z": 51.449900796390544,
+      "speed": 3.0000000000000004
+    },
+    "refrigerated": 4,
+    "deferred": 33,
+    "fridge": {
+      "id": "domus-maison-foyer-a13-a19-fridge",
+      "stock": 4,
+      "open": false,
+      "portion": {
+        "age": 540.465646986661,
+        "kind": "racines",
+        "compartment": "roots",
+        "market": {
+          "id": 3,
+          "batch": 1,
+          "source": "apr-plot",
+          "kind": "racines",
+          "at": 16.5
+        }
+      }
+    },
+    "source": "501068ed2d7ed160ce73a60b03fdf5f6b47ea9ba3ec91613b0c7056224a62c6c",
+    "node": "v24.24.0",
+    "seed": 427,
+    "agents": 60,
+    "vehicles": 32,
+    "steps": 539,
+    "seconds": 269.5,
+    "loadedSubsteps": 790,
+    "movingSubsteps": 568,
+    "travel": 227.7055389675749,
+    "reload": {
+      "vehicle": "v1",
+      "time": 31,
+      "x": -92.18867463525838,
+      "z": -34.42452285940811,
+      "speed": 7
+    },
+    "processCpuMs": 43332.591,
+    "marketElapsedMs": 242.82901100003937,
+    "marketMeanMs": 0.45051764564014724,
+    "marketMaxMs": 34.363862000000154,
+    "reviews": 54,
+    "harvested": 8,
+    "sold": 4,
+    "consumed": 0,
+    "waste": 0,
+    "receiptsCents": 147,
+    "totals": {
+      "shelf": 4
+    },
+    "balance": 0,
+    "failure": {
+      "totals": {
+        "boot": 8
+      },
+      "balance": 0
+    },
+    "actors": [
+      {
+        "id": "a0",
+        "name": "Ari 1"
+      },
+      {
+        "id": "a19",
+        "name": "Sira 2"
+      }
+    ],
+    "events": [
+      {
+        "time": 16.5,
+        "event": "picked",
+        "actor": "a0",
+        "lot": 1,
+        "crate": 1,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 4,
+        "owner": "a0",
+        "x": -84,
+        "z": -69,
+        "place": "carry"
+      },
+      {
+        "time": 16.5,
+        "event": "picked",
+        "actor": "a0",
+        "lot": 2,
+        "crate": 2,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 4,
+        "owner": "a0",
+        "x": -84,
+        "z": -69,
+        "place": "carry"
+      },
+      {
+        "time": 21.5,
+        "event": "loaded",
+        "actor": "a0",
+        "lot": 1,
+        "crate": 1,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 4,
+        "owner": "v1",
+        "x": -87.7,
+        "z": -68,
+        "place": "boot"
+      },
+      {
+        "time": 21.5,
+        "event": "loaded",
+        "actor": "a0",
+        "lot": 2,
+        "crate": 2,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 4,
+        "owner": "v1",
+        "x": -87.7,
+        "z": -68,
+        "place": "boot"
+      },
+      {
+        "time": 54,
+        "event": "unloaded",
+        "actor": "a0",
+        "lot": 1,
+        "crate": 1,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 4,
+        "owner": "a0",
+        "x": -92.24840082652284,
+        "z": 66.73451581919436,
+        "place": "carry"
+      },
+      {
+        "time": 54,
+        "event": "unloaded",
+        "actor": "a0",
+        "lot": 2,
+        "crate": 2,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 4,
+        "owner": "a0",
+        "x": -92.24840082652284,
+        "z": 66.73451581919436,
+        "place": "carry"
+      },
+      {
+        "time": 64,
+        "event": "received",
+        "actor": "a0",
+        "lot": 1,
+        "crate": 1,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 4,
+        "owner": "apr-shop-2",
+        "x": -76,
+        "z": 68.45,
+        "place": "reserve"
+      },
+      {
+        "time": 64,
+        "event": "received",
+        "actor": "a0",
+        "lot": 2,
+        "crate": 2,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 4,
+        "owner": "apr-shop-2",
+        "x": -76,
+        "z": 68.45,
+        "place": "reserve"
+      },
+      {
+        "time": 66,
+        "event": "restocking",
+        "actor": "a0",
+        "lot": 1,
+        "crate": 1,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 4,
+        "owner": "a0",
+        "x": -76,
+        "z": 68.45,
+        "place": "carry"
+      },
+      {
+        "time": 66,
+        "event": "restocking",
+        "actor": "a0",
+        "lot": 2,
+        "crate": 2,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 4,
+        "owner": "a0",
+        "x": -76,
+        "z": 68.45,
+        "place": "carry"
+      },
+      {
+        "time": 74.5,
+        "event": "displayed",
+        "actor": "a0",
+        "lot": 1,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 4,
+        "owner": "apr-shop-2",
+        "x": -76,
+        "z": 71.55,
+        "place": "shelf"
+      },
+      {
+        "time": 74.5,
+        "event": "displayed",
+        "actor": "a0",
+        "lot": 2,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 4,
+        "owner": "apr-shop-2",
+        "x": -76,
+        "z": 71.55,
+        "place": "shelf"
+      },
+      {
+        "time": 181,
+        "event": "paid",
+        "actor": "a19",
+        "lot": 3,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 3,
+        "owner": "a19",
+        "order": 3,
+        "x": -74.35,
+        "z": 71.55,
+        "place": "basket"
+      },
+      {
+        "time": 181,
+        "event": "paid",
+        "actor": "a19",
+        "lot": 4,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 1,
+        "owner": "a19",
+        "order": 3,
+        "x": -74.35,
+        "z": 71.55,
+        "place": "basket"
+      },
+      {
+        "time": 201.5,
+        "event": "packed",
+        "actor": "a19",
+        "lot": 3,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 3,
+        "owner": "veh-foyer-a13-a19",
+        "order": 3,
+        "x": -110.35005047319017,
+        "z": 66.50014762669063,
+        "place": "boot"
+      },
+      {
+        "time": 201.5,
+        "event": "packed",
+        "actor": "a19",
+        "lot": 4,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 1,
+        "owner": "veh-foyer-a13-a19",
+        "order": 3,
+        "x": -110.35005047319017,
+        "z": 66.50014762669063,
+        "place": "boot"
+      },
+      {
+        "time": 248,
+        "event": "collected",
+        "actor": "a19",
+        "lot": 3,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 3,
+        "owner": "a19",
+        "order": 3,
+        "x": -43.649949526810154,
+        "z": 39.499852373309245,
+        "place": "basket"
+      },
+      {
+        "time": 248,
+        "event": "collected",
+        "actor": "a19",
+        "lot": 4,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 1,
+        "owner": "a19",
+        "order": 3,
+        "x": -43.649949526810154,
+        "z": 39.499852373309245,
+        "place": "basket"
+      },
+      {
+        "time": 266.5,
+        "event": "chilled",
+        "actor": "a19",
+        "lot": 3,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 1,
+        "kind": "racines",
+        "n": 3,
+        "owner": "domus-maison-foyer-a13-a19-fridge",
+        "order": 3,
+        "x": -37.5,
+        "z": 37.71,
+        "place": "fridge"
+      },
+      {
+        "time": 268.5,
+        "event": "chilled",
+        "actor": "a19",
+        "lot": 4,
+        "crate": null,
+        "supply": 1,
+        "shop": "apr-shop-2",
+        "batch": 2,
+        "kind": "legumineuses",
+        "n": 1,
+        "owner": "domus-maison-foyer-a13-a19-fridge",
+        "order": 3,
+        "x": -37.5,
+        "z": 37.71,
+        "place": "fridge"
+      }
+    ],
+    "route": [
+      [
+        21.5,
+        -87.7,
+        -65
+      ],
+      [
+        22,
+        -87.7,
+        -65
+      ],
+      [
+        22.5,
+        -87.7,
+        -65
+      ],
+      [
+        23,
+        -87.7,
+        -65
+      ],
+      [
+        23.5,
+        -87.7,
+        -65
+      ],
+      [
+        24,
+        -87.7,
+        -65
+      ],
+      [
+        24.5,
+        -87.7,
+        -65
+      ],
+      [
+        25,
+        -87.7,
+        -65
+      ],
+      [
+        25.5,
+        -87.7,
+        -65
+      ],
+      [
+        26,
+        -87.7,
+        -64.974
+      ],
+      [
+        26.5,
+        -87.739,
+        -64.456
+      ],
+      [
+        27,
+        -87.996,
+        -63.229
+      ],
+      [
+        27.5,
+        -88.478,
+        -61.041
+      ],
+      [
+        28,
+        -89.169,
+        -57.904
+      ],
+      [
+        28.5,
+        -89.921,
+        -54.486
+      ],
+      [
+        29,
+        -90.674,
+        -51.068
+      ],
+      [
+        29.5,
+        -91.426,
+        -47.65
+      ],
+      [
+        30,
+        -92.132,
+        -44.224
+      ],
+      [
+        30.5,
+        -92.17,
+        -40.724
+      ],
+      [
+        31,
+        -92.18,
+        -37.225
+      ],
+      [
+        31.5,
+        -92.191,
+        -33.725
+      ],
+      [
+        32,
+        -92.201,
+        -30.225
+      ],
+      [
+        32.5,
+        -92.211,
+        -26.725
+      ],
+      [
+        33,
+        -92.221,
+        -23.225
+      ],
+      [
+        33.5,
+        -92.232,
+        -19.725
+      ],
+      [
+        34,
+        -92.242,
+        -16.225
+      ],
+      [
+        34.5,
+        -92.252,
+        -12.725
+      ],
+      [
+        35,
+        -92.262,
+        -9.225
+      ],
+      [
+        35.5,
+        -92.273,
+        -5.725
+      ],
+      [
+        36,
+        -92.283,
+        -2.225
+      ],
+      [
+        36.5,
+        -92.293,
+        1.275
+      ],
+      [
+        37,
+        -92.303,
+        4.775
+      ],
+      [
+        37.5,
+        -92.313,
+        8.275
+      ],
+      [
+        38,
+        -92.324,
+        11.775
+      ],
+      [
+        38.5,
+        -92.334,
+        15.275
+      ],
+      [
+        39,
+        -92.344,
+        18.775
+      ],
+      [
+        39.5,
+        -92.354,
+        22.275
+      ],
+      [
+        40,
+        -92.365,
+        25.775
+      ],
+      [
+        40.5,
+        -92.375,
+        29.275
+      ],
+      [
+        41,
+        -92.385,
+        32.775
+      ],
+      [
+        41.5,
+        -92.395,
+        36.275
+      ],
+      [
+        42,
+        -92.406,
+        39.775
+      ],
+      [
+        42.5,
+        -92.416,
+        43.275
+      ],
+      [
+        43,
+        -92.426,
+        46.775
+      ],
+      [
+        43.5,
+        -92.436,
+        50.275
+      ],
+      [
+        44,
+        -92.44,
+        53.775
+      ],
+      [
+        44.5,
+        -92.389,
+        57.275
+      ],
+      [
+        45,
+        -92.337,
+        60.774
+      ],
+      [
+        45.5,
+        -92.285,
+        64.274
+      ],
+      [
+        46,
+        -92.238,
+        67.436
+      ],
+      [
+        46.5,
+        -92.216,
+        68.928
+      ],
+      [
+        47,
+        -92.207,
+        69.552
+      ],
+      [
+        47.5,
+        -92.204,
+        69.734
+      ],
+      [
+        48,
+        -92.204,
+        69.734
+      ],
+      [
+        48.5,
+        -92.204,
+        69.734
+      ],
+      [
+        49,
+        -92.204,
+        69.734
+      ],
+      [
+        49.5,
+        -92.204,
+        69.734
+      ],
+      [
+        50,
+        -92.204,
+        69.734
+      ],
+      [
+        50.5,
+        -92.204,
+        69.734
+      ],
+      [
+        51,
+        -92.204,
+        69.734
+      ],
+      [
+        51.5,
+        -92.204,
+        69.734
+      ],
+      [
+        52,
+        -92.204,
+        69.734
+      ],
+      [
+        52.5,
+        -92.204,
+        69.734
+      ],
+      [
+        53,
+        -92.204,
+        69.734
+      ],
+      [
+        53.5,
+        -92.204,
+        69.734
+      ],
+      [
+        201.5,
+        -110.35,
+        63.5
+      ],
+      [
+        202,
+        -110.35,
+        63.5
+      ],
+      [
+        202.5,
+        -110.35,
+        63.5
+      ],
+      [
+        203,
+        -110.35,
+        63.5
+      ],
+      [
+        203.5,
+        -110.35,
+        63.5
+      ],
+      [
+        204,
+        -110.35,
+        63.5
+      ],
+      [
+        204.5,
+        -110.35,
+        63.5
+      ],
+      [
+        205,
+        -110.35,
+        63.5
+      ],
+      [
+        205.5,
+        -110.35,
+        63.5
+      ],
+      [
+        206,
+        -110.35,
+        63.2
+      ],
+      [
+        206.5,
+        -110.35,
+        61.7
+      ],
+      [
+        207,
+        -110.35,
+        60.2
+      ],
+      [
+        207.5,
+        -110.35,
+        58.7
+      ],
+      [
+        208,
+        -110.35,
+        57.2
+      ],
+      [
+        208.5,
+        -110.35,
+        55.7
+      ],
+      [
+        209,
+        -110.18,
+        54.466
+      ],
+      [
+        209.5,
+        -109.512,
+        53.132
+      ],
+      [
+        210,
+        -108.419,
+        52.116
+      ],
+      [
+        210.5,
+        -107.041,
+        51.545
+      ],
+      [
+        211,
+        -105.55,
+        51.45
+      ],
+      [
+        211.5,
+        -104.05,
+        51.45
+      ],
+      [
+        212,
+        -102.55,
+        51.45
+      ],
+      [
+        212.5,
+        -101.05,
+        51.45
+      ],
+      [
+        213,
+        -99.55,
+        51.45
+      ],
+      [
+        213.5,
+        -98.05,
+        51.45
+      ],
+      [
+        214,
+        -96.55,
+        51.45
+      ],
+      [
+        214.5,
+        -95.05,
+        51.45
+      ],
+      [
+        215,
+        -93.55,
+        51.45
+      ],
+      [
+        215.5,
+        -92.05,
+        51.45
+      ],
+      [
+        216,
+        -90.55,
+        51.45
+      ],
+      [
+        216.5,
+        -89.05,
+        51.45
+      ],
+      [
+        217,
+        -87.55,
+        51.45
+      ],
+      [
+        217.5,
+        -86.05,
+        51.45
+      ],
+      [
+        218,
+        -84.55,
+        51.45
+      ],
+      [
+        218.5,
+        -83.05,
+        51.45
+      ],
+      [
+        219,
+        -81.55,
+        51.45
+      ],
+      [
+        219.5,
+        -80.05,
+        51.45
+      ],
+      [
+        220,
+        -78.55,
+        51.45
+      ],
+      [
+        220.5,
+        -77.05,
+        51.45
+      ],
+      [
+        221,
+        -75.55,
+        51.45
+      ],
+      [
+        221.5,
+        -74.05,
+        51.45
+      ],
+      [
+        222,
+        -72.55,
+        51.45
+      ],
+      [
+        222.5,
+        -71.05,
+        51.45
+      ],
+      [
+        223,
+        -69.55,
+        51.45
+      ],
+      [
+        223.5,
+        -68.05,
+        51.45
+      ],
+      [
+        224,
+        -66.55,
+        51.45
+      ],
+      [
+        224.5,
+        -65.05,
+        51.45
+      ],
+      [
+        225,
+        -63.55,
+        51.45
+      ],
+      [
+        225.5,
+        -62.05,
+        51.45
+      ],
+      [
+        226,
+        -60.55,
+        51.45
+      ],
+      [
+        226.5,
+        -59.05,
+        51.45
+      ],
+      [
+        227,
+        -57.55,
+        51.45
+      ],
+      [
+        227.5,
+        -56.05,
+        51.45
+      ],
+      [
+        228,
+        -54.55,
+        51.45
+      ],
+      [
+        228.5,
+        -53.05,
+        51.45
+      ],
+      [
+        229,
+        -51.55,
+        51.45
+      ],
+      [
+        229.5,
+        -50.05,
+        51.45
+      ],
+      [
+        230,
+        -48.55,
+        51.45
+      ],
+      [
+        230.5,
+        -47.05,
+        51.45
+      ],
+      [
+        231,
+        -45.55,
+        51.45
+      ],
+      [
+        231.5,
+        -44.05,
+        51.45
+      ],
+      [
+        232,
+        -42.55,
+        51.45
+      ],
+      [
+        232.5,
+        -41.05,
+        51.45
+      ],
+      [
+        233,
+        -39.55,
+        51.45
+      ],
+      [
+        233.5,
+        -40.008,
+        51.413
+      ],
+      [
+        234,
+        -40.691,
+        51.262
+      ],
+      [
+        234.5,
+        -41.34,
+        51.001
+      ],
+      [
+        235,
+        -41.936,
+        50.635
+      ],
+      [
+        235.5,
+        -42.463,
+        50.176
+      ],
+      [
+        236,
+        -42.907,
+        49.636
+      ],
+      [
+        236.5,
+        -43.254,
+        49.029
+      ],
+      [
+        237,
+        -43.497,
+        48.373
+      ],
+      [
+        237.5,
+        -43.627,
+        47.686
+      ],
+      [
+        238,
+        -43.65,
+        47.11
+      ],
+      [
+        238.5,
+        -43.65,
+        46.41
+      ],
+      [
+        239,
+        -43.65,
+        45.71
+      ],
+      [
+        239.5,
+        -43.65,
+        45.01
+      ],
+      [
+        240,
+        -43.65,
+        44.31
+      ],
+      [
+        240.5,
+        -43.65,
+        43.61
+      ],
+      [
+        241,
+        -43.65,
+        42.91
+      ],
+      [
+        241.5,
+        -43.65,
+        42.5
+      ],
+      [
+        242,
+        -43.65,
+        42.5
+      ],
+      [
+        242.5,
+        -43.65,
+        42.5
+      ],
+      [
+        243,
+        -43.65,
+        42.5
+      ],
+      [
+        243.5,
+        -43.65,
+        42.5
+      ],
+      [
+        244,
+        -43.65,
+        42.5
+      ],
+      [
+        244.5,
+        -43.65,
+        42.5
+      ],
+      [
+        245,
+        -43.65,
+        42.5
+      ],
+      [
+        245.5,
+        -43.65,
+        42.5
+      ],
+      [
+        246,
+        -43.65,
+        42.5
+      ],
+      [
+        246.5,
+        -43.65,
+        42.5
+      ],
+      [
+        247,
+        -43.65,
+        42.5
+      ],
+      [
+        247.5,
+        -43.65,
+        42.5
+      ]
+    ]
+  }
+}

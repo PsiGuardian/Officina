@@ -1,5 +1,126 @@
 {
-  "version": 4,
+  "version": 5,
+  "outlet": "apr-shop",
+  "initialCents": 35000,
+  "finalCents": 35000,
+  "cashChange": 56,
+  "economy": {
+    "sequence": 1,
+    "orders": [
+      {
+        "id": 1,
+        "shop": "apr-shop",
+        "field": "apr-plot",
+        "capacity": 8,
+        "at": 0.5,
+        "state": "received",
+        "quantity": 8,
+        "producer": "a0",
+        "paid": 68,
+        "delivered": 59.5,
+        "crates": [
+          1,
+          2
+        ]
+      }
+    ],
+    "farm": 1052,
+    "payroll": [
+      {
+        "actor": "a0",
+        "role": "farmer",
+        "shop": "apr-shop",
+        "rate": 200,
+        "start": 480.2,
+        "end": 1200,
+        "at": 16.5,
+        "cents": 16,
+        "units": 8
+      },
+      {
+        "actor": "a0",
+        "role": "driver",
+        "shop": "apr-shop",
+        "rate": 100,
+        "start": 486.5999999999996,
+        "end": 1200,
+        "at": 59.5,
+        "cents": 8,
+        "units": 8
+      },
+      {
+        "actor": "a0",
+        "role": "clerk",
+        "shop": "apr-shop",
+        "rate": 100,
+        "start": 503.79999999999865,
+        "end": 1200,
+        "at": 70,
+        "cents": 8,
+        "units": 8
+      },
+      {
+        "actor": "a22",
+        "role": "cashier",
+        "shop": "apr-shop",
+        "rate": 10,
+        "start": 520.2,
+        "end": 1200,
+        "at": 167,
+        "cents": 15,
+        "units": 155
+      }
+    ],
+    "loss": 0,
+    "shops": [
+      {
+        "id": "apr-shop",
+        "cash": 2056,
+        "margin": 0,
+        "demand": {
+          "racines": 6,
+          "legumineuses": 2
+        },
+        "received": 8,
+        "revenue": 155,
+        "loss": 0,
+        "cooler": {
+          "stock": 0,
+          "max": 0,
+          "cold": {
+            "temperatureK": 277.15,
+            "energyJ": 3595138.431208984,
+            "spentJ": 4861.568791022364,
+            "rejectedHeatJ": 9723.137582044728,
+            "ambientHeatJ": 4861.568791021005,
+            "waste": 0,
+            "ages": [],
+            "version": 2,
+            "initialJ": 3600000,
+            "coolingSpentJ": 4861.568791022364,
+            "lampSpentJ": 0,
+            "ambientMode": "reference",
+            "ambientTemperatureK": 293.15
+          }
+        },
+        "last": 250.5
+      },
+      {
+        "id": "apr-shop-2",
+        "cash": 2000,
+        "margin": -5,
+        "demand": {},
+        "received": 0,
+        "revenue": 0,
+        "loss": 0,
+        "cooler": {
+          "stock": 0,
+          "max": 0
+        },
+        "last": 250.5
+      }
+    ]
+  },
   "store": {
     "ticket": 1,
     "wages": 15,
@@ -9,6 +130,13 @@
         "employee": "a22",
         "customer": "a19",
         "ticket": 1,
+        "shop": "apr-shop",
+        "payments": [
+          {
+            "id": "a19",
+            "cents": 155
+          }
+        ],
         "price": 155,
         "wage": 15
       }
@@ -19,7 +147,7 @@
     "openSince": null,
     "lastDelivery": 0
   },
-  "netCents": 140,
+  "afterCommission": 140,
   "personal": "veh-foyer-a13-a19",
   "family": "maison-foyer-a13-a19",
   "list": [
@@ -38,7 +166,7 @@
   "transfers": 2,
   "portions": [
     {
-      "age": 235.01785866421812,
+      "age": 505.1984653559843,
       "kind": "racines",
       "compartment": "roots",
       "market": {
@@ -50,7 +178,7 @@
       }
     },
     {
-      "age": 235.01785866421812,
+      "age": 505.1984653559843,
       "kind": "racines",
       "compartment": "roots",
       "market": {
@@ -62,7 +190,7 @@
       }
     },
     {
-      "age": 235.01785866421812,
+      "age": 505.1984653559843,
       "kind": "racines",
       "compartment": "roots",
       "market": {
@@ -74,7 +202,7 @@
       }
     },
     {
-      "age": 235.00650274216903,
+      "age": 509.24997569997674,
       "kind": "legumineuses",
       "compartment": "greens",
       "market": {
@@ -98,13 +226,13 @@
     "speed": 3.0000000000000004
   },
   "refrigerated": 4,
-  "deferred": 23,
+  "deferred": 26,
   "fridge": {
     "id": "domus-maison-foyer-a13-a19-fridge",
     "stock": 4,
     "open": false,
     "portion": {
-      "age": 235.01785866421812,
+      "age": 505.1984653559843,
       "kind": "racines",
       "compartment": "roots",
       "market": {
@@ -116,7 +244,7 @@
       }
     }
   },
-  "source": "6aead462e49c2b1309f2a7c8451601591eb7fee267eace8fea0588e58c43fc55",
+  "source": "501068ed2d7ed160ce73a60b03fdf5f6b47ea9ba3ec91613b0c7056224a62c6c",
   "node": "v24.24.0",
   "seed": 427,
   "agents": 60,
@@ -133,10 +261,10 @@
     "z": -34.42452285940811,
     "speed": 7
   },
-  "processCpuMs": 32334.211,
-  "marketElapsedMs": 161.23142899992945,
-  "marketMeanMs": 0.3205396202781898,
-  "marketMaxMs": 24.90354000000025,
+  "processCpuMs": 30421.628,
+  "marketElapsedMs": 131.4643820000183,
+  "marketMeanMs": 0.2613606003976507,
+  "marketMaxMs": 14.60446199999933,
   "reviews": 51,
   "harvested": 8,
   "sold": 4,
@@ -169,6 +297,9 @@
       "event": "picked",
       "actor": "a0",
       "lot": 1,
+      "crate": 1,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 4,
@@ -182,6 +313,9 @@
       "event": "picked",
       "actor": "a0",
       "lot": 2,
+      "crate": 2,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 4,
@@ -195,6 +329,9 @@
       "event": "loaded",
       "actor": "a0",
       "lot": 1,
+      "crate": 1,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 4,
@@ -208,6 +345,9 @@
       "event": "loaded",
       "actor": "a0",
       "lot": 2,
+      "crate": 2,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 4,
@@ -221,6 +361,9 @@
       "event": "unloaded",
       "actor": "a0",
       "lot": 1,
+      "crate": 1,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 4,
@@ -234,6 +377,9 @@
       "event": "unloaded",
       "actor": "a0",
       "lot": 2,
+      "crate": 2,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 4,
@@ -247,6 +393,9 @@
       "event": "received",
       "actor": "a0",
       "lot": 1,
+      "crate": 1,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 4,
@@ -260,6 +409,9 @@
       "event": "received",
       "actor": "a0",
       "lot": 2,
+      "crate": 2,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 4,
@@ -273,6 +425,9 @@
       "event": "restocking",
       "actor": "a0",
       "lot": 1,
+      "crate": 1,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 4,
@@ -286,6 +441,9 @@
       "event": "restocking",
       "actor": "a0",
       "lot": 2,
+      "crate": 2,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 4,
@@ -299,6 +457,9 @@
       "event": "displayed",
       "actor": "a0",
       "lot": 1,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 4,
@@ -312,6 +473,9 @@
       "event": "displayed",
       "actor": "a0",
       "lot": 2,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 4,
@@ -325,6 +489,9 @@
       "event": "paid",
       "actor": "a19",
       "lot": 3,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 3,
@@ -339,6 +506,9 @@
       "event": "paid",
       "actor": "a19",
       "lot": 4,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 1,
@@ -353,6 +523,9 @@
       "event": "packed",
       "actor": "a19",
       "lot": 3,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 3,
@@ -367,6 +540,9 @@
       "event": "packed",
       "actor": "a19",
       "lot": 4,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 1,
@@ -381,6 +557,9 @@
       "event": "collected",
       "actor": "a19",
       "lot": 3,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 3,
@@ -395,6 +574,9 @@
       "event": "collected",
       "actor": "a19",
       "lot": 4,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 1,
@@ -409,6 +591,9 @@
       "event": "chilled",
       "actor": "a19",
       "lot": 3,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 1,
       "kind": "racines",
       "n": 3,
@@ -423,6 +608,9 @@
       "event": "chilled",
       "actor": "a19",
       "lot": 4,
+      "crate": null,
+      "supply": 1,
+      "shop": "apr-shop",
       "batch": 2,
       "kind": "legumineuses",
       "n": 1,

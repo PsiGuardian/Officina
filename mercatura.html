@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MERCATURA IV · OFFICINA</title>
+<title>MERCATURA V · OFFICINA</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#142421;color:#f8eedb;font:16px/1.6 system-ui}a,small{color:#ebc48b}small{letter-spacing:.14em}h1,h2{font:normal clamp(34px,6vw,72px)/1.15 Georgia;margin:.4em 0}h2{font-size:30px}img{width:100%;border-radius:8px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1em;margin-block:2em}article{padding:1em;background:#213832;border-radius:8px}b{display:block;color:#ffcf80;font-size:26px}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #446056;padding:.55em 0}td:first-child{font-variant-numeric:tabular-nums}p{color:#c0d0c8}nav{display:flex;justify-content:space-between;flex-wrap:wrap}
+table{font-variant-numeric:tabular-nums}td,th{padding-right:1em}.scroll{overflow-x:auto}td:last-child{padding-right:0}strong{color:#ffcf80}
+@media(max-width:620px){body{font-size:14px}table{font-size:12px}td,th{padding-right:.4em}}
 </style>
-<nav><a href="./">← OFFICINA</a><small>MERCATURA IV · RIVAGE</small></nav>
-<h1>Abundantia · Le marché</h1>
+<nav><a href="./">← OFFICINA</a><small>MERCATURA V · RIVAGE</small></nav>
+<h1>Economia · Du champ au foyer</h1>
 <img src="./docs/mercatura/Abundantia.png" alt="Boutique et étal dans Blender">
 <nav>Mise en scène Blender, toit retiré <a href="./docs/mercatura/Boutique.png">Boutique ↗</a><a href="./docs/mercatura/Verger.png">Verger ↗</a> <a href="./docs/mercatura/Etal.png">Patron de l’étal ↗</a><a href="./docs/mercatura/Produits.png">Patrons des produits et contenants ↗</a></nav>
 <p id="basket"></p><section id="stats"></section>
+<h2>Deux commerces à Rivage</h2>
+<p id="competition"></p>
+<section id="pay"></section>
 <h2>Journal des transferts</h2>
 <p id="info">Lecture de l’essai enregistré…</p>
 <table><thead><tr><th>Temps</th><th>Opération</th><th>Produit</th><th>Habitant</th><th>Qté</th></tr></thead><tbody></tbody></table>
@@ -16,6 +21,10 @@
 <h2>Charge de la caisse</h2>
 <p>Quatre séries après préchauffage. Chaque foyer dispose d’un panier de quatre produits. Temps CPU moyen incluant les contrôles du banc, hors conduite et rendu.</p>
 <table><thead><tr><th>Habitants</th><th>Paniers</th><th>Doublons refusés</th><th>µs / panier</th></tr></thead><tbody id="load"></tbody></table>
+<h2>Simulation physique sous charge</h2>
+<p>Monde SCALA sans rendu, deux véhicules, un pas WORLD par seconde simulée et dix sous-pas VIATOR. La colonne « mobiles » compte les habitants dont la position a changé au moins une fois. Le temps par pas inclut le monde et la conduite. La dernière colonne isole le temps moyen du marché.</p>
+<div class="scroll"><table><thead><tr><th>Habitants</th><th>Mobiles</th><th>Durée simulée</th><th>Chargé</th><th>Réception</th><th>Pas médian</th><th>Marché / pas</th></tr></thead><tbody id="physics"></tbody></table></div>
+<p id="economy"></p>
 <script type="module">
 const products={racines:'Carottes',legumineuses:'Pois',pommes:'Pommes',poires:'Poires',tomates:'Tomates',salades:'Salades',patates:'Pommes de terre'};
 const labels={picked:'Récolte',loaded:'Chargement',unloaded:'Déchargement',received:'Réception',restocking:'Sortie de réserve',displayed:'Mise en rayon',paid:'Achat',packed:'Chargement du panier',collected:'Retrait du coffre',chilled:'Rangement au froid',stored:'Rangement au foyer',eaten:'Consommation'};
@@ -24,7 +33,7 @@ const info=document.querySelector('#info');
 try{
  const r=await (await fetch('./mercatura.json')).json();
  document.querySelector('#basket').textContent=r.list.map(o=>products[o.kind]+' × '+o.n).join(' · ')+' — '+r.personal+' · '+new Set(r.portions.map(o=>o.compartment)).size+' bacs au frais';
- for(const [name,value] of [['Récolte',r.harvested],['Livraison',fmt(r.delivery)+' m'],['Aller client',fmt(r.outbound)+' m'],['Retour chargé',fmt(r.inbound)+' m'],['Rangé au frais',r.refrigerated],['En rayon',r.totals.shelf??0],['Recette',r.receiptsCents+' c'],['Commission',r.store.wages+' c'],['Solde',r.netCents+' c'],['Ruptures',r.store.shortages],['Pertes',r.waste]]){
+ for(const [name,value] of [['Récolte',r.harvested],['Livraison',fmt(r.delivery)+' m'],['Aller client',fmt(r.outbound)+' m'],['Retour chargé',fmt(r.inbound)+' m'],['Rangé au frais',r.refrigerated],['En rayon',r.totals.shelf??0],['Recette',r.receiptsCents+' c'],['Commission',r.store.wages+' c'],['Variation de caisse',r.cashChange+' c'],['Ruptures',r.store.shortages],['Pertes',r.waste]]){
   const card=document.createElement('article');
   card.textContent=name;card.appendChild(document.createElement('b')).textContent=value;
   document.querySelector('#stats').append(card);
@@ -35,8 +44,26 @@ try{
   for(const value of [fmt(e.time)+' s',labels[e.event]??e.event,products[e.kind],r.actors.find(a=>a.id===e.actor)?.name??e.actor,e.n])row.insertCell().textContent=value;
  }
  document.querySelector('#control').textContent='Écart de stock de '+r.balance+' unité. Essai avec véhicule immobilisé, '+r.failure.totals.boot+' unités dans le coffre et '+(r.failure.totals.shelf??0)+' en rayon. Sur '+r.reviews+' révisions en '+r.steps+' pas, '+r.deferred+' ont évité la recherche de nouveaux candidats pendant les courses.';
+ const bench=await (await fetch('./economia.json')).json();
+ const alt=bench.rival;
+ if(alt.source!==r.source)throw Error('Versions incompatibles');
+ document.querySelector('#competition').textContent='Deux essais indépendants avec la même famille. Le premier commerce vend le panier '+r.receiptsCents+' c. Si sa trésorerie initiale est épuisée, son concurrent commande au producteur et vend les mêmes quantités '+alt.receiptsCents+' c. Les deux essais se terminent au réfrigérateur.';
+ const roles={farmer:'Récolte',driver:'Livraison',clerk:'Mise en rayon',cashier:'Caisse'};
+ for(const pay of r.economy.payroll){
+  const card=document.createElement('article');
+  card.textContent=roles[pay.role]+' · '+(r.actors.find(a=>a.id===pay.actor)?.name??pay.actor);
+  card.appendChild(document.createElement('b')).textContent=pay.cents+' c';
+  document.querySelector('#pay').append(card);
+ }
+ for(const b of [...bench.rows,...bench.extensions]){
+  const row=document.querySelector('#physics').insertRow();
+  for(const value of [fmt(b.population),fmt(b.moved),b.seconds+' s',fmt(b.distance)+' m',b.routeComplete?'8 unités':'En attente',fmt(b.medianMs)+' ms',fmt(b.timing.meanMs)+' ms'])row.insertCell().textContent=value;
+ }
  const load=await (await fetch('./abundantia.json')).json();
  if(load.source!==r.source)throw Error('Versions incompatibles');
+ const budgets=load.rows.at(-1).budgets;
+ const avg=arr=>arr.reduce((a,b)=>a+b)/arr.length;
+ document.querySelector('#economy').textContent='À 10 000 habitants, pour '+budgets.sample+' clients ayant besoin du budget commun, la vérification des fonds avec la revue des besoins passe de '+fmt(avg(budgets.direct))+' à '+fmt(avg(budgets.shared))+' ms CPU par série. Cette mesure porte uniquement sur la sélection des foyers.';
  for(const b of load.rows){
   const row=document.querySelector('#load').insertRow();
   for(const n of [b.population,b.orders,b.blocked,b.cpuUsPerOrder])row.insertCell().textContent=fmt(n);

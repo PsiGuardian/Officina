@@ -58,6 +58,17 @@ test('APR · géométrie du kit, patrons et visibilité du stock',{skip:!process
  assert.ok(building&&roof.visible);
  assert.equal(scene.getObjectByName('Poirier').children.filter(o=>o.name==='Poire'&&o.visible).length,2);
  camera.position.y=8;draw();assert.equal(roof.visible,false);
+ view.clear();
+ const shops=[{id:'s'},{id:'rival'}];
+ w.resources.push({id:'rival',x:10,z:0});
+ w.mercatura={...m,store:{},jobs:[],economy:{shops},lots:shops.map(({id},i)=>({id:i+1,n:1,kind:'tomates',place:'shelf',owner:id}))};
+ draw();await new Promise(resolve=>setImmediate(resolve));draw();
+ const stores=scene.children[0].children.filter(o=>o.userData.resourceId);
+ assert.equal(stores.length,2);
+ const buildings=stores.map(o=>o.getObjectByName('Boutique'));
+ assert.ok(buildings[0]&&buildings[1]&&buildings[0]!==buildings[1]);
+ const groups=scene.children[0].children.slice(-2);
+ assert.equal(groups[1].position.x-groups[0].position.x,10);
  view.clear();assert.equal(scene.children.length,0);
 });
 test('APR · bilan du trajet publié',async()=>{
@@ -70,7 +81,7 @@ test('APR · bilan du trajet publié',async()=>{
 
 test('Courses · le même client roule, charge, décharge et range au froid',async()=>{
  const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
- assert.equal(r.version,4);
+ assert.equal(r.version,5);
  assert.ok(r.outbound>60&&r.inbound>60&&r.customerReload.speed>0);
  assert.ok(r.deferred>0&&r.deferred<=r.reviews);
  const food=r.fridge.portion,events=r.events.filter(e=>e.lot===food.market.id);
@@ -106,7 +117,7 @@ test('ABUNDANTIA · caisse, inventaire et campagnes de charge',async()=>{
  const r=await get('mercatura'),load=await get('abundantia');
  assert.equal(load.source,r.source);
  if(process.env.OFFICINA_ORIGINS)assert.equal(hash(await readFile(resolve(root,'SHA256SUMS'))),load.source);
- assert.equal(r.store.wages+r.netCents,r.receiptsCents);
+ assert.equal(r.store.wages+r.afterCommission,r.receiptsCents);
  assert.equal(r.store.deliveries,1);assert.ok(r.store.wages>0);
  assert.deepEqual(load.rows.map(o=>o.population),[2400,5000,10000]);
  for(const row of load.rows){
@@ -114,4 +125,63 @@ test('ABUNDANTIA · caisse, inventaire et campagnes de charge',async()=>{
   assert.equal(row.units,4*row.orders);assert.equal(row.blocked,row.orders);
   assert.ok(row.cpuUsPerOrder>0);
  }
+});
+
+test('ECONOMIA · réception, rémunérations, bilan monétaire et froid',async()=>{
+ const r=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
+ const e=r.economy,o=e.orders[0],s=e.shops[0];
+ assert.equal(e.shops.length,2);
+ assert.equal(r.initialCents,r.finalCents);
+ assert.deepEqual(e.payroll.map(p=>p.role),['farmer','driver','clerk','cashier']);
+ const retail=e.payroll.filter(p=>p.role!=='farmer').reduce((n,p)=>n+p.cents,0);
+ assert.equal(r.cashChange,r.receiptsCents-o.paid-retail);
+ assert.equal(s.cash,2000+r.cashChange);
+ assert.ok(s.cooler.cold.spentJ>0);
+ assert.equal(o.state,'received');assert.equal(o.quantity,8);
+ for(const event of ['picked','loaded','unloaded','received']){
+  const rows=r.events.filter(x=>x.event===event);
+  assert.deepEqual(rows.map(x=>x.crate),o.crates);
+  assert.ok(rows.every(x=>x.supply===o.id&&x.shop===s.id));
+ }
+ const load=JSON.parse(await readFile(new URL('../abundantia.json',import.meta.url)));
+ for(const {budgets} of load.rows){
+  assert.equal(budgets.sample,128);
+  assert.equal(budgets.direct.length,4);assert.equal(budgets.shared.length,4);
+ }
+});
+
+test('ECO-09 · WORLD et VIATOR, états observés sous charge',async()=>{
+ const report=JSON.parse(await readFile(new URL('../economia.json',import.meta.url)));
+ assert.deepEqual(report.rows.map(r=>r.population),[2400,5000,10000]);
+ assert.ok(report.extensions.some(r=>r.population===2400&&r.routeComplete));
+ for(const r of [...report.rows,...report.extensions]){
+  assert.equal(r.balance,0);
+  assert.ok(r.moved>0&&r.moved<=r.population);
+  assert.equal(r.timing.count,r.steps);
+  assert.equal(r.substeps,10*r.steps);
+  assert.ok(r.peak<=.700001&&r.distance<=r.loadedSteps*.700001);
+  assert.equal(r.crates,2);
+  assert.equal(r.events.filter(e=>e.event==='loaded').length,2);
+  assert.equal(r.routeComplete,r.deliveries===1);
+  assert.equal(Object.values(r.totals).reduce((a,b)=>a+b,0),8);
+  if(r.routeComplete)assert.ok(r.distance>130&&r.totals.reserve===8);
+  else assert.ok(!r.events.some(e=>e.event==='received'));
+  if(process.env.OFFICINA_ORIGINS)for(const [name,sha] of Object.entries(r.sources)){
+   assert.equal(hash(await readFile(resolve(root,'src/'+name+'.js'))),sha);
+  }
+ }
+});
+
+test('ECO-08 · défaillance du premier magasin et achat réel chez le concurrent',async()=>{
+ const {rival}=JSON.parse(await readFile(new URL('../economia.json',import.meta.url)));
+ const normal=JSON.parse(await readFile(new URL('../mercatura.json',import.meta.url)));
+ assert.equal(normal.source,rival.source);assert.notEqual(normal.outlet,rival.outlet);
+ assert.deepEqual(normal.list,rival.list);
+ assert.equal(rival.economy.shops[0].cash,0);
+ assert.equal(rival.economy.shops[0].received,0);
+ assert.equal(rival.economy.shops[1].received,8);
+ assert.equal(rival.store.ledger[0].shop,rival.outlet);
+ assert.equal(rival.initialCents,rival.finalCents);
+ assert.ok(rival.receiptsCents<normal.receiptsCents);
+ assert.equal(rival.refrigerated,rival.sold);assert.equal(rival.balance,0);
 });
