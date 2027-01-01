@@ -1,14 +1,49 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MERCATURA VI · OFFICINA</title>
+<title>MERCATURA VII · OFFICINA</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#142421;color:#f8eedb;font:16px/1.6 system-ui}a,small{color:#ebc48b}small{letter-spacing:.14em}h1,h2{font:normal clamp(34px,6vw,72px)/1.15 Georgia;margin:.4em 0}h2{font-size:30px}img{width:100%;border-radius:8px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1em;margin-block:2em}article{padding:1em;background:#213832;border-radius:8px}b{display:block;color:#ffcf80;font-size:26px}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #446056;padding:.55em 0}td:first-child{font-variant-numeric:tabular-nums}p{color:#c0d0c8}nav{display:flex;justify-content:space-between;flex-wrap:wrap}
 table{font-variant-numeric:tabular-nums}td,th{padding-right:1em}.scroll{overflow-x:auto}td:last-child{padding-right:0}strong{color:#ffcf80}
 @media(max-width:620px){body{font-size:14px}table{font-size:12px}td,th{padding-right:.4em}}
 details{border-block-start:1px solid #446056;padding:1em 0}summary{cursor:pointer;color:#ffcf80;font-weight:bold}#logistics{margin-top:1.75em}#logistics section{margin:1em 0}
 </style>
-<nav><a href="./">← OFFICINA</a><small>MERCATURA VI · RIVAGE</small></nav>
-<h1>Logistica · Livraisons à Rivage</h1>
+<nav><a href="./">← OFFICINA</a><small>MERCATURA VII · RIVAGE</small></nav>
+<h1>Consumptio · À la table des habitants</h1>
+<p>Du panier à l’assiette, les habitants composent un repas avec les produits disponibles. Le ragoût associe racines et légumineuses. À défaut, deux produits peuvent suffire pour une poêlée.</p>
+<div id="consumption" aria-live="polite">Lecture des mesures…</div>
+<details><summary>Contrôles du repas et de la conservation</summary><ul id="mealChecks"></ul>
+<p>Les postes de travail sont préparés pour isoler chaque geste. Le test du repas commence avec quatre produits au frais et deux convives disponibles à table.</p></details>
+<p><a href="consumptio.json">Mesures brutes et empreintes</a> · <a href="docs/MERCATURA.md">Protocole</a></p>
+<script type="module">
+const output=document.querySelector('#consumption');
+try{
+ const response=await fetch('./consumptio.json');
+ if(!response.ok)throw Error();
+ const report=await response.json(),pairs=report.after.pairs;
+ const median=key=>pairs.map(p=>p[key].cpuMs).sort((a,b)=>a-b)[Math.floor(pairs.length/2)];
+ const total=r=>r.cycles.reduce((n,c)=>n+c.cpuMs,0);
+ const table=document.createElement('table');
+ for(const [i,row] of [
+  ['Rivage · 240 habitants','Avant','Après'],
+  ['Besoins · CPU médian pour 32 bilans (ms)',median('before'),median('after')],
+  ['Monde · CPU cumulé sur six pas (ms)',total(report.before),total(report.after)],
+  ['Habitants en mouvement',report.before.moved,report.after.moved]
+ ].entries()){
+  const tr=table.insertRow();
+  for(const field of row){
+   const cell=document.createElement(i?'td':'th');tr.append(cell);
+   cell.textContent=field.toLocaleString('fr-FR',{maximumFractionDigits:3});
+  }
+ }
+ output.className='scroll';output.replaceChildren(table);
+ for(const check of report.checks){
+  const li=document.createElement('li');li.textContent=check;document.querySelector('#mealChecks').append(li);
+ }
+}catch{output.textContent='Mesures indisponibles. Vérifier le fichier consumptio.json et le serveur HTTP.';}
+</script>
+<p>Le calcul des besoins s’accélère. Le coût total augmente sur ce court démarrage. Le rendu logiciel avec ressources manquantes ne permet pas de valider la cible de 60 images/s.</p>
+<h2>Logistica · Livraisons à Rivage</h2>
+
 <img src="./docs/mercatura/Abundantia.png" alt="Boutique et étal dans Blender">
 <nav>Mise en scène Blender, toit retiré <a href="./docs/mercatura/Boutique.png">Boutique ↗</a><a href="./docs/mercatura/Verger.png">Verger ↗</a> <a href="./docs/mercatura/Etal.png">Patron de l’étal ↗</a><a href="./docs/mercatura/Produits.png">Patrons des produits et contenants ↗</a></nav>
 <div id="logistics" aria-live="polite"></div>

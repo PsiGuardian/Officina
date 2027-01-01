@@ -198,7 +198,9 @@ test('ECO-08 · défaillance du premier magasin et achat réel chez le concurren
 test('LOGISTICA · arrêt prolongé, reprise et déroutement à Rivage',async()=>{
  const data=JSON.parse(await readFile(new URL('../logistica.json',import.meta.url)));
  assert.equal(data.version,6);
- if(process.env.OFFICINA_ORIGINS)assert.equal(hash(await readFile(resolve(root,'SHA256SUMS'))),data.source);
+ // Frozen VI run. The current manifest is verified by consumptio.test.mjs.
+ assert.equal(hash(await readFile(new URL('../logistica.json',import.meta.url))),'0ff4eab84ee091eef4d463120d4f13f106d40ed855544050dbad8f8088469b16');
+ assert.equal(data.source,'e9e0afb6b642b60261eee8ea32321c9a7e9356af58f6313d5ba32e33a492f3dc');
  const [held,diverted]=data.rows;
  assert.equal(held.restored,true);
  assert.ok(held.log.some(e=>e.reason==='pedestrian-contact'));

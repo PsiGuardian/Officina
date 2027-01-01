@@ -1,3 +1,38 @@
+# MERCATURA VII · CONSUMPTIO
+
+La page mercatura.html lit consumptio.json. Les cinq contrôles CNS du jeu couvrent le besoin individuel, les préférences, la liste et les arbitrages, le ragoût servi à deux, la poêlée de secours et la conservation des portions HABITARE. Le banc appelle directement Origins. La mesure du monde ne rejoue pas le scénario de cuisine.
+
+## LEVITAS · Rivage, 240 habitants en mouvement
+
+Node 24.24, graine 427, 204 habitants et 36 régionaux, sans animaux. Six pas de 0,5 s et cinq appels VIATOR de 0,1 s par pas. Deux exécutions consécutives, version antérieure puis candidate. La section initial conserve aussi les premiers relevés, plus sensibles aux autres processus. Le CPU cumule les fils du processus. Les durées murales sont distinctes.
+
+| Mesure | Avant | Après |
+|---|---:|---:|
+| Modules JS concernés, octets | 197 023 | 202 888 |
+| Initialisation du banc, ms | 5 980 | 5 065 |
+| CPU des six pas, ms | 3 862 | 4 453 |
+| Pas le plus long, ms | 1 644 | 1 852 |
+| Temps MERCATURA cumulé, ms | 17,10 | 19,15 |
+| Pic RSS, Kio | 165 516 | 173 868 |
+| Tas JS en fin de mesure, Mo | 71,87 | 60,71 |
+| CPU médian de 32 bilans, ms | 2,489 | 1,587 |
+
+Après trois séries de chauffe, neuf paires alternées sur le même état, avec 22 528 unités de demande cumulées par lot de 32 bilans dans les deux versions. La médiane baisse de 36,2 % sur ce calcul. Le CPU total augmente de 15,3 % sur cette fenêtre de démarrage. La dispersion et la courte durée ne permettent ni attribution causale de cette hausse, ni conclusion en régime établi. Les variations nettes du tas incluent le ramasse-miettes et ne comptent pas les allocations.
+
+Chromium logiciel SwiftShader, 880 × 510, 240 humains, premières sept images, 0,96 puis 0,60 image/s sur les six intervalles. Plus long intervalle de 3 810 puis 5 839 ms. À la sixième image, 252 appels et 107 250 triangles dans chaque cas. Plusieurs dizaines de ressources absentes dont GLB et textures, chargement asynchrone différent, temps GPU et VRAM inconnus. Ces données de secours ne qualifient ni la fidélité graphique ni les 60 images/s.
+
+L’index des frigos évite le parcours des autres ressources. Les budgets et déficits sont partagés pendant une revue, les prix pendant un panier. Les contrôles physiques et le paiement restent actifs. Aucun traitement périodique global ajouté. La mise en commun de ces petits objets temporaires augmenterait le risque de conserver des réservations périmées, sans gain mesuré. Aucun changement de scène, maillage ou son. Culling, instancing, LOD, imposteurs, éclairage précalculé, quantification, génération, Meshopt, KTX2 et synthèse audio restent inchangés. Aucun changement du bundler ou des trajectoires.
+
+## Reproduction
+
+Depuis OFFICINA avec les modules de jeu accessibles et une copie de la révision précédente dans ../origins-avant. Utiliser Node 24. Le script émet un relevé individuel. Le rapport publié réunit les deux relevés, les contrôles du jeu et les mesures de rendu.
+
+    OFFICINA_ORIGINS=../origins-avant node tools/consumptio.mjs
+    OFFICINA_ORIGINS=../arkhe-origins CNS_BASE=../origins-avant node tools/consumptio.mjs
+    OFFICINA_ORIGINS=../arkhe-origins node --test --test-name-pattern='CONSUMPTIO|LOGISTICA' tests/{mercatura,consumptio}.test.mjs
+
+La vérification du manifeste courant porte sur VII. Le relevé VI conserve sa propre empreinte et sa référence d’origine.
+
 # MERCATURA VI · LOGISTICA
 
 La page mercatura.html présente les trajectoires mesurées à Rivage, le journal des arrêts et reprises, la réception, le paiement et la consommation d'énergie du caisson. Le rapport logistica.json est rattaché à l'empreinte du manifeste d'Origins.
