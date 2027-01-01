@@ -1,0 +1,286 @@
+{
+  "origins": "0.1.63-dev.130.85",
+  "base": "878eb603bd04941910746472388f18ecbc2cf5b72e9802626abe0cd2f9b5a711",
+  "officina": "0.75.0",
+  "officinaBase": "a89968fa82b88fa7d77196a2cf96dc402366824a",
+  "sha256": {
+    "package.json": "e0fd461c8d468062dc6e3b070527920d4a0b6023116cca5071e8843db81dd22f",
+    "tools/renderis.mjs": "00ee73ada8e45bab769e8f87e7890bfd7f205d8501fad066697e904cd7c53d66",
+    "tools/renderis-gl.js": "91b491ca75e6772f16c093adb77d22a4cea41dd4eba5a8cd02caf61b8b3d9855"
+  },
+  "originsManifest": "354749656108b1caa7350c282ac1666139625d8e9e3819c1eb3cd62169bc6b28",
+  "bundleBytes": [
+    3152774,
+    3154499
+  ],
+  "bench": {
+    "city": {
+      "population": 240,
+      "humans": 276,
+      "runs": 20,
+      "elapsed": 10,
+      "hash": "5df27f437ff97aa72077ab259883af74a90bc9f167544e7212d7e3fb2ebcb610",
+      "position": [
+        -40.10345077235252,
+        15.797941735833763
+      ],
+      "metrics": {
+        "mainCpuMs": {
+          "before": 2822.9360000000006,
+          "after": 1404.67,
+          "reductionPct": 50.24
+        },
+        "peakCityBlockMs": {
+          "before": 142.97556899999927,
+          "after": 66.31225300000006,
+          "reductionPct": 53.62
+        },
+        "processCpuMs": {
+          "before": 18966.059,
+          "after": 9362.01,
+          "reductionPct": 50.64
+        },
+        "elapsedMs": {
+          "before": 9154.358108,
+          "after": 4990.422735,
+          "reductionPct": 45.49
+        }
+      }
+    },
+    "before": {
+      "visible": "9db47e42c35e0ce6831f94161a7cfacc3c53ea652cdbdf5dc15342a59e510840",
+      "cpuMs": 830.949,
+      "p95": 20.247382000000016,
+      "max": 87.07207000000017,
+      "peakCm": 12.43000000000003,
+      "rmsCm": 1.7970781841645045,
+      "stopM": 0
+    },
+    "after": {
+      "visible": "9db47e42c35e0ce6831f94161a7cfacc3c53ea652cdbdf5dc15342a59e510840",
+      "cpuMs": 113.449,
+      "p95": 4.038568999999825,
+      "max": 8.540165000000002,
+      "peakCm": 9.582269823274503,
+      "rmsCm": 1.1093888375116023,
+      "stopM": 0
+    },
+    "cpuGainPct": 86.3470561971914
+  },
+  "pbrPairsSubmitAndReadbackMs": [
+    [
+      [
+        905.2999999970198,
+        1711.2999999970198
+      ],
+      [
+        769.3000000007451,
+        1800.4000000022352
+      ]
+    ],
+    [
+      [
+        848.3000000007451,
+        1695.300000000745
+      ],
+      [
+        630.1999999992549,
+        1414.1000000014901
+      ]
+    ],
+    [
+      [
+        769.1999999992549,
+        1848.5999999977648
+      ],
+      [
+        588.6999999992549,
+        1693.1000000014901
+      ]
+    ],
+    [
+      [
+        691.6999999992549,
+        1729.4000000022352
+      ],
+      [
+        643.5,
+        1678.199999999255
+      ]
+    ],
+    [
+      [
+        1029.2000000029802,
+        2023.2000000029802
+      ],
+      [
+        795.2999999970198,
+        2075.7999999970198
+      ]
+    ],
+    [
+      [
+        888.6999999992549,
+        2031.9000000022352
+      ],
+      [
+        889.6000000014901,
+        1951.1000000014901
+      ]
+    ]
+  ],
+  "medians": [
+    [
+      868.5,
+      1789.0
+    ],
+    [
+      706.4,
+      1746.75
+    ]
+  ],
+  "world": {
+    "before": {
+      "humans": "276 humains · 0 animaux",
+      "frames": 25,
+      "firstFrameMs": 10997,
+      "fps": 0.1382,
+      "worstMs": 29491,
+      "medianGapMs": 2074.3,
+      "missing": 36,
+      "heapPeakBytes": 247179771,
+      "graphicsEstimatePeakBytes": 139532513,
+      "gpuMs": null,
+      "meanCalls": 528.6,
+      "meanTriangles": 798056,
+      "getProgramInfoLog": [
+        77,
+        38824.3,
+        18284.8
+      ],
+      "clientWaitSync": null,
+      "texSubImage2D": [
+        699,
+        1022.6,
+        208
+      ],
+      "renderSubmit": [
+        24,
+        45962.1,
+        18856.7
+      ],
+      "renderAgents": [
+        24,
+        8498.1,
+        678.4
+      ],
+      "renderCamera": [
+        24,
+        984.8,
+        99.7
+      ],
+      "rd": null,
+      "steps": 9,
+      "retries": 0,
+      "routes": {
+        "abandoned": 0,
+        "fallbacks": 0,
+        "requested": 19,
+        "shared": 0,
+        "completed": 19,
+        "cancelled": 0,
+        "hits": 9,
+        "slices": 177,
+        "overruns": 118,
+        "totalMs": 834.3000000007451,
+        "maxMs": 29.399999998509884,
+        "steps": 23996,
+        "lastMs": 0,
+        "maxQueue": 5,
+        "waiting": 0
+      },
+      "elapsed": 4.5,
+      "position": [
+        -40.10345077235252,
+        2.2001817358240046
+      ]
+    },
+    "after": {
+      "humans": "276 humains · 0 animaux",
+      "frames": 25,
+      "firstFrameMs": 18040,
+      "fps": 0.1765,
+      "worstMs": 26409,
+      "medianGapMs": 1790.3,
+      "missing": 34,
+      "heapPeakBytes": 253269000,
+      "graphicsEstimatePeakBytes": 133613710,
+      "gpuMs": null,
+      "meanCalls": 430.3,
+      "meanTriangles": 605466,
+      "getProgramInfoLog": [
+        75,
+        44634.1,
+        17349
+      ],
+      "clientWaitSync": [
+        24,
+        0.2,
+        0.1
+      ],
+      "texSubImage2D": [
+        570,
+        874.0,
+        100.6
+      ],
+      "renderSubmit": [
+        23,
+        52718.4,
+        17826.3
+      ],
+      "renderAgents": [
+        23,
+        7710.3,
+        856.3
+      ],
+      "renderCamera": [
+        23,
+        779.0,
+        84.1
+      ],
+      "rd": {
+        "batches": 8,
+        "prepared": 62,
+        "deferred": 255,
+        "busyFrames": 19,
+        "maxAge": 4,
+        "busy": true
+      },
+      "steps": 6,
+      "retries": 0,
+      "routes": {
+        "abandoned": 0,
+        "fallbacks": 0,
+        "requested": 13,
+        "shared": 0,
+        "completed": 11,
+        "cancelled": 0,
+        "hits": 3,
+        "slices": 161,
+        "overruns": 127,
+        "totalMs": 1225.5000000111759,
+        "maxMs": 35.399999998509884,
+        "steps": 17648,
+        "lastMs": 0,
+        "maxQueue": 3,
+        "waiting": 2
+      },
+      "elapsed": 3,
+      "position": [
+        -40.10345077235252,
+        2.4879417358338425
+      ]
+    }
+  },
+  "notes": "SwiftShader 880 × 510, décors incomplets. Séries WebGL et METRIA en nombre, cumul et maximum en ms. Pas de temps GPU matériel."
+}
