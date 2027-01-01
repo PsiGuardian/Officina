@@ -1,3 +1,45 @@
+# MERCATURA VIII · CULINA et LECTUS
+
+Ouvrir lectus.html à partir du serveur OFFICINA puis choisir les fichiers GLB d’Origins (assets/culina). Quand les deux dépôts sont servis côte à côte, le chargement est automatique. Le changement de couleur cible seulement Housse. L’atelier propose une vue de dessus, une vue en perspective, une caméra libre et les deux niveaux de détail.
+
+## Lits à l’échelle réelle
+
+| Matelas | Enveloppe avec linge, cm | Triangles proches | Triangles éloignés | Poids proche / éloigné |
+|---|---|---:|---:|---:|
+| 90 × 200 | 106,9 × 217,7 | 13 728 | 2 436 | 326 / 69 Kio |
+| 140 × 200 | 156,7 × 217,7 | 15 552 | 2 796 | 369 / 78 Kio |
+
+Deux patrons de six vues ont précédé le modèle maître paramétrique tools/lectus.py. Le rendu de contrôle est produit par réimport des GLB dans Blender. Les cinq maillages par modèle incluent un matelas indépendant et une couette à normales de tissu. Les pieds, le cadre et les oreillers restent fixes. L’animation de couchage appartient au personnage. La collision simplifiée suit le couchage au rez-de-chaussée et le cadre à l’étage, sans collision souple du linge. Les volumes textiles dépassent des emprises rigides.
+
+## Contrôles courts
+
+Les 240 places de couchage du rez-de-chaussée ont une approche accessible à l’initialisation et leurs identifiants sont conservés dans le jeu. Les tests relisent une sauvegarde et vérifient le nombre de places. Le contrôle WebGL des trois instances de chambre a vérifié la housse terre cuite sur les deux tailles puis le démontage. Les 32 contrôles ciblés du jeu incluent le repas interrompu, les quantités, la reprise des deux cuissons, les ustensiles absents, le rejet des aliments brûlés ou périmés et les deux orientations de façade.
+
+## LEVITAS
+
+Comparaison alternée sur le même état, après deux tours de chauffe, sept paires de huit recherches sur chacun des 121 comptoirs. La médiane CPU de 968 recherches de couteau passe de 77,528 à 4,284 ms (−94,5 %). Ce résultat est local au banc de recherche. Les quantités, supports et détenteurs restent lus en direct.
+
+| Monde libre, graine 427, 240 humains mobiles | Avant | Après |
+|---|---:|---:|
+| Initialisation du banc Node, ms | 11 360 | 15 391 |
+| CPU des six pas, ms | 9 845 | 15 510 |
+| Pas le plus lent, ms | 3 491 | 9 540 |
+| Pic RSS, Kio | 165 524 | 172 840 |
+| Tas en fin de fenêtre, Mo | 43,24 | 63,40 |
+| Appels à la sixième image, navigateur | 252 | 252 |
+| Triangles à la sixième image | 107 250 | 107 274 |
+| Images/s sur cinq intervalles de démarrage | 1,24 | 0,50 |
+| Intervalle maximal, ms | 2 261 | 6 445 |
+
+Le coût global augmente dans cette fenêtre. Les relevés initiaux dans culina.json illustrent une forte variabilité. Les mesures précèdent l’intégration de LEVITAS VII et la dernière correction de sélection des ingrédients. La comparaison navigateur a précédé l’indexation finale. Les quatre GLB sont testés séparément. Le démarrage de Rivage en rendu logiciel SwiftShader 880 × 510 ne charge pas tous les modèles et textures du jeu. Les scènes ne sont donc pas représentatives du rendu complet. GPU, VRAM, allocations cumulées, performances stabilisées et objectif de 60 images/s restent à qualifier.
+
+Indexation par foyer, mise en commun des géométries, cache borné de quatre sources, changement de LOD avec hystérésis et montage de la seule maison visitée. Les tris de vaisselle sont effectués à la reconstruction de l’index. Le vieillissement parcourt les seules assiettes chargées. Le filtrage de caméra existant reste actif. Aucun bénéfice établi pour des imposteurs, de l’occlusion supplémentaire, du baking, des pools supplémentaires, de la quantification ou un second générateur en jeu. Aucune modification audio ou du bundler. Texture normale procédurale de 64 pixels de côté. Aucun décodeur Meshopt ou KTX2 supplémentaire imposé. Les maîtres restent reproductibles avec Python et NumPy.
+
+    python tools/lectus.py ../arkhe-origins/assets/culina
+    blender -b -P tools/lectus-render.py -- ../arkhe-origins/assets/culina Rendu.png
+    CUL_BASE=../origins-avant OFFICINA_ORIGINS=../arkhe-origins node tools/culina.mjs
+    OFFICINA_ORIGINS=../arkhe-origins node --test tests/{lectus,consumptio}.test.mjs
+
 # MERCATURA VII · CONSUMPTIO
 
 La page mercatura.html lit consumptio.json. Les cinq contrôles CNS du jeu couvrent le besoin individuel, les préférences, la liste et les arbitrages, le ragoût servi à deux, la poêlée de secours et la conservation des portions HABITARE. Le banc appelle directement Origins. La mesure du monde ne rejoue pas le scénario de cuisine.

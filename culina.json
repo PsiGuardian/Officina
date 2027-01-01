@@ -1,0 +1,1055 @@
+{
+  "version": 8,
+  "assets": {
+    "Lit-140-LOD0.glb": {
+      "sha256": "8cb636803022eaa785ea0be0031f20deb3a417e166d08f056bb9c3202e2e14e9",
+      "bytes": 377844,
+      "triangles": 15552,
+      "extentXZ": [
+        1.5674,
+        2.1773
+      ]
+    },
+    "Lit-140-LOD1.glb": {
+      "sha256": "a5077472b633c5094c25677a04c4311aded9b8032db64343395d833aa7706169",
+      "bytes": 80244,
+      "triangles": 2796,
+      "extentXZ": [
+        1.5663,
+        2.1772
+      ]
+    },
+    "Lit-90-LOD0.glb": {
+      "sha256": "e8e13df427faab316849d2919ab786e2d52eab0131e8c4ee7aa97bec88cd1c3a",
+      "bytes": 333980,
+      "triangles": 13728,
+      "extentXZ": [
+        1.0686,
+        2.1773
+      ]
+    },
+    "Lit-90-LOD1.glb": {
+      "sha256": "ddead7309760b33c9ddbdafa9a5dd8f2a636e177d69109c7e708a01d12578c3d",
+      "bytes": 70700,
+      "triangles": 2436,
+      "extentXZ": [
+        1.0632,
+        2.1774
+      ]
+    }
+  },
+  "source": "866a5223ca1e1d7267c4d019495e376b722fa3d3e2c8248be1f89e25cc82d0d5",
+  "kitchen": {
+    "version": 8,
+    "reachable": 240,
+    "places": 240,
+    "counters": 121,
+    "pairs": [
+      {
+        "before": 100.733,
+        "after": 0.326
+      },
+      {
+        "before": 87.114,
+        "after": 0.328
+      },
+      {
+        "before": 77.528,
+        "after": 9.215
+      },
+      {
+        "before": 57.818,
+        "after": 4.284
+      },
+      {
+        "before": 56.983,
+        "after": 4.744
+      },
+      {
+        "before": 75.073,
+        "after": 21.119
+      },
+      {
+        "before": 84.238,
+        "after": 0.157
+      }
+    ]
+  },
+  "before": {
+    "version": 7,
+    "files": {
+      "world": {
+        "size": 72023,
+        "hash": "195e6e55087346818f7a60a47fe7d9ff690221a62d2bf465d59945e31904adf9"
+      },
+      "mercatura": {
+        "size": 43634,
+        "hash": "c377664000421e553a9a6fda15ffcde4014c5905c1467b7569dff694f16fe2f5"
+      },
+      "habitare-model": {
+        "size": 39669,
+        "hash": "6bd220ec1010061cf9f104c79bdf3b24b33a93629e9b6a8d349998fed34a01ca"
+      },
+      "nutrition-condition": {
+        "size": 2914,
+        "hash": "140e090f5e9250e563953f05b9f0431dad2108da218142adf72d2f1d26599ab8"
+      },
+      "household": {
+        "size": 36397,
+        "hash": "891c3f98b524779507f0ab15e4151f260288280b4c74774c48363ccac741d9c7"
+      },
+      "household-thermal": {
+        "size": 5598,
+        "hash": "8d95ba1bd546b3cf9902da8246633ae822edc7510ae0e29d5d57bf5523a98ebd"
+      },
+      "consumptio": {
+        "size": 2653,
+        "hash": "90b5d411a2d04cf42b646b2b59efc71b1e6a09c3dd1f4a765529de634fac59ff"
+      }
+    },
+    "node": "v24.24.0",
+    "population": 240,
+    "moved": 240,
+    "seed": 427,
+    "seconds": 3,
+    "loadMs": 11360.215929,
+    "cycles": [
+      {
+        "cpuMs": 7514.886,
+        "ms": 3490.5728099999997
+      },
+      {
+        "cpuMs": 509.766,
+        "ms": 297.5835019999995
+      },
+      {
+        "cpuMs": 854.891,
+        "ms": 458.9788359999984
+      },
+      {
+        "cpuMs": 339.57,
+        "ms": 277.0540660000006
+      },
+      {
+        "cpuMs": 319.194,
+        "ms": 192.21214099999997
+      },
+      {
+        "cpuMs": 306.243,
+        "ms": 193.89738999999827
+      }
+    ],
+    "demand": [
+      {
+        "cpuMs": 7.38,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 25.882,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 12.359,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 9.898,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 19.864,
+        "portions": 22528
+      }
+    ],
+    "market": {
+      "count": 6,
+      "totalMs": 23.9821669999983,
+      "meanMs": 3.99702783333305,
+      "maxMs": 23.78043499999876,
+      "failures": 0,
+      "hist": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50UpperMs": 0.1,
+      "p95UpperMs": 23.78043499999876,
+      "p99UpperMs": 23.78043499999876,
+      "over16_67ms": 1,
+      "over16_67Share": 0.16666666666666666,
+      "over33_34ms": 0,
+      "over50ms": 0
+    },
+    "totalCpuMs": 25633.593,
+    "memory": {
+      "rss": 169496576,
+      "heapTotal": 110899200,
+      "heapUsed": 43244496,
+      "external": 4755989,
+      "arrayBuffers": 787925
+    },
+    "maxRSS": 165524
+  },
+  "after": {
+    "version": 7,
+    "files": {
+      "world": {
+        "size": 72156,
+        "hash": "484b67fb76a62b97457573e6f6bdb066a24c107258988d83b1bd158d932e33b3"
+      },
+      "mercatura": {
+        "size": 43634,
+        "hash": "c377664000421e553a9a6fda15ffcde4014c5905c1467b7569dff694f16fe2f5"
+      },
+      "habitare-model": {
+        "size": 39669,
+        "hash": "6bd220ec1010061cf9f104c79bdf3b24b33a93629e9b6a8d349998fed34a01ca"
+      },
+      "nutrition-condition": {
+        "size": 2914,
+        "hash": "140e090f5e9250e563953f05b9f0431dad2108da218142adf72d2f1d26599ab8"
+      },
+      "household": {
+        "size": 37841,
+        "hash": "434a0bdb6bc2439b902c696a7e5b5937aed14fc85c03cf1da3cac4107dd317d0"
+      },
+      "household-thermal": {
+        "size": 5598,
+        "hash": "8d95ba1bd546b3cf9902da8246633ae822edc7510ae0e29d5d57bf5523a98ebd"
+      },
+      "consumptio": {
+        "size": 2653,
+        "hash": "90b5d411a2d04cf42b646b2b59efc71b1e6a09c3dd1f4a765529de634fac59ff"
+      }
+    },
+    "node": "v24.24.0",
+    "population": 240,
+    "moved": 240,
+    "seed": 427,
+    "seconds": 3,
+    "loadMs": 15390.535259,
+    "cycles": [
+      {
+        "cpuMs": 13111.633,
+        "ms": 9539.596903
+      },
+      {
+        "cpuMs": 423.155,
+        "ms": 253.19140400000106
+      },
+      {
+        "cpuMs": 448.763,
+        "ms": 452.84432000000015
+      },
+      {
+        "cpuMs": 491.851,
+        "ms": 498.060846999997
+      },
+      {
+        "cpuMs": 460.955,
+        "ms": 444.50243799999953
+      },
+      {
+        "cpuMs": 573.561,
+        "ms": 381.96762300000046
+      }
+    ],
+    "demand": [
+      {
+        "cpuMs": 47.028,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 21.322,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 21.611,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 23.215,
+        "portions": 22528
+      },
+      {
+        "cpuMs": 20.715,
+        "portions": 22528
+      }
+    ],
+    "market": {
+      "count": 6,
+      "totalMs": 66.34049100000084,
+      "meanMs": 11.05674850000014,
+      "maxMs": 59.65428900000006,
+      "failures": 0,
+      "hist": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50UpperMs": 0.1,
+      "p95UpperMs": 59.65428900000006,
+      "p99UpperMs": 59.65428900000006,
+      "over16_67ms": 1,
+      "over16_67Share": 0.16666666666666666,
+      "over33_34ms": 1,
+      "over50ms": 1
+    },
+    "totalCpuMs": 36632.491,
+    "memory": {
+      "rss": 176988160,
+      "heapTotal": 114307072,
+      "heapUsed": 63395136,
+      "external": 4950929,
+      "arrayBuffers": 982865
+    },
+    "maxRSS": 172840
+  },
+  "browser": {
+    "before": {
+      "firstMs": 10939.200000000186,
+      "frames": [
+        {
+          "time": 13041,
+          "elapsed": 0,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 234,
+          "triangles": 77760,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 13315.099999999627,
+          "elapsed": 0,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 236,
+          "triangles": 78914,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 13712.799999999814,
+          "elapsed": 0,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 240,
+          "triangles": 85696,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 15974.199999999255,
+          "elapsed": 0.5,
+          "steps": 1,
+          "simulationMs": 2179.0999999996275,
+          "calls": 240,
+          "triangles": 86632,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 16740.599999999627,
+          "elapsed": 0.5,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 251,
+          "triangles": 106098,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 17089.39999999944,
+          "elapsed": 1,
+          "steps": 1,
+          "simulationMs": 182,
+          "calls": 252,
+          "triangles": 107250,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 17252.39999999944,
+          "elapsed": 1,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 252,
+          "triangles": 107250,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        }
+      ],
+      "people": "240 humains · 0 animaux",
+      "heap": 47019972
+    },
+    "after": {
+      "firstMs": 14183,
+      "frames": [
+        {
+          "time": 17916.900000000373,
+          "elapsed": 0,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 234,
+          "triangles": 77784,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 18351.799999999814,
+          "elapsed": 0,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 236,
+          "triangles": 78938,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 19165.900000000373,
+          "elapsed": 0,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 240,
+          "triangles": 85720,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 25610.700000000186,
+          "elapsed": 0.5,
+          "steps": 1,
+          "simulationMs": 6224.799999999814,
+          "calls": 240,
+          "triangles": 86656,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 27403.900000000373,
+          "elapsed": 0.5,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 251,
+          "triangles": 107058,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 27924.5,
+          "elapsed": 1,
+          "steps": 1,
+          "simulationMs": 250.5,
+          "calls": 252,
+          "triangles": 107274,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        },
+        {
+          "time": 28141.700000000186,
+          "elapsed": 1,
+          "steps": 0,
+          "simulationMs": 0,
+          "calls": 252,
+          "triangles": 107274,
+          "gpuMs": null,
+          "incarnatio": {
+            "paletteSolves": 0,
+            "female": 0,
+            "near": 0,
+            "instances": 0,
+            "styles": 0,
+            "occluded": 0,
+            "waiting": 0,
+            "models": {},
+            "rigs": 0,
+            "invalidRigs": 0
+          }
+        }
+      ],
+      "people": "240 humains · 0 animaux",
+      "heap": 65816569
+    }
+  },
+  "initial": [
+    {
+      "version": 7,
+      "files": {
+        "world": {
+          "size": 72023,
+          "hash": "195e6e55087346818f7a60a47fe7d9ff690221a62d2bf465d59945e31904adf9"
+        },
+        "mercatura": {
+          "size": 43634,
+          "hash": "c377664000421e553a9a6fda15ffcde4014c5905c1467b7569dff694f16fe2f5"
+        },
+        "habitare-model": {
+          "size": 39669,
+          "hash": "6bd220ec1010061cf9f104c79bdf3b24b33a93629e9b6a8d349998fed34a01ca"
+        },
+        "nutrition-condition": {
+          "size": 2914,
+          "hash": "140e090f5e9250e563953f05b9f0431dad2108da218142adf72d2f1d26599ab8"
+        },
+        "household": {
+          "size": 36397,
+          "hash": "891c3f98b524779507f0ab15e4151f260288280b4c74774c48363ccac741d9c7"
+        },
+        "household-thermal": {
+          "size": 5598,
+          "hash": "8d95ba1bd546b3cf9902da8246633ae822edc7510ae0e29d5d57bf5523a98ebd"
+        },
+        "consumptio": {
+          "size": 2653,
+          "hash": "90b5d411a2d04cf42b646b2b59efc71b1e6a09c3dd1f4a765529de634fac59ff"
+        }
+      },
+      "node": "v24.24.0",
+      "population": 240,
+      "moved": 240,
+      "seed": 427,
+      "seconds": 3,
+      "loadMs": 5300.930587,
+      "cycles": [
+        {
+          "cpuMs": 2906.755,
+          "ms": 1370.1282070000007
+        },
+        {
+          "cpuMs": 173.697,
+          "ms": 110.54416799999944
+        },
+        {
+          "cpuMs": 163.388,
+          "ms": 89.66582200000084
+        },
+        {
+          "cpuMs": 123.935,
+          "ms": 102.99984300000051
+        },
+        {
+          "cpuMs": 136.882,
+          "ms": 71.73251100000016
+        },
+        {
+          "cpuMs": 86.023,
+          "ms": 77.88483600000018
+        }
+      ],
+      "demand": [
+        {
+          "cpuMs": 4.574,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 4.668,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 5.81,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 5.887,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 4.576,
+          "portions": 22528
+        }
+      ],
+      "market": {
+        "count": 6,
+        "totalMs": 14.777995999997074,
+        "meanMs": 2.4629993333328457,
+        "maxMs": 14.643534999999247,
+        "failures": 0,
+        "hist": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 14.643534999999247,
+        "p99UpperMs": 14.643534999999247,
+        "over16_67ms": 0,
+        "over16_67Share": 0,
+        "over33_34ms": 0,
+        "over50ms": 0
+      },
+      "totalCpuMs": 12195.299,
+      "memory": {
+        "rss": 171589632,
+        "heapTotal": 111685632,
+        "heapUsed": 73647992,
+        "external": 4874371,
+        "arrayBuffers": 906307
+      },
+      "maxRSS": 167568
+    },
+    {
+      "version": 7,
+      "files": {
+        "world": {
+          "size": 72156,
+          "hash": "484b67fb76a62b97457573e6f6bdb066a24c107258988d83b1bd158d932e33b3"
+        },
+        "mercatura": {
+          "size": 43634,
+          "hash": "c377664000421e553a9a6fda15ffcde4014c5905c1467b7569dff694f16fe2f5"
+        },
+        "habitare-model": {
+          "size": 39669,
+          "hash": "6bd220ec1010061cf9f104c79bdf3b24b33a93629e9b6a8d349998fed34a01ca"
+        },
+        "nutrition-condition": {
+          "size": 2914,
+          "hash": "140e090f5e9250e563953f05b9f0431dad2108da218142adf72d2f1d26599ab8"
+        },
+        "household": {
+          "size": 37841,
+          "hash": "434a0bdb6bc2439b902c696a7e5b5937aed14fc85c03cf1da3cac4107dd317d0"
+        },
+        "household-thermal": {
+          "size": 5598,
+          "hash": "8d95ba1bd546b3cf9902da8246633ae822edc7510ae0e29d5d57bf5523a98ebd"
+        },
+        "consumptio": {
+          "size": 2653,
+          "hash": "90b5d411a2d04cf42b646b2b59efc71b1e6a09c3dd1f4a765529de634fac59ff"
+        }
+      },
+      "node": "v24.24.0",
+      "population": 240,
+      "moved": 240,
+      "seed": 427,
+      "seconds": 3,
+      "loadMs": 3873.296777,
+      "cycles": [
+        {
+          "cpuMs": 3180.568,
+          "ms": 1993.6019899999997
+        },
+        {
+          "cpuMs": 149.587,
+          "ms": 67.7368150000002
+        },
+        {
+          "cpuMs": 103.131,
+          "ms": 66.57009599999947
+        },
+        {
+          "cpuMs": 104.746,
+          "ms": 89.3847310000001
+        },
+        {
+          "cpuMs": 112.386,
+          "ms": 69.66166200000043
+        },
+        {
+          "cpuMs": 117.874,
+          "ms": 76.59498600000006
+        }
+      ],
+      "demand": [
+        {
+          "cpuMs": 22.787,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 3.351,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 7.747,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 7.404,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 1.687,
+          "portions": 22528
+        }
+      ],
+      "market": {
+        "count": 6,
+        "totalMs": 16.44114800000216,
+        "meanMs": 2.740191333333693,
+        "maxMs": 16.22731900000008,
+        "failures": 0,
+        "hist": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 16.22731900000008,
+        "p99UpperMs": 16.22731900000008,
+        "over16_67ms": 0,
+        "over16_67Share": 0,
+        "over33_34ms": 0,
+        "over50ms": 0
+      },
+      "totalCpuMs": 10174.732,
+      "memory": {
+        "rss": 174882816,
+        "heapTotal": 114307072,
+        "heapUsed": 69101248,
+        "external": 4881493,
+        "arrayBuffers": 913429
+      },
+      "maxRSS": 172484
+    },
+    {
+      "version": 7,
+      "files": {
+        "world": {
+          "size": 72156,
+          "hash": "484b67fb76a62b97457573e6f6bdb066a24c107258988d83b1bd158d932e33b3"
+        },
+        "mercatura": {
+          "size": 43634,
+          "hash": "c377664000421e553a9a6fda15ffcde4014c5905c1467b7569dff694f16fe2f5"
+        },
+        "habitare-model": {
+          "size": 39669,
+          "hash": "6bd220ec1010061cf9f104c79bdf3b24b33a93629e9b6a8d349998fed34a01ca"
+        },
+        "nutrition-condition": {
+          "size": 2914,
+          "hash": "140e090f5e9250e563953f05b9f0431dad2108da218142adf72d2f1d26599ab8"
+        },
+        "household": {
+          "size": 37841,
+          "hash": "434a0bdb6bc2439b902c696a7e5b5937aed14fc85c03cf1da3cac4107dd317d0"
+        },
+        "household-thermal": {
+          "size": 5598,
+          "hash": "8d95ba1bd546b3cf9902da8246633ae822edc7510ae0e29d5d57bf5523a98ebd"
+        },
+        "consumptio": {
+          "size": 2653,
+          "hash": "90b5d411a2d04cf42b646b2b59efc71b1e6a09c3dd1f4a765529de634fac59ff"
+        }
+      },
+      "node": "v24.24.0",
+      "population": 240,
+      "moved": 240,
+      "seed": 427,
+      "seconds": 3,
+      "loadMs": 13381.163209,
+      "cycles": [
+        {
+          "cpuMs": 9618.528,
+          "ms": 6953.525847000001
+        },
+        {
+          "cpuMs": 530.687,
+          "ms": 290.2306940000017
+        },
+        {
+          "cpuMs": 275.042,
+          "ms": 226.74644199999966
+        },
+        {
+          "cpuMs": 607.571,
+          "ms": 342.58004699999947
+        },
+        {
+          "cpuMs": 303.201,
+          "ms": 197.52008299999943
+        },
+        {
+          "cpuMs": 366.15,
+          "ms": 260.39661799999885
+        }
+      ],
+      "demand": [
+        {
+          "cpuMs": 42.193,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 17.499,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 14.091,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 19.401,
+          "portions": 22528
+        },
+        {
+          "cpuMs": 30.069,
+          "portions": 22528
+        }
+      ],
+      "market": {
+        "count": 6,
+        "totalMs": 48.23139299999821,
+        "meanMs": 8.0385654999997,
+        "maxMs": 44.43284700000004,
+        "failures": 0,
+        "hist": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p50UpperMs": 0.1,
+        "p95UpperMs": 44.43284700000004,
+        "p99UpperMs": 44.43284700000004,
+        "over16_67ms": 1,
+        "over16_67Share": 0.16666666666666666,
+        "over33_34ms": 1,
+        "over50ms": 0
+      },
+      "totalCpuMs": 30153.707,
+      "memory": {
+        "rss": 173187072,
+        "heapTotal": 111353856,
+        "heapUsed": 41068344,
+        "external": 4720095,
+        "arrayBuffers": 752031
+      },
+      "maxRSS": 169344
+    }
+  ]
+}

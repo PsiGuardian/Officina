@@ -1,0 +1,64 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTUS · OFFICINA</title>
+<style>
+body{background:#142421;color:#faf0da;margin:auto;max-width:1040px;padding:3vw;font:16px/1.5 system-ui}a,output{color:#ffcf80}h1{font:2em Georgia}canvas{width:100%;height:min(58vh,540px);display:block;border-radius:12px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}select,button,input{font:inherit;max-width:100%}select,button{padding:.35rem;border-radius:.35rem}output{display:block;margin:12px 0}
+</style>
+<a href="mercatura.html">← MERCATURA VIII</a>
+<h1>Lectus · Linge et couchages</h1>
+<nav><label>Matelas <select id="size"><option>140</option><option>90</option></select> × 200 cm</label>
+<label>Détail <select id="level"><option value="0">Proche</option><option value="1">Éloigné</option></select></label>
+<label>Housse <select id="cover"><option value="#8c987e">Sauge</option><option value="#748ea4">Bleu orage</option><option value="#b26b52">Terracotta</option><option value="#e9ded0">Ivoire</option><option value="#75536b">Prune</option><option value="#354c64">Marine</option></select></label>
+<button id="top">Dessus</button><button id="reset">Perspective</button></nav>
+<canvas id="view"></canvas><output id="report" aria-live="polite"></output>
+<label>Ouvrir une variante locale <input id="file" type="file" accept=".glb"></label>
+<p>Les deux dépôts peuvent être servis côte à côte. Si Origins est sur un autre serveur, sélectionnez un GLB depuis son dossier assets/culina. Faites glisser la vue pour tourner et utilisez la molette pour zoomer.</p>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from './three/examples/jsm/controls/OrbitControls.js';
+import {GLTFLoader} from './three/examples/jsm/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id);
+const canvas=$('view'),scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.05,30);
+const renderer=new T.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;
+scene.background=new T.Color(0xe7ded0);
+scene.add(new T.HemisphereLight(0xfffaf0,0x897761,1.8));
+const sun=new T.DirectionalLight(0xfffaf2,2.1);sun.position.set(-2,4,3);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.007;scene.add(sun);
+const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.16}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const controls=new OrbitControls(camera,canvas);
+controls.maxPolarAngle=Math.PI*.49;controls.minDistance=1;controls.maxDistance=8;
+const draw=()=>renderer.render(scene,camera);
+controls.addEventListener('change',draw);
+function pose(x,y,z){camera.position.set(x,y,z);controls.target.set(0,.42,0);controls.update();draw();}
+$('reset').onclick=()=>pose(2.15,2,3.8);$('top').onclick=()=>pose(0,4.7,.001);
+new ResizeObserver(()=>{camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw();}).observe(canvas);
+$('reset').click();
+let model,revision=0;
+function release(root){
+ const materials=new Set(),textures=new Set();
+ root?.traverse(o=>{if(o.isMesh){o.geometry.dispose();materials.add(o.material);if(o.material.normalMap)textures.add(o.material.normalMap);}});
+ for(const m of materials)m.dispose();for(const t of textures)t.dispose();root?.removeFromParent();
+}
+function colour(){const duvet=model?.getObjectByName('Couette');if(duvet)duvet.material.color.set($('cover').value);draw();}
+async function open(file){
+ const id=++revision;
+ try{
+  const path='../arkhe-origins/assets/culina/Lit-'+$('size').value+'-LOD'+$('level').value+'.glb';
+  const bytes=await (file??await fetch(path)).arrayBuffer();
+  const result=await new GLTFLoader().parseAsync(bytes,'');
+  if(id!==revision){release(result.scene);return;}
+  const mat=result.scene.getObjectByName('Matelas');
+  if(!mat){release(result.scene);throw Error();}
+  release(model);model=result.scene;scene.add(model);
+  let faces=0;
+  model.traverse(o=>{if(o.isMesh){o.receiveShadow=o.castShadow=true;faces+=o.geometry.index.count/3;}});
+  const v=new T.Box3().setFromObject(mat).getSize(new T.Vector3());
+  $('report').textContent=[Math.round(v.x*100)+' × '+Math.round(v.z*100)+' cm',faces+' triangles',Math.round(bytes.byteLength/1024)+' Kio',result.animations.length+' animation'].join(' · ');
+  colour();
+ }catch{if(id===revision)$('report').textContent='Variante indisponible. Choisissez un fichier Lit-…glb local.';}
+}
+$('cover').onchange=colour;
+$('size').onchange=$('level').onchange=()=>open();$('file').onchange=e=>open(e.target.files[0]);open();
+</script></html>
