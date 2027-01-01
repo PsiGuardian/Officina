@@ -30,6 +30,6 @@ export async function profileSignals(api,renderer,count,canvas){
   }
   return {count,frames:cpu.length,controllerP95:percentile(cpu,.95),gpuP95:percentile(gpu,.95),
    gpuSamples:gpu.length,status,matrixBytes:boxes.instanceMatrix.array.byteLength,
-   heap:performance.memory?.usedJSHeapSize??null,stats:load.stats};
+   heap:performance.memory?.usedJSHeapSize??null,stats:load.stats,counters:load.counters};
  }finally{timer.dispose();boxes.dispose();boxes.geometry.dispose();boxes.material.dispose();}
 }

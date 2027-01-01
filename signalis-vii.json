@@ -1,0 +1,130 @@
+{
+  "city": {
+    "manifest": "ea9ba104e5b053fe2cc0c99516522d8844f10a113ade180c9dcde445060042e4",
+    "steps": 120,
+    "seconds": 12,
+    "agents": 132,
+    "vehicles": 68,
+    "movingPeak": 1,
+    "junctions": 10,
+    "p50": 15.227860999999393,
+    "p95": 23.90631399999984,
+    "driveP95": 1.6273330000040005,
+    "gpuMs": null
+  },
+  "version": 7,
+  "node": "v24.24.0",
+  "source": "ab98ef3bba4934557ed93e69c3bd4aea596c8f556804b6ed11ac934655d3f487",
+  "results": [
+    {
+      "count": 5000,
+      "ref": {
+        "steps": 600,
+        "trace": -2143880998,
+        "arrivals": 14069,
+        "stopped": 569469,
+        "approaches": 3000000,
+        "violations": 0,
+        "minClearance": 1.8578842325409752,
+        "brakeEvents": 27739,
+        "restarts": 26302,
+        "counters": {
+          "builds": 0,
+          "hits": 0,
+          "skipped": 0,
+          "phaseHits": 0,
+          "candidates": 0,
+          "saturated": 0
+        },
+        "cpuMs": 11255.73,
+        "p50": 12.177110000000084,
+        "p95": 34.01608800000031,
+        "peakHeapMiB": 179.18262481689453,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": -2143880998,
+        "arrivals": 14069,
+        "stopped": 569469,
+        "approaches": 3000000,
+        "violations": 0,
+        "minClearance": 1.8578842325409752,
+        "brakeEvents": 27739,
+        "restarts": 26302,
+        "counters": {
+          "builds": 15180,
+          "hits": 1193731,
+          "skipped": 737500,
+          "phaseHits": 929281,
+          "candidates": 3613079,
+          "saturated": 267187
+        },
+        "cpuMs": 3096.324,
+        "p50": 3.6936949999999342,
+        "p95": 8.242674000000989,
+        "peakHeapMiB": 84.64507293701172,
+        "gpuMs": null
+      },
+      "cpuGain": 0.7249113118385035,
+      "reuse": 0.9874432443744825,
+      "prunedVsAll": 0.9994021393203715,
+      "p50Gain": 0.6966689961739765
+    },
+    {
+      "count": 10000,
+      "ref": {
+        "steps": 600,
+        "trace": 1438288316,
+        "arrivals": 28138,
+        "stopped": 1138434,
+        "approaches": 6000000,
+        "violations": 0,
+        "minClearance": 1.8578842325409752,
+        "brakeEvents": 55637,
+        "restarts": 52780,
+        "counters": {
+          "builds": 0,
+          "hits": 0,
+          "skipped": 0,
+          "phaseHits": 0,
+          "candidates": 0,
+          "saturated": 0
+        },
+        "cpuMs": 25426.617,
+        "p50": 37.989283999999316,
+        "p95": 69.02740099999937,
+        "peakHeapMiB": 208.34823608398438,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": 1438288316,
+        "arrivals": 28138,
+        "stopped": 1138434,
+        "approaches": 6000000,
+        "violations": 0,
+        "minClearance": 1.8578842325409752,
+        "brakeEvents": 55637,
+        "restarts": 52780,
+        "counters": {
+          "builds": 30335,
+          "hits": 2387352,
+          "skipped": 1475000,
+          "phaseHits": 1859956,
+          "candidates": 7229427,
+          "saturated": 536053
+        },
+        "cpuMs": 9151.041,
+        "p50": 14.12564599999314,
+        "p95": 25.025887000003422,
+        "peakHeapMiB": 96.97197723388672,
+        "gpuMs": null
+      },
+      "cpuGain": 0.6400999393666881,
+      "reuse": 0.9874528836859362,
+      "prunedVsAll": 0.9997009476406581,
+      "p50Gain": 0.6281676169523649
+    }
+  ]
+}

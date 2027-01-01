@@ -27,10 +27,10 @@ test('ATLAS · capacité résidentielle de la campagne 2400',()=>{
  assert.equal(r.humans,2436);assert.equal(r.housed,r.humans);assert.equal(r.homes,1218);assert.ok(r.saveBytes>0);
 });
 test('FLU-10 · rendu urbain, dédoublonnage des requêtes GPU',()=>{
- const renderer={viventia:{city:true,signals:3,vehicleCount:54,braking:2},gpuSampleId:7,gpuMs:8,gpuTimerStatus:'valid'};
+ const renderer={viventia:{city:true,signals:3,vehicleCount:54,braking:2,culled:17},gpuSampleId:7,gpuMs:8,gpuTimerStatus:'valid'};
  const s={mode:'3d',fps:58,renderer};
  const run=samples=>analyze({schema:3,profile:{groups:{}},samples}).urban;
  const u=run([s,s,{...s,paused:true},{...s,assetInspection:true},{...s,mode:'2d'},{...s,renderer:{}}]);
- assert.equal(u.samples,2);assert.equal(u.gpuSamples,1);assert.equal(u.gpu,8);assert.equal(u.vehicles,54);
+ assert.equal(u.samples,2);assert.equal(u.gpuSamples,1);assert.equal(u.gpu,8);assert.equal(u.vehicles,54);assert.equal(u.culled,17);
  assert.equal(run([{...s,renderer:{...renderer,gpuTimerStatus:'stale'}}]).gpu,null);
 });

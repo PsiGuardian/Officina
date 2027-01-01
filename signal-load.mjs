@@ -14,10 +14,12 @@ export function makeLoad(api,count,indexed=true){
   }
   rows.push(j);lanes.push({lane,rows:[j],target:{x:x+2.55,z:65}});
  }
+ if(indexed===true)Object.freeze(rows);
  const w={vehicles,cite:{},elapsed:0,agents:[]};
+ const counters={builds:0,hits:0,skipped:0,phaseHits:0,candidates:0,saturated:0};
  const stats={trace:0,arrivals:0,stopped:0,approaches:0,violations:0,minClearance:Infinity,brakeEvents:0,restarts:0};
  function tick(){
-  const scope=indexed?trafficScope(w):null;
+  const scope=indexed==='reference'?api.spatialScope():indexed?trafficScope(w,counters):null;
   regulate(w,rows,scope);
   for(const {lane,rows:local,target} of lanes){
    let leader;
@@ -36,7 +38,7 @@ export function makeLoad(api,count,indexed=true){
     stats.approaches++;
     if(command?.waiting)stats.stopped++;
     const line= -api.stopOffset(local[0],'ring')-2.25;
-    if(old<=line&&car.z>line&&api.phaseFor(w,local[0]).ring==='red')stats.violations++;
+    if(old<=line&&car.z>line&&api.junctionPhase(local[0],w.elapsed,w.cite.signals?.[local[0].id]).ring==='red')stats.violations++;
     if(old<=0&&car.z>0)stats.arrivals++;
     scope?.update('signals',car);
    }
@@ -47,7 +49,7 @@ export function makeLoad(api,count,indexed=true){
   }
   w.elapsed=Math.round((w.elapsed+.1)*10)/10;
  }
- return {tick,stats,vehicles};
+ return {tick,stats,vehicles,counters};
 }
 export function percentile(values,fraction){
  const sorted=[...values].sort((a,b)=>a-b);

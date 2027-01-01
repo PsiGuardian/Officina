@@ -17,6 +17,7 @@ export function analyze(r){
  }
  const urban={samples:city.length,gpuSamples:unique.size,gpu:percentile([...unique.values()],.95),
   fps:percentile(city.map(s=>s.fps),.5),vehicles:percentile(city.map(s=>s.renderer.viventia.vehicleCount),1),
+  culled:percentile(city.map(s=>s.renderer.viventia.culled),1),
   braking:percentile(city.map(s=>s.renderer.viventia.braking),1),
   calls:percentile(city.map(s=>s.renderer.drawCalls),.95),triangles:percentile(city.map(s=>s.renderer.triangles),.95)};
  return {urban,rows,ticks,median:percentile(ticks,.5),p95:percentile(ticks,.95),peak:percentile(ticks,1),
@@ -114,7 +115,7 @@ function show(root,r,name){
  const u=a.urban;
  if(u.samples){
   add(box,'strong','Rivage · '+u.samples+' relevés avec feux · '+fmt(u.fps)+' FPS médians');
-  add(box,'p','Maximum de '+fmt(u.vehicles)+' véhicules dans le monde et '+fmt(u.braking)+' en freinage à proximité. P95 de '+fmt(u.calls)+' appels et '+fmt(u.triangles)+' triangles. GPU P95 '+fmt(u.gpu)+' ms sur '+u.gpuSamples+' mesures distinctes.');
+  add(box,'p','Maximum de '+fmt(u.vehicles)+' véhicules dans le monde et '+fmt(u.braking)+' en freinage à proximité. Phares hors champ écartés au maximum par image (véhicules) · '+fmt(u.culled)+'. P95 de '+fmt(u.calls)+' appels et '+fmt(u.triangles)+' triangles. GPU P95 '+fmt(u.gpu)+' ms sur '+u.gpuSamples+' mesures distinctes.');
  }
  const highlights=a.rows.filter(([k])=>['collisionQuery','render','simulation','drive','ui','actorDecision'].includes(k));
  for(const [k,g] of highlights){

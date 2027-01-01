@@ -59,3 +59,17 @@ test('SIG-08 · profil de 180 images sans extension GPU, pas de durée inventée
  assert.equal(frames,180);assert.equal(out.gpuP95,null);assert.equal(out.status,'unsupported');
  assert.equal(out.matrixBytes,6400);assert.equal(out.stats.violations,0);
 });
+
+test('CON-09 · parité complète par pas, index partagé et référence',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+ const {pathToFileURL}=await import('node:url');
+ const {makeLoad}=await import('../signal-load.mjs');
+ const api=Object.assign({},...await Promise.all(['urbis-traffic','spatium'].map(n=>
+  import(pathToFileURL(resolve(process.env.OFFICINA_ORIGINS,'src/'+n+'.js'))))));
+ const ref=makeLoad(api,600,'reference'),live=makeLoad(api,600);
+ for(let i=0;i<180;i++){
+  ref.tick();live.tick();
+  assert.deepEqual(live.vehicles,ref.vehicles);
+  assert.deepEqual(live.stats,ref.stats);
+ }
+ assert.ok(live.counters.hits>live.counters.builds&&live.counters.skipped>0);
+});

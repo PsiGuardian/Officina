@@ -191,7 +191,8 @@ async function signalBench(){
    report=await profileSignals({...signals,...timing},renderer,+$('cars').value,$('signalView'));
    junction.report=report;
    $('cost').textContent=report.count+' véhicules · p95 contrôleur '+report.controllerP95.toFixed(2)+' ms · GPU repères '+
-    (report.gpuP95===null?'indisponible':report.gpuP95.toFixed(2)+' ms')+' · matrices '+report.matrixBytes+' octets';
+    (report.gpuP95===null?'indisponible':report.gpuP95.toFixed(2)+' ms')+' · matrices '+report.matrixBytes+' octets'+
+    (report.counters.hits?' · '+report.counters.hits+' voisinages réutilisés · '+report.counters.skipped+' contrôles de cycle évités':'');
   }catch(error){$('cost').textContent=error.message;}
   finally{profiling=false;$('profile').disabled=false;paint?.();}
  };
