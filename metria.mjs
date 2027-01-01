@@ -10,7 +10,16 @@ export function analyze(r){
  const frames=active.map(s=>s.renderer).filter(Boolean);
  const gpu=frames.filter(m=>m.gpuTimerStatus==='valid').map(m=>m.gpuMs).filter(finite);
  const ticks=(r.ticks||[]).filter(finite);
- return {rows,ticks,median:percentile(ticks,.5),p95:percentile(ticks,.95),peak:percentile(ticks,1),
+ const city=active.filter(s=>s.mode==='3d'&&!s.assetInspection&&s.renderer?.viventia?.city&&s.renderer.viventia.signals>0);
+ const unique=new Map();
+ for(const {renderer:m} of city){
+  if(m.gpuTimerStatus==='valid'&&finite(m.gpuSampleId)&&finite(m.gpuMs))unique.set(m.gpuSampleId,m.gpuMs);
+ }
+ const urban={samples:city.length,gpuSamples:unique.size,gpu:percentile([...unique.values()],.95),
+  fps:percentile(city.map(s=>s.fps),.5),vehicles:percentile(city.map(s=>s.renderer.viventia.vehicleCount),1),
+  braking:percentile(city.map(s=>s.renderer.viventia.braking),1),
+  calls:percentile(city.map(s=>s.renderer.drawCalls),.95),triangles:percentile(city.map(s=>s.renderer.triangles),.95)};
+ return {urban,rows,ticks,median:percentile(ticks,.5),p95:percentile(ticks,.95),peak:percentile(ticks,1),
   gpu:percentile(gpu,.95),fps:percentile(active.map(s=>s.fps),.5),calls:percentile(frames.map(m=>m.drawCalls),.95),
   triangles:percentile(frames.map(m=>m.triangles),.95),gap:r.profile.groups.drawInterval??r.profile.groups.frameInterval};
 }
@@ -101,6 +110,11 @@ function show(root,r,name){
   add(box,'strong',fmt(a.fps)+' FPS médians · GPU P95 '+fmt(a.gpu)+' ms');
   add(box,'p','Intervalle entre images · P95 ≤ '+fmt(a.gap?.p95UpperMs)+' ms · max '+fmt(a.gap?.maxMs)+' ms · '+fmt(a.gap?.over50ms)+' au-delà de 50 ms');
   add(box,'p','P95 · '+fmt(a.calls)+' appels de dessin · '+fmt(a.triangles)+' triangles. Tiret = mesure indisponible. GPU limité aux échantillons valides.');
+ }
+ const u=a.urban;
+ if(u.samples){
+  add(box,'strong','Rivage · '+u.samples+' relevés avec feux · '+fmt(u.fps)+' FPS médians');
+  add(box,'p','Maximum de '+fmt(u.vehicles)+' véhicules dans le monde et '+fmt(u.braking)+' en freinage à proximité. P95 de '+fmt(u.calls)+' appels et '+fmt(u.triangles)+' triangles. GPU P95 '+fmt(u.gpu)+' ms sur '+u.gpuSamples+' mesures distinctes.');
  }
  const highlights=a.rows.filter(([k])=>['collisionQuery','render','simulation','drive','ui','actorDecision'].includes(k));
  for(const [k,g] of highlights){

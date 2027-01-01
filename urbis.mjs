@@ -135,13 +135,16 @@ async function signalBench(){
  floor.rotation.x=-Math.PI/2;floor.position.x=-95;scene.add(floor);
  let paint,profiling=false,report=null;
  const presentation=view.createUrbanPresentation(T,scene,network.ROAD,network.ROAD_HALF,()=>paint?.());
- const plan={streets:[{a:{x:-95,z:0},b:{x:-75,z:0},region:'bench',width:6.6}]};
- const [j,downstream]=signals.urbanJunctions({...plan,streets:[...plan.streets,
+ const lit={streets:[{a:{x:-95,z:0},b:{x:-75,z:0},region:'bench',width:6.6}]};
+ const unlit={streets:[{...lit.streets[0],control:'yield'}]};
+ const [primary,downstream]=signals.urbanJunctions({...lit,streets:[...lit.streets,
   {a:{x:-95,z:60},b:{x:-75,z:60},region:'bench',width:6.6}]},'bench',network.ROAD,network.ROAD_HALF);
  function assessJunction(){
+  const mode=$('flow').value,plan=mode==='yield'?unlit:lit;
+  const j=mode==='yield'?signals.urbanJunctions(plan,'bench',network.ROAD,network.ROAD_HALF)[0]:primary;
   const elapsed=+$('phase').value-j.phase+60,cross=signals.ringCrossings(j)[0];
-  const mode=$('flow').value;
-  const vehicles=mode==='block'?[{x:j.x+2.55,z:10,speed:0,angle:0}]:
+  const vehicles=mode==='near'?[{driver:'E',x:j.x+20,z:1.55,angle:-Math.PI/2,speed:6,emergencyActive:true}]:
+   mode==='yield'?[{driver:'A',x:j.x+2.55,z:-17,angle:0,speed:5}]:mode==='block'?[{x:j.x+2.55,z:10,speed:0,angle:0}]:
    Array.from({length:mode==='queue'?3:mode==='rescue'?1:0},(_,i)=>({
     driver:'D'+i,speed:mode==='rescue'?6:0,x:j.x+(mode==='rescue'?68:13)+6*i,z:1.55,angle:-Math.PI/2,emergencyActive:mode==='rescue'}));
   const w={vehicles,civ:'bench',cite:{},elapsed:76-j.phase,time:$('dark').checked?0:720};
@@ -154,26 +157,26 @@ async function signalBench(){
   const agents=$('crossing').checked?[{species:'human',health:100,x:j.x,z:cross.z}]:[];
   const turn=+$('turn').value;
   const intent=signals.upcomingTurn(v,{x:v.x,z:v.z+6},turn?{x:v.x+turn*5,z:v.z+6}:null);
-  const command=signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25,w);w.agents=agents;
+  const command=mode==='yield'?signals.approach(j,{x:j.x+16,z:1.55,angle:-Math.PI/2,speed:3},'side',-1,16-signals.stopOffset(j,'side')-2.25,2.25,phase,w):signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25,w);w.agents=agents;
   $('phaseTime').textContent=$('phase').value+' s';
-  const fr={red:'rouge',amber:'orange',green:'vert'};
-  const reason={forecast:'orange imminent',blocked:'sortie encombrée',queue:'file',pedestrian:'piéton',failure:'panne',signal:'signal'};
+  const fr={off:'sans feu',red:'rouge',amber:'orange',green:'vert'};
+  const reason={priority:'priorité à l’anneau',rescue:'secours',forecast:'orange imminent',blocked:'sortie encombrée',queue:'file',pedestrian:'piéton',failure:'panne',signal:'signal'};
   $('intersection').textContent='Anneau '+fr[phase.ring]+' · Rue '+fr[phase.side]+' · Piétons '+(phase.walk?'autorisés':'en attente')+' · '+(command?'Arrêt pour '+reason[command.reason]:'Passage autorisé');
   const state=w.cite.signals?.[j.id];
   const seconds=Math.abs(downstream.z-j.z)/signals.WAVE_SPEED;
   const next=signals.junctionPhase(downstream,elapsed+seconds);
   $('wave').textContent='À 18 km/h, feu suivant à 60 m dans 12 s · '+fr[next.ring]+
    ' · File secondaire '+(state?.queue?.side??0)+' · Priorité '+(state?.priority==='side'?'secours':'ordinaire');
-  const range=+$('range').value,post=signals.posts(j)[0];
+  const range=+$('range').value,post=signals.posts(primary)[0];
   camera.position.set(post.x+range*.32,2.45,post.z-range);
   camera.lookAt(post.x,2,post.z);camera.fov=range===6?35:range===26?9:3.5;camera.updateProjectionMatrix();
   hemi.intensity=w.time?2:.22;scene.background.set(w.time?0xabc7da:0x101c32);
   paint=()=>{if(profiling)return;presentation.update({w,plan,camera,ground:()=>0,quality:'high',mobile:false,now:performance.now()});renderer.render(scene,camera);};
   paint();
   const g=$('junction').getContext('2d');g.fillStyle='#748375';g.fillRect(0,0,720,320);g.fillStyle='#394448';g.fillRect(300,0,120,320);g.fillRect(360,120,360,80);
-  const c={red:'#f5574b',amber:'#ffbb44',green:'#56d987'};g.fillStyle=c[phase.ring];g.fillRect(426,75,18,28);g.fillStyle=c[phase.side];g.fillRect(448,210,18,28);
+  const c={off:'#394448',red:'#f5574b',amber:'#ffbb44',green:'#56d987'};g.fillStyle=c[phase.ring];g.fillRect(426,75,18,28);g.fillStyle=c[phase.side];g.fillRect(448,210,18,28);
   g.fillStyle='#e7e4dc';for(const y of [92,211])for(let x=306;x<420;x+=15)g.fillRect(x,y,8,17);
-  g.fillStyle='#b3f4e3';g.fillRect(378,30,22,44);if(agents.length){g.fillStyle='#ffae70';g.beginPath();g.arc(353,101,8,0,2*Math.PI);g.fill();}
+  g.fillStyle='#b3f4e3';if(j.unlit)g.fillRect(480,165,44,22);else g.fillRect(378,30,22,44);if(agents.length){g.fillStyle='#ffae70';g.beginPath();g.arc(353,101,8,0,2*Math.PI);g.fill();}
   if(intent){
    g.fillStyle='#ffae35';g.fillRect(intent>0?396:378,67,5,7);
    g.beginPath();g.moveTo(389,58);g.lineTo(389+intent*30,58);g.lineTo(389+intent*24,51);

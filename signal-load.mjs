@@ -15,16 +15,23 @@ export function makeLoad(api,count,indexed=true){
   rows.push(j);lanes.push({lane,rows:[j],target:{x:x+2.55,z:65}});
  }
  const w={vehicles,cite:{},elapsed:0,agents:[]};
- const stats={trace:0,arrivals:0,stopped:0,approaches:0,violations:0};
+ const stats={trace:0,arrivals:0,stopped:0,approaches:0,violations:0,minClearance:Infinity,brakeEvents:0,restarts:0};
  function tick(){
   const scope=indexed?trafficScope(w):null;
   regulate(w,rows,scope);
   for(const {lane,rows:local,target} of lanes){
+   let leader;
    for(const car of lane){
     const command=junctionSpeed(local,car,target,w.agents,w.elapsed,2.25,w,scope);
     const old=car.z;
-    car.speed=Math.min(5,car.speed+.4,command?.speed??5);
+    const previous=car.speed;
+    car.speed=api.trafficSpeed(car,car,Math.min(5,command?.speed??5),.1);
+    api.reportBrake(car,previous,w.elapsed);
     car.z+=Math.min(.1*car.speed,command?.distance??Infinity);
+    if(leader)stats.minClearance=Math.min(stats.minClearance,leader.z-car.z-4.5);
+    leader=car;
+    if(previous>0&&car.speed===0)stats.brakeEvents++;
+    if(previous===0&&car.speed>0)stats.restarts++;
     stats.trace=(Math.imul(stats.trace,31)+Math.round(car.z*1e5)+Math.round(car.speed*1e6))|0;
     stats.approaches++;
     if(command?.waiting)stats.stopped++;

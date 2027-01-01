@@ -21,7 +21,7 @@ test('CIR-15 · montage sélectif, altération et refus hors liste',async t=>{
  }
  await writeFile(join(dir,'SHA256SUMS'),sums.join('\n'));
  const mounted=await prepareSignals(dir);
- assert.equal(mounted.identity.ports.length,11);
+ assert.equal(mounted.identity.ports.length,12);
  assert.equal((await request(mounted,'src/world.js')).status,404);
  const file=signalPorts.at(-1);
  assert.equal((await request(mounted,file)).headers['Content-Type'],'model/gltf-binary');
@@ -29,7 +29,7 @@ test('CIR-15 · montage sélectif, altération et refus hors liste',async t=>{
  assert.equal((await request(mounted,file)).status,409);
  assert.ok((await prepareSignals(dir)).error);
 });
-test('CIR-15 · vérification des trois GLB et huit modules du dépôt Origins',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+test('CIR-15 · vérification des trois GLB et neuf modules du dépôt Origins',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
  const base=resolve(process.env.OFFICINA_ORIGINS),source=await prepareSignals(base);
  assert.ok(source.identity,source.error);
  for(const p of signalPorts){

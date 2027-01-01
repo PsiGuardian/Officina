@@ -1,0 +1,111 @@
+{
+  "version": 6,
+  "node": "v24.24.0",
+  "source": "edefa14ce29516b46627112652788a15538685cdc1386ce953eb2fec1a0919e9",
+  "results": [
+    {
+      "count": 2500,
+      "grid": true,
+      "ref": {
+        "steps": 60,
+        "trace": 1125451494,
+        "arrivals": 759,
+        "stopped": 14534,
+        "approaches": 150000,
+        "violations": 0,
+        "minClearance": 1.8649766125572924,
+        "brakeEvents": 2089,
+        "restarts": 1596,
+        "cpuMs": 3679.237,
+        "p50": 59.863914999999906,
+        "p95": 75.17780300000004,
+        "peakHeapMiB": 24.909690856933594,
+        "gpuMs": null
+      },
+      "check": {
+        "steps": 60,
+        "trace": 1125451494,
+        "arrivals": 759,
+        "stopped": 14534,
+        "approaches": 150000,
+        "violations": 0,
+        "minClearance": 1.8649766125572924,
+        "brakeEvents": 2089,
+        "restarts": 1596,
+        "cpuMs": 780.684,
+        "p50": 6.56090900000072,
+        "p95": 27.064323999999942,
+        "peakHeapMiB": 35.224884033203125,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": -703395906,
+        "arrivals": 7024,
+        "stopped": 283834,
+        "approaches": 1500000,
+        "violations": 0,
+        "minClearance": 1.8578842325409752,
+        "brakeEvents": 13808,
+        "restarts": 13092,
+        "cpuMs": 4096.538,
+        "p50": 5.09571700000015,
+        "p95": 11.80467200000021,
+        "peakHeapMiB": 72.9233627319336,
+        "gpuMs": null
+      }
+    },
+    {
+      "count": 5000,
+      "grid": true,
+      "ref": {
+        "steps": 60,
+        "trace": 115437246,
+        "arrivals": 1515,
+        "stopped": 29045,
+        "approaches": 300000,
+        "violations": 0,
+        "minClearance": 1.8649766125572924,
+        "brakeEvents": 4115,
+        "restarts": 3135,
+        "cpuMs": 14624.466,
+        "p50": 236.4399749999975,
+        "p95": 313.29756199999974,
+        "peakHeapMiB": 66.85600280761719,
+        "gpuMs": null
+      },
+      "check": {
+        "steps": 60,
+        "trace": 115437246,
+        "arrivals": 1515,
+        "stopped": 29045,
+        "approaches": 300000,
+        "violations": 0,
+        "minClearance": 1.8649766125572924,
+        "brakeEvents": 4115,
+        "restarts": 3135,
+        "cpuMs": 1892.163,
+        "p50": 25.116469000000507,
+        "p95": 47.46963799999867,
+        "peakHeapMiB": 73.71099090576172,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": -2143880998,
+        "arrivals": 14069,
+        "stopped": 569469,
+        "approaches": 3000000,
+        "violations": 0,
+        "minClearance": 1.8578842325409752,
+        "brakeEvents": 27739,
+        "restarts": 26302,
+        "cpuMs": 12697.401,
+        "p50": 19.067535000001953,
+        "p95": 35.20268499999656,
+        "peakHeapMiB": 121.31723022460938,
+        "gpuMs": null
+      }
+    }
+  ]
+}
