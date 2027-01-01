@@ -16,6 +16,7 @@
  <div class="panel"><h2>SIGNALIS IX · INDETERMINATIO</h2>
  <label>Temps de cycle <output id="phaseTime"></output><input type="range" min="0" max="59" value="10" id="phase"></label>
  <label><input type="checkbox" id="crossing"> Piéton engagé</label>
+ <label>Perception <select id="walkView"><option value="open">Passage visible</option><option value="screen">Vue masquée</option><option value="fog">Brouillard à 2 m</option><option value="away">Piéton sur le trottoir</option></select></label>
  <label>Situation <select id="flow"><option value="normal">Ordinaire</option><option value="queue">File en rue secondaire</option><option value="block">Sortie encombrée</option><option value="rescue">Secours en rue secondaire</option><option value="near">Secours imminent</option><option value="yield">Rue sans feu, anneau prioritaire</option><option value="fault">Panne</option></select></label>
  <label>Intention sur le schéma <select id="turn"><option value="0">Tout droit</option><option value="-1">Gauche</option><option value="1">Droite</option></select></label>
  <label>Vue <select id="range"><option value="6">Proche</option><option value="26">Intermédiaire</option><option value="68">Lointaine</option></select></label>

@@ -1,0 +1,209 @@
+{
+  "version": 10,
+  "node": "v24.24.0",
+  "base": "47a161198794d99a243c5b1736079f46d008ad4ee13609ff110dfe6ed46edadc",
+  "source": "fb7689875ccaa6bbe81d04f4d75a7b5f7c73a1ca47d461c2f05b543650807732",
+  "city": {
+    "manifest": "fb7689875ccaa6bbe81d04f4d75a7b5f7c73a1ca47d461c2f05b543650807732",
+    "steps": 120,
+    "seconds": 12,
+    "agents": 132,
+    "vehicles": 68,
+    "movingPeak": 1,
+    "junctions": 10,
+    "p50": 41.00190199998906,
+    "p95": 71.33566700003576,
+    "driveP95": 7.350654000008944,
+    "gpuMs": null
+  },
+  "results": [
+    {
+      "count": 5000,
+      "steps": 200,
+      "verified": 1000000,
+      "ix": {
+        "cpuMs": 17332.951,
+        "p50": 63.46125100000063,
+        "p95": 156.95511400000032,
+        "moving": 622464,
+        "stops": 3899,
+        "restarts": 1282,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 403,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 371420,
+          "saturated": 308917
+        }
+      },
+      "x": {
+        "cpuMs": 9450.161,
+        "p50": 36.27777699999933,
+        "p95": 77.80855200000042,
+        "moving": 622464,
+        "stops": 3899,
+        "restarts": 1282,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 260110,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 371420,
+          "saturated": 55610,
+          "deferredSide": 8431,
+          "cruise": 139694,
+          "heldSide": 253307
+        }
+      },
+      "gain": 0.45478637769183106,
+      "perception": {
+        "walkers": 2000,
+        "braking": 5000,
+        "stopRequests": 5000,
+        "masked": 5000
+      }
+    },
+    {
+      "count": 10000,
+      "steps": 200,
+      "verified": 2000000,
+      "ix": {
+        "cpuMs": 18085.919,
+        "p50": 76.10115599999699,
+        "p95": 183.04532100000506,
+        "moving": 1246049,
+        "stops": 7779,
+        "restarts": 2556,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 832,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 743060,
+          "saturated": 615907
+        }
+      },
+      "x": {
+        "cpuMs": 10722.897,
+        "p50": 40.80304199999955,
+        "p95": 116.22206899999946,
+        "moving": 1246049,
+        "stops": 7779,
+        "restarts": 2556,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 518656,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 743060,
+          "saturated": 109864,
+          "deferredSide": 16750,
+          "cruise": 281623,
+          "heldSide": 506043
+        }
+      },
+      "gain": 0.40711351189840006,
+      "perception": {
+        "walkers": 4000,
+        "braking": 10000,
+        "stopRequests": 10000,
+        "masked": 10000
+      }
+    },
+    {
+      "count": 20000,
+      "steps": 200,
+      "verified": 4000000,
+      "ix": {
+        "cpuMs": 54984.409,
+        "p50": 170.5096399999893,
+        "p95": 607.631349000003,
+        "moving": 2493693,
+        "stops": 15558,
+        "restarts": 5122,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 1599,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 1486220,
+          "saturated": 1230760
+        }
+      },
+      "x": {
+        "cpuMs": 31589.957,
+        "p50": 128.37556200000108,
+        "p95": 316.383633999998,
+        "moving": 2493693,
+        "stops": 15558,
+        "restarts": 5122,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 1037621,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 1486220,
+          "saturated": 220530,
+          "deferredSide": 33682,
+          "cruise": 564073,
+          "heldSide": 1010230
+        }
+      },
+      "gain": 0.42547428308268265,
+      "perception": {
+        "walkers": 8000,
+        "braking": 20000,
+        "stopRequests": 20000,
+        "masked": 20000
+      }
+    },
+    {
+      "count": 50000,
+      "steps": 200,
+      "verified": 10000000,
+      "ix": {
+        "cpuMs": 123381.125,
+        "p50": 576.8342880000127,
+        "p95": 1125.8243750000256,
+        "moving": 6236125,
+        "stops": 38881,
+        "restarts": 12805,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 4053,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 3715820,
+          "saturated": 3074344
+        }
+      },
+      "x": {
+        "cpuMs": 75423.013,
+        "p50": 333.8216599999869,
+        "p95": 614.080317999993,
+        "moving": 6236125,
+        "stops": 38881,
+        "restarts": 12805,
+        "stats": {
+          "candidates": 0,
+          "phaseHits": 2592598,
+          "hits": 0,
+          "builds": 0,
+          "skipped": 3715820,
+          "saturated": 550181,
+          "deferredSide": 84235,
+          "cruise": 1412603,
+          "heldSide": 2524163
+        }
+      },
+      "gain": 0.3886989359190881,
+      "perception": {
+        "walkers": 20000,
+        "braking": 50000,
+        "stopRequests": 50000,
+        "masked": 50000
+      }
+    }
+  ]
+}

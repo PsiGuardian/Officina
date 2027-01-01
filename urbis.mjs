@@ -154,14 +154,21 @@ async function signalBench(){
   if(mode==='fault')signals.setSignalFailure(w,j,true);
   const phase=signals.phaseFor(w,j);
   const v={x:j.x+2.55,z:cross.z-cross.hz-2.25-.65,angle:0,speed:0};
-  const agents=$('crossing').checked?[{species:'human',health:100,x:j.x,z:cross.z}]:[];
+  const viewMode=$('walkView').value;
+  const agents=w.agents=$('crossing').checked?[{species:'human',health:100,x:j.x+(viewMode==='away'?7:0),z:cross.z}]:[];
+  if(viewMode==='fog')w.weather={visibilityM:2};
+  const subject=mode==='yield'?{x:j.x+16,z:1.55,angle:-Math.PI/2,speed:3}:v;
+  const scope=signals.trafficScope(w,null,true,{rows:[j],blocked:()=>viewMode==='screen'});
+  const seen=signals.occupiedCrossing(j,agents,scope,subject);
   const turn=+$('turn').value;
   const intent=signals.upcomingTurn(v,{x:v.x,z:v.z+6},turn?{x:v.x+turn*5,z:v.z+6}:null);
-  const command=mode==='yield'?signals.approach(j,{x:j.x+16,z:1.55,angle:-Math.PI/2,speed:3},'side',-1,16-signals.stopOffset(j,'side')-2.25,2.25,phase,w):signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25,w);w.agents=agents;
+  const command=mode==='yield'?signals.approach(j,subject,'side',-1,16-signals.stopOffset(j,'side')-2.25,2.25,phase,w,seen,scope):
+   signals.junctionSpeed([j],v,{x:v.x,z:35},agents,elapsed,2.25,w,scope);
   $('phaseTime').textContent=$('phase').value+' s';
   const fr={off:'sans feu',red:'rouge',amber:'orange',green:'vert'};
   const reason={priority:'priorité à l’anneau',rescue:'secours',forecast:'orange imminent',blocked:'sortie encombrée',queue:'file',pedestrian:'piéton',failure:'panne',signal:'signal'};
-  $('intersection').textContent='Anneau '+fr[phase.ring]+' · Rue '+fr[phase.side]+' · Piétons '+(phase.walk?'autorisés':'en attente')+' · '+(command?'Arrêt pour '+reason[command.reason]:'Passage autorisé');
+  $('intersection').textContent='Anneau '+fr[phase.ring]+' · Rue '+fr[phase.side]+' · Piétons '+(phase.walk?'autorisés':'en attente')+' · '+(command?(command.waiting?'Arrêt pour ':'Ralentissement pour ')+reason[command.reason]:'Passage autorisé')+
+   (agents.length?(seen?' · Piéton détecté':' · Aucun signal visuel'):'');
   const state=w.cite.signals?.[j.id];
   const seconds=Math.abs(downstream.z-j.z)/signals.WAVE_SPEED;
   const next=signals.junctionPhase(downstream,elapsed+seconds);
@@ -176,13 +183,19 @@ async function signalBench(){
   const g=$('junction').getContext('2d');g.fillStyle='#748375';g.fillRect(0,0,720,320);g.fillStyle='#394448';g.fillRect(300,0,120,320);g.fillRect(360,120,360,80);
   const c={off:'#394448',red:'#f5574b',amber:'#ffbb44',green:'#56d987'};g.fillStyle=c[phase.ring];g.fillRect(426,75,18,28);g.fillStyle=c[phase.side];g.fillRect(448,210,18,28);
   g.fillStyle='#e7e4dc';for(const y of [92,211])for(let x=306;x<420;x+=15)g.fillRect(x,y,8,17);
-  g.fillStyle='#b3f4e3';if(j.unlit)g.fillRect(480,165,44,22);else g.fillRect(378,30,22,44);if(agents.length){g.fillStyle='#ffae70';g.beginPath();g.arc(353,101,8,0,2*Math.PI);g.fill();}
+  g.fillStyle='#b3f4e3';if(j.unlit)g.fillRect(480,165,44,22);else g.fillRect(378,30,22,44);if(agents.length){
+   const px=viewMode==='away'?450:353;
+   g.strokeStyle=seen?'#85ffb8':'#ffc480';g.lineWidth=2;g.setLineDash([6,4]);
+   g.beginPath();g.moveTo(j.unlit?480:389,j.unlit?176:73);g.lineTo(px,101);g.stroke();g.setLineDash([]);
+   if(viewMode==='screen'){g.fillStyle='#1f2c38';g.fillRect(j.unlit?400:350,j.unlit?127:82,40,9);}
+   g.fillStyle='#ffae70';g.beginPath();g.arc(px,101,8,0,2*Math.PI);g.fill();
+  }
   if(intent){
    g.fillStyle='#ffae35';g.fillRect(intent>0?396:378,67,5,7);
    g.beginPath();g.moveTo(389,58);g.lineTo(389+intent*30,58);g.lineTo(389+intent*24,51);
    g.strokeStyle='#ffae35';g.lineWidth=3;g.stroke();
   }
-  junction={intent,report,source:m.sha256,mode,range,phase,command,elapsed,pedestrian:!!agents.length};
+  junction={intent,report,source:m.sha256,mode,range,phase,command,elapsed,pedestrian:!!agents.length,viewMode,seen};
  }
  $('profile').onclick=async()=>{
   if(profiling)return;
@@ -198,7 +211,7 @@ async function signalBench(){
   }catch(error){$('cost').textContent=error.message;}
   finally{profiling=false;$('profile').disabled=false;paint?.();}
  };
- for(const id of ['phase','turn','walkCall','crossing','flow','range','dark'])$(id).oninput=assessJunction;
+ for(const id of ['phase','turn','walkCall','crossing','walkView','flow','range','dark'])$(id).oninput=assessJunction;
  assessJunction();
 
  addEventListener('pagehide',e=>{

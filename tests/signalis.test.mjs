@@ -112,3 +112,20 @@ test('SIN-06..11 · réveil, lecture différée, sauvegarde et intervention',{sk
  for(let i=0;i<24;i++){ref.tick();cold.tick();loaded.tick();}
  assert.deepEqual(loaded.save(),ref.save());assert.deepEqual(cold.save(),ref.save());
 });
+
+test('X · le montage URBIS distribue une présence unique aux conducteurs selon leur vue',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+ const {pathToFileURL}=await import('node:url');
+ const base=resolve(process.env.OFFICINA_ORIGINS),mounted=await prepareSignals(base);
+ assert.ok(mounted.identity,mounted.error);
+ const api=await import(pathToFileURL(resolve(base,'src/urbis-traffic.js')));
+ const rows=api.urbanJunctions({streets:[{region:'r',width:6.6,a:{x:0,z:0},b:{x:50,z:0}}]},
+  'r',[{x:0,z:-60},{x:0,z:60}],4.8);
+ const [j]=rows,walker={species:'human',health:100,x:0,z:-j.offset};
+ const cars=Array.from({length:50},(_,i)=>({id:i,x:2.55,z:-17,angle:i%2?Math.PI:0,speed:5}));
+ const w={vehicles:cars,agents:[walker],elapsed:0},stats={};
+ const scope=api.trafficScope(w,stats,true,{rows,blocked:(_,v)=>v.id===0});
+ assert.equal(cars.filter(v=>scope.sees(j,v)).length,24);
+ assert.equal(stats.crossingEvents,1);
+ walker.x=12;scope.invalidatePedestrians();
+ assert.equal(cars.some(v=>scope.sees(j,v)),false);
+});
