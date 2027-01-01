@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "source": "101c8d0c66a6110ca3bb1486066c5fd1c4798b303825b787094ce716c697cda7",
+  "modules": {
+    "somnus": "4ef899c0bf2736f2646cc4c54d2bb4c75b964f72ba0ed05b530e310763b9d0f5",
+    "lectus": "e913751cfa2194b7e03ef829eba779c16d2c6d907da87442880672a322c6be0d",
+    "parentage": "c1e6e3857d7410f7e241b70b93c32b933e14b693a626e8e5193e6150a3e58453",
+    "family-panel": "ed9cdf3c4ab63a91728294ba17a44160473aefef4560c45d4d5bf60e9e9a622a",
+    "noms-fr": "fbc96b88a83e03f4425ff8089a7fbdae67ea8d0f43119163ac6654e2d773107a",
+    "positura": "44fd1a7edb4e6bdf7cc3baa711bd22f46bc854edde12d96539f4b46846372d26"
+  },
+  "population": 240,
+  "names": 240,
+  "places": 240,
+  "branch": {
+    "focus": {
+      "id": "a0",
+      "parents": [],
+      "name": "Adolphe Lerouge",
+      "age": 53,
+      "dead": false,
+      "known": true
+    },
+    "grandparents": [],
+    "parents": [],
+    "partner": [
+      {
+        "id": "a18",
+        "parents": [],
+        "name": "Ambroise Grangier",
+        "age": 53,
+        "dead": false,
+        "known": true
+      }
+    ],
+    "siblings": [],
+    "children": [],
+    "grandchildren": []
+  },
+  "phases": [
+    [
+      0.25,
+      0.25
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.75,
+      0.75
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "wake": [
+    0,
+    1
+  ],
+  "lookup": {
+    "count": 1200,
+    "linearMs": 44.34187199999997,
+    "indexedMs": 0.33526199999960227
+  }
+}

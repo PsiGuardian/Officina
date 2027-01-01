@@ -22,7 +22,7 @@ test('CONSUMPTIO · comparaison à état constant',()=>{
 });
 test('CONSUMPTIO · intégrité et essai de menu sur les modules Origins',{skip:!root},async()=>{
  const hash=async path=>createHash('sha256').update(await readFile(resolve(root,path))).digest('hex');
- assert.equal(await hash('SHA256SUMS'),current.source);
+ assert.equal(await hash('SHA256SUMS'),JSON.parse(await readFile(new URL('../quies.json',import.meta.url))).source);
  assert.equal(createHash('sha256').update(await readFile(new URL('../consumptio.json',import.meta.url))).digest('hex'),'be73c314159896d018249530151b3c498b12b3610f6dfe60266301468b56087e');
  const manifest=await readFile(resolve(root,'SHA256SUMS'),'utf8');
  for(const name of [...Object.keys(current.after.files),'culina','lectus','household-tools']){

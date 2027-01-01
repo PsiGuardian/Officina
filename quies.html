@@ -1,0 +1,56 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMNUS I · OFFICINA</title>
+<style>
+body{max-width:980px;margin:auto;padding:3vw;background:#142421;color:#faf0da;font:17px/1.6 system-ui}
+a,output{color:#ffcf80}h1{font:2.2em Georgia;margin:.4em 0}canvas{width:100%;height:min(50vh,480px);border-radius:16px}
+nav{display:flex;gap:1em;flex-wrap:wrap;margin:1em 0}button{background:#ffcf80;color:#142421;padding:.6em 1em;border:0;border-radius:20px;cursor:pointer}
+</style>
+<a href="lectus.html">← LECTUS · Mesures des GLB</a>
+<h1>Somnus · Deux places indépendantes</h1>
+<p id="info"></p>
+<canvas></canvas>
+<nav><label>Gauche <input type="range" min="0" max="100" value="100" id="left"></label>
+<label>Droite <input type="range" min="0" max="100" value="0" id="right"></label>
+<button id="cover">Changer la housse</button><button id="familyTreeOpen">Arbre familial</button></nav>
+<output id="summary"></output>
+<p>Les curseurs reproduisent les appuis du couple témoin sans afficher les corps. Les deux dépôts doivent être servis côte à côte pour la vue 3D.</p>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const data=await (await fetch('quies.json')).json(),m=data.lookup;
+$('summary').textContent=data.names+' identités distinctes · '+data.places+' places · '+m.count+' accès en '+m.indexedMs.toFixed(2)+' ms contre '+m.linearMs.toFixed(2)+' ms par parcours linéaire.';
+const pair=[data.branch.focus,data.branch.partner[0]];
+$('info').textContent=pair.map(p=>p.name).join(' × ')+' · 140 × 200 cm';
+try{
+ const {bedroomView}=await import('../arkhe-origins/src/lectus.js');
+ const {bindFamilyPanel}=await import('../arkhe-origins/src/family-panel.js');
+ const w={agents:pair.map((p,i)=>({...p,species:'human',family:{partner:pair[1-i].id,parents:[]},furniturePosture:{target:'b'+i}})),
+ resources:pair.map((p,slot)=>({slot,kind:'bed',id:'b'+slot,owner:p.id,home:'h',rivageFixture:true}))};
+ bindFamilyPanel(()=>w,()=>pair[0].id);
+ const canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true});
+ const anchor=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.05,30);
+ anchor.background=new T.Color(0xece7da);
+ const sun=new T.DirectionalLight(0xfff2d8,2.1);sun.position.set(-2,4,3);
+ anchor.add(sun,new T.HemisphereLight(0xfffafa,0xccc6a6,1.65));
+ camera.position.set(1.95,2.4,2.85);
+ const controls=new OrbitControls(camera,canvas);controls.target.y=.45;controls.update();
+ const card={anchor,r:{x:1.6,z:2.61,id:'h'},home:{n:0},ground:()=>0};
+ const view=bedroomView(card,false,camera.position,w);
+ function draw(){
+  w.agents[0].furniturePosture.progress=Number($('left').value)/100;
+  w.agents[1].furniturePosture.progress=Number($('right').value)/100;
+  view.update(camera.position);renderer.render(anchor,camera);
+ }
+ const linen=w.resources[0].linen={cover:0};
+ $('cover').onclick=()=>{linen.cover=1-linen.cover;draw()};
+ $('left').oninput=$('right').oninput=draw;
+ controls.addEventListener('change',draw);
+ new ResizeObserver(()=>{
+  camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw();
+ }).observe(canvas);
+ anchor.addEventListener('childadded',()=>requestAnimationFrame(draw));
+}catch(e){$('info').textContent+=' · Vue 3D indisponible';console.error(e)}
+</script></html>

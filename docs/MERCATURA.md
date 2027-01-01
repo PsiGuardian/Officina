@@ -150,3 +150,13 @@ Le trajet natif à Rivage comprend 60 habitants et 32 véhicules. Il vérifie le
 Le banc de charge utilise createWorld avec 2 400, 5 000 et 10 000 habitants et constitue des foyers de deux personnes. Il mesure en isolation le calcul collectif des besoins et une commande par foyer sur une série de chauffe puis quatre séries mesurées. Chaque essai de caisse dispose d’un stock de test réinitialisé de sept produits et d’un budget de 500 centimes. Les vérifications de conservation et du refus du second débit sont comprises dans le temps CPU. Les commandes sont successives. Ces effectifs ne correspondent pas à autant de clients présents dans la boutique. La circulation, les déplacements à pied et le rendu sont exclus. Le temps par panier varie avec le ramasse-miettes et la compilation du moteur JavaScript.
 
 Les patrons Boutique.png et Verger.png sont antérieurs à Abundantia.glb. La vue Abundantia.png est une mise en scène dans Blender avec le toit retiré et des produits disposés pour la présentation. Le jeu dérive le contenu des rayons des lots réellement présents. Le générateur utilise les primitives de mercatura-kit.py. Exécuter `python tools/abundantia.py ../arkhe-origins/assets/mercatura/Abundantia.glb` pour reconstruire le complément. Le modèle Marche.glb est inchangé.
+
+## SOMNUS I · QUIES
+
+Depuis OFFICINA avec arkhe-origins à côté, exécuter `node tools/quies.mjs` et comparer à quies.json. L’essai utilise Rivage, graine 427, 204 habitants et 36 régionaux. Il contrôle les identités issues des CSV, échange les côtés d’un couple, exécute les transitions de POSITURA, interrompt un seul sommeil et revérifie les propriétaires.
+
+Les sept séries alternées de 1 200 lectures de place donnent une médiane de 44,34 ms par parcours linéaire et 0,335 ms par index sur cette machine. Cette mesure isolée exclut la construction initiale de l’index. Elle ne représente ni le coût complet du sommeil ni le gain du moteur entier.
+
+Servir les deux dépôts depuis leur répertoire parent et ouvrir quies.html. La vue réutilise le chargeur LECTUS et le panneau de parenté du jeu. Deux curseurs isolent les pressions. Les personnages ne sont pas dessinés dans cet atelier. La déformation reste visuelle, avec calcul sur le lit actif, géométrie locale et retour aux sommets sources à vide. Les quatre GLB pèsent toujours 862 768 octets au total.
+
+Contrôle ciblé avec `OFFICINA_ORIGINS=../arkhe-origins node --test tests/quies.test.mjs tests/lectus.test.mjs tests/consumptio.test.mjs`. Les rapports historiques restent liés à leurs mesures initiales. Le manifeste courant est référencé par quies.json.
