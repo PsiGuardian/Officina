@@ -21,7 +21,7 @@ test('CIR-15 · montage sélectif, altération et refus hors liste',async t=>{
  }
  await writeFile(join(dir,'SHA256SUMS'),sums.join('\n'));
  const mounted=await prepareSignals(dir);
- assert.equal(mounted.identity.ports.length,9);
+ assert.equal(mounted.identity.ports.length,11);
  assert.equal((await request(mounted,'src/world.js')).status,404);
  const file=signalPorts.at(-1);
  assert.equal((await request(mounted,file)).headers['Content-Type'],'model/gltf-binary');
@@ -29,7 +29,7 @@ test('CIR-15 · montage sélectif, altération et refus hors liste',async t=>{
  assert.equal((await request(mounted,file)).status,409);
  assert.ok((await prepareSignals(dir)).error);
 });
-test('CIR-15 · vérification des trois GLB et six modules du dépôt Origins',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+test('CIR-15 · vérification des trois GLB et huit modules du dépôt Origins',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
  const base=resolve(process.env.OFFICINA_ORIGINS),source=await prepareSignals(base);
  assert.ok(source.identity,source.error);
  for(const p of signalPorts){
@@ -41,4 +41,21 @@ test('CIR-15 · vérification des trois GLB et six modules du dépôt Origins',{
    assert.deepEqual(g.nodes.map(n=>n.name),['Rouge','Ambre','Vert','Structure']);
   }
  }
+});
+
+test('SIG-08 · profil de 180 images sans extension GPU, pas de durée inventée',{skip:!process.env.OFFICINA_ORIGINS},async t=>{
+ const {pathToFileURL}=await import('node:url');
+ const {profileSignals}=await import('../signal-profile.mjs');
+ const modules=await Promise.all(['urbis-traffic','gpu-timer'].map(n=>
+  import(pathToFileURL(resolve(process.env.OFFICINA_ORIGINS,'src/'+n+'.js')))));
+ const old=globalThis.requestAnimationFrame;
+ t.after(()=>globalThis.requestAnimationFrame=old);
+ let frames=0;
+ globalThis.requestAnimationFrame=fn=>fn(performance.now());
+ const renderer={getContext:()=>({isContextLost:()=>false}),render(scene){
+  assert.equal(scene.children[0].count,100);frames++;
+ }};
+ const out=await profileSignals(Object.assign({},...modules),renderer,100,{isConnected:true});
+ assert.equal(frames,180);assert.equal(out.gpuP95,null);assert.equal(out.status,'unsupported');
+ assert.equal(out.matrixBytes,6400);assert.equal(out.stats.violations,0);
 });

@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "node": "v24.24.0",
+  "source": "a2e832f67a7f1bb516b8a9ea8a891a9e01adf72ddf3569592a4c893962862c4c",
+  "results": [
+    {
+      "count": 100,
+      "grid": false,
+      "ref": {
+        "steps": 600,
+        "trace": -513364255,
+        "arrivals": 300,
+        "stopped": 21511,
+        "approaches": 60000,
+        "violations": 0,
+        "cpuMs": 192.245,
+        "p50": 0.04673399999995809,
+        "p95": 0.3871290000000158,
+        "peakHeapMiB": 9.578636169433594,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": -513364255,
+        "arrivals": 300,
+        "stopped": 21511,
+        "approaches": 60000,
+        "violations": 0,
+        "cpuMs": 92.764,
+        "p50": 0.04147499999999127,
+        "p95": 0.15609599999993407,
+        "peakHeapMiB": 9.452354431152344,
+        "gpuMs": null
+      }
+    },
+    {
+      "count": 500,
+      "grid": false,
+      "ref": {
+        "steps": 600,
+        "trace": -1668455708,
+        "arrivals": 1500,
+        "stopped": 107526,
+        "approaches": 300000,
+        "violations": 0,
+        "cpuMs": 805.13,
+        "p50": 0.9561519999999746,
+        "p95": 3.5193879999999353,
+        "peakHeapMiB": 11.819931030273438,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": -1668455708,
+        "arrivals": 1500,
+        "stopped": 107526,
+        "approaches": 300000,
+        "violations": 0,
+        "cpuMs": 800.699,
+        "p50": 0.9523159999998825,
+        "p95": 3.4597020000001066,
+        "peakHeapMiB": 11.840690612792969,
+        "gpuMs": null
+      }
+    },
+    {
+      "count": 1000,
+      "grid": true,
+      "ref": {
+        "steps": 600,
+        "trace": 693423783,
+        "arrivals": 3000,
+        "stopped": 215036,
+        "approaches": 600000,
+        "violations": 0,
+        "cpuMs": 3517.656,
+        "p50": 4.917295000000195,
+        "p95": 11.16613899999993,
+        "peakHeapMiB": 16.34825897216797,
+        "gpuMs": null
+      },
+      "adaptive": {
+        "steps": 600,
+        "trace": 693423783,
+        "arrivals": 3000,
+        "stopped": 215036,
+        "approaches": 600000,
+        "violations": 0,
+        "cpuMs": 2402.756,
+        "p50": 3.1320360000008804,
+        "p95": 7.7312220000003435,
+        "peakHeapMiB": 24.200645446777344,
+        "gpuMs": null
+      }
+    }
+  ]
+}
