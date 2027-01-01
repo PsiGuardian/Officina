@@ -1,3 +1,19 @@
+# MERCATURA VI · LOGISTICA
+
+La page mercatura.html présente les trajectoires mesurées à Rivage, le journal des arrêts et reprises, la réception, le paiement et la consommation d'énergie du caisson. Le rapport logistica.json est rattaché à l'empreinte du manifeste d'Origins.
+
+Depuis OFFICINA avec Origins à côté, exécuter les contrôles ciblés suivants.
+
+```sh
+export OFFICINA_ORIGINS=../arkhe-origins
+node tools/logistica.mjs > essai.json && mv essai.json logistica.json
+node --test tests/mercatura.test.mjs
+```
+
+Le scénario partagé commence à la récolte. La sauvegarde du coffre chargé est reprise dans deux mondes indépendants de 60 habitants. Dans le premier, un obstacle piéton fixe est présenté à VIATOR pendant 16 secondes à la sortie du parking, y compris après rechargement. Dans le second, une voiture de test occupe le quai initial après le départ. Le véhicule chargé conserve sa pose, sa vitesse et ses contrôles natifs. Les deux essais s'arrêtent à la mise en réserve et contrôlent le bilan. Les tests unitaires Origins couvrent séparément les deux producteurs, la tournée commune et le transbordement. La campagne à grande population reste suspendue.
+
+Les anciens fichiers mercatura.json, economia.json et abundantia.json restent associés aux mesures de MERCATURA V. Les commandes historiques suivantes concernent uniquement cette révision.
+
 # MERCATURA V · ECONOMIA
 
 La page mercatura.html lit les campagnes enregistrées. Aucun moteur commercial n'est recopié dans OFFICINA. Les rapports contrôlent les empreintes des modules Origins.

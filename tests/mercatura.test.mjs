@@ -50,6 +50,15 @@ test('APR · géométrie du kit, patrons et visibilité du stock',{skip:!process
  assert.equal(hinge.rotation.x,1.72);assert.ok(bag.visible&&bag.position.y>1);
  w.vehicles[0].speed=1;draw();assert.equal(hinge.visible,false);
  m.jobs=[];draw();assert.equal(rootObject.children.length,1);
+ w.vehicles[0].speed=0;
+ m.lots=[1,2].map(id=>({id,crate:id,shipment:1,supply:id,place:'boot',owner:'car',kind:'racines',n:4}));
+ m.jobs=[{step:'unload',vehicle:'car',actor:'p',lot:1,length:4.5}];
+ w.agents[0].action.market='unload';m.revision++;draw();
+ const crateGroup=rootObject.children.at(-1);
+ assert.equal(crateGroup.children.length,1);
+ assert.ok(crateGroup.getObjectByName('Cagette'));
+ assert.equal(crateGroup.children[0].children[1].count,4);
+ m.jobs=[];m.lots=[];m.revision++;draw();assert.equal(rootObject.children.length,1);
  view.clear();assert.equal(scene.children.length,0);
  w.mercatura={...m,store:{},jobs:[],lots:[{id:7,n:3,kind:'tomates',place:'shelf'}]};
  w.resources.push({kind:'market_tree',cultivar:'poires',stock:2,max:4,x:2,z:5});
@@ -116,7 +125,8 @@ test('ABUNDANTIA · caisse, inventaire et campagnes de charge',async()=>{
  const get=async name=>JSON.parse(await readFile(new URL('../'+name+'.json',import.meta.url)));
  const r=await get('mercatura'),load=await get('abundantia');
  assert.equal(load.source,r.source);
- if(process.env.OFFICINA_ORIGINS)assert.equal(hash(await readFile(resolve(root,'SHA256SUMS'))),load.source);
+ // Historical fixtures remain pinned to their measured build.
+ assert.equal(hash(await readFile(new URL('../abundantia.json',import.meta.url))),'68df3640e936ef6b668414fca6a509001f9e463d603216f8fc1fa955f660f086');
  assert.equal(r.store.wages+r.afterCommission,r.receiptsCents);
  assert.equal(r.store.deliveries,1);assert.ok(r.store.wages>0);
  assert.deepEqual(load.rows.map(o=>o.population),[2400,5000,10000]);
@@ -152,6 +162,7 @@ test('ECONOMIA · réception, rémunérations, bilan monétaire et froid',async(
 
 test('ECO-09 · WORLD et VIATOR, états observés sous charge',async()=>{
  const report=JSON.parse(await readFile(new URL('../economia.json',import.meta.url)));
+ assert.equal(hash(await readFile(new URL('../economia.json',import.meta.url))),'4aecad3fd3c3f4accd0256d097c8d0de189c007c361f2cca06b50def39efae94');
  assert.deepEqual(report.rows.map(r=>r.population),[2400,5000,10000]);
  assert.ok(report.extensions.some(r=>r.population===2400&&r.routeComplete));
  for(const r of [...report.rows,...report.extensions]){
@@ -166,9 +177,7 @@ test('ECO-09 · WORLD et VIATOR, états observés sous charge',async()=>{
   assert.equal(Object.values(r.totals).reduce((a,b)=>a+b,0),8);
   if(r.routeComplete)assert.ok(r.distance>130&&r.totals.reserve===8);
   else assert.ok(!r.events.some(e=>e.event==='received'));
-  if(process.env.OFFICINA_ORIGINS)for(const [name,sha] of Object.entries(r.sources)){
-   assert.equal(hash(await readFile(resolve(root,'src/'+name+'.js'))),sha);
-  }
+  assert.deepEqual(r.sources,report.rows[0].sources);
  }
 });
 
@@ -184,4 +193,24 @@ test('ECO-08 · défaillance du premier magasin et achat réel chez le concurren
  assert.equal(rival.initialCents,rival.finalCents);
  assert.ok(rival.receiptsCents<normal.receiptsCents);
  assert.equal(rival.refrigerated,rival.sold);assert.equal(rival.balance,0);
+});
+
+test('LOGISTICA · arrêt prolongé, reprise et déroutement à Rivage',async()=>{
+ const data=JSON.parse(await readFile(new URL('../logistica.json',import.meta.url)));
+ assert.equal(data.version,6);
+ if(process.env.OFFICINA_ORIGINS)assert.equal(hash(await readFile(resolve(root,'SHA256SUMS'))),data.source);
+ const [held,diverted]=data.rows;
+ assert.equal(held.restored,true);
+ assert.ok(held.log.some(e=>e.reason==='pedestrian-contact'));
+ assert.ok(held.log.some(e=>e.reason==='resumed'&&e.wait>12));
+ assert.equal(held.dock,'town-east');
+ assert.equal(diverted.dock,'town-east-relay');
+ assert.ok(diverted.log.some(e=>e.reason==='diverted'));
+ for(const r of data.rows){
+  assert.equal(r.log.at(-1).reason,'arrived');
+  assert.ok(r.received>r.log.at(-1).at);
+  assert.ok(r.energyJ>0&&r.meters>110);
+  assert.equal(r.units,8);assert.equal(r.balance,0);
+  assert.equal(r.settlements.reduce((n,p)=>n+(p.paid?p.cents:0),0),34);
+ }
 });

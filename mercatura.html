@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MERCATURA V · OFFICINA</title>
+<title>MERCATURA VI · OFFICINA</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#142421;color:#f8eedb;font:16px/1.6 system-ui}a,small{color:#ebc48b}small{letter-spacing:.14em}h1,h2{font:normal clamp(34px,6vw,72px)/1.15 Georgia;margin:.4em 0}h2{font-size:30px}img{width:100%;border-radius:8px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1em;margin-block:2em}article{padding:1em;background:#213832;border-radius:8px}b{display:block;color:#ffcf80;font-size:26px}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #446056;padding:.55em 0}td:first-child{font-variant-numeric:tabular-nums}p{color:#c0d0c8}nav{display:flex;justify-content:space-between;flex-wrap:wrap}
 table{font-variant-numeric:tabular-nums}td,th{padding-right:1em}.scroll{overflow-x:auto}td:last-child{padding-right:0}strong{color:#ffcf80}
 @media(max-width:620px){body{font-size:14px}table{font-size:12px}td,th{padding-right:.4em}}
+details{border-block-start:1px solid #446056;padding:1em 0}summary{cursor:pointer;color:#ffcf80;font-weight:bold}#logistics{margin-top:1.75em}#logistics section{margin:1em 0}
 </style>
-<nav><a href="./">← OFFICINA</a><small>MERCATURA V · RIVAGE</small></nav>
-<h1>Economia · Du champ au foyer</h1>
+<nav><a href="./">← OFFICINA</a><small>MERCATURA VI · RIVAGE</small></nav>
+<h1>Logistica · Livraisons à Rivage</h1>
 <img src="./docs/mercatura/Abundantia.png" alt="Boutique et étal dans Blender">
 <nav>Mise en scène Blender, toit retiré <a href="./docs/mercatura/Boutique.png">Boutique ↗</a><a href="./docs/mercatura/Verger.png">Verger ↗</a> <a href="./docs/mercatura/Etal.png">Patron de l’étal ↗</a><a href="./docs/mercatura/Produits.png">Patrons des produits et contenants ↗</a></nav>
+<div id="logistics" aria-live="polite"></div>
+<details><summary>Archives · MERCATURA V · Économie, courses familiales et charge</summary>
+<p>Les mesures ci-dessous appartiennent à la version précédente. Elles n’ont pas été répétées pour LOGISTICA.</p>
 <p id="basket"></p><section id="stats"></section>
 <h2>Deux commerces à Rivage</h2>
 <p id="competition"></p>
@@ -25,10 +29,38 @@ table{font-variant-numeric:tabular-nums}td,th{padding-right:1em}.scroll{overflow
 <p>Monde SCALA sans rendu, deux véhicules, un pas WORLD par seconde simulée et dix sous-pas VIATOR. La colonne « mobiles » compte les habitants dont la position a changé au moins une fois. Le temps par pas inclut le monde et la conduite. La dernière colonne isole le temps moyen du marché.</p>
 <div class="scroll"><table><thead><tr><th>Habitants</th><th>Mobiles</th><th>Durée simulée</th><th>Chargé</th><th>Réception</th><th>Pas médian</th><th>Marché / pas</th></tr></thead><tbody id="physics"></tbody></table></div>
 <p id="economy"></p>
+</details>
 <script type="module">
 const products={racines:'Carottes',legumineuses:'Pois',pommes:'Pommes',poires:'Poires',tomates:'Tomates',salades:'Salades',patates:'Pommes de terre'};
 const labels={picked:'Récolte',loaded:'Chargement',unloaded:'Déchargement',received:'Réception',restocking:'Sortie de réserve',displayed:'Mise en rayon',paid:'Achat',packed:'Chargement du panier',collected:'Retrait du coffre',chilled:'Rangement au froid',stored:'Rangement au foyer',eaten:'Consommation'};
 const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const pane=document.querySelector('#logistics');
+const reasons={reserved:'Quai réservé','pedestrian-contact':'Passage occupé par un piéton',resumed:'Reprise du trajet',obstruction:'Progression bloquée',diverted:'Réservation du quai de secours',arrived:'Véhicule stationné'};
+try{
+ const data=await (await fetch('./logistica.json')).json();
+ const intro=document.createElement('p');
+ intro.textContent=data.population+' habitants · Deux essais indépendants à partir du même chargement. Les temps sont comptés depuis le début de la simulation.';
+ pane.append(intro);
+ for(const row of data.rows){
+  const title=document.createElement('h2');
+  title.textContent=row.alternate?'Quai occupé en cours de route':'Obstacle de 16 secondes et reprise de sauvegarde';
+  pane.append(title);
+  const stats=document.createElement('section');pane.append(stats);
+  for(const [name,value] of [['Trajet chargé',fmt(row.meters)+' m'],['Réception',fmt(row.received)+' s'],['En réserve',row.units],['Énergie du froid',fmt(row.energyJ/1000)+' kJ'],['Achat de gros',row.paid+' c'],['Écart de stock',row.balance]]){
+   const card=document.createElement('article');
+   card.textContent=name;card.appendChild(document.createElement('b')).textContent=value;stats.append(card);
+  }
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent='Journal du trajet · '+row.log.length+' événements';details.append(summary);
+  const list=document.createElement('ol');
+  for(const event of row.log){
+   const li=document.createElement('li');
+   li.textContent=fmt(event.at)+' s · '+(reasons[event.reason]??event.reason)+' · '+(event.stop==='town-east'?'quai principal':'quai de secours');
+   list.append(li);
+  }
+  details.append(list);pane.append(details);
+ }
+}catch{pane.textContent='Rapport LOGISTICA indisponible. Vérifier logistica.json sur le serveur OFFICINA.';}
 const info=document.querySelector('#info');
 try{
  const r=await (await fetch('./mercatura.json')).json();

@@ -1,0 +1,149 @@
+{
+  "version": 6,
+  "source": "e9e0afb6b642b60261eee8ea32321c9a7e9356af58f6313d5ba32e33a492f3dc",
+  "population": 60,
+  "rows": [
+    {
+      "alternate": false,
+      "meters": 135.22494267967147,
+      "restored": true,
+      "received": 108.5,
+      "dock": "town-east",
+      "log": [
+        {
+          "at": 26,
+          "reason": "reserved",
+          "stop": "town-east",
+          "x": -87.7,
+          "z": -65,
+          "wait": 0
+        },
+        {
+          "at": 26.5,
+          "reason": "pedestrian-contact",
+          "stop": "town-east",
+          "x": -87.75524043560964,
+          "z": -64.3504755920104,
+          "wait": 0
+        },
+        {
+          "at": 42.5,
+          "reason": "resumed",
+          "stop": "town-east",
+          "x": -87.75971773716924,
+          "z": -64.32486399755116,
+          "wait": 15.89999999999996
+        },
+        {
+          "at": 71,
+          "reason": "obstruction",
+          "stop": "town-east",
+          "x": -91.29207699448634,
+          "z": -48.26075574973918,
+          "wait": 15.89999999999996
+        },
+        {
+          "at": 71.5,
+          "reason": "resumed",
+          "stop": "town-east",
+          "x": -91.2976659639804,
+          "z": -48.23536355763227,
+          "wait": 16.699999999999967
+        },
+        {
+          "at": 89.5,
+          "reason": "obstruction",
+          "stop": "town-east",
+          "x": -92.41419285201914,
+          "z": 43.2303897934692,
+          "wait": 16.699999999999967
+        },
+        {
+          "at": 90,
+          "reason": "resumed",
+          "stop": "town-east",
+          "x": -92.41427195247554,
+          "z": 43.25638967314426,
+          "wait": 17.49999999999998
+        },
+        {
+          "at": 96,
+          "reason": "arrived",
+          "stop": "town-east",
+          "x": -92.20380563718237,
+          "z": 69.74691728644413,
+          "wait": 17.49999999999998
+        }
+      ],
+      "units": 8,
+      "paid": 68,
+      "settlements": [
+        {
+          "grower": "a0",
+          "source": "apr-plot",
+          "cents": 14,
+          "paid": true
+        },
+        {
+          "grower": "a0",
+          "source": "apr-peas",
+          "cents": 20,
+          "paid": true
+        }
+      ],
+      "energyJ": 2085.383365376856,
+      "balance": 0
+    },
+    {
+      "alternate": true,
+      "meters": 119.1792125066999,
+      "restored": false,
+      "received": 63.5,
+      "dock": "town-east-relay",
+      "log": [
+        {
+          "at": 26,
+          "reason": "reserved",
+          "stop": "town-east",
+          "x": -87.7,
+          "z": -65,
+          "wait": 0
+        },
+        {
+          "at": 39,
+          "reason": "diverted",
+          "stop": "town-east-relay",
+          "x": -92.3482315837797,
+          "z": 20.175244004381653,
+          "wait": 0
+        },
+        {
+          "at": 45,
+          "reason": "arrived",
+          "stop": "town-east-relay",
+          "x": -92.20442717806047,
+          "z": 53.70104371936117,
+          "wait": 0
+        }
+      ],
+      "units": 8,
+      "paid": 68,
+      "settlements": [
+        {
+          "grower": "a0",
+          "source": "apr-plot",
+          "cents": 14,
+          "paid": true
+        },
+        {
+          "grower": "a0",
+          "source": "apr-peas",
+          "cents": 20,
+          "paid": true
+        }
+      ],
+      "energyJ": 780.4333952044544,
+      "balance": 0
+    }
+  ]
+}
