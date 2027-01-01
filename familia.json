@@ -1,0 +1,124 @@
+{
+  "version": 2,
+  "source": "3192f58d4e6370791e89cab7067cebad6cd160a4ff2d13aa200fac852513c209",
+  "modules": {
+    "generations": "624750824d561f65c11c1d93572fa400d04e1e0ecda1dbd9439e7fe7e42f0d2f",
+    "parentage": "bdba353ff0b9223ac0d73e25f3c7be793eecfdef42a7a48529a702d8ebf4c120",
+    "family-panel": "7c44770f6ed123b5666369a06d18702d85f0ec6d9321beeac8ba6121e60a56f2",
+    "somnus": "2ef44a9e97ae9f43e35098be80af730e1a375d9e8df79be6a4cb456895ee31a5",
+    "cite-routes": "aa7f214da322348546fd3e2cc115dafa6aa7b1ae280f70e0378d7b5f40804bf1",
+    "positura": "b2f830449f0a861296beae6e958bd8c029b83090e9510ea06e78865b90d23d79",
+    "lectus": "883f5db3ff7385557fc12f01dd1f04e08e2dfd7ce9958a1c39284ac997254e92",
+    "render3d": "a3374cfd6c28837cc37754ddb3353cc084a32bbd5040cdda94c56fd34e7a484e"
+  },
+  "population": 240,
+  "children": 16,
+  "rooms": 16,
+  "visits": [
+    "sol",
+    "escalier",
+    "étage",
+    "escalier",
+    "sol"
+  ],
+  "relatives": [
+    {
+      "id": "a84",
+      "name": "Jules Charron",
+      "surname": "Charron",
+      "age": 9,
+      "family": {
+        "parents": [
+          "a0",
+          "a75"
+        ],
+        "partner": null,
+        "room": "Étage · chambre 1"
+      }
+    },
+    {
+      "id": "a1",
+      "name": "Huguette Charron",
+      "surname": "Charron",
+      "age": 62,
+      "family": {
+        "parents": [],
+        "partner": "a50",
+        "room": "Chambre"
+      }
+    },
+    {
+      "id": "a50",
+      "name": "Narcisse Deshaies",
+      "surname": "Deshaies",
+      "age": 62,
+      "family": {
+        "parents": [],
+        "partner": "a1",
+        "room": "Chambre"
+      }
+    },
+    {
+      "id": "a0",
+      "name": "Adolphe Charron",
+      "surname": "Charron",
+      "age": 35,
+      "family": {
+        "parents": [
+          "a1",
+          "a50"
+        ],
+        "partner": "a75",
+        "room": "Chambre",
+        "nameRule": "parent"
+      }
+    },
+    {
+      "id": "a75",
+      "name": "Marie-Paule Brun",
+      "surname": "Brun",
+      "age": 35,
+      "family": {
+        "parents": [],
+        "partner": "a0",
+        "room": "Chambre",
+        "nameRule": "partner"
+      }
+    },
+    {
+      "id": "a85",
+      "name": "Octavie Charron",
+      "surname": "Charron",
+      "age": 14,
+      "family": {
+        "parents": [
+          "a0",
+          "a75"
+        ],
+        "partner": null,
+        "room": "Étage · chambre 2"
+      }
+    }
+  ],
+  "focus": "a0",
+  "estate": {
+    "time": 1,
+    "shares": [
+      {
+        "id": "a75",
+        "cents": 334
+      },
+      {
+        "id": "a84",
+        "cents": 334
+      },
+      {
+        "id": "a85",
+        "cents": 333
+      }
+    ],
+    "homes": [
+      "foyer-a0-a75"
+    ]
+  }
+}

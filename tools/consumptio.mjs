@@ -8,7 +8,7 @@ const dir=resolve(process.env.OFFICINA_ORIGINS??'../arkhe-origins');
 const load=id=>import(pathToFileURL(resolve(dir,'src/'+id+'.js')));
 const used=t=>{const c=process.cpuUsage(t);return (c.user+c.system)/1000};
 const begin=performance.now(),usage=process.cpuUsage();
-const {w,world,viator}=await rivageFixture(dir,204);
+const {w,world,viator}=await rivageFixture(dir,204,process.env.SOMNUS_FAMILIA==='1');
 const m=world.installMarket(w);
 const {marketSummary,householdDemand}=await load('mercatura');
 const {metria}=await load('metria');

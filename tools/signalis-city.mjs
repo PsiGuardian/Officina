@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {percentile} from '../signal-load.mjs';
-export async function rivageFixture(dir,population=96){
+export async function rivageFixture(dir,population=96,generations=false){
  const manifest=await readFile(resolve(dir,'SHA256SUMS'),'utf8');
  const digest=b=>createHash('sha256').update(b).digest('hex');
  const modules=await Promise.all(['world','fatum-model','habitare-model','cite-lots','viator','rivage-plan','urbis-traffic','road-layout','libertas','local-atlas','habitare-world','household'].map(async name=>{
@@ -15,7 +15,7 @@ export async function rivageFixture(dir,population=96){
  }));
  const [world,fatum,homes,cite,viator,plans,traffic,roads,drive,atlas,residential,household]=modules;
  const w=world.createWorld({civ:'medieval',seed:427,population,animals:0,regional:true});
- fatum.ensureFatum(w,{fresh:true,requested:population});
+ fatum.ensureFatum(w,{fresh:true,requested:population,generations});
  homes.ensureHabitare(w,fatum.fatumHouseholds(w));
  viator.initializeViator(w);
  household.installHousehold(w,drive.clearPosition,drive.waterDepth,drive.supportSurface);

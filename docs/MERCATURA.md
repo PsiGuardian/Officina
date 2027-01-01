@@ -160,3 +160,11 @@ Les sept séries alternées de 1 200 lectures de place donnent une médiane de 4
 Servir les deux dépôts depuis leur répertoire parent et ouvrir quies.html. La vue réutilise le chargeur LECTUS et le panneau de parenté du jeu. Deux curseurs isolent les pressions. Les personnages ne sont pas dessinés dans cet atelier. La déformation reste visuelle, avec calcul sur le lit actif, géométrie locale et retour aux sommets sources à vide. Les quatre GLB pèsent toujours 862 768 octets au total.
 
 Contrôle ciblé avec `OFFICINA_ORIGINS=../arkhe-origins node --test tests/quies.test.mjs tests/lectus.test.mjs tests/consumptio.test.mjs`. Les rapports historiques restent liés à leurs mesures initiales. Le manifeste courant est référencé par quies.json.
+
+## SOMNUS II · FAMILIA
+
+Depuis OFFICINA avec arkhe-origins à côté, exécuter `node tools/familia.mjs`. La fixture commune active les générations uniquement sur demande. Le nouveau monde libre les active dès la création. Le panneau Arbre familial de quies.html ouvre un échantillon de six personnes issu de la simulation. Les mouvements de couette et le couple du premier atelier sont conservés séparément.
+
+Contrôle Rivage à 240 habitants, graine 427. Seize enfants parmi les cent habitants centraux et seize chambres distinctes. Un témoin part du pied de l’escalier, traverse chaque segment avec levelWalk et les contrôles du sol, ouvre la porte, s’allonge dans son lit, se réveille après un bruit local et redescend. Le banc ne mesure pas un trajet depuis une autre rue. La succession simulée à part répartit 1 001 centimes et les droits d’un foyer. Les deux appels successifs vérifient l’absence de double versement.
+
+Comparatif court avec `SOMNUS_FAMILIA=1 node tools/consumptio.mjs`. Six cycles actifs et 240 habitants déplacés. Temps CPU cumulé observé de 10,58 s à 7,84 s, pic RSS de 170 216 à 171 712 Kio. Les foyers changent par conception. Ces durées isolées sur un environnement partagé ne démontrent pas un gain généralisable. Les quatre GLB pèsent toujours 862 768 octets et les matériaux PBR restent ceux de LECTUS. Les tests de la version courante vérifient familia.json, les résultats historiques demeurent dans quies.json.

@@ -11,8 +11,8 @@ nav{display:flex;gap:1em;flex-wrap:wrap;margin:1em 0}button{background:#ffcf80;c
 <canvas></canvas>
 <nav><label>Gauche <input type="range" min="0" max="100" value="100" id="left"></label>
 <label>Droite <input type="range" min="0" max="100" value="0" id="right"></label>
-<button id="cover">Changer la housse</button><button id="familyTreeOpen">Arbre familial</button></nav>
-<output id="summary"></output>
+<button id="cover">Changer la housse</button><button id="familyTreeOpen">Famille témoin · Trois générations</button></nav>
+<output id="summary"></output><p id="heritage"></p>
 <p>Les curseurs reproduisent les appuis du couple témoin sans afficher les corps. Les deux dépôts doivent être servis côte à côte pour la vue 3D.</p>
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
 <script type="module">
@@ -20,7 +20,9 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
 const data=await (await fetch('quies.json')).json(),m=data.lookup;
+const family=await (await fetch('familia.json')).json();
 $('summary').textContent=data.names+' identités distinctes · '+data.places+' places · '+m.count+' accès en '+m.indexedMs.toFixed(2)+' ms contre '+m.linearMs.toFixed(2)+' ms par parcours linéaire.';
+$('heritage').textContent=family.children+' enfants · '+family.rooms+' chambres attribuées · Héritage témoin en centimes · '+family.estate.shares.map(p=>p.cents).join(' + ');
 const pair=[data.branch.focus,data.branch.partner[0]];
 $('info').textContent=pair.map(p=>p.name).join(' × ')+' · 140 × 200 cm';
 try{
@@ -28,7 +30,8 @@ try{
  const {bindFamilyPanel}=await import('../arkhe-origins/src/family-panel.js');
  const w={agents:pair.map((p,i)=>({...p,species:'human',family:{partner:pair[1-i].id,parents:[]},furniturePosture:{target:'b'+i}})),
  resources:pair.map((p,slot)=>({slot,kind:'bed',id:'b'+slot,owner:p.id,home:'h',rivageFixture:true}))};
- bindFamilyPanel(()=>w,()=>pair[0].id);
+ const inspection={agents:family.relatives.map(p=>({...p,species:'human',health:100})),resources:[]};
+ bindFamilyPanel(()=>inspection,()=>family.focus);
  const canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true});
  const anchor=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.05,30);
  anchor.background=new T.Color(0xece7da);

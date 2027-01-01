@@ -12,9 +12,10 @@ test('QUIES · attributions et lever indépendant',()=>{
  assert.deepEqual(data.wake,[0,1]);
  assert.equal(data.branch.partner.length,1);
 });
+const current=JSON.parse(await readFile(new URL('../familia.json',import.meta.url)));
 const root=process.env.OFFICINA_ORIGINS;
 test('QUIES · empreintes Origins',{skip:!root},async()=>{
  const hash=async path=>createHash('sha256').update(await readFile(resolve(root,path))).digest('hex');
- assert.equal(await hash('SHA256SUMS'),data.source);
- for(const [name,sha] of Object.entries(data.modules))assert.equal(await hash('src/'+name+'.js'),sha);
+ assert.equal(await hash('SHA256SUMS'),current.source);
+ for(const [name,sha] of Object.entries({...data.modules,...current.modules}))assert.equal(await hash('src/'+name+'.js'),sha);
 });
