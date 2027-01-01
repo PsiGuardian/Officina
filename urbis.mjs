@@ -193,7 +193,8 @@ async function signalBench(){
    $('cost').textContent=report.count+' véhicules · p95 contrôleur '+report.controllerP95.toFixed(2)+' ms · GPU repères '+
     (report.gpuP95===null?'indisponible':report.gpuP95.toFixed(2)+' ms')+' · matrices '+report.matrixBytes+' octets'+
     (report.counters.hits?' · '+report.counters.hits+' voisinages réutilisés · '+report.counters.skipped+' contrôles de cycle évités':'')+
-    (report.counters.files?' · '+report.counters.files+' lectures de file · '+report.counters.held+' attentes confirmées':'');
+    (report.counters.files?' · '+report.counters.files+' lectures de file · '+report.counters.held+' attentes confirmées':'')+
+    (report.counters.projected?' · '+report.counters.projected+' projections · '+report.counters.sleeping+' attentes suspendues':'');
   }catch(error){$('cost').textContent=error.message;}
   finally{profiling=false;$('profile').disabled=false;paint?.();}
  };

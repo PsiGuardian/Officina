@@ -92,3 +92,23 @@ test('PAR-10/11 · intrusion, reprise, référence intégrale et montage courant
  assert.equal(live.counters.invalidations,2);
  assert.ok(live.counters.files>0);
 });
+
+test('SIN-06..11 · réveil, lecture différée, sauvegarde et intervention',{skip:!process.env.OFFICINA_ORIGINS},async()=>{
+ const {pathToFileURL}=await import('node:url');
+ const {makeLoad}=await import('../signal-load.mjs');
+ const api=await import(pathToFileURL(resolve(process.env.OFFICINA_ORIGINS,'src/urbis-traffic.js')));
+ const ref=makeLoad(api,600),cold=makeLoad(api,600,true,{intervals:true,observe:false});
+ for(let i=0;i<165;i++){ref.tick();cold.tick();}
+ assert.ok(cold.counters.sleeping&&cold.counters.projected);
+ const snapshot=JSON.parse(JSON.stringify(cold.save()));
+ assert.deepEqual(snapshot,ref.save());
+ const loaded=makeLoad(api,600,true,{intervals:true,observe:false,snapshot});
+ for(let i=0;i<77;i++){ref.tick();cold.tick();loaded.tick();}
+ assert.deepEqual(loaded.save(),ref.save());assert.deepEqual(cold.save(),ref.save());
+ for(const sim of [ref,cold,loaded]){
+  const list=sim.interrupt();
+  Object.assign(list[4],{x:list[0].x+12,z:0,angle:-Math.PI/2,emergencyActive:true});
+ }
+ for(let i=0;i<24;i++){ref.tick();cold.tick();loaded.tick();}
+ assert.deepEqual(loaded.save(),ref.save());assert.deepEqual(cold.save(),ref.save());
+});

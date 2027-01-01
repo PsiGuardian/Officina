@@ -8,18 +8,61 @@ const mounted=await prepareSignals(dir);
 assert.ok(mounted.identity,mounted.error);
 const api=Object.assign({},...await Promise.all(['urbis-traffic','spatium'].map(n=>import(pathToFileURL(resolve(dir,'src/'+n+'.js'))))));
 const results=[];
+const intervals=process.argv.includes('--indeterminatio');
 const parsimony=process.argv.includes('--parsimony');
 let baseline;
-if(parsimony){
- const base=resolve(process.env.OFFICINA_SIGNALIS_BASE??'../origins-vii');
+if(parsimony||intervals){
+ const base=resolve(process.env.OFFICINA_SIGNALIS_BASE??(intervals?'../origins-viii':'../origins-vii'));
  const source=await prepareSignals(base);
- assert.equal(source.identity?.sha256,'ab98ef3bba4934557ed93e69c3bd4aea596c8f556804b6ed11ac934655d3f487','Montage SIGNALIS VII requis');
+ assert.equal(source.identity?.sha256,intervals?'c483e4041e17f8fa80dd5095b364135503c94cd741ad381bcc3d15321a92d716':'ab98ef3bba4934557ed93e69c3bd4aea596c8f556804b6ed11ac934655d3f487','Montage SIGNALIS de référence incompatible');
  baseline=await import(pathToFileURL(resolve(base,'src/urbis-traffic.js')));
 }
 const continuity=process.argv.includes('--continuity');
 const large=process.argv.includes('--large');
-assert.ok([large,continuity,parsimony].filter(Boolean).length<=1,'Sélectionner une seule campagne');
-for(const count of parsimony?[5000,10000,20000]:continuity?[5000,10000]:large?[2500,5000]:[100,500,1000]){
+assert.ok([large,continuity,parsimony,intervals].filter(Boolean).length<=1,'Sélectionner une seule campagne');
+// Interleave controllers to limit drift and keep memory independent of test duration.
+function compareIntervals(count){
+ const configs=[[baseline,{}],[api,{intervals:true}],[baseline,{observe:false}],[api,{intervals:true,observe:false}]];
+ for(const [engine,options] of configs){
+  const warm=makeLoad(engine,count,true,options);
+  for(let i=0;i<60;i++)warm.tick();
+ }
+ global.gc?.();
+ const runs=configs.map(([engine,options])=>({fixture:makeLoad(engine,count,true,options),times:[],cpu:0}));
+ const [ref,live,sparse,cold]=runs;
+ for(let i=0;i<600;i++){
+  const sample=(i+1)%50===0;
+  for(let k=0;k<runs.length;k++){
+   const r=runs[(i+k)%runs.length],start=process.cpuUsage(),t=performance.now();
+   r.fixture.tick();
+   if(r===live||r===ref||sample)r.state=r.fixture.read();
+   r.times.push(performance.now()-t);
+   const usage=process.cpuUsage(start);r.cpu+=usage.user+usage.system;
+  }
+  for(let n=0;n<count;n++){
+   const a=ref.state[n],b=live.state[n],c=sample?cold.state[n]:null;
+   if(!Object.is(a.z,b.z)||!Object.is(a.speed,b.speed)||c&&(!Object.is(a.z,c.z)||!Object.is(a.speed,c.speed)))
+    throw Error('Trajectoire divergente au pas '+i+' véhicule '+n);
+  }
+  if(sample){assert.deepEqual(cold.state,ref.state);assert.deepEqual(sparse.state,ref.state);}
+  if(i%150===149)console.error(count,i+1);
+ }
+ assert.deepEqual(live.fixture.stats,ref.fixture.stats);
+ assert.deepEqual(cold.fixture.save(),ref.fixture.save());
+ assert.equal(ref.fixture.stats.violations,0);assert.ok(ref.fixture.stats.minClearance>0);
+ const summary=r=>({cpuMs:r.cpu/1000,p50:percentile(r.times,.5),p95:percentile(r.times,.95),counters:r.fixture.counters});
+ const counters=live.fixture.counters;
+ assert.equal(counters.sleeping+counters.projected+counters.active,600*count);
+ assert.ok(counters.sleeping&&counters.projected&&cold.fixture.counters.materialized);
+ return {count,steps:600,verified:600*count,deferredVerified:12*count,stats:ref.fixture.stats,
+  reference:summary(ref),observed:summary(live),sparseReference:summary(sparse),deferred:summary(cold),cpuGain:1-live.cpu/ref.cpu,
+  deferredGain:1-cold.cpu/sparse.cpu,avoided:1-counters.active/(600*count)};
+}
+for(const count of intervals?[5000,10000,20000,50000]:parsimony?[5000,10000,20000]:continuity?[5000,10000]:large?[2500,5000]:[100,500,1000]){
+ if(intervals){
+  const r=compareIntervals(count);results.push(r);
+  console.error(JSON.stringify([count,r.cpuGain,r.reference.p50,r.observed.p50,r.deferred.p50,r.avoided]));continue;
+ }
  // Compare each binary64 longitudinal position and speed outside timed sections.
  const positions=parsimony?new Float64Array(600*count*2):null;
  let grid=false;
@@ -72,5 +115,5 @@ for(const count of parsimony?[5000,10000,20000]:continuity?[5000,10000]:large?[2
    reuse:c.hits/(c.builds+c.hits),prunedVsAll:1-c.candidates/((c.hits+c.builds)*(count-1)),p50Gain:1-indexed.p50/ref.p50});
  }else results.push({count,grid,ref,check:indexed,adaptive:large?run(true,600):indexed});
 }
-const city=continuity||parsimony?await (await import('./signalis-city.mjs')).cityRun(dir):undefined;
-console.log(JSON.stringify({city,version:parsimony?8:continuity?7:6,node:process.version,source:mounted.identity.sha256,results},null,2));
+const city=continuity||parsimony||intervals?await (await import('./signalis-city.mjs')).cityRun(dir):undefined;
+console.log(JSON.stringify({city,version:intervals?9:parsimony?8:continuity?7:6,node:process.version,source:mounted.identity.sha256,results},null,2));

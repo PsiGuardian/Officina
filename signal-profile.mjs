@@ -3,7 +3,7 @@ import {makeLoad,percentile} from './signal-load.mjs';
 
 // Explicit, bounded experiment. One draw of instanced traffic markers per frame.
 export async function profileSignals(api,renderer,count,canvas){
- const load=makeLoad(api,count),timer=api.createGpuTimer(renderer.getContext(),{minInterval:0});
+ const load=makeLoad(api,count,true,{intervals:true}),timer=api.createGpuTimer(renderer.getContext(),{minInterval:0});
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-36,36,21,-21,.1,100);
  camera.position.z=10;
  const boxes=new T.InstancedMesh(new T.BoxGeometry(.4,.83,.5),new T.MeshBasicMaterial({color:0x84e1ce}),count);
@@ -16,7 +16,7 @@ export async function profileSignals(api,renderer,count,canvas){
    const now=await new Promise(resolve=>requestAnimationFrame(resolve));
    if(!canvas.isConnected||renderer.getContext().isContextLost())throw Error('Contexte graphique interrompu');
    const start=performance.now();load.tick();cpu.push(performance.now()-start);
-   load.vehicles.forEach((v,i)=>{
+   load.read().forEach((v,i)=>{
     const lane=i>>2,dx=72/columns,dy=42/rows;
     matrix.makeScale(dx*.42,dy*.074,1);
     matrix.setPosition((lane%columns+.5)*dx-36,20-(Math.floor(lane/columns)+.5-v.z/110)*dy,0);
