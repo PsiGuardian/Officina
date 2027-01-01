@@ -17,17 +17,28 @@ if(mode==='atelier'){
  }).listen(8391,'127.0.0.1',()=>console.log('ANIMA · http://127.0.0.1:8391'));
 }else if(mode==='tests'){
  execFileSync(process.execPath,['--test','tests/anima.test.mjs'],{cwd:root,stdio:'inherit'});
-}else if(mode==='comparer'){
+}else if(['comparer','continuite','corps'].includes(mode)){
  const candidate=realpathSync(other);
  if(candidate===root||![rounds,size,frames].every(n=>Number.isSafeInteger(+n)&&+n>0))throw Error('Deux copies distinctes et paramètres positifs requis');
- const pairs=[];
+ const pairs=[],both=mode==='continuite',solver=mode==='corps';
+ const run=(key,profile)=>JSON.parse(execFileSync(process.execPath,[...(solver?['--expose-gc']:[]),fileURLToPath(new URL('./anima-mesure.mjs',import.meta.url)),
+  key==='avant'?root:candidate,profile,size,frames],{encoding:'utf8',maxBuffer:16777216}));
+ let trace;
+ if(both){
+  trace={avant:run('avant','trace').checkpoints,apres:run('apres','trace').checkpoints};
+  const at=trace.avant.findIndex((e,i)=>e.hash!==trace.apres[i]?.hash);
+  if(at!==-1)throw Error('Divergence de simulation au cycle '+(at+1));
+ }
  for(let i=0;i<+rounds;i++){
   const pair={};
-  for(const key of (i%2?['apres','avant']:['avant','apres'])){
-   pair[key]=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('./anima-mesure.mjs',import.meta.url)),key==='avant'?root:candidate,key,size,frames],{encoding:'utf8'}));
+  for(const key of (i%2?['apres','avant']:['avant','apres']))pair[key]=run(key,solver?'corps':both?'apres':key);
+  if(solver){
+   if(pair.avant.hash!==pair.apres.hash)throw Error('Écart entre solveurs sur la paire '+(i+1));
+   pairs.push(pair);continue;
   }
   if(pair.avant.humans!==+size||pair.apres.humans!==+size||pair.apres.elapsed!==pair.avant.elapsed)throw Error('Population ou durée différente');
+  if(both&&(pair.avant.hash!==pair.apres.hash||pair.apres.hash!==trace.apres.at(-1).hash))throw Error('Divergence sur la paire '+(i+1));
   pairs.push(pair);
  }
- console.log(JSON.stringify({pairs}));
-}else throw Error('anima atelier|tests ORIGINS ou anima comparer AVANT APRES [paires] [habitants] [cycles]');
+ console.log(JSON.stringify({pairs,trace}));
+}else throw Error('anima atelier|tests ORIGINS ou anima comparer|continuite|corps AVANT APRES [paires] [habitants] [cycles]');

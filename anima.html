@@ -20,7 +20,7 @@ td,th{padding:5px;text-align:left;border-bottom:1px solid #38505d}table{width:10
 <p id="balance"></p>
 </section>
 <section><h2>Chronologie et motifs</h2><label>Événement <input type="range" min="0" max="0" value="0" id="frame"></label>
-<pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
+<output id="lineage"></output><pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
 <details open><summary>Objectif, pistes et tentatives</summary><pre id="plans"></pre></details>
 <details><summary>Influence et preuves de rupture</summary><pre id="cause"></pre></details>
 <details><summary>Croyances et décisions collectives</summary><pre id="group"></pre></details></section></main>
@@ -67,7 +67,20 @@ function reset(){
 }
 function select(){
  const i=+el('frame').value;
- el('timeline').textContent=pretty(base?.log?.[i]);
+ const event=base?.log?.[i];
+ el('timeline').textContent=pretty(event);
+ const known=new Map([...(base?.anchors??[]),...(base?.log??[])].filter(x=>x?.id).map(x=>[x.id,x]));
+ const seen=new Set(),path=[];
+ let item=event;
+ while(item?.id&&!seen.has(item.id)&&path.length<128){
+  seen.add(item.id);path.push('#'+item.id+' '+item.type);
+  if(!item.parent)break;
+  const previous=known.get(item.parent)??item.cause;
+  if(!previous)path.push('cause #'+item.parent+' hors journal');
+  item=previous;
+ }
+ if(event?.origin&&!seen.has(event.origin.id))path.push('origine #'+event.origin.id+' '+event.origin.type);
+ el('lineage').textContent=path.reverse().join(' → ');
 }
 function controls(){el('f').textContent=el('force').value+' %';el('deg').textContent=el('angle').value+'°'}
 el('force').oninput=el('angle').oninput=controls;
@@ -78,6 +91,10 @@ async function read(id){
   if(file.size>5000000)throw Error('Trace trop volumineuse');
   const data=JSON.parse(await file.text());
   if(data.schema!=='anima/1'||!Array.isArray(data.log)||data.mind?.body&&(!Array.isArray(data.mind.body.nodes)||data.mind.body.nodes.length!==6))throw Error('Format ANIMA attendu');
+  if(data.anchors!=null&&!Array.isArray(data.anchors))throw Error('Références invalides');
+  for(const entry of [...data.log,...(data.anchors??[]),data.mind?.lastShock]){
+   for(const e of [entry,entry?.cause,entry?.origin])if(e?.type==='Magnota')e.type='Magnotta';
+  }
   if(data.mind?.body&&core)core.checkBody(data.mind.body);
   if(id==='source'){
    base=data;comparison=null;

@@ -1,8 +1,24 @@
 // Même initialisation urbaine que le banc HABITATIO, hors rendu.
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const [root,mode,size,frames]=process.argv.slice(2);
 const load=name=>import(pathToFileURL(resolve(root,'src',name+'.js')));
+if(mode==='corps'){
+ const {makeBody,bodyStep}=await load('anima-body');
+ const bodies=Array.from({length:+size},(_,i)=>{
+  const body=makeBody();
+  body.trait=(i%21)/20;body.focus.angle=i%180;body.focus.volume=(i%9)/10;
+  return body;
+ });
+ function run(n){
+  for(let j=0;j<n;j++)for(let i=0;i<bodies.length;i++)bodyStep(bodies[i],((i+j)%101)/100,.5,j%7===0);
+ }
+ run(40);global.gc?.();
+ const start=process.cpuUsage();run(+frames);const cpu=process.cpuUsage(start);
+ const hash=createHash('sha256').update(JSON.stringify(bodies)).digest('hex');
+ console.log(JSON.stringify({bodies:bodies.length,frames:+frames,cpuMs:(cpu.user+cpu.system)/1000,hash}));
+}else{
 const {createWorld,installMarket}=await load('world');
 const {advanceLogicalInterval}=await load('simulation-phases');
 const {initializeViator,driveStep}=await load('viator');
@@ -12,7 +28,7 @@ const initializers=[];
 for(const [file,fn] of [['communicatio-ui','ensureCommunicatio'],['mobilitas','ensureMobilitas'],['habitat','ensureHabitat'],['football','ensureFootball']])initializers.push((await load(file))[fn]);
 const {ensureHabitare}=await load('habitare-model'),{installHousehold}=await load('household');
 const {reconcileHabitare}=await load('habitare-world'),{installCite}=await load('cite-lots'),{planEstate}=await load('cite-construction');
-const runtime=mode==='apres'?await load('anima'):null;
+const runtime=mode!=='avant'?await load('anima'):null;
 const population=Number(size)-36;
 if(population<2||population%2||population>10000||!Number.isInteger(+frames)||+frames<1)throw Error('Profil urbain invalide');
 const start=performance.now();
@@ -27,13 +43,27 @@ reconcileHabitare(w);installCite(w);installMarket(w);
 if(!w.construction?.estate)planEstate(w);
 const loadMs=performance.now()-start;
 const humans=w.agents.filter(a=>a.species==='human'&&a.health>0);
+// Diagnostic séparé pour que le coût du hachage et du profilage ne pollue pas la comparaison.
+const trace=mode==='trace',checkpoints=[],meter=trace?(await load('metria')).metria:null;
 const samples=[],since=process.cpuUsage();
+const hash=text=>createHash('sha256').update(text).digest('hex');
+const top=m=>Object.fromEntries(['actorDecision','routePlanning','collisionQuery','decisionAction:lit','agents'].map(k=>{
+ const r=m[k];return [k,r?{calls:r.count,ms:r.totalMs,maxMs:r.maxMs}:null];
+}));
 for(let i=0;i<+frames;i++){
- const t=performance.now();advanceLogicalInterval(w,.5);driveStep(w,.1,{});samples.push(performance.now()-t);
+ if(trace){meter.enable(true);meter.reset();}
+ const t=performance.now();advanceLogicalInterval(w,.5,trace?{meter}:undefined);driveStep(w,.1,{});samples.push(performance.now()-t);
+ if(trace){
+  const metrics=top(meter.snapshot());meter.enable(false);
+  runtime.validateAnima(w);
+  checkpoints.push({cycle:i+1,hash:hash(JSON.stringify(w)),metrics});
+ }
 }
 const delta=process.cpuUsage(since),mem=process.memoryUsage();
 const errors=runtime?runtime.balance(w):null;
 if(runtime)runtime.validateAnima(w);
-console.log(JSON.stringify({humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
+const raw=JSON.stringify(w);
+console.log(JSON.stringify({hash:hash(raw),...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
  elapsed:w.elapsed,loadMs,cpuMs:(delta.user+delta.system)/1e3,maxMs:Math.max(...samples),heap:mem.heapUsed,rss:mem.rss,
- bytes:Buffer.byteLength(JSON.stringify(w)),balance:errors,stats:w.anima?.stats,samples}));
+ bytes:Buffer.byteLength(raw),balance:errors,stats:w.anima?.stats,samples}));
+}
