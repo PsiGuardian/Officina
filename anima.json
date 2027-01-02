@@ -1,18 +1,18 @@
 {
-  "version": "0.89.0",
-  "origins": "0.1.63-dev.130.100",
-  "originsBase": "4e734ed06fbce259c9cb7c1527f34fa40c38e87e38621af687c9087f1d06f1d6",
-  "officinaBase": "5b2c62748b1a776217f9bf3cfda45861e0f48689",
+  "version": "0.90.0",
+  "origins": "0.1.63-dev.130.101",
+  "originsBase": "cd583e76755c59fa7eafb93a6b4adbfa1107dfc2f9436af99ae442d0b37c80de",
+  "officinaBase": "25cc7502b0e02fe92dfbfb8eb44e23ad93aa4124",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "73fb88f839839c74464cc4d49519301b7be8b6e08ec05fe7f42dcd03f8cae10a",
-      "SHA256SUMS.distribution": "5f69f14838632785bbd8a63069a51aab9f4d364c9d9f9617cc9dab594dadadac",
-      "SYNC-SOURCES.sha256": "6c7c285441a140ab118507bcfe2f19b41e38a39ae4c7485eac9f61e097686338",
+      "SHA256SUMS": "2afc1805ff448fd3fe721e98360af6fe12e2bc98fec8b22d64db9c8d77ff003a",
+      "SHA256SUMS.distribution": "a29bfecb864eac63f7325ffdd9d7d4357502923920e65df21f09d774a17e86df",
+      "SYNC-SOURCES.sha256": "89258d7ad5bb09ae453f7929f2091115314c06aed5583991a5a69cb6ad52f1dc",
       "docs/ANIMA-MAGNA.md": "728f53f38ca09b721dd7a42f739b2b5f954873bfa97e130312292d7179c1b16b",
       "docs/LEVITAS-XV-DELIBERATIO.md": "47d711312887baa250c9a411886d489397547b0fca8d78d0ccee73f0e8d8f69d",
-      "index.html": "ce75b2c615abc0ac38eee2047d6bff1e40c080760f957507b519e002dd2337a6",
-      "package-lock.json": "3ece7fdb0927e22f9e58357fc52c69c1270cb2c4ddb5408a30bf2b2677f06ab5",
-      "package.json": "0ace53de15cfc5310607e8c1becad12c9965df81867b2d887dcca12651774ef6",
+      "index.html": "f8fd803caa43802ff531bd0316d45f31a4da6450a94e62103297b5ce2d5df891",
+      "package-lock.json": "741760ea1ac3312426feaeba6326f92b22a5e1384a8d2f96161d272492e10db3",
+      "package.json": "006eac67e4a62fc86018e5bed9ad21ad63cbff4852562a5d74d44c18d4843923",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
@@ -23,7 +23,7 @@
       "src/anima-homeostasis.js": "46e13f5b7f9d4c3be9da5f7ea507e8401e25bd18946e1151f0d641a5656461bf",
       "src/anima-inquisitio.js": "93e68c46e4a5f660074e7d809d995b7212d8de89de9d209b69a6256514ace05f",
       "src/anima-opinio.js": "a540122c998c4e9ddad78cc75a20f6c69c37bca6996008075d4ccb2f88cf5338",
-      "src/anima-panel.js": "537d6edecc4dea2eb77e0581f2dfad9116b346b122d27f0b77993ba850bdf82c",
+      "src/anima-panel.js": "105bee06c32bd3214e79c1b9d0c3f3c9b30a21707c944a16ba03e1a87c77461f",
       "src/anima-reactions.js": "cbd9ce2794459af17b4aba88d70ab1ea49c4ce8d250dc00e3edbc77847371c78",
       "src/anima-society.js": "d92de92f2e8a4e88250ce6fdd40967c05f763a7ff4377a171568b9ae52645972",
       "src/anima.js": "6c0e0835230f4dfa17085f22bddc36b7cc98acbda82f0fc13764d317fc327f6b",
@@ -35,12 +35,12 @@
       "src/city-scheduler.js": "6a692b445ed32a720f8aaa5146a7a447ea187515457cac1fc8c1c25cf3d9424c",
       "src/city-worker.js": "ec2c1946fcf714c4af82381ad3f813ea84b799b512d91e004e51fa913bbc97e1",
       "src/deliberatio.js": "a4405cdd4bc7c9b1efcd3221303de06b847493c43405cdaccf995ebba3c57157",
-      "src/dialogue-hearing.js": "43e184a17b52a0c800823c4c4dac586671a2f2eddfccf4bed7deaec2075badec",
+      "src/dialogue-hearing.js": "8451b84f899501d093a1e2a86d3e588389f510b541ef4641594474696458e912",
       "src/domus.js": "84cf4824ee95d74c17c2ff3a07c24ff12d81fee6b4064d662a54a468bbe07807",
       "src/fragmentatio.js": "70c84ac1ab8c3f288818f2ca8eb8c32d11ce28a33d9b3dfd5201c40f64b2fb1f",
       "src/libertas.js": "1884e0ebc50e08f2642e961adbcfd0bb864c13f31e3d938a7b85c482fe06c92a",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
-      "src/mercatura.js": "7f6df4d83dbedd6981fdb16b60d0dd62e56a1772805a1dab3e75f75ef92aebfb",
+      "src/mercatura.js": "2134fe409ee4e0df94d2f410822db66c21e06d49ebd4905e2c565ca5414e9a58",
       "src/render3d.js": "090a7072292196d5a9c39631ee42497cf335c10ce5ac339c865bfb9c7b1045bf",
       "src/rivage-house-path.js": "bb7084e51bf252c509da5e3e99f0ddd8e79aaf66b96055a10e8e928a771b51d9",
       "src/route-dispatch.js": "d8964711fa3206cad2d4c02297ee3b9f9563978e93a57c59c98baa21e710bfb9",
@@ -49,8 +49,8 @@
       "src/terrain-base.js": "cdd44d60bc47d948c2797a79590707f1d0366747988bcef6f06388b43d3580e6",
       "src/vehicle-loans.js": "417f28c700517aaf7e62838abbac5b90a261e8c548004c838f03d243621ee664",
       "src/veilleur-memory.js": "6e62ed6de01754b7609e45191b1feea9f2e2bf39964a304822e364b9ea1f2402",
-      "src/viator.js": "ea1e86437da0f1b76941d4f78a0480ff912157baf19e857d3d8b9ef501bcbf90",
-      "src/world.js": "dea49720534414089f7f79c8b6c7d115eb0328200f8a59ba13b9ecb277945bac",
+      "src/viator.js": "3de374eddc0752a70328cface38831a14c88a31fb044f82e29abc9e512011525",
+      "src/world.js": "012f9679b7c7f67b4986e8c0849bfe286e0fb61dfddbad5ea63f298381927097",
       "tests/anima.adaptatio.test.mjs": "cfd1bb1405f67024ca8cb63565ee105abca5c668d5715dc9ef53c656d9b4b87c",
       "tests/anima.conspiratio.test.mjs": "92053b157996b173f966954c29e48031733ff4f4cb5a1ff712120fc6f8fd69d5",
       "tests/anima.cultus.test.mjs": "fb725fc7d9cb618f6821947b0c0ff492513958ff68b3856d6a855e54a8a959d3",
@@ -75,23 +75,34 @@
       "src/ual-morphology-presentation.js": "20ba6d1d0d15e5ca410e577abfb2aa5019573834ba0326c0829ad35eb1520ac7",
       "tests/repos-mains.mjs": "d906dada160a1a3aebbfcdc86bd34a928ca5ed03c74fd9f05fe6ab112c804aba",
       "tests/repos-mains.test.mjs": "04d8a1ea1d2b21dbbb667c9a871aaf637d39d097cae75bffbac38b0061ddfc1b",
-      "docs/REPOS-MAINS.md": "7b34885c79e527478ac57283e8e0e6f461ea5b1d193d46b6ea5fc69a2011a770"
+      "docs/REPOS-MAINS.md": "7b34885c79e527478ac57283e8e0e6f461ea5b1d193d46b6ea5fc69a2011a770",
+      "src/village-dialogue.js": "9515fb04935b0c146324ebb70b39a14dca8548e675d390dfde474ace3c12406d",
+      "src/conversation.js": "9b184206699d7ee1b3dc13dd1124cb2b20e79e36576342faa93c29f9bfeac688",
+      "src/anima-plans.js": "8a6ff0e1fc601c727462bf02d9b4c9dc163bae0b1794a133ed88946df87f35b4",
+      "src/life.js": "ed111e856f8542b743ee8d8de1b49c956a4306560f93eef3f9fe4399798dfeed",
+      "src/karting/urban.js": "30821c7202c6969876134d446cc7b5278f669caf8fe77b244f4c8e01c00defe2",
+      "src/football-societas.js": "695397da6b087ab22c1f5ce2b096f5229930a95d0c6073982b3da1a235e2a690",
+      "src/souvenirs.js": "7e1fee66b827a6b14b2034596075f8d7ee8b514a8ecf5d2f7b881511b76af92c",
+      "src/personal-space.js": "efb65e2adce89f8d1a9d605db8fdf975d072c252c413ab573c01e43de02a368f",
+      "src/drive-witness.js": "c400efc5e5315d261f0c79f71c0f8f2f51801a2a315768759e44d8e04bd20ed1",
+      "tests/souvenirs.test.mjs": "1e25d70587b208a2f095038fe1572f3b5219c47e8379806fbe2fd9640fde189b",
+      "docs/SOUVENIRS.md": "ea8cecb58b5988e3c6c2d045c4243f70d56d2f8f0eaea76359a376bf953354ef"
     },
     "officina": {
       "anima.html": "158c185c240d66da180288e0ea2af6d9c8af9e85ffe14ff82bd4694365c9390a",
-      "package.json": "bd5b7b4a0043ea9a0e5c7ad620bdbae2fe45ae49a1bcc49e1285354f017c92c3",
+      "package.json": "924153541da5d043a5207951cc234b2bb3ed0ea4611206fc4abc9d0bb6f15be8",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "0138702f79017e8f3d60723ac318f1fd065df4a35eaf5d2c36d6cb35208c3847",
       "tools/anima.mjs": "fa3f52f9b2a924f7eaeedfadf041e2882b96be639ee4ca746a7eaca0a54eadf8",
       "tools/conspiratio.mjs": "582eff74704bf7599a846dfe5e3d63eaa56d739e88795289444be0213e09c2e4",
-      "tools/deliberatio.mjs": "e914b3005a13e0a0e56aaedba964481a37facbb940c108d11d07553d5f3bd314",
+      "tools/deliberatio.mjs": "1402e764361b721ac04223ab2d141790b1d6fffe50d1537d1de929f5229802f3",
       "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f",
       "tools/tempus-magna.mjs": "ad0f69005f34df93ab2a850f76cc13a8033326825ee5beb3224045c0ab9d2bdf",
       "tools/glissement.mjs": "d3fb1d929281950de83bd66bde50a46a3aa9b68af5a63ace5b0cd770afe44d13",
       "tools/repos-mains.mjs": "7579cbb25debdd8ba22ded3cf0364bbcfebef9597dedbe4b9a3a941a47566d23"
     }
   },
-  "tests": 39,
+  "tests": 131,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 3 240 16",
     "medianes": {
@@ -966,6 +977,60 @@
       "angleMax": 0.0005298324167554482,
       "poseMs": 0.100025,
       "banqueMs": 22.002
+    }
+  },
+  "souvenirs": {
+    "commande": "node tools/anima-mesure.mjs ../arkhe-origins deliberatio 240 80 --parallel",
+    "limite": "Galerie bloquée sur les deux versions par free_magical_assassin.glb absent. Sans rendu. Positions finales uniquement.",
+    "avant": {
+      "loadMs": 411.559629,
+      "samePlace": 49,
+      "overlap": 50,
+      "memoryBytes": 0,
+      "worldHash": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+      "control": {
+        "count": 2400,
+        "p95": 1.4558620000000246,
+        "p99": 2.452925999999934,
+        "max": 5.117097999999942,
+        "over": 0
+      },
+      "humans": 240,
+      "rss": 512131072,
+      "heapUsed": 72781808,
+      "end": [
+        -40.10345077235252,
+        91.21794173583687
+      ],
+      "elapsed": 40,
+      "fallbacks": 0,
+      "retries": 2,
+      "cpuMs": 12223.272
+    },
+    "apres": {
+      "loadMs": 298.47498699999994,
+      "samePlace": 0,
+      "overlap": 0,
+      "memoryBytes": 507,
+      "worldHash": "4617b57d3fcbebaac4c9cc97d261a79a5c37dd42c48212e050df2a4072533b34",
+      "control": {
+        "count": 2400,
+        "p95": 2.1070879999997487,
+        "p99": 4.202879000000394,
+        "max": 9.978865999999925,
+        "over": 0
+      },
+      "humans": 240,
+      "rss": 525828096,
+      "heapUsed": 70136040,
+      "end": [
+        -40.275957525696946,
+        91.21944062086554
+      ],
+      "elapsed": 40,
+      "fallbacks": 0,
+      "retries": 2,
+      "cpuMs": 13221.918
     }
   }
 }

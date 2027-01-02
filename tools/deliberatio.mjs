@@ -87,7 +87,23 @@ export async function measure(w,root,cycles,parallel,load){
   inputMs.sort((a,b)=>a-b);
   const control={count:inputMs.length,p95:inputMs[Math.ceil(inputMs.length*.95)-1],
    p99:inputMs[Math.ceil(inputMs.length*.99)-1],max:inputMs.at(-1),over:inputMs.filter(x=>x>1000/60).length};
-  return {worldHash,actorHash,control,humans:human.length,rss,heapUsed,parallel,setupMs,start,end:[a.x,a.z],elapsed:w.elapsed,rows,
+  // Hors chronométrage. Les sièges et les enfants portés ont leur propre ancrage.
+  const walkers=w.agents.filter(p=>p.species==='human'&&p.health>0&&!p.vehicle&&!p.cabin&&!p.family?.carriedBy&&!p.furniturePosture);
+  let samePlace=0,overlap=0,memoryBytes=0;
+  const {pedestrianRadius}=await load('libertas');
+  const {SpatialGrid}=await load('spatium');
+  const grid=new SpatialGrid([],1);
+  for(const p of walkers){
+   for(const q of grid.query(p,.6)){
+    if(!!p.bridgeUnder!==!!q.bridgeUnder||(p.citeLevel?.f??0)!==(q.citeLevel?.f??0)||Math.abs(p.footY-q.footY)>.85)continue;
+    const d=Math.hypot(p.x-q.x,p.z-q.z);
+    if(d<1e-6)samePlace++;
+    if(d<pedestrianRadius(p)+pedestrianRadius(q)-1e-6)overlap++;
+   }
+   grid.update(p);
+  }
+  for(const p of w.agents)memoryBytes+=Buffer.byteLength(p.souvenirs??'')+Buffer.byteLength(p.echanges??'');
+  return {samePlace,overlap,memoryBytes,worldHash,actorHash,control,humans:human.length,rss,heapUsed,parallel,setupMs,start,end:[a.x,a.z],elapsed:w.elapsed,rows,
    routes:lastRoutes,fallbacks,restarts,conflicts,retries:city?.report().retries,cpuMs:(cpu.user+cpu.system)/1000};
  }finally{city?.cancel();routes?.detachRoutes(w);}
 }
