@@ -57,6 +57,11 @@ if(mode==='crise'){
 }
 // Diagnostic séparé pour que le coût du hachage et du profilage ne pollue pas la comparaison.
 const trace=mode==='trace',checkpoints=[],meter=trace?(await load('metria')).metria:null;
+// Distinguer le temps du fil de simulation, le processus et le temps
+// écoulé. La trace complète est vérifiée dans des processus séparés.
+const timing=mode==='adaptatio';
+const thread=timing&&typeof process.threadCpuUsage==='function'?process.threadCpuUsage:null;
+const cycles=timing?[]:undefined;
 const samples=[],since=process.cpuUsage();
 const hash=text=>createHash('sha256').update(text).digest('hex');
 const top=m=>Object.fromEntries(['actorDecision','routePlanning','collisionQuery','decisionAction:lit','agents'].map(k=>{
@@ -64,7 +69,12 @@ const top=m=>Object.fromEntries(['actorDecision','routePlanning','collisionQuery
 }));
 for(let i=0;i<+frames;i++){
  if(trace){meter.enable(true);meter.reset();}
+ const cpu=timing?process.cpuUsage():null,local=thread?thread():null;
  const t=performance.now();advanceLogicalInterval(w,.5,trace?{meter}:undefined);driveStep(w,.1,{});samples.push(performance.now()-t);
+ if(timing){
+  const single=thread?thread(local):null,cost=process.cpuUsage(cpu);
+  cycles.push({cpuMs:(cost.user+cost.system)/1000,threadMs:single?(single.user+single.system)/1000:null});
+ }
  if(trace){
   const metrics=top(meter.snapshot());meter.enable(false);
   runtime.validateAnima(w);
@@ -80,5 +90,5 @@ const functional=mode==='organismus'||mode==='crise'?hash(JSON.stringify(humans.
  [a.id,a.x,a.z,a.action,a.needs,a.health,a.anima?.tension,a.anima?.side,a.anima?.problem,a.anima?.shocks]))):undefined;
 console.log(JSON.stringify({hash:hash(raw),functional,generalized,...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
  elapsed:w.elapsed,loadMs,cpuMs:(delta.user+delta.system)/1e3,maxMs:Math.max(...samples),heap:mem.heapUsed,rss:mem.rss,
- bytes:Buffer.byteLength(raw),balance:errors,stats:w.anima?.stats,samples}));
+ bytes:Buffer.byteLength(raw),balance:errors,stats:w.anima?.stats,cycles,samples}));
 }

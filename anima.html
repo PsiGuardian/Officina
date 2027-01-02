@@ -15,7 +15,7 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 #levels meter{width:100%;height:1.35em}#levels span{text-align:right;font-variant-numeric:tabular-nums}
 #recovery,#twin{font:14px/1.6 system-ui}#twin{color:#8deac6}
 </style></head>
-<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>HOMEOSTASIS · Régulation et récupération</h1>
+<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>ADAPTATIO · Mémoire du corps et des témoins</h1>
 <p>Dans Origins, ouvrir la fiche individuelle puis « ANIMA » et exporter une trace locale. Les manipulations ci-dessous restent dans une copie.</p>
 <div class="row"><label>Trace de référence <input id="source" type="file" accept=".json"></label><label>Comparer avec <input id="other" type="file" accept=".json"></label></div>
 <p role="status" id="info"></p><output id="summary"></output>
@@ -40,6 +40,12 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 <button id="experiment">Comparer la récupération</button></details>
 <pre id="twin"></pre><div class="row"><label>Région <select id="organ"></select></label>
 <label>Voie <select id="link"></select></label><button id="gate">Fermer la voie</button></div>
+<fieldset id="adapt" hidden>
+<legend>Réponse acquise de la région choisie</legend>
+<small>Appliquer un choc, laisser passer une minute, puis répéter. Comparer les effets de plusieurs sollicitations modérées avec ceux d’une forte sollicitation. La réponse affichée concerne le choc reçu, avant sa dissipation.</small>
+<div class="row"><button id="moderate">Choc modéré · 35 %</button><button id="strong">Choc intense · 90 %</button></div>
+<output id="feedbackDose" aria-live="polite"></output>
+<pre id="imprints"></pre></fieldset>
 <div class="row"><label><input id="hold" type="checkbox"> Maintenir l’angle choisi</label>
 <label><input id="feedback" type="checkbox" checked> Rétroaction du volume</label></div>
 <div class="row"><label>Sollicitation <input id="force" type="range" min="0" max="100" value="0"><output id="f"></output></label>
@@ -51,6 +57,9 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 <small>Heures et durées en temps de simulation depuis l’activation du corps. Le seuil de trois territoires armés pendant une heure sert uniquement à l’observation. Les pointillés indiquent une voie fermée. Le rouge signale un foyer armé.</small>
 </section></main><section><h2>Chronologie et motifs</h2><label>Événement <input type="range" min="0" max="0" value="0" id="frame"></label>
 <output id="lineage"></output><pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
+<section id="reactions" hidden><h2>Du trouble observé à la rumeur</h2>
+<small>Chaque ligne correspond à un incident. Le nombre de voix mesure la répétition du récit. Il ne prouve pas l’interprétation du geste.</small>
+<pre id="opinions"></pre><output id="pressure"></output></section>
 <details open><summary>Objectif, pistes et tentatives</summary><pre id="plans"></pre></details>
 <details><summary>Influence et preuves de rupture</summary><pre id="cause"></pre></details>
 <details><summary>Croyances et décisions collectives</summary><pre id="group"></pre></details></section>
@@ -128,6 +137,34 @@ function details(b){
  ].join('\n');
  el('gate').textContent=b.closed&(1<<+el('link').value)?'Rouvrir la voie':'Fermer la voie';
 }
+function report(m){
+ const rows=Array.isArray(m.scenes)?m.scenes.slice(-8):[];
+ el('reactions').hidden=!rows.length&&!m.pressure;
+ el('opinions').textContent=rows.map(r=>{
+  const local=r.depth===0,source=local?'Vu directement':'Entendu · relais '+r.depth;
+  const memo=r.match?'Souvenir à '+at(r.match.at)+' · '+r.match.what+
+   ' · satisfaction '+pct(r.pride??0):local?'Aucun rapprochement':'';
+  return ['#'+r.root+' · '+source+' · '+r.subject+' · '+r.sign,
+   (r.act??'geste inconnu')+' → '+r.stance+(r.confidence==null?'':' · assurance '+pct(r.confidence)),
+   memo,(r.speakers?.length??0)+' voix distinctes'+(r.challenged?' · récit contesté':'')].filter(Boolean).join('\n');
+ }).join('\n\n');
+ const p=m.pressure;
+ el('pressure').textContent=p?'Pression · '+pct(p.dose)+' · '+p.answer+
+  ' · '+(p.act??'acte inconnu')+(p.spent?' · geste répété':'')+(p.until<=base.at?' · terminée':''):'';
+}
+function acquired(b){
+ const rows=core.sensitivities(b);
+ const local=rows.find(r=>r.site===organ()&&r.cue==='choc');
+ el('feedbackDose').textContent=local?'Dernier pic '+pct(local.peak)+' → réponse '+pct(local.felt)+
+  ' · sensibilité actuelle '+pct(local.gain):'Première exposition · sensibilité de référence 100 %';
+ const other=comparison?.mind?.body;
+ const refs=other&&!trial?core.sensitivities(other):[];
+ el('imprints').textContent=rows.map(r=>{
+  const ref=refs.find(x=>x.site===r.site&&x.cue===r.cue);
+  return (r.cue==='choc'?core.regions[r.site]:r.cue)+' · '+r.episodes+' épisode(s) · '+pct(r.gain)+
+   (ref?' contre '+pct(ref.gain):'')+'\nHabituation '+pct(r.tolerance)+' · sensibilisation '+pct(r.vigilance)+' · dernier contact '+at(r.last);
+ }).join('\n');
+}
 function draw(){
  const b=body??base?.mind?.body;
  el('rows').replaceChildren();ctx.clearRect(0,0,640,585);
@@ -145,7 +182,7 @@ function draw(){
   }
   el('rows').append(tr);
  }
- if(core){map(b);details(b);}
+ if(core){map(b);details(b);if(core.sensitivities)acquired(b);}
  el('balance').textContent='Bilan du corps · '+total.toFixed(7)+' U';
  el('reading').textContent=elapsed.toFixed(1)+' s de circulation · fluide G/D '+b.eyes.map(t=>t.fluid.toFixed(3)).join(' / ');
 }
@@ -207,7 +244,7 @@ async function read(id){
    base=data;comparison=null;
    el('summary').textContent='Individu '+data.who+' · graine '+data.seed+' · '+data.at+' s';
    el('frame').max=Math.max(0,data.log.length-1);el('frame').value=el('frame').max;select();
-   const m=base.mind??{};
+   const m=base.mind??{};report(m);
    el('plans').textContent=pretty({intention:m.ideal,problème:m.problem,plan:m.plan,historique:m.history});
    el('cause').textContent=pretty({rupture:m.break,indices:m.evidence,éveil:m.awake,retour:m.lastShock});
    el('group').textContent=pretty({croyances:m.beliefs,dossiers:base.cases});
@@ -271,6 +308,10 @@ el('experiment').onclick=()=>{
  });
 };
 function pctInput(supply){return Math.round(100*supply)+' %';}
+for(const [id,level] of [['moderate',.35],['strong',.9]])el(id).onclick=()=>{
+ stop();const site=organ();core.impact(body,site,level);
+ inputs.push({at:elapsed,site,level,type:'choc'});draw();
+};
 el('reset').onclick=reset;el('step').onclick=()=>tick();el('hour').onclick=()=>tick(3600);
 el('minute').onclick=()=>tick(60);
 el('organ').onchange=()=>{
@@ -301,5 +342,6 @@ if(location.port!=='8391')el('view').hidden=true;else try{core=await import('./a
  core.regions.forEach((name,i)=>el('organ').add(new Option(name,i)));
  core.links.forEach(([a,b],k)=>el('link').add(new Option(core.regions[a]+' ↔ '+core.regions[b],k)));
  el('organ').value=5;el('link').value=4;
+ el('adapt').hidden=!core.sensitivities;
  el('lab').hidden=false;el('how').hidden=true;reset()}catch(e){core=null;el('info').textContent=e.message;el('view').hidden=true}
 </script></body></html>
