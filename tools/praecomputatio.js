@@ -1,4 +1,5 @@
-async cadence=>{
+async ({cadence,startup})=>{
+ const turn=startup?2:64;
  const T=await import('three'),{renderQueue}=await import('/src/renderis.js');
  const {scenePreparation}=await import('/src/gpu-preparation.js');
  const renderer=new T.WebGLRenderer({preserveDrawingBuffer:true});
@@ -28,17 +29,17 @@ async cadence=>{
  for(const k of ['linkProgram','texSubImage2D','getProgramInfoLog']){
   const fn=gl[k].bind(gl);gl[k]=(...args)=>{row[k]++;return fn(...args)};
  }
- for(let frame=0;frame<67;frame++){
-  camera.position.x=frame<64?0:1.75;
+ for(let frame=0;frame<turn+3;frame++){
+  camera.position.x=frame<turn?0:1.75;
   row={linkProgram:0,texSubImage2D:0,getProgramInfoLog:0};
   if(cadence)await new Promise(resolve=>requestAnimationFrame(resolve));
   const t=performance.now();
   if(previous)previous.interval=t-previous.start;
   previous=row;row.start=t;
-  q.prepare(s,camera,prep,frame?12:0);
+  q.prepare(s,camera,prep,frame?12:0,startup&&frame===0);
   q.draw(()=>renderer.render(s,camera));q.submit();
   row.submit=performance.now()-t;
-  const capture=!cadence||frame===0||frame===63||frame===66;
+  const capture=!cadence||frame===0||frame===turn-1||frame===turn+2;
   if(capture)gl.readPixels(0,0,256,192,gl.RGBA,gl.UNSIGNED_BYTE,data);
   if(capture)row.ready=performance.now()-t;
   if(capture&&gl.getError()!==gl.NO_ERROR)throw Error('WebGL');
@@ -47,7 +48,8 @@ async cadence=>{
   result.pixels.push(capture?[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join(''):null);
   if(!cadence)await new Promise(resolve=>setTimeout(resolve,16));
  }
- if(result.draw[63][0]!==1||result.draw[64][0]!==9||result.pixels[63]===result.pixels[66])throw Error('Trajet incomplet');
+ if(result.draw[turn-1][0]!==1||result.draw[turn][0]!==9||result.pixels[turn-1]===result.pixels[turn+2])throw Error('Trajet incomplet');
+ result.turn=turn;result.boot=q.stats.startup;
  result.stats=prep?.snapshot();q.reset();renderer.dispose();
  return result;
 }

@@ -11,7 +11,7 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def sample(pw, root, cadence):
+def sample(pw, root, cadence, startup=False):
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(Path(root).resolve()))) as srv:
         Thread(target=srv.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),
@@ -19,7 +19,7 @@ def sample(pw, root, cadence):
         page = browser.new_page()
         page.goto(f'http://127.0.0.1:{srv.server_port}/assets/catalog.json')
         page.set_content('<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>')
-        result = page.evaluate(Path(__file__).with_suffix('.js').read_text(), cadence)
+        result = page.evaluate(Path(__file__).with_suffix('.js').read_text(), dict(cadence=cadence,startup=startup))
         browser.close()
         srv.shutdown()
         return result
@@ -27,10 +27,12 @@ def sample(pw, root, cadence):
 
 def summary(run):
     frames = run['frames']
-    target = frames[64]
-    data = dict(submitMs=target['submit'], links=target['linkProgram'],
+    turn=run.get('turn',64)
+    target = frames[turn]
+    data = dict(initialMs=frames[0]['ready'],initialLinks=frames[0]['linkProgram'],
+                initialUploads=frames[0]['texSubImage2D'],submitMs=target['submit'], links=target['linkProgram'],
                 uploads=target['texSubImage2D'], info=target['getProgramInfoLog'],
-                approachMaxMs=max(f['submit'] for f in frames[1:64]),
+                approachMaxMs=max(f['submit'] for f in frames[1:turn]),
                 totalSubmitMs=sum(f['submit'] for f in frames[1:]))
     if 'ready' in target:
         data.update(readbackMs=target['ready'], totalReadbackMs=sum(f['ready'] for f in frames[1:]))
@@ -38,6 +40,7 @@ def summary(run):
         gaps = [f['interval'] for f in frames[1:-1]]
         data.update(turnIntervalMs=target['interval'], worstIntervalMs=max(gaps),
                     above33=sum(t>1000/30 for t in gaps), spanMs=sum(gaps))
+    data['untilLastMs']=frames[-1]['start']+frames[-1]['ready']-frames[0]['start']
     return {k:round(v, 3) for k,v in data.items()}
 
 def compare(runs, order):
@@ -48,14 +51,15 @@ def compare(runs, order):
     rows=[summary(r) for r in runs]
     medians=[{k:median(r[k] for r,i in zip(rows,order) if i==which) for k in rows[0]} for which in (0,1)]
     return dict(order=order,imagesCompared=sum(bool(h) for h in runs[0]['pixels']),
-                medians=medians,runs=rows,preparation=[r['stats'] for r in runs if r['stats']])
+                medians=medians,runs=rows,startup=[r.get("boot") for r in runs],preparation=[r['stats'] for r in runs if r['stats']])
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('roots',nargs=2)
     parser.add_argument('--cadence',action='store_true')
+    parser.add_argument('--startup',action='store_true')
     args=parser.parse_args()
     order=[0,1,1,0,0,1]
     with sync_playwright() as pw:
-        runs=[sample(pw,args.roots[i],args.cadence) for i in order]
+        runs=[sample(pw,args.roots[i],args.cadence,args.startup) for i in order]
     print(json.dumps(compare(runs,order),ensure_ascii=False,indent=2))
