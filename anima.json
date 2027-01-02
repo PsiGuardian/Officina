@@ -1,18 +1,18 @@
 {
-  "version": "0.87.0",
-  "origins": "0.1.63-dev.130.98",
-  "originsBase": "882bede57655416ed77c033d461d3d7587dd993f396e7a871399bbaffbb5bdfb",
-  "officinaBase": "077ba0af9381147c1cd951ec7c6aec5a5b54cc4f",
+  "version": "0.88.0",
+  "origins": "0.1.63-dev.130.99",
+  "originsBase": "ad40ce3e551107f320e749da52572faa80c726b079a00634799932f892c629f2",
+  "officinaBase": "413f146ff6a00ffe06fdebb194e79c5cafb56447",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "6ba476ea161c04ef933c08e29cf827e9723142a7684f867f8b0c9447fb3935fa",
-      "SHA256SUMS.distribution": "6797bd0e88a2859398bcf1f69393a0339a50b3e2a2382d35d65e04749125c5dd",
-      "SYNC-SOURCES.sha256": "b038bf0f4e6571d6e6759ad399d65821ea37e95a52a5e5d6846a6b88261e6434",
+      "SHA256SUMS": "cfa5eddf673b928c1cb6a15494f86dcb8dfc5cfb1ffbdb1360f6839289e861c4",
+      "SHA256SUMS.distribution": "f0fc65ffc24995e8ffbb45184a6b541f60755ab012cd8edd9e2c87cdc83f8e17",
+      "SYNC-SOURCES.sha256": "396b2b25c74999c8c16e4ea5927b6825e8802146aeeec9c6affcf7ecd8527faf",
       "docs/ANIMA-MAGNA.md": "728f53f38ca09b721dd7a42f739b2b5f954873bfa97e130312292d7179c1b16b",
       "docs/LEVITAS-XV-DELIBERATIO.md": "47d711312887baa250c9a411886d489397547b0fca8d78d0ccee73f0e8d8f69d",
-      "index.html": "0b3ec3eedcd765e0a1ff61e2b8820931c288c9b3adf316bca99c8c22dd912a73",
-      "package-lock.json": "84c08a80ac9f660e9c5f02705ad0d5ba3afdb8928cfd4fb0b15deeb07741d7df",
-      "package.json": "b5d2211c840673955e96eda0fe1c9b7b9959c17083d82e6bd2f58033955a85b8",
+      "index.html": "e4346b7424f7308a5bec14f05028d79e0b562153cca9ba87f1dda8bc91fcf236",
+      "package-lock.json": "c7055c854aab14d3a745bceb53a6a66b22357b55f207fd933a82fee56619dfd3",
+      "package.json": "47855a8770b51631c63b6c7838ab15de4ce9c2946e137d4caa8f291a19cbaa1d",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
@@ -38,10 +38,10 @@
       "src/dialogue-hearing.js": "43e184a17b52a0c800823c4c4dac586671a2f2eddfccf4bed7deaec2075badec",
       "src/domus.js": "84cf4824ee95d74c17c2ff3a07c24ff12d81fee6b4064d662a54a468bbe07807",
       "src/fragmentatio.js": "70c84ac1ab8c3f288818f2ca8eb8c32d11ce28a33d9b3dfd5201c40f64b2fb1f",
-      "src/libertas.js": "4d8c8f44045d653e4751ef5f6b1bed27326046d2ca946465b60f61af8beed276",
+      "src/libertas.js": "1884e0ebc50e08f2642e961adbcfd0bb864c13f31e3d938a7b85c482fe06c92a",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
       "src/mercatura.js": "7f6df4d83dbedd6981fdb16b60d0dd62e56a1772805a1dab3e75f75ef92aebfb",
-      "src/render3d.js": "0576d9cd6c714ea50dbe6f06a45fd422e2f88efc5ddc3ca0bf7beca4398bb227",
+      "src/render3d.js": "62f9a06b07f8b4722e796d849258ceeb87c93b0e9c2f81f9a635884b24c1d57c",
       "src/rivage-house-path.js": "bb7084e51bf252c509da5e3e99f0ddd8e79aaf66b96055a10e8e928a771b51d9",
       "src/route-dispatch.js": "d8964711fa3206cad2d4c02297ee3b9f9563978e93a57c59c98baa21e710bfb9",
       "src/route-service.js": "dd1aff945a5207bfd019d8e6c3897c7edb977c538ed633b406d5b5cf37146329",
@@ -65,13 +65,16 @@
       "src/tempus.js": "670f3fab7f22e18a1eb86447d61ef35a78d64bb202755045b9ae22625fc4a821",
       "tests/tempus-magna.test.mjs": "8e00147edb1923814cc8c62ca9a13a0622696d0312800f2a55dbe8baa631c6ee",
       "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1",
-      "src/glissement.js": "ebe63bf656864b79a9aa4f230b7e7e70ff7cb5a075dddaa1ccdcbc4e5567524c",
-      "tests/glissement.test.mjs": "bb82e8a2578af55af609bc55a37fb6b3d4fb93d8e69cd6394ca6ebbb6dfce9d6",
-      "docs/GLISSEMENT.md": "10cf6580f92dc73f7c74a6427329d0f96f42d382406abaebf09509b571602ce8"
+      "src/glissement.js": "1e49d0453b3f298aef492a23a05c153ac937e253ad1a548018c6e84b6d4492bb",
+      "tests/glissement.test.mjs": "ea03b255d099072c5e7766a021dfdf3637ff77dd938ee7b1d9d6823690cc2613",
+      "docs/GLISSEMENT.md": "8e70bef8bf959b98a27700a05a3cc88fa52211aa7e45aa98ef6dfdfb9daa6753",
+      "src/raclement.js": "1723e0ba989921981c7c0362e979c2636eadb751700a7d1ede277c4988f91a05",
+      "src/environment-audio.js": "7614afc4ee68c15ebc282384ad0930e6ba83cb8bc18424f250ef22cfc7e89c23",
+      "src/ground-particles.js": "cec71b14e0d15f8e81cd6473f0474987cc9c9c00ab1559a308bef5d907c38f06"
     },
     "officina": {
       "anima.html": "158c185c240d66da180288e0ea2af6d9c8af9e85ffe14ff82bd4694365c9390a",
-      "package.json": "9101374f2ce08e65b1264b310dd415d4f017950fefdcd061e639ac5ef506910a",
+      "package.json": "367ac1410a8bf0b279238228f0b93ac807e28ce61fe0b5b8983a7cd484825050",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "0138702f79017e8f3d60723ac318f1fd065df4a35eaf5d2c36d6cb35208c3847",
       "tools/anima.mjs": "fa3f52f9b2a924f7eaeedfadf041e2882b96be639ee4ca746a7eaca0a54eadf8",
@@ -82,7 +85,7 @@
       "tools/glissement.mjs": "d3fb1d929281950de83bd66bde50a46a3aa9b68af5a63ace5b0cd770afe44d13"
     }
   },
-  "tests": 91,
+  "tests": 13,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 3 240 16",
     "medianes": {
@@ -914,5 +917,35 @@
       "vitesseMS": 4.887115352180184,
       "cpu1000Ms": 7.96
     }
-  }
+  },
+  "materiaux": [
+    {
+      "loadMs": 346.233765,
+      "worldHash": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+      "control": {
+        "count": 2400,
+        "p95": 2.2125009999999747,
+        "p99": 3.6411479999997027,
+        "max": 6.682919000000766,
+        "over": 0
+      },
+      "rss": 532000768,
+      "heapUsed": 76480440,
+      "cpuMs": 13526.816
+    },
+    {
+      "loadMs": 308.129371,
+      "worldHash": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+      "control": {
+        "count": 2400,
+        "p95": 1.2907419999999092,
+        "p99": 2.1046339999998054,
+        "max": 6.159419000000071,
+        "over": 0
+      },
+      "rss": 504438784,
+      "heapUsed": 50428936,
+      "cpuMs": 10898.625
+    }
+  ]
 }
