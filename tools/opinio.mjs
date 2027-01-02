@@ -15,7 +15,7 @@ communityStep(w);
 const samples=[];
 for(let i=0;i<41;i++){
  const start=process.threadCpuUsage();
- for(let j=0;j<200;j++){w.elapsed+=.0001;communityStep(w);}
+ for(let j=0;j<2000;j++){w.elapsed+=.00001;communityStep(w);}
  const cpu=process.threadCpuUsage(start);
  if(i)samples.push((cpu.user+cpu.system)/1000);
 }
