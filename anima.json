@@ -1,18 +1,18 @@
 {
-  "version": "0.85.0",
-  "origins": "0.1.63-dev.130.96",
-  "originsBase": "7c2071fed098d20b06ad1fcc2355f875b11538f74233ed800228b5999d4a0835",
-  "officinaBase": "32bb18ba6613998d4214d77dafd5c876a3c3f387",
+  "version": "0.86.0",
+  "origins": "0.1.63-dev.130.97",
+  "originsBase": "0e5549a9ceb4f9d6d006689e5e3f7a0b7b749f6441f367c8872225aff56ef61c",
+  "officinaBase": "b0c4cb5ece1e9f23c96aeddc9253dfc14f66c5a6",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "11adcb71272d770fe556ff7fa1a971fc833f157c466f51bec18fd3f83a22151f",
-      "SHA256SUMS.distribution": "e5c6693bd267491f0497c00a8f853f49e5306ca16224b2d50581672a8635c014",
-      "SYNC-SOURCES.sha256": "2d1c83949b634d9bb300425181d29ceb4a8d4f8b4f6c1cf22ca714f532ce682c",
+      "SHA256SUMS": "f77242502d1a764d2a21be2629008cde9b9f266ad3669c95ec42fef634805efa",
+      "SHA256SUMS.distribution": "15cc5c56f8b15283714a8608bb02f4f74b7891eb22ef8b0654c95e416b869666",
+      "SYNC-SOURCES.sha256": "02fc6467cdfe2079fe13e4326a6fc73aa32b47fa4d9076002dd2f1161bbba717",
       "docs/ANIMA-MAGNA.md": "728f53f38ca09b721dd7a42f739b2b5f954873bfa97e130312292d7179c1b16b",
       "docs/LEVITAS-XV-DELIBERATIO.md": "47d711312887baa250c9a411886d489397547b0fca8d78d0ccee73f0e8d8f69d",
-      "index.html": "ece9e95575f2e86130bb8dd44410d2dc5b7cc2964cf4dd2b1a28479f2c7b9f64",
-      "package-lock.json": "0a2720a6ed06d9136718ff18db4f9731b4f26e4c82290ea5d33ca6206763eb06",
-      "package.json": "b8d1c3084c06aff744a3da9d8e61960eb94d171f28be1dc4aa035a676b0cb035",
+      "index.html": "263019ef3b26a0b03087545bf77b91696d71715cc472469d873fc8384230087b",
+      "package-lock.json": "aee2f9ee39451f0cf46af055c279f60f8a121fb1d74ce9191e509c07e04e641f",
+      "package.json": "ae6e0b17804606acbe5f6f705e5d319d8fb2837d36db58503fb4c2ba288ad33b",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
@@ -27,30 +27,30 @@
       "src/anima-reactions.js": "cbd9ce2794459af17b4aba88d70ab1ea49c4ce8d250dc00e3edbc77847371c78",
       "src/anima-society.js": "d92de92f2e8a4e88250ce6fdd40967c05f763a7ff4377a171568b9ae52645972",
       "src/anima.js": "6c0e0835230f4dfa17085f22bddc36b7cc98acbda82f0fc13764d317fc327f6b",
-      "src/app.js": "35b18ea97823866e01b50311ee88b6116959f43a3f5fb342d0f9e8ea42f1d96c",
+      "src/app.js": "6a0cf5d8915b1d0d31dcd825efa84efc0860ab06c80eabc915a3d12b09f3cc50",
       "src/asset-turns.js": "f356b9e1d23e05e73b24e9a0f8e48a8651bb559d0516a93c4633e80ad9d39812",
-      "src/city-cycle.js": "67899a9763d3d13c866658db0a74dd7f3965c3691f9af6d633d10b3773d2d942",
+      "src/city-cycle.js": "f23318f6b281ff71033c7c9eb1bd8a15a18e383462ad77c88c40a3f46241a4f2",
       "src/city-link.js": "e0540228d70d18b775d55034d348ed531db807877273ca42edc915343be2be37",
-      "src/city-mirror.js": "4b415f18c5e333e07d45dbe3478f3b9edcf5f9bce0ff09fd895b4821b37fe680",
-      "src/city-scheduler.js": "5ec65b3577802df12e4f6835c0fc5b0a3eb5ca873bf89d911901412f17f35529",
-      "src/city-worker.js": "2662387c40e8e9ad0cd60432e5b60d7d833b9c65c6fb2b72f6559ed5629181eb",
-      "src/deliberatio.js": "9e363b9f48b07557487bd33a597bfc234a9b3af8238cc24c73954897b64ee5f1",
+      "src/city-mirror.js": "d2812cfac3daa82a711173dbc45702ba6eb14ff9ec2363f889ae13a8ae9e2595",
+      "src/city-scheduler.js": "6a692b445ed32a720f8aaa5146a7a447ea187515457cac1fc8c1c25cf3d9424c",
+      "src/city-worker.js": "ec2c1946fcf714c4af82381ad3f813ea84b799b512d91e004e51fa913bbc97e1",
+      "src/deliberatio.js": "a4405cdd4bc7c9b1efcd3221303de06b847493c43405cdaccf995ebba3c57157",
       "src/dialogue-hearing.js": "43e184a17b52a0c800823c4c4dac586671a2f2eddfccf4bed7deaec2075badec",
-      "src/domus.js": "c9f2d93d0a449dc6157f938fdc466c7bde0fce5d5142f065df4c980a10e3c431",
-      "src/fragmentatio.js": "b1decaf71c864a9df693cbc740fbf1df1139fc224ba422529b2a61c16ccff55f",
-      "src/libertas.js": "b739ce361d184c299b99f9abd7fdc738af0334f228bda67460d1f3d7d9df9aef",
+      "src/domus.js": "84cf4824ee95d74c17c2ff3a07c24ff12d81fee6b4064d662a54a468bbe07807",
+      "src/fragmentatio.js": "70c84ac1ab8c3f288818f2ca8eb8c32d11ce28a33d9b3dfd5201c40f64b2fb1f",
+      "src/libertas.js": "1c183754fd1318f7577cc33480becb20de3d01fda3c73721ddd5e92d71d9ac1f",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
       "src/mercatura.js": "7f6df4d83dbedd6981fdb16b60d0dd62e56a1772805a1dab3e75f75ef92aebfb",
       "src/render3d.js": "0576d9cd6c714ea50dbe6f06a45fd422e2f88efc5ddc3ca0bf7beca4398bb227",
       "src/rivage-house-path.js": "bb7084e51bf252c509da5e3e99f0ddd8e79aaf66b96055a10e8e928a771b51d9",
-      "src/route-dispatch.js": "4a08893bd75ae53ccc01802bbff05bb3d488bc016378f9ccb4b517da4189112c",
-      "src/route-service.js": "4442b170c70f14fb6fa88eac2a45dc8dbe428300289447e35ba5ca7165d5f8fe",
+      "src/route-dispatch.js": "d8964711fa3206cad2d4c02297ee3b9f9563978e93a57c59c98baa21e710bfb9",
+      "src/route-service.js": "dd1aff945a5207bfd019d8e6c3897c7edb977c538ed633b406d5b5cf37146329",
       "src/spatium.js": "41b8a694c085292ff934dbe12b5001edf555f69e4a45b4cd0ac8ad52837bdc35",
       "src/terrain-base.js": "cdd44d60bc47d948c2797a79590707f1d0366747988bcef6f06388b43d3580e6",
       "src/vehicle-loans.js": "417f28c700517aaf7e62838abbac5b90a261e8c548004c838f03d243621ee664",
       "src/veilleur-memory.js": "6e62ed6de01754b7609e45191b1feea9f2e2bf39964a304822e364b9ea1f2402",
       "src/viator.js": "ea1e86437da0f1b76941d4f78a0480ff912157baf19e857d3d8b9ef501bcbf90",
-      "src/world.js": "14a78cad4fa91527b8d45198af8dd797b6794a2d748849dfb32aa74a9e743732",
+      "src/world.js": "dea49720534414089f7f79c8b6c7d115eb0328200f8a59ba13b9ecb277945bac",
       "tests/anima.adaptatio.test.mjs": "cfd1bb1405f67024ca8cb63565ee105abca5c668d5715dc9ef53c656d9b4b87c",
       "tests/anima.conspiratio.test.mjs": "92053b157996b173f966954c29e48031733ff4f4cb5a1ff712120fc6f8fd69d5",
       "tests/anima.cultus.test.mjs": "fb725fc7d9cb618f6821947b0c0ff492513958ff68b3856d6a855e54a8a959d3",
@@ -58,22 +58,27 @@
       "tests/anima.homeostasis.test.mjs": "c2b0f5e8be3e8d36f165f267467c7252ff8485f47b4995dd35d76506be380f57",
       "tests/anima.inquiry-fixture.mjs": "56debfd4b271315304d35713cd1cdf1f752bd455ce14e5426fa4de66499d2903",
       "tests/anima.inquisitio.test.mjs": "20fb87b34b3f2d34bfedf7a75ff801077c3bbe6a08f63c2983fadeaf6e08b5f3",
-      "tests/city-node.mjs": "d886fa17ab865bb0625be5d8fbdeef2c613f9864a9db136a27dfbde9a2530572",
+      "tests/city-node.mjs": "13e7161ac8c471ea24c1a5c0a7647546190a1775db2e004294cd747d38806123",
       "tests/deliberatio.test.mjs": "9d23c57b3ca6d7bddb2294cd5fd9098f3da62877f6519451691c6d2ab9f82809",
-      "tests/spatium.test.mjs": "87d2f49d904031ce4b60eb47400e190e44c4332024fc54e78f1802ae4add1265"
+      "tests/spatium.test.mjs": "87d2f49d904031ce4b60eb47400e190e44c4332024fc54e78f1802ae4add1265",
+      "src/itinera.js": "f3376c28f830ba8f02dd578f6769a3ba1e496bde362c662c229f87c6f893471e",
+      "src/tempus.js": "670f3fab7f22e18a1eb86447d61ef35a78d64bb202755045b9ae22625fc4a821",
+      "tests/tempus-magna.test.mjs": "8e00147edb1923814cc8c62ca9a13a0622696d0312800f2a55dbe8baa631c6ee",
+      "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1"
     },
     "officina": {
       "anima.html": "158c185c240d66da180288e0ea2af6d9c8af9e85ffe14ff82bd4694365c9390a",
-      "package.json": "06f3c4e187ced3cde99d6b5192d86a096c749e3752cd21a107e636be2568e30e",
+      "package.json": "27826b21be2f45edf86c1c5baf264df32d1125afa9f77215d7ab2db2e980428a",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "0138702f79017e8f3d60723ac318f1fd065df4a35eaf5d2c36d6cb35208c3847",
       "tools/anima.mjs": "fa3f52f9b2a924f7eaeedfadf041e2882b96be639ee4ca746a7eaca0a54eadf8",
       "tools/conspiratio.mjs": "582eff74704bf7599a846dfe5e3d63eaa56d739e88795289444be0213e09c2e4",
-      "tools/deliberatio.mjs": "e71ae79f4fdec6a18e436f2ea90d27fa45ee774f4e3f0689ae9cab9042c0726e",
-      "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f"
+      "tools/deliberatio.mjs": "e914b3005a13e0a0e56aaedba964481a37facbb940c108d11d07553d5f3bd314",
+      "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f",
+      "tools/tempus-magna.mjs": "ad0f69005f34df93ab2a850f76cc13a8033326825ee5beb3224045c0ab9d2bdf"
     }
   },
-  "tests": 213,
+  "tests": 218,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 3 240 16",
     "medianes": {
@@ -188,6 +193,10 @@
           "bytes": 1804525
         }
       }
+    ],
+    "versions": [
+      "dev.130.95",
+      "dev.130.96"
     ]
   },
   "deliberatio": {
@@ -336,6 +345,556 @@
         }
       ]
     },
-    "limites": "CPU total et mémoire résidente en hausse. FPS et GPU non mesurés."
+    "limites": "CPU total et mémoire résidente en hausse. FPS et GPU non mesurés.",
+    "versions": [
+      "dev.130.95",
+      "dev.130.96"
+    ]
+  },
+  "tempusMagna": {
+    "node": "v24.24.0",
+    "commande": "npm run levitas:tempus -- ../reference ../arkhe-origins 5",
+    "protocole": "Graine 427, ANIMA, 240 humains, 80 pas de 0,5 s, 2 400 commandes a34, deux workers, sans rendu. Temps en ms, mémoire finale en Mio. P95 par essai et médianes par version.",
+    "depart": [
+      -40.10345077235252,
+      -16.999558264166115
+    ],
+    "arrivee": [
+      -40.10345077235252,
+      91.21794173583687
+    ],
+    "traceCommune": "ad7aa07c19fe3b42d2f218dacfb52c6c7e2a2d356409d958bb362355ff31a2c9",
+    "etatsDistincts": [
+      3,
+      1
+    ],
+    "medianes": {
+      "avant": {
+        "chargement": 287.724,
+        "initialisation": 17.66,
+        "commandeP95": 1.173,
+        "commandeP99": 2.041,
+        "commandeMax": 4.665,
+        "commandesHorsBudget": 0,
+        "envoiP95": 9.082,
+        "applicationP95": 4.555,
+        "segmentP95": 9.158,
+        "segmentMax": 15.581,
+        "segmentsHorsBudget": 0,
+        "calculVilleP95": 63.192,
+        "calculVilleMax": 131.788,
+        "cpuPrincipal": 2089.784,
+        "cpuProcessus": 10545.55,
+        "duree": 4511.937,
+        "rssMio": 481.32,
+        "tasMio": 47.887
+      },
+      "apres": {
+        "chargement": 299.298,
+        "initialisation": 20.286,
+        "commandeP95": 1.183,
+        "commandeP99": 1.929,
+        "commandeMax": 5.979,
+        "commandesHorsBudget": 0,
+        "envoiP95": 7.37,
+        "applicationP95": 3.781,
+        "segmentP95": 7.37,
+        "segmentMax": 10.995,
+        "segmentsHorsBudget": 0,
+        "calculVilleP95": 60.549,
+        "calculVilleMax": 114.116,
+        "cpuPrincipal": 2002.413,
+        "cpuProcessus": 10130.054,
+        "duree": 4393.524,
+        "rssMio": 477.047,
+        "tasMio": 48.165
+      }
+    },
+    "essais": {
+      "avant": [
+        {
+          "monde": "c77d950de6d0beeff0570cbd67fa31735498e5e117f6e0365d2cdc214681da40",
+          "joueur": "6b9ebbadee01a93301126e0f57315e05c5a901714f1a5372c89b3ba905fd164d",
+          "conflits": [
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 12,
+            "segment": 3
+          },
+          "mesures": {
+            "chargement": 287.724,
+            "initialisation": 14.481,
+            "commandeP95": 1.29,
+            "commandeP99": 2.041,
+            "commandeMax": 6.486,
+            "commandesHorsBudget": 0,
+            "envoiP95": 8.746,
+            "applicationP95": 5.248,
+            "segmentP95": 9.748,
+            "segmentMax": 22.414,
+            "segmentsHorsBudget": 1,
+            "calculVilleP95": 63.192,
+            "calculVilleMax": 212.215,
+            "cpuPrincipal": 2089.784,
+            "cpuProcessus": 10720.016,
+            "duree": 4548.807,
+            "rssMio": 486.355,
+            "tasMio": 73.171
+          },
+          "routes": {
+            "pending": 0,
+            "completed": 6,
+            "shared": 0,
+            "peak": 2,
+            "discarded": 0,
+            "error": null
+          }
+        },
+        {
+          "monde": "154735a9754a10fcf4a03a269cfb338a1ef94f7e7948aed136b99281df41f53e",
+          "joueur": "32844a742d785280ccea146ca981e7030e2f19d17b3564db0496fa64e821327f",
+          "conflits": [
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 54,
+            "segment": 2
+          },
+          "mesures": {
+            "chargement": 301.987,
+            "initialisation": 20.336,
+            "commandeP95": 1.132,
+            "commandeP99": 1.828,
+            "commandeMax": 4.665,
+            "commandesHorsBudget": 0,
+            "envoiP95": 8.428,
+            "applicationP95": 4.441,
+            "segmentP95": 8.428,
+            "segmentMax": 10.339,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 55.12,
+            "calculVilleMax": 122.256,
+            "cpuPrincipal": 2083.769,
+            "cpuProcessus": 10418.244,
+            "duree": 4473.162,
+            "rssMio": 481.32,
+            "tasMio": 46.934
+          },
+          "routes": {
+            "pending": 0,
+            "completed": 5,
+            "shared": 0,
+            "peak": 2,
+            "discarded": 0,
+            "error": null
+          }
+        },
+        {
+          "monde": "99992baa1e1956a9ac0451e078d9256a0f7a7bbeb145050f65ce08f9e1aae6e1",
+          "joueur": "bef3e15f057070818d6e9cdeb806b5dcfe5dda2e81c64000297530a5b6c37a8c",
+          "conflits": [
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 54,
+            "segment": 26
+          },
+          "mesures": {
+            "chargement": 258.615,
+            "initialisation": 21.435,
+            "commandeP95": 1.173,
+            "commandeP99": 2.216,
+            "commandeMax": 4.387,
+            "commandesHorsBudget": 0,
+            "envoiP95": 9.158,
+            "applicationP95": 4.555,
+            "segmentP95": 9.158,
+            "segmentMax": 25.307,
+            "segmentsHorsBudget": 1,
+            "calculVilleP95": 64.862,
+            "calculVilleMax": 138.686,
+            "cpuPrincipal": 2160.324,
+            "cpuProcessus": 10545.55,
+            "duree": 4511.937,
+            "rssMio": 481.129,
+            "tasMio": 47.908
+          },
+          "routes": {
+            "pending": 0,
+            "completed": 5,
+            "shared": 0,
+            "peak": 2,
+            "discarded": 0,
+            "error": null
+          }
+        },
+        {
+          "monde": "154735a9754a10fcf4a03a269cfb338a1ef94f7e7948aed136b99281df41f53e",
+          "joueur": "32844a742d785280ccea146ca981e7030e2f19d17b3564db0496fa64e821327f",
+          "conflits": [
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 54,
+            "segment": 2
+          },
+          "mesures": {
+            "chargement": 296.455,
+            "initialisation": 14.956,
+            "commandeP95": 1.148,
+            "commandeP99": 1.977,
+            "commandeMax": 4.419,
+            "commandesHorsBudget": 0,
+            "envoiP95": 9.082,
+            "applicationP95": 4.32,
+            "segmentP95": 9.082,
+            "segmentMax": 15.207,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 49.218,
+            "calculVilleMax": 131.788,
+            "cpuPrincipal": 2021.606,
+            "cpuProcessus": 9956.284,
+            "duree": 4197.533,
+            "rssMio": 478.605,
+            "tasMio": 47.887
+          },
+          "routes": {
+            "pending": 0,
+            "completed": 5,
+            "shared": 0,
+            "peak": 2,
+            "discarded": 0,
+            "error": null
+          }
+        },
+        {
+          "monde": "154735a9754a10fcf4a03a269cfb338a1ef94f7e7948aed136b99281df41f53e",
+          "joueur": "32844a742d785280ccea146ca981e7030e2f19d17b3564db0496fa64e821327f",
+          "conflits": [
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 25,
+            "segment": 73
+          },
+          "mesures": {
+            "chargement": 266.267,
+            "initialisation": 17.66,
+            "commandeP95": 1.323,
+            "commandeP99": 2.647,
+            "commandeMax": 38.246,
+            "commandesHorsBudget": 1,
+            "envoiP95": 9.883,
+            "applicationP95": 5.211,
+            "segmentP95": 9.883,
+            "segmentMax": 15.581,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 68.022,
+            "calculVilleMax": 128.712,
+            "cpuPrincipal": 2322.445,
+            "cpuProcessus": 11249.083,
+            "duree": 4860.275,
+            "rssMio": 485.844,
+            "tasMio": 47.794
+          },
+          "routes": {
+            "pending": 0,
+            "completed": 5,
+            "shared": 0,
+            "peak": 2,
+            "discarded": 0,
+            "error": null
+          }
+        }
+      ],
+      "apres": [
+        {
+          "monde": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+          "joueur": "5e6e51676550143426b0b6e9e244d022ecfa2d65fcc467f72a8e00e2212ea87c",
+          "conflits": [
+            {
+              "step": 50,
+              "reason": "Conflit 44"
+            },
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 1,
+            "segment": 3
+          },
+          "mesures": {
+            "chargement": 310.666,
+            "initialisation": 20.286,
+            "commandeP95": 1.198,
+            "commandeP99": 1.975,
+            "commandeMax": 8.062,
+            "commandesHorsBudget": 0,
+            "envoiP95": 7.066,
+            "applicationP95": 3.781,
+            "segmentP95": 7.066,
+            "segmentMax": 11.424,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 62.391,
+            "calculVilleMax": 103.502,
+            "cpuPrincipal": 2039.568,
+            "cpuProcessus": 9990.215,
+            "duree": 4378.176,
+            "rssMio": 506.582,
+            "tasMio": 86.047
+          },
+          "routes": {
+            "pending": 1,
+            "completed": 183,
+            "shared": 2,
+            "peak": 31,
+            "waits": 8,
+            "discarded": 4,
+            "error": null,
+            "slices": 220,
+            "peakMs": 5.471298000000161,
+            "quantumMaxMs": 4.750439000000142,
+            "overruns": 4,
+            "fields": 0,
+            "retained": 0,
+            "budget": 3
+          }
+        },
+        {
+          "monde": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+          "joueur": "5e6e51676550143426b0b6e9e244d022ecfa2d65fcc467f72a8e00e2212ea87c",
+          "conflits": [
+            {
+              "step": 50,
+              "reason": "Conflit 44"
+            },
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 60,
+            "segment": 50
+          },
+          "mesures": {
+            "chargement": 292.182,
+            "initialisation": 16.59,
+            "commandeP95": 1.183,
+            "commandeP99": 1.902,
+            "commandeMax": 4.375,
+            "commandesHorsBudget": 0,
+            "envoiP95": 7.37,
+            "applicationP95": 3.735,
+            "segmentP95": 7.37,
+            "segmentMax": 9.726,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 60.535,
+            "calculVilleMax": 104.391,
+            "cpuPrincipal": 1992.234,
+            "cpuProcessus": 10130.054,
+            "duree": 4393.524,
+            "rssMio": 477.047,
+            "tasMio": 48.1
+          },
+          "routes": {
+            "pending": 1,
+            "completed": 183,
+            "shared": 2,
+            "peak": 31,
+            "waits": 8,
+            "discarded": 4,
+            "error": null,
+            "slices": 218,
+            "peakMs": 3.232938000000104,
+            "quantumMaxMs": 1.807549999999992,
+            "overruns": 4,
+            "fields": 0,
+            "retained": 0,
+            "budget": 3
+          }
+        },
+        {
+          "monde": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+          "joueur": "5e6e51676550143426b0b6e9e244d022ecfa2d65fcc467f72a8e00e2212ea87c",
+          "conflits": [
+            {
+              "step": 50,
+              "reason": "Conflit 44"
+            },
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 62,
+            "segment": 4
+          },
+          "mesures": {
+            "chargement": 267.928,
+            "initialisation": 19.273,
+            "commandeP95": 1.286,
+            "commandeP99": 2.334,
+            "commandeMax": 5.979,
+            "commandesHorsBudget": 0,
+            "envoiP95": 7.719,
+            "applicationP95": 5.553,
+            "segmentP95": 8.469,
+            "segmentMax": 34.496,
+            "segmentsHorsBudget": 1,
+            "calculVilleP95": 71.833,
+            "calculVilleMax": 120.559,
+            "cpuPrincipal": 2172.804,
+            "cpuProcessus": 10811.172,
+            "duree": 4734.717,
+            "rssMio": 467.973,
+            "tasMio": 49.097
+          },
+          "routes": {
+            "pending": 1,
+            "completed": 183,
+            "shared": 2,
+            "peak": 31,
+            "waits": 8,
+            "discarded": 4,
+            "error": null,
+            "slices": 214,
+            "peakMs": 3.4946310000000267,
+            "quantumMaxMs": 2.802163999999948,
+            "overruns": 1,
+            "fields": 0,
+            "retained": 0,
+            "budget": 3
+          }
+        },
+        {
+          "monde": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+          "joueur": "5e6e51676550143426b0b6e9e244d022ecfa2d65fcc467f72a8e00e2212ea87c",
+          "conflits": [
+            {
+              "step": 50,
+              "reason": "Conflit 44"
+            },
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 1,
+            "segment": 4
+          },
+          "mesures": {
+            "chargement": 299.298,
+            "initialisation": 32.615,
+            "commandeP95": 1.01,
+            "commandeP99": 1.929,
+            "commandeMax": 8.481,
+            "commandesHorsBudget": 0,
+            "envoiP95": 8.462,
+            "applicationP95": 3.244,
+            "segmentP95": 9.445,
+            "segmentMax": 10.995,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 60.549,
+            "calculVilleMax": 121.878,
+            "cpuPrincipal": 2002.413,
+            "cpuProcessus": 10269.918,
+            "duree": 4533.75,
+            "rssMio": 475.02,
+            "tasMio": 48.165
+          },
+          "routes": {
+            "pending": 1,
+            "completed": 183,
+            "shared": 2,
+            "peak": 31,
+            "waits": 12,
+            "discarded": 4,
+            "error": null,
+            "slices": 225,
+            "peakMs": 6.054865999999947,
+            "quantumMaxMs": 5.205224000000044,
+            "overruns": 8,
+            "fields": 0,
+            "retained": 0,
+            "budget": 3
+          }
+        },
+        {
+          "monde": "57c59bc46c437199fcb666ee019c80caab02c7d85a4eb7e405b4a9c4d828603f",
+          "joueur": "5e6e51676550143426b0b6e9e244d022ecfa2d65fcc467f72a8e00e2212ea87c",
+          "conflits": [
+            {
+              "step": 50,
+              "reason": "Conflit 44"
+            },
+            {
+              "step": 66,
+              "reason": "Contact local"
+            }
+          ],
+          "pics": {
+            "commande": 1,
+            "segment": 54
+          },
+          "mesures": {
+            "chargement": 318.066,
+            "initialisation": 23.61,
+            "commandeP95": 0.974,
+            "commandeP99": 1.712,
+            "commandeMax": 5.503,
+            "commandesHorsBudget": 0,
+            "envoiP95": 7.09,
+            "applicationP95": 3.95,
+            "segmentP95": 7.09,
+            "segmentMax": 9.397,
+            "segmentsHorsBudget": 0,
+            "calculVilleP95": 60.242,
+            "calculVilleMax": 114.116,
+            "cpuPrincipal": 1869.446,
+            "cpuProcessus": 9753.347,
+            "duree": 4339.724,
+            "rssMio": 492.949,
+            "tasMio": 48.051
+          },
+          "routes": {
+            "pending": 1,
+            "completed": 183,
+            "shared": 2,
+            "peak": 31,
+            "waits": 8,
+            "discarded": 4,
+            "error": null,
+            "slices": 216,
+            "peakMs": 5.486681999999973,
+            "quantumMaxMs": 4.055529999999862,
+            "overruns": 4,
+            "fields": 0,
+            "retained": 0,
+            "budget": 3
+          }
+        }
+      ]
+    }
   }
 }

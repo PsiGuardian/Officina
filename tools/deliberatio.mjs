@@ -1,4 +1,5 @@
 // Exercice sans rendu. Le contrôle continue pendant le calcul, sans sommeil artificiel.
+import {createHash} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
@@ -17,6 +18,7 @@ export async function measure(w,root,cycles,parallel,load){
  const drive=()=>driveStep(w,1/60,input);
  drive();drive();
  const human=w.agents.filter(a=>a.species==='human'&&a.health>0);
+ const inputMs=[];
  const start=[a.x,a.z],rows=[],used=process.cpuUsage();
  const worker=(route=false)=>new Worker(pathToFileURL(resolve(root,'tests/city-node.mjs')),
   {execArgv:[],workerData:{route}});
@@ -28,7 +30,7 @@ export async function measure(w,root,cycles,parallel,load){
   for(let i=0;i<cycles;i++){
    let send=0,apply=0,compute=0,pending=0,drivePeak=0,prepare=0;
    const move=()=>{
-    const now=performance.now();drive();drivePeak=Math.max(drivePeak,performance.now()-now);
+    const now=performance.now();drive();const ms=performance.now()-now;inputMs.push(ms);drivePeak=Math.max(drivePeak,ms);
    };
    const before=process.threadCpuUsage(),begin=performance.now();
    clock.collect(.5);
@@ -79,7 +81,13 @@ export async function measure(w,root,cycles,parallel,load){
   }
   const cpu=process.cpuUsage(used),{rss,heapUsed}=process.memoryUsage();
   assert.notDeepEqual([a.x,a.z],start);
-  return {humans:human.length,rss,heapUsed,parallel,setupMs,start,end:[a.x,a.z],elapsed:w.elapsed,rows,
+  // Sérialisation hors mesures, sans écarter les états individuels.
+  const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+  const worldHash=hash(w),actorHash=hash(a);
+  inputMs.sort((a,b)=>a-b);
+  const control={count:inputMs.length,p95:inputMs[Math.ceil(inputMs.length*.95)-1],
+   p99:inputMs[Math.ceil(inputMs.length*.99)-1],max:inputMs.at(-1),over:inputMs.filter(x=>x>1000/60).length};
+  return {worldHash,actorHash,control,humans:human.length,rss,heapUsed,parallel,setupMs,start,end:[a.x,a.z],elapsed:w.elapsed,rows,
    routes:lastRoutes,fallbacks,restarts,conflicts,retries:city?.report().retries,cpuMs:(cpu.user+cpu.system)/1000};
  }finally{city?.cancel();routes?.detachRoutes(w);}
 }
