@@ -15,7 +15,7 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 #levels meter{width:100%;height:1.35em}#levels span{text-align:right;font-variant-numeric:tabular-nums}
 #recovery,#twin{font:14px/1.6 system-ui}#twin{color:#8deac6}
 </style></head>
-<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>CONSENSUS · Convictions et pression du groupe</h1>
+<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>DOGMA · Transmission et dissidence</h1>
 <p>Dans Origins, ouvrir la fiche individuelle puis « ANIMA » et exporter une trace locale. Les manipulations ci-dessous restent dans une copie.</p>
 <div class="row"><label>Trace de référence <input id="source" type="file" accept=".json"></label><label>Comparer avec <input id="other" type="file" accept=".json"></label></div>
 <p role="status" id="info"></p><output id="summary"></output>
@@ -57,7 +57,7 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 <small>Heures et durées en temps de simulation depuis l’activation du corps. Le seuil de trois territoires armés pendant une heure sert uniquement à l’observation. Les pointillés indiquent une voie fermée. Le rouge signale un foyer armé.</small>
 </section></main><section><h2>Chronologie et motifs</h2><label>Événement <input type="range" min="0" max="0" value="0" id="frame"></label>
 <output id="lineage"></output><pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
-<section id="reactions" hidden><h2>Du trouble observé à la rumeur</h2>
+<section><h2>Tradition reçue et enseignée</h2><pre id="teaching">Importer une trace DOGMA.</pre></section><section id="reactions"  hidden><h2>Du trouble observé à la rumeur</h2>
 <small>Chaque ligne correspond à un incident. Le nombre de voix mesure la répétition du récit. Il ne prouve pas l’interprétation du geste.</small>
 <h3>Opinions persistantes</h3><small>Valeurs au dernier indice. Un score positif favorise le reproche, un score négatif le soutien.</small><pre id="judgments"></pre><h3>Voix entendues par cet habitant</h3><pre id="groups"></pre><pre id="opinions"></pre><output id="pressure"></output></section>
 <details open><summary>Objectif, pistes et tentatives</summary><pre id="plans"></pre></details>
@@ -138,6 +138,14 @@ function details(b){
  el('gate').textContent=b.closed&(1<<+el('link').value)?'Rouvrir la voie':'Fermer la voie';
 }
 function report(m){
+ const v=base.doctrine;
+ const name=n=>n>0?'Écouter avant de juger':n<0?'Assumer ses gestes':'Indécision';
+ el('teaching').textContent=v?[
+  'Conviction · '+name(v.position)+' · entourage · '+name(v.norm),
+  'Autorité perçue · '+(v.authority??'aucune')+(v.dissent?' · dissidence':''),
+  ...m.dogma.roots.map(x=>'#'+x.root+' · '+name(x.side)+(x.withdrawn?' (rétracté)':'')+' · '+(x.parent?'parent ':'' )+(x.from??'origine non attribuée')+
+   ' · générations traversées '+x.generation+' · transmissions mémorisées '+(x.taught?.length??0))
+ ].join('\n'):'Aucun enseignement enregistré';
  const opinions=Array.isArray(m.opinions)?m.opinions:[];
  el('judgments').textContent=opinions.map(x=>'#'+x.root+' · '+x.subject+' · jugement '+x.score.toFixed(2)+' · ego '+pct(x.ego)+' · poids du dernier indice ×'+x.factor.toFixed(2)+(x.conflict?' · contradiction':'')).join(String.fromCharCode(10));
  const rows=Array.isArray(m.scenes)?m.scenes.slice(-8):[];
