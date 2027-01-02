@@ -1,11 +1,12 @@
 {
   "name": "arkhe-officina",
-  "version": "0.91.0",
+  "version": "0.92.0",
   "private": true,
   "type": "module",
   "scripts": {
     "levitas:autonomia": "node tools/levitas-autonomia.mjs",
     "levitas:deliberatio": "node tools/anima-mesure.mjs",
+    "levitas:croisements": "node tools/croisements.mjs",
     "levitas:prioritas": "node tools/tempus-magna.mjs --prioritas",
     "levitas:tempus": "node tools/tempus-magna.mjs",
     "levitas:glissement": "node tools/glissement.mjs",

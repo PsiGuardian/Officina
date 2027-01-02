@@ -1,23 +1,23 @@
 {
-  "version": "0.91.0",
-  "origins": "0.1.63-dev.130.102",
-  "originsBase": "9ddf47a5947a5a87417ea2f41057ad64510e581f981f51e29b56358066fb6356",
-  "officinaBase": "037e1d8d6af63aa6f10f6ba17212a6be25a94fa9",
+  "version": "0.92.0",
+  "origins": "0.1.63-dev.130.103",
+  "originsBase": "d29a8400607623087d2eace8c4cd3b05f390780b7606306c4589a1dda2531510",
+  "officinaBase": "5d902410a7c50608504d1f61f9f4b8d28c4365b8",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "0067bf13b9c1f7b4e6c6293dff3ce6d50d6e2c8c42ee976ef0380fd065c38441",
-      "SHA256SUMS.distribution": "15a85bff17a253c5a85af6f7a79c9392930e18bf929e05a413694fd90131b39e",
-      "SYNC-SOURCES.sha256": "8d44235e70af3e90daa451762e0a091af21310c6c3451e7076e476d3a20973b4",
+      "SHA256SUMS": "e8a71e7c276a39b6e44d000bbd4a56694aaa0495fdf3d488075ed2f186b429a4",
+      "SHA256SUMS.distribution": "90d03f85ecfcb22ac4383fdfcf90930b9f5e548a1234cdaecbedef5f0ed06233",
+      "SYNC-SOURCES.sha256": "877bfadbc44a1e32be76bc2851b92319140eed3bfff40df8bf9b8784b1e74612",
       "docs/ANIMA-MAGNA.md": "728f53f38ca09b721dd7a42f739b2b5f954873bfa97e130312292d7179c1b16b",
       "docs/GLISSEMENT.md": "8e70bef8bf959b98a27700a05a3cc88fa52211aa7e45aa98ef6dfdfb9daa6753",
       "docs/LEVITAS-XV-DELIBERATIO.md": "47d711312887baa250c9a411886d489397547b0fca8d78d0ccee73f0e8d8f69d",
       "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1",
       "docs/LEVITAS-XVI-PRIORITAS.md": "1fcd44e86d878f6f95c38c87badf048515460bdd6d66db0eb5efa3731eca2d0f",
       "docs/REPOS-MAINS.md": "7b34885c79e527478ac57283e8e0e6f461ea5b1d193d46b6ea5fc69a2011a770",
-      "docs/SOUVENIRS.md": "ea8cecb58b5988e3c6c2d045c4243f70d56d2f8f0eaea76359a376bf953354ef",
-      "index.html": "69bcdea1f3b96e953ed8936611d35f7b7b5eae880c0dc3a8d272fc6220c1767d",
-      "package-lock.json": "d3e1264802cc4a84c432081696a7308045055294face19b5a01b77557bed3e8f",
-      "package.json": "67df9975938ff7e3035a38130ff8e0e8dbf05534d51477af2b36330192549858",
+      "docs/SOUVENIRS.md": "ca72efb164d1ea030fbc9da8bc6470462ddf162b187da1a5a799c87eb8f87511",
+      "index.html": "c27d46e11c5de7e8f285572d7f236c3408600e794b6de9130650244265531c99",
+      "package-lock.json": "89b3c097bfb6c0f826b8619fccddd67fa7c6c362dce78401548626b649d32b17",
+      "package.json": "c879fffb1a2a28261a32c1fbe6b103309ca0a9ed5a1400f0376fa5c88b33a400",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
@@ -36,7 +36,7 @@
       "src/app.js": "fdf5c54daa2c779b71e444140f07e0cf27b06c86ca1f0584a5088f2c3852a5dd",
       "src/asset-turns.js": "f356b9e1d23e05e73b24e9a0f8e48a8651bb559d0516a93c4633e80ad9d39812",
       "src/city-cycle.js": "09a5acffcb39cf9d253c87f56f3e0d5778bcde6d4ab1b9f0667e08ff10e35f82",
-      "src/city-link.js": "c7a1f7351be457fc01558b3d9756d441298f8119266cf552c530c1599b971ed1",
+      "src/city-link.js": "f764965eec4d87f9fe327a533dd196f9957ee05a6175ccec72c3e5ef72ad7284",
       "src/city-mirror.js": "08a278f4059e9df998d74e3dab174daecaff92abe9318e5b61dcead372c074da",
       "src/city-scheduler.js": "60d0ea13ecfb924283dfdb7bf81e9a4d9ac30e7735a48c4dce5462a1d5593869",
       "src/city-worker.js": "b976aaeabdc86d8d24450a08656fbeadc75117e0786adaa34bc8623c7cd96baf",
@@ -53,11 +53,11 @@
       "src/ground-particles.js": "cec71b14e0d15f8e81cd6473f0474987cc9c9c00ab1559a308bef5d907c38f06",
       "src/itinera.js": "f3376c28f830ba8f02dd578f6769a3ba1e496bde362c662c229f87c6f893471e",
       "src/karting/urban.js": "30821c7202c6969876134d446cc7b5278f669caf8fe77b244f4c8e01c00defe2",
-      "src/libertas.js": "3a9b5e4df57db18e66996815cbf51fd1e14fdcb526e5f3f60e1db76ad1946227",
+      "src/libertas.js": "5af62449fadf466a77cd660d9928f59b888520b353db529bfdc77169e2fbc074",
       "src/life.js": "ed111e856f8542b743ee8d8de1b49c956a4306560f93eef3f9fe4399798dfeed",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
       "src/mercatura.js": "2134fe409ee4e0df94d2f410822db66c21e06d49ebd4905e2c565ca5414e9a58",
-      "src/personal-space.js": "efb65e2adce89f8d1a9d605db8fdf975d072c252c413ab573c01e43de02a368f",
+      "src/personal-space.js": "94287172e340a95986bd1e3a9862581ecc17c0610d5b405ab48d23e577ae12dc",
       "src/raclement.js": "1723e0ba989921981c7c0362e979c2636eadb751700a7d1ede277c4988f91a05",
       "src/render3d.js": "2aa8c5f5296f5ee03b75795f237dc6d1e52ed115bf01f98cf66c7ce5312cc8e7",
       "src/rivage-house-path.js": "bb7084e51bf252c509da5e3e99f0ddd8e79aaf66b96055a10e8e928a771b51d9",
@@ -76,7 +76,7 @@
       "src/veilleur-memory.js": "6e62ed6de01754b7609e45191b1feea9f2e2bf39964a304822e364b9ea1f2402",
       "src/viator.js": "3de374eddc0752a70328cface38831a14c88a31fb044f82e29abc9e512011525",
       "src/village-dialogue.js": "9515fb04935b0c146324ebb70b39a14dca8548e675d390dfde474ace3c12406d",
-      "src/world.js": "cebf4cb25a5d66b8f51fdcb74cf16017a870a1c0b964aed12daa1153e999de55",
+      "src/world.js": "3fc532bec737ea175946a4e63db3e1b80846c33de8836af9180eb9721e45b9c6",
       "tests/anima.adaptatio.test.mjs": "cfd1bb1405f67024ca8cb63565ee105abca5c668d5715dc9ef53c656d9b4b87c",
       "tests/anima.conspiratio.test.mjs": "92053b157996b173f966954c29e48031733ff4f4cb5a1ff712120fc6f8fd69d5",
       "tests/anima.cultus.test.mjs": "fb725fc7d9cb618f6821947b0c0ff492513958ff68b3856d6a855e54a8a959d3",
@@ -94,11 +94,13 @@
       "tests/spatium.test.mjs": "87d2f49d904031ce4b60eb47400e190e44c4332024fc54e78f1802ae4add1265",
       "tests/tempus-magna.test.mjs": "8e00147edb1923814cc8c62ca9a13a0622696d0312800f2a55dbe8baa631c6ee",
       "tools/build-city.mjs": "246952654ffae5743a16845e4459600a567423cb32f5c40bb6fcc4024d193646",
-      "tools/serve.py": "002ee1f0fc91dd36b56c427c08325321e96e0326efdc511eaa94bd04ee710761"
+      "tools/serve.py": "002ee1f0fc91dd36b56c427c08325321e96e0326efdc511eaa94bd04ee710761",
+      "src/foot-lease.js": "55d8ae4c05e5a5956de158b9c324c6a8afaa4b7c06c1199e784c109dbdaed516",
+      "tests/croisements.test.mjs": "477cf4c0b53044b5a520ef5ae24987cda6445b35d350e077d765f5f255e8b6cd"
     },
     "officina": {
       "anima.html": "158c185c240d66da180288e0ea2af6d9c8af9e85ffe14ff82bd4694365c9390a",
-      "package.json": "9458230789ccc2ce89c3ab0d3775638ce49b5bac23810910d952184d1cec9519",
+      "package.json": "8baa92b8546788189b5d4fa559a54de81d9958c9baec3d16ba06f427de5d6c82",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "0138702f79017e8f3d60723ac318f1fd065df4a35eaf5d2c36d6cb35208c3847",
       "tools/anima.mjs": "fa3f52f9b2a924f7eaeedfadf041e2882b96be639ee4ca746a7eaca0a54eadf8",
@@ -107,10 +109,11 @@
       "tools/glissement.mjs": "d3fb1d929281950de83bd66bde50a46a3aa9b68af5a63ace5b0cd770afe44d13",
       "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f",
       "tools/repos-mains.mjs": "7579cbb25debdd8ba22ded3cf0364bbcfebef9597dedbe4b9a3a941a47566d23",
-      "tools/tempus-magna.mjs": "330ffefcc775cb3431f431fcab25d139a6e030c813d0f945697e67508795745b"
+      "tools/tempus-magna.mjs": "330ffefcc775cb3431f431fcab25d139a6e030c813d0f945697e67508795745b",
+      "tools/croisements.mjs": "1452e2386f7f26290076a11bd4d20830159f7d57c8ab6c82c1b0648ce672179d"
     }
   },
-  "tests": 313,
+  "tests": 155,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 3 240 16",
     "medianes": {
@@ -1385,5 +1388,244 @@
       }
     },
     "limites": "Banc Node sans WebGL. Les deux séries utilisent des références alternées indépendantes. Les mesures de simulation excluent la cadence du navigateur."
+  },
+  "croisements": {
+    "commande": "node tools/croisements.mjs ../arkhe-origins",
+    "monde": "node tools/anima-mesure.mjs ../arkhe-origins deliberatio 240 80 --parallel",
+    "limites": "Sans rendu. Positions finales. Trois essais appariés. RSS et tas mesurés en fin de parcours.",
+    "avant": {
+      "placement": {
+        "groups": 28,
+        "medianCpuMs": 0.9124,
+        "samples": [
+          0.7161625,
+          0.72285,
+          0.754525,
+          0.9124,
+          0.9172875,
+          1.014175,
+          1.095925
+        ],
+        "overlaps": 0,
+        "invalid": 0,
+        "hash": "0594f2dcf42a5e9303875e994a0b81d4664c5c280216d9822930fbd591be664e",
+        "stats": {
+          "built": 21,
+          "hits": 7,
+          "collisions": 58,
+          "crossings": 0,
+          "excluded": 8822
+        }
+      },
+      "essais": [
+        {
+          "loadMs": 396.60632699999996,
+          "samePlace": 0,
+          "overlap": 0,
+          "memoryBytes": 507,
+          "worldHash": "4617b57d3fcbebaac4c9cc97d261a79a5c37dd42c48212e050df2a4072533b34",
+          "control": {
+            "count": 2400,
+            "p95": 1.815838999999869,
+            "p99": 3.2422850000002654,
+            "max": 14.923050999999987,
+            "over": 0
+          },
+          "exchange": {
+            "rowsPeak": 23715,
+            "sharedSteps": 80,
+            "capacity": 184320
+          },
+          "humans": 240,
+          "rss": 468647936,
+          "heapUsed": 84420480,
+          "end": [
+            -40.275957525696946,
+            91.21944062086554
+          ],
+          "elapsed": 40,
+          "fallbacks": 0,
+          "retries": 2,
+          "cpuMs": 13583.209
+        },
+        {
+          "loadMs": 292.06561600000003,
+          "samePlace": 0,
+          "overlap": 0,
+          "memoryBytes": 507,
+          "worldHash": "4617b57d3fcbebaac4c9cc97d261a79a5c37dd42c48212e050df2a4072533b34",
+          "control": {
+            "count": 2400,
+            "p95": 1.0192649999999048,
+            "p99": 1.9893200000000206,
+            "max": 14.808479000000034,
+            "over": 0
+          },
+          "exchange": {
+            "rowsPeak": 23715,
+            "sharedSteps": 80,
+            "capacity": 184320
+          },
+          "humans": 240,
+          "rss": 480636928,
+          "heapUsed": 73578496,
+          "end": [
+            -40.275957525696946,
+            91.21944062086554
+          ],
+          "elapsed": 40,
+          "fallbacks": 0,
+          "retries": 2,
+          "cpuMs": 9942.602
+        },
+        {
+          "loadMs": 268.872852,
+          "samePlace": 0,
+          "overlap": 0,
+          "memoryBytes": 507,
+          "worldHash": "4617b57d3fcbebaac4c9cc97d261a79a5c37dd42c48212e050df2a4072533b34",
+          "control": {
+            "count": 2400,
+            "p95": 1.0334160000002157,
+            "p99": 1.8606339999996635,
+            "max": 8.072319000000789,
+            "over": 0
+          },
+          "exchange": {
+            "rowsPeak": 23715,
+            "sharedSteps": 80,
+            "capacity": 184320
+          },
+          "humans": 240,
+          "rss": 469983232,
+          "heapUsed": 73428960,
+          "end": [
+            -40.275957525696946,
+            91.21944062086554
+          ],
+          "elapsed": 40,
+          "fallbacks": 0,
+          "retries": 2,
+          "cpuMs": 10634.067
+        }
+      ]
+    },
+    "apres": {
+      "placement": {
+        "groups": 28,
+        "medianCpuMs": 0.486525,
+        "samples": [
+          0.438125,
+          0.4433875,
+          0.477725,
+          0.486525,
+          0.4992375,
+          0.507075,
+          1.035225
+        ],
+        "overlaps": 0,
+        "invalid": 0,
+        "hash": "46793e85246c3ea992c40936c65120f3995620d583d0b68136f8919927a01505",
+        "stats": {
+          "built": 21,
+          "hits": 7,
+          "collisions": 30,
+          "crossings": 0,
+          "excluded": 4557
+        }
+      },
+      "essais": [
+        {
+          "loadMs": 406.13798399999996,
+          "samePlace": 0,
+          "overlap": 0,
+          "memoryBytes": 449,
+          "worldHash": "2de6f78c4aad65012ed6073ac85f034d91c69eeed8f23d3c1d37dae22b69f35a",
+          "control": {
+            "count": 2400,
+            "p95": 1.0748679999996966,
+            "p99": 2.269569000000047,
+            "max": 7.990479999999934,
+            "over": 0
+          },
+          "exchange": {
+            "rowsPeak": 23372,
+            "sharedSteps": 80,
+            "capacity": 184320
+          },
+          "humans": 240,
+          "rss": 464822272,
+          "heapUsed": 62145088,
+          "end": [
+            -40.27239816399402,
+            91.21849016915695
+          ],
+          "elapsed": 40,
+          "fallbacks": 0,
+          "retries": 1,
+          "cpuMs": 10879.831
+        },
+        {
+          "loadMs": 310.68967999999995,
+          "samePlace": 0,
+          "overlap": 0,
+          "memoryBytes": 449,
+          "worldHash": "2de6f78c4aad65012ed6073ac85f034d91c69eeed8f23d3c1d37dae22b69f35a",
+          "control": {
+            "count": 2400,
+            "p95": 0.9105129999998098,
+            "p99": 1.8307150000000547,
+            "max": 11.268708999999944,
+            "over": 0
+          },
+          "exchange": {
+            "rowsPeak": 23372,
+            "sharedSteps": 80,
+            "capacity": 184320
+          },
+          "humans": 240,
+          "rss": 479952896,
+          "heapUsed": 68789880,
+          "end": [
+            -40.27239816399402,
+            91.21849016915695
+          ],
+          "elapsed": 40,
+          "fallbacks": 0,
+          "retries": 1,
+          "cpuMs": 9953.258
+        },
+        {
+          "loadMs": 356.654871,
+          "samePlace": 0,
+          "overlap": 0,
+          "memoryBytes": 449,
+          "worldHash": "2de6f78c4aad65012ed6073ac85f034d91c69eeed8f23d3c1d37dae22b69f35a",
+          "control": {
+            "count": 2400,
+            "p95": 0.9318849999999657,
+            "p99": 2.3046089999998003,
+            "max": 15.55245400000058,
+            "over": 0
+          },
+          "exchange": {
+            "rowsPeak": 23372,
+            "sharedSteps": 80,
+            "capacity": 184320
+          },
+          "humans": 240,
+          "rss": 474357760,
+          "heapUsed": 33926472,
+          "end": [
+            -40.27239816399402,
+            91.21849016915695
+          ],
+          "elapsed": 40,
+          "fallbacks": 0,
+          "retries": 1,
+          "cpuMs": 9943.596
+        }
+      ]
+    }
   }
 }
