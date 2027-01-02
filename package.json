@@ -1,10 +1,11 @@
 {
   "name": "arkhe-officina",
-  "version": "0.84.0",
+  "version": "0.85.0",
   "private": true,
   "type": "module",
   "scripts": {
     "levitas:autonomia": "node tools/levitas-autonomia.mjs",
+    "levitas:deliberatio": "node tools/anima-mesure.mjs",
     "levitas:memoria": "node tools/memoria-communis.mjs",
     "levitas:renderis": "node tools/renderis.mjs",
     "levitas:praeparatio": "python3 tools/praecomputatio.py --startup",

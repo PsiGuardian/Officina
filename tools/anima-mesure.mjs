@@ -45,6 +45,10 @@ reconcileHabitare(w);installCite(w);installMarket(w);
 if(!w.construction?.estate)planEstate(w);
 const loadMs=performance.now()-start;
 const humans=w.agents.filter(a=>a.species==='human'&&a.health>0);
+if(mode==='deliberatio'){
+ const {measure}=await import('./deliberatio.mjs');
+ console.log(JSON.stringify({loadMs,...await measure(w,root,+frames,process.argv.includes('--parallel'),load)}));
+}else{
 // Même cliché initial pour les deux versions. Le débit du sol et le
 // trait de chaque individu restent gérés par Origins.
 if(mode==='crise'){
@@ -91,4 +95,5 @@ const functional=mode==='organismus'||mode==='crise'?hash(JSON.stringify(humans.
 console.log(JSON.stringify({hash:hash(raw),functional,generalized,...(trace?{checkpoints}:{}),humans:humans.length,active:humans.filter(a=>a.action).length,observed:humans.filter(a=>a.anima).length,
  elapsed:w.elapsed,loadMs,cpuMs:(delta.user+delta.system)/1e3,maxMs:Math.max(...samples),heap:mem.heapUsed,rss:mem.rss,
  bytes:Buffer.byteLength(raw),balance:errors,stats:w.anima?.stats,cycles,samples}));
+}
 }
