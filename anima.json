@@ -1,18 +1,23 @@
 {
-  "version": "0.90.0",
-  "origins": "0.1.63-dev.130.101",
-  "originsBase": "cd583e76755c59fa7eafb93a6b4adbfa1107dfc2f9436af99ae442d0b37c80de",
-  "officinaBase": "25cc7502b0e02fe92dfbfb8eb44e23ad93aa4124",
+  "version": "0.91.0",
+  "origins": "0.1.63-dev.130.102",
+  "originsBase": "9ddf47a5947a5a87417ea2f41057ad64510e581f981f51e29b56358066fb6356",
+  "officinaBase": "037e1d8d6af63aa6f10f6ba17212a6be25a94fa9",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "2afc1805ff448fd3fe721e98360af6fe12e2bc98fec8b22d64db9c8d77ff003a",
-      "SHA256SUMS.distribution": "a29bfecb864eac63f7325ffdd9d7d4357502923920e65df21f09d774a17e86df",
-      "SYNC-SOURCES.sha256": "89258d7ad5bb09ae453f7929f2091115314c06aed5583991a5a69cb6ad52f1dc",
+      "SHA256SUMS": "0067bf13b9c1f7b4e6c6293dff3ce6d50d6e2c8c42ee976ef0380fd065c38441",
+      "SHA256SUMS.distribution": "15a85bff17a253c5a85af6f7a79c9392930e18bf929e05a413694fd90131b39e",
+      "SYNC-SOURCES.sha256": "8d44235e70af3e90daa451762e0a091af21310c6c3451e7076e476d3a20973b4",
       "docs/ANIMA-MAGNA.md": "728f53f38ca09b721dd7a42f739b2b5f954873bfa97e130312292d7179c1b16b",
+      "docs/GLISSEMENT.md": "8e70bef8bf959b98a27700a05a3cc88fa52211aa7e45aa98ef6dfdfb9daa6753",
       "docs/LEVITAS-XV-DELIBERATIO.md": "47d711312887baa250c9a411886d489397547b0fca8d78d0ccee73f0e8d8f69d",
-      "index.html": "f8fd803caa43802ff531bd0316d45f31a4da6450a94e62103297b5ce2d5df891",
-      "package-lock.json": "741760ea1ac3312426feaeba6326f92b22a5e1384a8d2f96161d272492e10db3",
-      "package.json": "006eac67e4a62fc86018e5bed9ad21ad63cbff4852562a5d74d44c18d4843923",
+      "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1",
+      "docs/LEVITAS-XVI-PRIORITAS.md": "1fcd44e86d878f6f95c38c87badf048515460bdd6d66db0eb5efa3731eca2d0f",
+      "docs/REPOS-MAINS.md": "7b34885c79e527478ac57283e8e0e6f461ea5b1d193d46b6ea5fc69a2011a770",
+      "docs/SOUVENIRS.md": "ea8cecb58b5988e3c6c2d045c4243f70d56d2f8f0eaea76359a376bf953354ef",
+      "index.html": "69bcdea1f3b96e953ed8936611d35f7b7b5eae880c0dc3a8d272fc6220c1767d",
+      "package-lock.json": "d3e1264802cc4a84c432081696a7308045055294face19b5a01b77557bed3e8f",
+      "package.json": "67df9975938ff7e3035a38130ff8e0e8dbf05534d51477af2b36330192549858",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
@@ -24,33 +29,54 @@
       "src/anima-inquisitio.js": "93e68c46e4a5f660074e7d809d995b7212d8de89de9d209b69a6256514ace05f",
       "src/anima-opinio.js": "a540122c998c4e9ddad78cc75a20f6c69c37bca6996008075d4ccb2f88cf5338",
       "src/anima-panel.js": "105bee06c32bd3214e79c1b9d0c3f3c9b30a21707c944a16ba03e1a87c77461f",
+      "src/anima-plans.js": "8a6ff0e1fc601c727462bf02d9b4c9dc163bae0b1794a133ed88946df87f35b4",
       "src/anima-reactions.js": "cbd9ce2794459af17b4aba88d70ab1ea49c4ce8d250dc00e3edbc77847371c78",
       "src/anima-society.js": "d92de92f2e8a4e88250ce6fdd40967c05f763a7ff4377a171568b9ae52645972",
       "src/anima.js": "6c0e0835230f4dfa17085f22bddc36b7cc98acbda82f0fc13764d317fc327f6b",
-      "src/app.js": "6a0cf5d8915b1d0d31dcd825efa84efc0860ab06c80eabc915a3d12b09f3cc50",
+      "src/app.js": "fdf5c54daa2c779b71e444140f07e0cf27b06c86ca1f0584a5088f2c3852a5dd",
       "src/asset-turns.js": "f356b9e1d23e05e73b24e9a0f8e48a8651bb559d0516a93c4633e80ad9d39812",
-      "src/city-cycle.js": "f23318f6b281ff71033c7c9eb1bd8a15a18e383462ad77c88c40a3f46241a4f2",
-      "src/city-link.js": "e0540228d70d18b775d55034d348ed531db807877273ca42edc915343be2be37",
-      "src/city-mirror.js": "d2812cfac3daa82a711173dbc45702ba6eb14ff9ec2363f889ae13a8ae9e2595",
-      "src/city-scheduler.js": "6a692b445ed32a720f8aaa5146a7a447ea187515457cac1fc8c1c25cf3d9424c",
-      "src/city-worker.js": "ec2c1946fcf714c4af82381ad3f813ea84b799b512d91e004e51fa913bbc97e1",
+      "src/city-cycle.js": "09a5acffcb39cf9d253c87f56f3e0d5778bcde6d4ab1b9f0667e08ff10e35f82",
+      "src/city-link.js": "c7a1f7351be457fc01558b3d9756d441298f8119266cf552c530c1599b971ed1",
+      "src/city-mirror.js": "08a278f4059e9df998d74e3dab174daecaff92abe9318e5b61dcead372c074da",
+      "src/city-scheduler.js": "60d0ea13ecfb924283dfdb7bf81e9a4d9ac30e7735a48c4dce5462a1d5593869",
+      "src/city-worker.js": "b976aaeabdc86d8d24450a08656fbeadc75117e0786adaa34bc8623c7cd96baf",
+      "src/contact-presentation.js": "81f239696544b4dd3085fb24fd28dc9f623397d2f009b4bc22c1460ffb7ecc4e",
+      "src/conversation.js": "9b184206699d7ee1b3dc13dd1124cb2b20e79e36576342faa93c29f9bfeac688",
       "src/deliberatio.js": "a4405cdd4bc7c9b1efcd3221303de06b847493c43405cdaccf995ebba3c57157",
       "src/dialogue-hearing.js": "8451b84f899501d093a1e2a86d3e588389f510b541ef4641594474696458e912",
-      "src/domus.js": "84cf4824ee95d74c17c2ff3a07c24ff12d81fee6b4064d662a54a468bbe07807",
+      "src/domus.js": "3aae864b284662c1957de00c26e80e38e880ab20d24e90fc5071be2d0b8dd33b",
+      "src/drive-witness.js": "c400efc5e5315d261f0c79f71c0f8f2f51801a2a315768759e44d8e04bd20ed1",
+      "src/environment-audio.js": "7614afc4ee68c15ebc282384ad0930e6ba83cb8bc18424f250ef22cfc7e89c23",
+      "src/football-societas.js": "695397da6b087ab22c1f5ce2b096f5229930a95d0c6073982b3da1a235e2a690",
       "src/fragmentatio.js": "70c84ac1ab8c3f288818f2ca8eb8c32d11ce28a33d9b3dfd5201c40f64b2fb1f",
-      "src/libertas.js": "1884e0ebc50e08f2642e961adbcfd0bb864c13f31e3d938a7b85c482fe06c92a",
+      "src/glissement.js": "1e49d0453b3f298aef492a23a05c153ac937e253ad1a548018c6e84b6d4492bb",
+      "src/ground-particles.js": "cec71b14e0d15f8e81cd6473f0474987cc9c9c00ab1559a308bef5d907c38f06",
+      "src/itinera.js": "f3376c28f830ba8f02dd578f6769a3ba1e496bde362c662c229f87c6f893471e",
+      "src/karting/urban.js": "30821c7202c6969876134d446cc7b5278f669caf8fe77b244f4c8e01c00defe2",
+      "src/libertas.js": "3a9b5e4df57db18e66996815cbf51fd1e14fdcb526e5f3f60e1db76ad1946227",
+      "src/life.js": "ed111e856f8542b743ee8d8de1b49c956a4306560f93eef3f9fe4399798dfeed",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
       "src/mercatura.js": "2134fe409ee4e0df94d2f410822db66c21e06d49ebd4905e2c565ca5414e9a58",
-      "src/render3d.js": "090a7072292196d5a9c39631ee42497cf335c10ce5ac339c865bfb9c7b1045bf",
+      "src/personal-space.js": "efb65e2adce89f8d1a9d605db8fdf975d072c252c413ab573c01e43de02a368f",
+      "src/raclement.js": "1723e0ba989921981c7c0362e979c2636eadb751700a7d1ede277c4988f91a05",
+      "src/render3d.js": "2aa8c5f5296f5ee03b75795f237dc6d1e52ed115bf01f98cf66c7ce5312cc8e7",
       "src/rivage-house-path.js": "bb7084e51bf252c509da5e3e99f0ddd8e79aaf66b96055a10e8e928a771b51d9",
       "src/route-dispatch.js": "d8964711fa3206cad2d4c02297ee3b9f9563978e93a57c59c98baa21e710bfb9",
-      "src/route-service.js": "dd1aff945a5207bfd019d8e6c3897c7edb977c538ed633b406d5b5cf37146329",
+      "src/route-service.js": "fe32e04548c2606adeeeb647c821cc63064418040ddd6a9fc1f8a0c73670ae97",
+      "src/route-worker.js": "65d00a0ede5a31d6e5fc434a8027cb51e3720eb83c89b73ec523e5c72c121222",
+      "src/souvenirs.js": "7e1fee66b827a6b14b2034596075f8d7ee8b514a8ecf5d2f7b881511b76af92c",
       "src/spatium.js": "41b8a694c085292ff934dbe12b5001edf555f69e4a45b4cd0ac8ad52837bdc35",
+      "src/street-search.js": "830566897e84e5dd1499b8f32a9c3205dbe7045f440703a3000c89213e0b4879",
+      "src/tempus.js": "670f3fab7f22e18a1eb86447d61ef35a78d64bb202755045b9ae22625fc4a821",
       "src/terrain-base.js": "cdd44d60bc47d948c2797a79590707f1d0366747988bcef6f06388b43d3580e6",
+      "src/terrain-path.js": "2ca8bbcab3baae0bcce49c4e95be9a54b215d608d4235558610384f51fbad51c",
+      "src/ual-morphology-presentation.js": "20ba6d1d0d15e5ca410e577abfb2aa5019573834ba0326c0829ad35eb1520ac7",
+      "src/urbis-traffic.js": "32bbec53a829fa7210921545730e7bf0ba37706a1a7205a6c390ba5e45c82ade",
       "src/vehicle-loans.js": "417f28c700517aaf7e62838abbac5b90a261e8c548004c838f03d243621ee664",
       "src/veilleur-memory.js": "6e62ed6de01754b7609e45191b1feea9f2e2bf39964a304822e364b9ea1f2402",
       "src/viator.js": "3de374eddc0752a70328cface38831a14c88a31fb044f82e29abc9e512011525",
-      "src/world.js": "012f9679b7c7f67b4986e8c0849bfe286e0fb61dfddbad5ea63f298381927097",
+      "src/village-dialogue.js": "9515fb04935b0c146324ebb70b39a14dca8548e675d390dfde474ace3c12406d",
+      "src/world.js": "cebf4cb25a5d66b8f51fdcb74cf16017a870a1c0b964aed12daa1153e999de55",
       "tests/anima.adaptatio.test.mjs": "cfd1bb1405f67024ca8cb63565ee105abca5c668d5715dc9ef53c656d9b4b87c",
       "tests/anima.conspiratio.test.mjs": "92053b157996b173f966954c29e48031733ff4f4cb5a1ff712120fc6f8fd69d5",
       "tests/anima.cultus.test.mjs": "fb725fc7d9cb618f6821947b0c0ff492513958ff68b3856d6a855e54a8a959d3",
@@ -58,51 +84,33 @@
       "tests/anima.homeostasis.test.mjs": "c2b0f5e8be3e8d36f165f267467c7252ff8485f47b4995dd35d76506be380f57",
       "tests/anima.inquiry-fixture.mjs": "56debfd4b271315304d35713cd1cdf1f752bd455ce14e5426fa4de66499d2903",
       "tests/anima.inquisitio.test.mjs": "20fb87b34b3f2d34bfedf7a75ff801077c3bbe6a08f63c2983fadeaf6e08b5f3",
-      "tests/city-node.mjs": "13e7161ac8c471ea24c1a5c0a7647546190a1775db2e004294cd747d38806123",
+      "tests/city-node.mjs": "baf719181511f5c807ee2121e3293e66ba172859835cddb2786bdad567a677ef",
       "tests/deliberatio.test.mjs": "9d23c57b3ca6d7bddb2294cd5fd9098f3da62877f6519451691c6d2ab9f82809",
-      "tests/spatium.test.mjs": "87d2f49d904031ce4b60eb47400e190e44c4332024fc54e78f1802ae4add1265",
-      "src/itinera.js": "f3376c28f830ba8f02dd578f6769a3ba1e496bde362c662c229f87c6f893471e",
-      "src/tempus.js": "670f3fab7f22e18a1eb86447d61ef35a78d64bb202755045b9ae22625fc4a821",
-      "tests/tempus-magna.test.mjs": "8e00147edb1923814cc8c62ca9a13a0622696d0312800f2a55dbe8baa631c6ee",
-      "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1",
-      "src/glissement.js": "1e49d0453b3f298aef492a23a05c153ac937e253ad1a548018c6e84b6d4492bb",
       "tests/glissement.test.mjs": "ea03b255d099072c5e7766a021dfdf3637ff77dd938ee7b1d9d6823690cc2613",
-      "docs/GLISSEMENT.md": "8e70bef8bf959b98a27700a05a3cc88fa52211aa7e45aa98ef6dfdfb9daa6753",
-      "src/raclement.js": "1723e0ba989921981c7c0362e979c2636eadb751700a7d1ede277c4988f91a05",
-      "src/environment-audio.js": "7614afc4ee68c15ebc282384ad0930e6ba83cb8bc18424f250ef22cfc7e89c23",
-      "src/ground-particles.js": "cec71b14e0d15f8e81cd6473f0474987cc9c9c00ab1559a308bef5d907c38f06",
-      "src/contact-presentation.js": "81f239696544b4dd3085fb24fd28dc9f623397d2f009b4bc22c1460ffb7ecc4e",
-      "src/ual-morphology-presentation.js": "20ba6d1d0d15e5ca410e577abfb2aa5019573834ba0326c0829ad35eb1520ac7",
+      "tests/prioritas.test.mjs": "21f6855256d3387a0528b1299c8873a1cc9d8772dc1de8c18b9e266a9f723065",
       "tests/repos-mains.mjs": "d906dada160a1a3aebbfcdc86bd34a928ca5ed03c74fd9f05fe6ab112c804aba",
       "tests/repos-mains.test.mjs": "04d8a1ea1d2b21dbbb667c9a871aaf637d39d097cae75bffbac38b0061ddfc1b",
-      "docs/REPOS-MAINS.md": "7b34885c79e527478ac57283e8e0e6f461ea5b1d193d46b6ea5fc69a2011a770",
-      "src/village-dialogue.js": "9515fb04935b0c146324ebb70b39a14dca8548e675d390dfde474ace3c12406d",
-      "src/conversation.js": "9b184206699d7ee1b3dc13dd1124cb2b20e79e36576342faa93c29f9bfeac688",
-      "src/anima-plans.js": "8a6ff0e1fc601c727462bf02d9b4c9dc163bae0b1794a133ed88946df87f35b4",
-      "src/life.js": "ed111e856f8542b743ee8d8de1b49c956a4306560f93eef3f9fe4399798dfeed",
-      "src/karting/urban.js": "30821c7202c6969876134d446cc7b5278f669caf8fe77b244f4c8e01c00defe2",
-      "src/football-societas.js": "695397da6b087ab22c1f5ce2b096f5229930a95d0c6073982b3da1a235e2a690",
-      "src/souvenirs.js": "7e1fee66b827a6b14b2034596075f8d7ee8b514a8ecf5d2f7b881511b76af92c",
-      "src/personal-space.js": "efb65e2adce89f8d1a9d605db8fdf975d072c252c413ab573c01e43de02a368f",
-      "src/drive-witness.js": "c400efc5e5315d261f0c79f71c0f8f2f51801a2a315768759e44d8e04bd20ed1",
       "tests/souvenirs.test.mjs": "1e25d70587b208a2f095038fe1572f3b5219c47e8379806fbe2fd9640fde189b",
-      "docs/SOUVENIRS.md": "ea8cecb58b5988e3c6c2d045c4243f70d56d2f8f0eaea76359a376bf953354ef"
+      "tests/spatium.test.mjs": "87d2f49d904031ce4b60eb47400e190e44c4332024fc54e78f1802ae4add1265",
+      "tests/tempus-magna.test.mjs": "8e00147edb1923814cc8c62ca9a13a0622696d0312800f2a55dbe8baa631c6ee",
+      "tools/build-city.mjs": "246952654ffae5743a16845e4459600a567423cb32f5c40bb6fcc4024d193646",
+      "tools/serve.py": "002ee1f0fc91dd36b56c427c08325321e96e0326efdc511eaa94bd04ee710761"
     },
     "officina": {
       "anima.html": "158c185c240d66da180288e0ea2af6d9c8af9e85ffe14ff82bd4694365c9390a",
-      "package.json": "924153541da5d043a5207951cc234b2bb3ed0ea4611206fc4abc9d0bb6f15be8",
+      "package.json": "9458230789ccc2ce89c3ab0d3775638ce49b5bac23810910d952184d1cec9519",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "0138702f79017e8f3d60723ac318f1fd065df4a35eaf5d2c36d6cb35208c3847",
       "tools/anima.mjs": "fa3f52f9b2a924f7eaeedfadf041e2882b96be639ee4ca746a7eaca0a54eadf8",
       "tools/conspiratio.mjs": "582eff74704bf7599a846dfe5e3d63eaa56d739e88795289444be0213e09c2e4",
-      "tools/deliberatio.mjs": "1402e764361b721ac04223ab2d141790b1d6fffe50d1537d1de929f5229802f3",
-      "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f",
-      "tools/tempus-magna.mjs": "ad0f69005f34df93ab2a850f76cc13a8033326825ee5beb3224045c0ab9d2bdf",
+      "tools/deliberatio.mjs": "375cf409b01c407dd9f2f97d4988d79afc70d26a31f5f7a0f8f6e9b17de44e1c",
       "tools/glissement.mjs": "d3fb1d929281950de83bd66bde50a46a3aa9b68af5a63ace5b0cd770afe44d13",
-      "tools/repos-mains.mjs": "7579cbb25debdd8ba22ded3cf0364bbcfebef9597dedbe4b9a3a941a47566d23"
+      "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f",
+      "tools/repos-mains.mjs": "7579cbb25debdd8ba22ded3cf0364bbcfebef9597dedbe4b9a3a941a47566d23",
+      "tools/tempus-magna.mjs": "330ffefcc775cb3431f431fcab25d139a6e030c813d0f945697e67508795745b"
     }
   },
-  "tests": 131,
+  "tests": 313,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 3 240 16",
     "medianes": {
@@ -1032,5 +1040,350 @@
       "retries": 2,
       "cpuMs": 13221.918
     }
+  },
+  "prioritas": {
+    "partage": {
+      "node": "v24.24.0",
+      "commande": "npm run levitas:prioritas -- ../reference ../arkhe-origins 5",
+      "protocole": "Graine 427, ANIMA, 240 humains, 80 pas de 0,5 s, 2 400 commandes a34, deux workers, sans rendu. Temps en ms, mémoire finale en Mio. P95 par essai et médianes par version.",
+      "depart": [
+        -40.10345077235252,
+        -16.999558264166115
+      ],
+      "arrivee": [
+        -40.275957525696946,
+        91.21944062086554
+      ],
+      "traceCommune": "4456912404d9bbf1ec78d07efaac76da766180289af40121e854bc9342a62958",
+      "etatsDistincts": [
+        1,
+        1
+      ],
+      "medianes": {
+        "avant": {
+          "chargement": 295.95,
+          "initialisation": 17.749,
+          "commandeP95": 1.175,
+          "commandeP99": 2.374,
+          "commandeMax": 7.127,
+          "commandesHorsBudget": 0,
+          "envoiP95": 7.69,
+          "applicationP95": 3.964,
+          "segmentP95": 7.69,
+          "segmentMax": 10.923,
+          "segmentsHorsBudget": 0,
+          "calculVilleP95": 75.994,
+          "calculVilleMax": 101.714,
+          "cpuPrincipal": 2084.858,
+          "cpuProcessus": 10928.507,
+          "duree": 4660.313,
+          "rssMio": 501.809,
+          "tasMio": 66.742
+        },
+        "apres": {
+          "chargement": 310.834,
+          "initialisation": 16.877,
+          "commandeP95": 1.02,
+          "commandeP99": 2.091,
+          "commandeMax": 8.225,
+          "commandesHorsBudget": 0,
+          "envoiP95": 7.61,
+          "applicationP95": 3.758,
+          "segmentP95": 7.61,
+          "segmentMax": 12.069,
+          "segmentsHorsBudget": 0,
+          "calculVilleP95": 70.108,
+          "calculVilleMax": 120.129,
+          "cpuPrincipal": 1904.917,
+          "cpuProcessus": 9902.776,
+          "duree": 4398.995,
+          "rssMio": 462.434,
+          "tasMio": 70.727
+        }
+      },
+      "essais": {
+        "avant": {
+          "cpuPrincipal": [
+            2242.984,
+            1797.822,
+            2084.858,
+            2115.092,
+            2063.62
+          ],
+          "cpuProcessus": [
+            11821.978,
+            9707.488,
+            10278.525,
+            10928.507,
+            10959.516
+          ],
+          "rssMio": [
+            497.848,
+            499.164,
+            507.043,
+            501.809,
+            509.063
+          ],
+          "segmentMax": [
+            10.923,
+            7.524,
+            12.351,
+            10.92,
+            13.357
+          ],
+          "segmentsHorsBudget": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "commandeMax": [
+            8.965,
+            4.543,
+            33.34,
+            4.858,
+            7.127
+          ],
+          "commandesHorsBudget": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "apres": {
+          "cpuPrincipal": [
+            1786.655,
+            1823.351,
+            1966.619,
+            2077.312,
+            1904.917
+          ],
+          "cpuProcessus": [
+            9644.525,
+            9902.776,
+            9674.298,
+            10216.906,
+            10374.369
+          ],
+          "rssMio": [
+            462.434,
+            466.145,
+            468.398,
+            454.004,
+            454.527
+          ],
+          "segmentMax": [
+            10.921,
+            12.069,
+            34.434,
+            16.15,
+            8.525
+          ],
+          "segmentsHorsBudget": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "commandeMax": [
+            17.176,
+            6.068,
+            14.274,
+            8.225,
+            6.273
+          ],
+          "commandesHorsBudget": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "monde": "4617b57d3fcbebaac4c9cc97d261a79a5c37dd42c48212e050df2a4072533b34",
+      "joueur": "67dc673d38bd8e55cc5e850ecc672c7737ba31cc2f410043e899fc9a066cf35f",
+      "echange": {
+        "rowsPeak": 23715,
+        "sharedSteps": 80,
+        "capacity": 184320
+      }
+    },
+    "classique": {
+      "node": "v24.24.0",
+      "commande": "npm run levitas:prioritas -- --transfer ../reference ../arkhe-origins 5",
+      "protocole": "Graine 427, ANIMA, 240 humains, 80 pas de 0,5 s, 2 400 commandes a34, deux workers, sans rendu. Temps en ms, mémoire finale en Mio. P95 par essai et médianes par version.",
+      "depart": [
+        -40.10345077235252,
+        -16.999558264166115
+      ],
+      "arrivee": [
+        -40.275957525696946,
+        91.21944062086554
+      ],
+      "traceCommune": "4456912404d9bbf1ec78d07efaac76da766180289af40121e854bc9342a62958",
+      "etatsDistincts": [
+        1,
+        1
+      ],
+      "medianes": {
+        "avant": {
+          "chargement": 333.579,
+          "initialisation": 17.178,
+          "commandeP95": 1.28,
+          "commandeP99": 2.357,
+          "commandeMax": 9.468,
+          "commandesHorsBudget": 0,
+          "envoiP95": 9.396,
+          "applicationP95": 4.726,
+          "segmentP95": 9.396,
+          "segmentMax": 13.572,
+          "segmentsHorsBudget": 0,
+          "calculVilleP95": 71.862,
+          "calculVilleMax": 109.623,
+          "cpuPrincipal": 2209.656,
+          "cpuProcessus": 11398.692,
+          "duree": 5015.014,
+          "rssMio": 504.305,
+          "tasMio": 72.024
+        },
+        "apres": {
+          "chargement": 366.403,
+          "initialisation": 17.284,
+          "commandeP95": 1.163,
+          "commandeP99": 2.45,
+          "commandeMax": 7.523,
+          "commandesHorsBudget": 0,
+          "envoiP95": 8.623,
+          "applicationP95": 4.138,
+          "segmentP95": 8.624,
+          "segmentMax": 25.167,
+          "segmentsHorsBudget": 1,
+          "calculVilleP95": 71.69,
+          "calculVilleMax": 115.419,
+          "cpuPrincipal": 2066.461,
+          "cpuProcessus": 10764.649,
+          "duree": 4903.381,
+          "rssMio": 457.297,
+          "tasMio": 70.283
+        }
+      },
+      "essais": {
+        "avant": {
+          "cpuPrincipal": [
+            2358.415,
+            2184.946,
+            2047.63,
+            2540.056,
+            2209.656
+          ],
+          "cpuProcessus": [
+            12518.174,
+            11398.692,
+            10813.535,
+            13239.994,
+            10991.362
+          ],
+          "rssMio": [
+            502.941,
+            504.305,
+            499.66,
+            512.129,
+            508.945
+          ],
+          "segmentMax": [
+            15.625,
+            7.465,
+            13.572,
+            14.582,
+            13.251
+          ],
+          "segmentsHorsBudget": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "commandeMax": [
+            6.86,
+            30.836,
+            5.341,
+            9.468,
+            9.526
+          ],
+          "commandesHorsBudget": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "apres": {
+          "cpuPrincipal": [
+            2066.461,
+            2160.586,
+            2215.044,
+            2040.844,
+            1968.9
+          ],
+          "cpuProcessus": [
+            10764.649,
+            11419.031,
+            11202.069,
+            10306.808,
+            10285.339
+          ],
+          "rssMio": [
+            452.777,
+            462.32,
+            457.297,
+            464.66,
+            451.621
+          ],
+          "segmentMax": [
+            42.262,
+            12.481,
+            84.182,
+            25.167,
+            13.947
+          ],
+          "segmentsHorsBudget": [
+            2,
+            0,
+            1,
+            2,
+            0
+          ],
+          "commandeMax": [
+            4.724,
+            21.458,
+            7.523,
+            9.683,
+            6.42
+          ],
+          "commandesHorsBudget": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "monde": "4617b57d3fcbebaac4c9cc97d261a79a5c37dd42c48212e050df2a4072533b34",
+      "joueur": "67dc673d38bd8e55cc5e850ecc672c7737ba31cc2f410043e899fc9a066cf35f",
+      "echange": {
+        "rowsPeak": 23715,
+        "sharedSteps": 0,
+        "capacity": 184320
+      }
+    },
+    "limites": "Banc Node sans WebGL. Les deux séries utilisent des références alternées indépendantes. Les mesures de simulation excluent la cadence du navigateur."
   }
 }

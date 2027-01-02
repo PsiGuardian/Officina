@@ -22,9 +22,9 @@ export async function measure(w,root,cycles,parallel,load){
  const start=[a.x,a.z],rows=[],used=process.cpuUsage();
  const worker=(route=false)=>new Worker(pathToFileURL(resolve(root,'tests/city-node.mjs')),
   {execArgv:[],workerData:{route}});
- const city=parallel?cityScheduler({cores:4,responsive:true,factory:()=>worker()}):null;
+ const city=parallel?cityScheduler({cores:4,responsive:true,shared:!process.argv.includes('--transfer'),factory:()=>worker()}):null;
  const warm=performance.now();city?.prime(w);const setupMs=performance.now()-warm;
- let fallbacks=0,lastRoutes=null,restarts=0;
+ let fallbacks=0,lastRoutes=null,restarts=0,rowsPeak=0,sharedSteps=0;
  const conflicts=[];
  try{
   for(let i=0;i<cycles;i++){
@@ -61,6 +61,8 @@ export async function measure(w,root,cycles,parallel,load){
      if(w.elapsed>elapsed){
       apply=Math.max(apply,state.publishMs);compute=state.workerComputeMs;prepare=Math.max(prepare,state.preparePeakMs);
       lastRoutes=state.routes?.remote??lastRoutes;
+      rowsPeak=Math.max(rowsPeak,state.mirrorRows??0);
+      if(state.sharedMemory)sharedSteps++;
      }
     }
    }
@@ -103,7 +105,7 @@ export async function measure(w,root,cycles,parallel,load){
    grid.update(p);
   }
   for(const p of w.agents)memoryBytes+=Buffer.byteLength(p.souvenirs??'')+Buffer.byteLength(p.echanges??'');
-  return {samePlace,overlap,memoryBytes,worldHash,actorHash,control,humans:human.length,rss,heapUsed,parallel,setupMs,start,end:[a.x,a.z],elapsed:w.elapsed,rows,
+  return {samePlace,overlap,memoryBytes,worldHash,actorHash,control,exchange:{rowsPeak,sharedSteps,capacity:city?.report().capacity??0},humans:human.length,rss,heapUsed,parallel,setupMs,start,end:[a.x,a.z],elapsed:w.elapsed,rows,
    routes:lastRoutes,fallbacks,restarts,conflicts,retries:city?.report().retries,cpuMs:(cpu.user+cpu.system)/1000};
  }finally{city?.cancel();routes?.detachRoutes(w);}
 }
