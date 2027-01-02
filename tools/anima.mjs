@@ -18,7 +18,7 @@ if(mode==='atelier'){
   try{res.end(readFileSync(files.get(req.url)));}catch{res.writeHead(503).end();}
  }).listen(8391,'127.0.0.1',()=>console.log('ANIMA · http://127.0.0.1:8391'));
 }else if(mode==='tests'){
- execFileSync(process.execPath,['--test','tests/anima.test.mjs','tests/anima.organismus.test.mjs','tests/anima.humanum.test.mjs','tests/anima.homeostasis.test.mjs','tests/anima.adaptatio.test.mjs','tests/anima.dogma.test.mjs'],{cwd:root,stdio:'inherit'});
+ execFileSync(process.execPath,['--test','tests/anima.test.mjs','tests/anima.organismus.test.mjs','tests/anima.humanum.test.mjs','tests/anima.homeostasis.test.mjs','tests/anima.adaptatio.test.mjs','tests/anima.dogma.test.mjs','tests/anima.cultus.test.mjs'],{cwd:root,stdio:'inherit'});
 }else if(mode==='homeostase'){
  execFileSync(process.execPath,[fileURLToPath(new URL('./anima-homeostasis.mjs',import.meta.url)),root,realpathSync(other),rounds,size,frames],{stdio:'inherit'});
 }else if(['comparer','continuite','adaptatio','corps','organismus','crise','circulation','extension'].includes(mode)){

@@ -1,83 +1,87 @@
 {
-  "version": "0.81.0",
-  "origins": "0.1.63-dev.130.92",
-  "originsBase": "f51ab671c36fecc54b371abefaf0f835e236165a629d8384eaf1fdb98a6c922f",
-  "officinaBase": "4e446fe2527fe5e0a21cb00669512f6fcc3a6340",
+  "version": "0.82.0",
+  "origins": "0.1.63-dev.130.93",
+  "originsBase": "618a5b33954c3aaf882291988334599b911449c0c614d72695fa10c25fc804fc",
+  "officinaBase": "142f8d6f5e74276a71de781f7fb8e0f7b01cecda",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "48802c93542f8a72f7e6680c6333d01e185a98a2cdf1c9ed789efc052de6e9f4",
-      "SHA256SUMS.distribution": "339e551726a5cd6efa10a28dd1e4045b849af536201f3d5f07377744057b8932",
-      "SYNC-SOURCES.sha256": "983a4a2b330f15a2d627e1c69bbb6cb58e9df14cde8c5e77f43355672dfab8e5",
-      "docs/ANIMA-MAGNA.md": "05a65da19553f78af8977330434b0930c42c3e49c33b907172a79137fba0b5d2",
-      "index.html": "68721808acf04369784c3952b365d745292d3aede59e3220662373137e0a3e0e",
-      "package-lock.json": "3b142580d8de063e80689ebc02df98f3422fe47a5ff84d1006077ffb54a34d0f",
-      "package.json": "fdc6b3d56c90cf10645e3d7ddd04eaf57f6ad27e09b84d8ccf979ebbfa68e2f3",
+      "SHA256SUMS": "04f4aee028d2a3a9ed74a6eb5eb2f9b6144259836f7fd89cc305f48d639c6196",
+      "SHA256SUMS.distribution": "327b079ad5a1da5025ca99f771c00b9922579d0d33a1c04a8b7a6e4b888e4db7",
+      "SYNC-SOURCES.sha256": "f685ab1259b488d4dcf2f9144cc60397e0adcb8a899919d12ddfa5c456788bc4",
+      "docs/ANIMA-MAGNA.md": "96ec09fdfaa440dd070fe1631b18122928245364e7d1e2d4c310415130086102",
+      "index.html": "2d9531391981381704e2a49ec87766416b053df4a7a7f633c1cffc4350c5c7f1",
+      "package-lock.json": "932ee2315baa9023564147f9da748c639c35dbddeba3afe850b480d750dc442d",
+      "package.json": "084baa94a177138c344b23ab8256fa64aaec3e0bf47efc9b328299eddc75f9fc",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
-      "src/anima-dogma.js": "014ea66c21007375c1cdce4a68153a3486432c97f31c572f9ae392b2aa6eb5a8",
+      "src/anima-cultus.js": "9f952bcf00cb20b64e3fda11b2a6f7274e8fc072e6a484d37040a103934cc04d",
+      "src/anima-dogma.js": "b6ce3dd6e91ba5cd90c81513bc791693c000150ec7f1deb6e0798f7208876d8b",
       "src/anima-homeostasis.js": "46e13f5b7f9d4c3be9da5f7ea507e8401e25bd18946e1151f0d641a5656461bf",
       "src/anima-opinio.js": "a540122c998c4e9ddad78cc75a20f6c69c37bca6996008075d4ccb2f88cf5338",
-      "src/anima-panel.js": "eff054066ca5bd96882e60d72d5d7748bbc987d94d4bba7a438cc0a85c1df451",
-      "src/anima-reactions.js": "f14fe5b4543f58dfdf567693ae25620bcc5e46ec37277f6498ba822cca8c552c",
-      "src/anima-society.js": "4bf3b46e5efab05c80dc62bfb5cbcbd711273c803426e613c3974797cd2c73f7",
-      "src/anima.js": "ef61a6f175a26873c40f171e3fcff96b20bf8b1f7019943410aa9162e4063332",
+      "src/anima-panel.js": "311e971e43f5b6ac8ef2c3c13312f3680f0c678b44065bac17f34eed200868ec",
+      "src/anima-reactions.js": "6615ff21218726b11ab83a139dda8fa7469170ab0d6ca887ffa179927deb6cd4",
+      "src/anima-society.js": "8de2172e4bc1c2a16f3af23010d028abb0d1325430da077305c00751fd15f756",
+      "src/anima.js": "8efd86f55fde43233fc1ac7feaae1984baa898083605fb15e3833abfea61f2fc",
       "src/dialogue-hearing.js": "43e184a17b52a0c800823c4c4dac586671a2f2eddfccf4bed7deaec2075badec",
-      "src/domus.js": "9e9897179e5134155c8eb4afdb2c63f71591e3d08f4feff31fd6e0b2cadfb677",
+      "src/domus.js": "98f48827287a168ab4553a59b6fcd24ba6adc28cd4253d0ba5e68cfa68b5d683",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
+      "src/mercatura.js": "7f6df4d83dbedd6981fdb16b60d0dd62e56a1772805a1dab3e75f75ef92aebfb",
       "src/rivage-house-path.js": "bb7084e51bf252c509da5e3e99f0ddd8e79aaf66b96055a10e8e928a771b51d9",
       "src/terrain-base.js": "cdd44d60bc47d948c2797a79590707f1d0366747988bcef6f06388b43d3580e6",
+      "src/vehicle-loans.js": "417f28c700517aaf7e62838abbac5b90a261e8c548004c838f03d243621ee664",
       "src/veilleur-memory.js": "6e62ed6de01754b7609e45191b1feea9f2e2bf39964a304822e364b9ea1f2402",
-      "src/viator.js": "b8ec478319547aa7b1d3dd859f174174f5401416e0e94ed4b73c088d36fccf7e",
+      "src/viator.js": "ea1e86437da0f1b76941d4f78a0480ff912157baf19e857d3d8b9ef501bcbf90",
       "src/world.js": "e467625378e77893459c5a98227ea0f4a72a22a17db829e08acfc07f2f9f8293",
       "tests/anima.adaptatio.test.mjs": "cfd1bb1405f67024ca8cb63565ee105abca5c668d5715dc9ef53c656d9b4b87c",
+      "tests/anima.cultus.test.mjs": "fb725fc7d9cb618f6821947b0c0ff492513958ff68b3856d6a855e54a8a959d3",
       "tests/anima.dogma.test.mjs": "ab8d143b6556543b7c7254210180d963a6bb331aded5cc06ff1a53e62e1ce7eb",
       "tests/anima.homeostasis.test.mjs": "c2b0f5e8be3e8d36f165f267467c7252ff8485f47b4995dd35d76506be380f57"
     },
     "officina": {
-      "anima.html": "b468ec0fd5099a6cfbe1210f87574e3f257d00768b13c627396787a19859adf0",
-      "package.json": "c95f44fbe5bf5379c9a560519305406c1f80137762c5c625ff34e56fa9e656c9",
+      "anima.html": "accb6bb8589bd05640993bc05a1c1b8d8c32621b075a8b8a43a6723d23bcceaf",
+      "package.json": "dcb9cc4528868d21d5bc4d6dbeefbed1863e4c415a3a0123952bd9ab43bda48d",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "bbd894e98dc5ea30eb88af69ab1d3b94f0569d575aa7df48423c0e4958872dfb",
-      "tools/anima.mjs": "6807fc4b381045d10174bc6ba8e8c580a71b67485569e977592791053264ccd5",
+      "tools/anima.mjs": "f2f3e77f450eb67dd0220f72918b187f2089f0bc9b8ea8c012611e2128cdfe0f",
       "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f"
     }
   },
-  "tests": 81,
+  "tests": 87,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 4 240 16",
     "medianes": {
       "cpuMs": {
-        "avant": 1217.617,
-        "apres": 1105.271
+        "avant": 1015.426,
+        "apres": 1000.054
       },
       "maxMs": {
-        "avant": 115.546,
-        "apres": 88.05
+        "avant": 95.482,
+        "apres": 90.825
       },
       "peakCpu": {
-        "avant": 228.601,
-        "apres": 192.899
+        "avant": 206.744,
+        "apres": 175.878
       },
       "peakThread": {
-        "avant": 113.358,
-        "apres": 87.34
+        "avant": 95.039,
+        "apres": 88.897
       },
       "thread": {
-        "avant": 643.354,
-        "apres": 567.758
+        "avant": 525.161,
+        "apres": 515.288
       },
       "load": {
-        "avant": 351.099,
-        "apres": 286.354
+        "avant": 260.692,
+        "apres": 288.076
       },
       "heap": {
-        "avant": 51.54,
-        "apres": 54.859
+        "avant": 51.875,
+        "apres": 59.879
       },
       "rss": {
-        "avant": 179.686,
-        "apres": 181.812
+        "avant": 168.744,
+        "apres": 167.486
       },
       "bytes": {
         "avant": 1804525.0,
@@ -88,97 +92,97 @@
     "paires": [
       {
         "avant": {
-          "cpuMs": 1247.327,
-          "maxMs": 135.027,
-          "peakCpu": 246.076,
-          "peakThread": 130.954,
-          "thread": 667.324,
-          "load": 311.739,
-          "heap": 51.954,
-          "rss": 169.418,
+          "cpuMs": 1196.529,
+          "maxMs": 125.915,
+          "peakCpu": 234.895,
+          "peakThread": 121.897,
+          "thread": 628.639,
+          "load": 307.688,
+          "heap": 50.14,
+          "rss": 168.445,
           "bytes": 1804525
         },
         "apres": {
-          "cpuMs": 1328.394,
-          "maxMs": 180.618,
-          "peakCpu": 310.101,
-          "peakThread": 178.117,
-          "thread": 766.594,
-          "load": 313.298,
-          "heap": 57.651,
-          "rss": 183.113,
+          "cpuMs": 1011.088,
+          "maxMs": 91.133,
+          "peakCpu": 175.438,
+          "peakThread": 90.148,
+          "thread": 507.263,
+          "load": 270.331,
+          "heap": 51.553,
+          "rss": 167.883,
           "bytes": 1804525
         }
       },
       {
         "apres": {
-          "cpuMs": 1223.876,
-          "maxMs": 91.08,
-          "peakCpu": 193.349,
-          "peakThread": 90.926,
-          "thread": 648.556,
-          "load": 388.287,
-          "heap": 52.067,
-          "rss": 181.637,
+          "cpuMs": 1085.146,
+          "maxMs": 90.518,
+          "peakCpu": 191.944,
+          "peakThread": 87.966,
+          "thread": 523.312,
+          "load": 364.82,
+          "heap": 69.414,
+          "rss": 179.449,
           "bytes": 1804525
         },
         "avant": {
-          "cpuMs": 1187.906,
-          "maxMs": 106.079,
-          "peakCpu": 213.052,
-          "peakThread": 104.378,
-          "thread": 619.383,
-          "load": 398.131,
-          "heap": 51.126,
-          "rss": 179.855,
+          "cpuMs": 1019.34,
+          "maxMs": 110.543,
+          "peakCpu": 231.595,
+          "peakThread": 109.817,
+          "thread": 524.245,
+          "load": 256.765,
+          "heap": 65.157,
+          "rss": 169.043,
           "bytes": 1804525
         }
       },
       {
         "avant": {
-          "cpuMs": 1332.686,
-          "maxMs": 122.529,
-          "peakCpu": 234.694,
-          "peakThread": 120.731,
-          "thread": 716.019,
-          "load": 390.458,
-          "heap": 65.154,
-          "rss": 182.496,
+          "cpuMs": 1011.512,
+          "maxMs": 80.422,
+          "peakCpu": 181.893,
+          "peakThread": 80.261,
+          "thread": 526.078,
+          "load": 260.494,
+          "heap": 52.754,
+          "rss": 169.359,
           "bytes": 1804525
         },
         "apres": {
-          "cpuMs": 978.888,
-          "maxMs": 85.019,
-          "peakCpu": 192.449,
-          "peakThread": 83.754,
-          "thread": 476.742,
-          "load": 257.415,
-          "heap": 66.558,
-          "rss": 181.988,
+          "cpuMs": 980.261,
+          "maxMs": 75.234,
+          "peakCpu": 173.034,
+          "peakThread": 73.555,
+          "thread": 486.508,
+          "load": 217.4,
+          "heap": 53.152,
+          "rss": 166.887,
           "bytes": 1804525
         }
       },
       {
         "apres": {
-          "cpuMs": 986.665,
-          "maxMs": 83.261,
-          "peakCpu": 162.433,
-          "peakThread": 79.981,
-          "thread": 486.96,
-          "load": 259.41,
-          "heap": 50.825,
-          "rss": 178.73,
+          "cpuMs": 989.02,
+          "maxMs": 91.982,
+          "peakCpu": 176.319,
+          "peakThread": 89.828,
+          "thread": 525.45,
+          "load": 305.821,
+          "heap": 66.606,
+          "rss": 167.09,
           "bytes": 1804525
         },
         "avant": {
-          "cpuMs": 1099.646,
-          "maxMs": 108.562,
-          "peakCpu": 222.507,
-          "peakThread": 105.986,
-          "thread": 567.023,
-          "load": 252.484,
-          "heap": 50.695,
-          "rss": 179.516,
+          "cpuMs": 991.055,
+          "maxMs": 80.298,
+          "peakCpu": 171.799,
+          "peakThread": 78.676,
+          "thread": 506.452,
+          "load": 260.89,
+          "heap": 50.995,
+          "rss": 165.871,
           "bytes": 1804525
         }
       }
@@ -186,12 +190,12 @@
   },
   "opinio": {
     "commande": "node tools/opinio.mjs ../arkhe-origins",
-    "unites": "ms CPU du fil principal pour 2000 pas, 40 lots après chauffe. Ordre VII VIII VIII VII",
+    "unites": "ms CPU du fil principal pour 2000 pas, 40 lots après chauffe. Ordre VIII IX IX VIII",
     "mesures": [
-      "{ median: 3.998, p95: 4.008, peak: 11.983 }",
-      "{ median: 0, p95: 4.001, peak: 4.002 }",
-      "{ median: 0, p95: 4.001, peak: 4.211 }",
-      "{ median: 3.998, p95: 4.013, peak: 4.714 }"
+      "{ median: 0, p95: 4.001, peak: 4.072 }",
+      "{ median: 0, p95: 4.001, peak: 4.01 }",
+      "{ median: 0, p95: 4, peak: 4 }",
+      "{ median: 0, p95: 4, peak: 4.008 }"
     ]
   }
 }

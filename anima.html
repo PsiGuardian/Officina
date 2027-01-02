@@ -15,7 +15,7 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 #levels meter{width:100%;height:1.35em}#levels span{text-align:right;font-variant-numeric:tabular-nums}
 #recovery,#twin{font:14px/1.6 system-ui}#twin{color:#8deac6}
 </style></head>
-<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>DOGMA · Transmission et dissidence</h1>
+<body><strong>OFFICINA / ANIMA MAGNA</strong><h1>CULTUS · Traditions et fausses pistes</h1>
 <p>Dans Origins, ouvrir la fiche individuelle puis « ANIMA » et exporter une trace locale. Les manipulations ci-dessous restent dans une copie.</p>
 <div class="row"><label>Trace de référence <input id="source" type="file" accept=".json"></label><label>Comparer avec <input id="other" type="file" accept=".json"></label></div>
 <p role="status" id="info"></p><output id="summary"></output>
@@ -57,6 +57,7 @@ fieldset{border:0;padding:0;min-width:0}#probe{font:14px/1.6 system-ui;color:#de
 <small>Heures et durées en temps de simulation depuis l’activation du corps. Le seuil de trois territoires armés pendant une heure sert uniquement à l’observation. Les pointillés indiquent une voie fermée. Le rouge signale un foyer armé.</small>
 </section></main><section><h2>Chronologie et motifs</h2><label>Événement <input type="range" min="0" max="0" value="0" id="frame"></label>
 <output id="lineage"></output><pre id="timeline">Importer une trace pour consulter les faits du monde.</pre>
+<section><h2>Vie collective et hypothèses</h2><pre id="cult">Importer une trace CULTUS.</pre></section>
 <section><h2>Tradition reçue et enseignée</h2><pre id="teaching">Importer une trace DOGMA.</pre></section><section id="reactions"  hidden><h2>Du trouble observé à la rumeur</h2>
 <small>Chaque ligne correspond à un incident. Le nombre de voix mesure la répétition du récit. Il ne prouve pas l’interprétation du geste.</small>
 <h3>Opinions persistantes</h3><small>Valeurs au dernier indice. Un score positif favorise le reproche, un score négatif le soutien.</small><pre id="judgments"></pre><h3>Voix entendues par cet habitant</h3><pre id="groups"></pre><pre id="opinions"></pre><output id="pressure"></output></section>
@@ -138,6 +139,13 @@ function details(b){
  el('gate').textContent=b.closed&(1<<+el('link').value)?'Rouvrir la voie':'Fermer la voie';
 }
 function report(m){
+ const r=m.rite,o=base.order,x=m.theory;
+ el('cult').textContent=[
+  r?r.rite+' · '+r.count+' rencontres · officiant '+r.leader:'Aucun rite observé',
+  o?'Institution #'+o.id+' · '+o.meetings+' assemblée(s) · '+o.creed+(o.parent?' · schisme issu de #'+o.parent:''):'',
+  x?'Hypothèse du témoin · '+x.clue+' · '+x.count+' individus · poids '+pct(x.score)+' · '+x.exceptions+' contre-exemples':'',
+  x?'Cette association ne décrit aucune cause réelle dans la simulation.':''
+ ].filter(Boolean).join('\n');
  const v=base.doctrine;
  const name=n=>n>0?'Écouter avant de juger':n<0?'Assumer ses gestes':'Indécision';
  el('teaching').textContent=v?[
