@@ -1,18 +1,18 @@
 {
-  "version": "0.86.0",
-  "origins": "0.1.63-dev.130.97",
-  "originsBase": "0e5549a9ceb4f9d6d006689e5e3f7a0b7b749f6441f367c8872225aff56ef61c",
-  "officinaBase": "b0c4cb5ece1e9f23c96aeddc9253dfc14f66c5a6",
+  "version": "0.87.0",
+  "origins": "0.1.63-dev.130.98",
+  "originsBase": "882bede57655416ed77c033d461d3d7587dd993f396e7a871399bbaffbb5bdfb",
+  "officinaBase": "077ba0af9381147c1cd951ec7c6aec5a5b54cc4f",
   "sha256": {
     "origins": {
-      "SHA256SUMS": "f77242502d1a764d2a21be2629008cde9b9f266ad3669c95ec42fef634805efa",
-      "SHA256SUMS.distribution": "15cc5c56f8b15283714a8608bb02f4f74b7891eb22ef8b0654c95e416b869666",
-      "SYNC-SOURCES.sha256": "02fc6467cdfe2079fe13e4326a6fc73aa32b47fa4d9076002dd2f1161bbba717",
+      "SHA256SUMS": "6ba476ea161c04ef933c08e29cf827e9723142a7684f867f8b0c9447fb3935fa",
+      "SHA256SUMS.distribution": "6797bd0e88a2859398bcf1f69393a0339a50b3e2a2382d35d65e04749125c5dd",
+      "SYNC-SOURCES.sha256": "b038bf0f4e6571d6e6759ad399d65821ea37e95a52a5e5d6846a6b88261e6434",
       "docs/ANIMA-MAGNA.md": "728f53f38ca09b721dd7a42f739b2b5f954873bfa97e130312292d7179c1b16b",
       "docs/LEVITAS-XV-DELIBERATIO.md": "47d711312887baa250c9a411886d489397547b0fca8d78d0ccee73f0e8d8f69d",
-      "index.html": "263019ef3b26a0b03087545bf77b91696d71715cc472469d873fc8384230087b",
-      "package-lock.json": "aee2f9ee39451f0cf46af055c279f60f8a121fb1d74ce9191e509c07e04e641f",
-      "package.json": "ae6e0b17804606acbe5f6f705e5d319d8fb2837d36db58503fb4c2ba288ad33b",
+      "index.html": "0b3ec3eedcd765e0a1ff61e2b8820931c288c9b3adf316bca99c8c22dd912a73",
+      "package-lock.json": "84c08a80ac9f660e9c5f02705ad0d5ba3afdb8928cfd4fb0b15deeb07741d7df",
+      "package.json": "b5d2211c840673955e96eda0fe1c9b7b9959c17083d82e6bd2f58033955a85b8",
       "src/anima-adaptatio.js": "34eb642710ce48f9e6dff581b2456602e5b916f77ba494d2abc77c016e960f94",
       "src/anima-body.js": "11f281590454e8720d82f4660091bec2d1140b307c6f53ca75a9b92a6c03acc0",
       "src/anima-consensus.js": "ffb5a2a89b177d357d841220242d41d4bd1da6770ed53578b6170557cc9513e6",
@@ -38,7 +38,7 @@
       "src/dialogue-hearing.js": "43e184a17b52a0c800823c4c4dac586671a2f2eddfccf4bed7deaec2075badec",
       "src/domus.js": "84cf4824ee95d74c17c2ff3a07c24ff12d81fee6b4064d662a54a468bbe07807",
       "src/fragmentatio.js": "70c84ac1ab8c3f288818f2ca8eb8c32d11ce28a33d9b3dfd5201c40f64b2fb1f",
-      "src/libertas.js": "1c183754fd1318f7577cc33480becb20de3d01fda3c73721ddd5e92d71d9ac1f",
+      "src/libertas.js": "4d8c8f44045d653e4751ef5f6b1bed27326046d2ca946465b60f61af8beed276",
       "src/local-atlas.js": "2cf6728084b013c2f046f3b46065977e74e970a9922903b1ba716323d302ffda",
       "src/mercatura.js": "7f6df4d83dbedd6981fdb16b60d0dd62e56a1772805a1dab3e75f75ef92aebfb",
       "src/render3d.js": "0576d9cd6c714ea50dbe6f06a45fd422e2f88efc5ddc3ca0bf7beca4398bb227",
@@ -64,21 +64,25 @@
       "src/itinera.js": "f3376c28f830ba8f02dd578f6769a3ba1e496bde362c662c229f87c6f893471e",
       "src/tempus.js": "670f3fab7f22e18a1eb86447d61ef35a78d64bb202755045b9ae22625fc4a821",
       "tests/tempus-magna.test.mjs": "8e00147edb1923814cc8c62ca9a13a0622696d0312800f2a55dbe8baa631c6ee",
-      "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1"
+      "docs/LEVITAS-XV-TEMPUS-MAGNA.md": "d7efa09dfdf68c5d5b055fbec818f3b0e8486861c30a2ff54f333ff9eb5180a1",
+      "src/glissement.js": "ebe63bf656864b79a9aa4f230b7e7e70ff7cb5a075dddaa1ccdcbc4e5567524c",
+      "tests/glissement.test.mjs": "bb82e8a2578af55af609bc55a37fb6b3d4fb93d8e69cd6394ca6ebbb6dfce9d6",
+      "docs/GLISSEMENT.md": "10cf6580f92dc73f7c74a6427329d0f96f42d382406abaebf09509b571602ce8"
     },
     "officina": {
       "anima.html": "158c185c240d66da180288e0ea2af6d9c8af9e85ffe14ff82bd4694365c9390a",
-      "package.json": "27826b21be2f45edf86c1c5baf264df32d1125afa9f77215d7ab2db2e980428a",
+      "package.json": "9101374f2ce08e65b1264b310dd415d4f017950fefdcd061e639ac5ef506910a",
       "tools/anima-homeostasis.mjs": "4620531256c2c87c6c9963543e04fde65dc4a072f25f69aae126e664a3688c57",
       "tools/anima-mesure.mjs": "0138702f79017e8f3d60723ac318f1fd065df4a35eaf5d2c36d6cb35208c3847",
       "tools/anima.mjs": "fa3f52f9b2a924f7eaeedfadf041e2882b96be639ee4ca746a7eaca0a54eadf8",
       "tools/conspiratio.mjs": "582eff74704bf7599a846dfe5e3d63eaa56d739e88795289444be0213e09c2e4",
       "tools/deliberatio.mjs": "e914b3005a13e0a0e56aaedba964481a37facbb940c108d11d07553d5f3bd314",
       "tools/opinio.mjs": "20bc805795043a07f6f949fa4bd2b86736ab9f6e4aa5920899ec5a6ed5bd854f",
-      "tools/tempus-magna.mjs": "ad0f69005f34df93ab2a850f76cc13a8033326825ee5beb3224045c0ab9d2bdf"
+      "tools/tempus-magna.mjs": "ad0f69005f34df93ab2a850f76cc13a8033326825ee5beb3224045c0ab9d2bdf",
+      "tools/glissement.mjs": "d3fb1d929281950de83bd66bde50a46a3aa9b68af5a63ace5b0cd770afe44d13"
     }
   },
-  "tests": 218,
+  "tests": 91,
   "profil": {
     "commande": "node tools/anima.mjs adaptatio ../reference ../arkhe-origins 3 240 16",
     "medianes": {
@@ -895,6 +899,20 @@
           }
         }
       ]
+    }
+  },
+  "glissement": {
+    "avant": {
+      "piedM": 0.11999999999999744,
+      "voitureM": 0,
+      "vitesseMS": 0,
+      "cpu1000Ms": 16.001
+    },
+    "apres": {
+      "piedM": 0.10499999999999687,
+      "voitureM": 0.11875585782372866,
+      "vitesseMS": 4.887115352180184,
+      "cpu1000Ms": 7.96
     }
   }
 }
